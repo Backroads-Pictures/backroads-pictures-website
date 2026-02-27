@@ -16,7 +16,7 @@ export default function Work() {
   ) as Record<WorkSection, ReturnType<typeof getProjectsBySection>>;
 
   return (
-    <main className="min-h-screen px-6 pt-16 pb-20 md:px-10 lg:pt-24">
+    <main className="min-h-screen px-6 pt-24 pb-20 md:px-10">
       <div className="mx-auto max-w-[1600px]">
         <WorkPage projectsBySection={projectsBySection} />
       </div>

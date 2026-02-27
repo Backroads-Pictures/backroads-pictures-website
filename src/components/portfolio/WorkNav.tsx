@@ -19,7 +19,7 @@ export default function WorkNav({
   onSectionChange,
 }: WorkNavProps) {
   return (
-    <nav className="flex gap-8 mb-12">
+    <nav className="flex justify-center gap-8 mb-12">
       {sections.map((section) => (
         <button
           key={section.key}
