@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-bg: #f5f0e8;
+  --color-brand-bg-alt: #ebe4d6;
+  --color-brand-cream: #ebe4d9;
+  --color-brand-sand: #c4b494;
+  --color-brand-green: #2b3a1e;
+  --color-brand-green-light: #3d5229;
+  --color-brand-text: #2b3a1e;
+  --color-brand-text-muted: #7a7262;
+  --color-brand-dark: #1a1a1a;
+  --color-brand-white: #fafafa;
+  --color-brand-card: #ede7da;
+
+  --font-sans: var(--font-garamond);
+  --font-display: var(--font-anzeigen);
+  --font-mono: var(--font-mono);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-brand-bg);
+  color: var(--color-brand-text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide scrollbar but keep functionality */
+body::-webkit-scrollbar {
+  width: 0px;
+}
+
+/* Lock body scroll when modal/menu is open */
+body.overflow-hidden {
+  overflow: hidden;
+}
+
+/* Video hover reset */
+video {
+  object-fit: cover;
+}
+
+/* Selection color */
+::selection {
+  background: var(--color-brand-green);
+  color: var(--color-brand-bg);
 }

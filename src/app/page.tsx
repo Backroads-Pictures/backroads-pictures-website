@@ -1,65 +1,50 @@
-import Image from "next/image";
+import Link from "next/link";
+import { getFeaturedProjects } from "@/lib/projects";
+import ProjectGrid from "@/components/portfolio/ProjectGrid";
+import HeroVideo from "@/components/hero/HeroVideo";
 
 export default function Home() {
+  const featuredProjects = getFeaturedProjects().slice(0, 6);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="relative">
+      {/* Hero Section */}
+      <section data-hero className="relative flex min-h-screen items-center justify-center px-6 overflow-hidden -mt-20">
+        {/* Background video */}
+        <HeroVideo />
+
+        {/* Dark overlay for text readability */}
+        <div className="absolute inset-0 bg-black/40 z-[1]" />
+
+        <div className="relative z-10 text-center max-w-5xl mx-auto">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-brand-cream leading-[1.1] whitespace-nowrap font-[family-name:var(--font-garamond)]">
+            We tell stories that move.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-6 text-lg md:text-xl text-brand-cream/80 mx-auto leading-relaxed text-center whitespace-nowrap font-[family-name:var(--font-anzeigen)]">
+            A full-service production company and creative studio crafting
+            compelling visual narratives.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Featured Work */}
+      <section className="min-h-screen px-6 py-20 md:px-10">
+        <div className="mx-auto max-w-[1600px]">
+          <div className="flex items-end justify-between mb-12">
+            <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-brand-green font-[family-name:var(--font-garamond)]">
+              Featured Work
+            </h2>
+            <Link
+              href="/work"
+              className="text-sm uppercase tracking-[0.15em] text-brand-text-muted hover:text-brand-green transition-colors duration-300"
+            >
+              View All
+            </Link>
+          </div>
+
+          <ProjectGrid projects={featuredProjects} />
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }

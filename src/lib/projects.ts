@@ -1,0 +1,18 @@
+import projectsData from "@/data/projects.json";
+import type { Project } from "@/types";
+
+export function getAllProjects(): Project[] {
+  return (projectsData as Project[]).sort((a, b) => a.order - b.order);
+}
+
+export function getFeaturedProjects(): Project[] {
+  return getAllProjects().filter((p) => p.featured);
+}
+
+export function getProjectBySlug(slug: string): Project | undefined {
+  return getAllProjects().find((p) => p.slug === slug);
+}
+
+export function getProjectsByDirector(directorSlug: string): Project[] {
+  return getAllProjects().filter((p) => p.director === directorSlug);
+}

@@ -1,0 +1,38 @@
+{
+  "founders": [
+    {
+      "id": "peter-goetz",
+      "name": "Peter Goetz",
+      "role": "Director | Creative Director",
+      "photoUrl": "/images/team/peter-goetz.png",
+      "bio": ""
+    },
+    {
+      "id": "kevin-hoban",
+      "name": "Kevin Hoban",
+      "role": "EP | Director",
+      "photoUrl": "/images/team/kevin-hoban.jpg",
+      "bio": ""
+    }
+  ],
+  "team": [
+    {
+      "id": "sarah-rowland",
+      "name": "Sarah Rowland",
+      "role": "Creative Producer | Writer",
+      "photoUrl": "/images/team/sarah-rowland.jpg"
+    },
+    {
+      "id": "alison-schweickert",
+      "name": "Alison Schweickert",
+      "role": "Head of Marketing",
+      "photoUrl": "/images/team/alison-schweickert.png"
+    },
+    {
+      "id": "lukas-olesinski",
+      "name": "Lukas Olesinski",
+      "role": "Associate Producer | Photographer",
+      "photoUrl": "/images/team/lukas-olesinski.jpg"
+    }
+  ]
+}
