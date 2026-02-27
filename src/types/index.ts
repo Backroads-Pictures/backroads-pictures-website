@@ -1,3 +1,5 @@
+export type WorkSection = "featured" | "branded" | "tv-film" | "originals";
+
 export interface Project {
   id: string;
   slug: string;
@@ -5,6 +7,7 @@ export interface Project {
   client: string;
   director: string;
   category: "commercial" | "documentary" | "branded" | "film" | "music-video";
+  section: WorkSection;
   tags: string[];
   featured: boolean;
   thumbnailUrl: string;

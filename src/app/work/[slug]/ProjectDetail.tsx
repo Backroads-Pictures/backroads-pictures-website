@@ -17,7 +17,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
       <div className="mx-auto max-w-[1200px]">
         {/* Back link */}
         <Link
-          href="/work/featured"
+          href="/work"
           className="inline-flex items-center gap-2 text-sm uppercase tracking-[0.15em] text-brand-text-muted hover:text-brand-green transition-colors duration-300 mb-8"
         >
           <svg
