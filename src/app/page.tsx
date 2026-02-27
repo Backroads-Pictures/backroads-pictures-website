@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <main className="relative">
       {/* Hero Section */}
-      <section data-hero className="relative flex min-h-screen items-center justify-center px-6 overflow-hidden -mt-20">
+      <section data-hero className="relative flex min-h-screen items-center justify-center overflow-hidden -mt-20">
         {/* Background video */}
         <HeroVideo />
 
