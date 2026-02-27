@@ -19,10 +19,8 @@ const navLinks: NavLink[] = [
 export default function Header() {
   const [isOverLight, setIsOverLight] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isHidden, setIsHidden] = useState(false);
   const { hasPlayed } = useIntro();
   const menuRef = useRef<HTMLDivElement>(null);
-  const lastScrollY = useRef(0);
 
   useEffect(() => {
     const heroSection = document.querySelector("[data-hero]");
@@ -32,27 +30,15 @@ export default function Header() {
       return () => cancelAnimationFrame(frame);
     }
 
+    // Switch when scrolled past the hero bottom minus the header height (80px)
     const handleScroll = () => {
-      const currentY = window.scrollY;
       const heroBottom = heroSection.getBoundingClientRect().bottom;
-      const pastHero = heroBottom <= 80;
-
-      // Switch color theme when past hero
-      setIsOverLight(pastHero);
-
-      // Auto-hide: only when past the hero section
-      if (pastHero) {
-        // Scrolling down → hide, scrolling up → show
-        setIsHidden(currentY > lastScrollY.current && currentY - lastScrollY.current > 5);
-      } else {
-        setIsHidden(false);
-      }
-
-      lastScrollY.current = currentY;
+      // When the hero's bottom edge passes below the header (80px), switch to light
+      setIsOverLight(heroBottom <= 80);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
+    handleScroll(); // Check initial state
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -83,7 +69,7 @@ export default function Header() {
           showDark
             ? "bg-brand-bg/80 backdrop-blur-md shadow-sm"
             : "bg-transparent"
-        } ${isHidden && !isMenuOpen ? "-translate-y-full" : "translate-y-0"}`}
+        }`}
       >
         <div className="relative mx-auto flex h-20 max-w-[1600px] items-center justify-center px-6 md:px-10">
           {/* Logo — centered */}
