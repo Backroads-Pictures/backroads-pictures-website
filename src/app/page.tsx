@@ -28,7 +28,7 @@ export default function Home() {
       </section>
 
       {/* Featured Work */}
-      <section className="min-h-screen px-8 py-20 md:px-16 lg:px-20">
+      <section className="min-h-screen px-6 py-20 md:px-10">
         <div className="mx-auto max-w-[1600px]">
           <div className="flex items-end justify-between mb-12">
             <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-brand-green font-[family-name:var(--font-garamond)]">
