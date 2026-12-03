@@ -1,0 +1,125 @@
+[
+  {
+    "id": "peter-goetz",
+    "slug": "peter-goetz",
+    "name": "Peter Goetz",
+    "title": "EP | Director | Founder",
+    "bio": "Peter Goetz is a film & television director, producer, and EP with twenty years of experience working with Netflix, Amazon, Hulu, HBO, Nat Geo and more. His innate love for adventure is palpable. The California native and UC Berkeley alum started his career working on \"Survivor,\" traveling to the most remote corners of the globe as the youngest producer of the groundbreaking series. Since then, Peter's work includes the supervision, development, production, and delivery of a vast range of subjects. He believes in producing content with purpose, and strives to bring entertaining, authentic stories to the screen.",
+    "headshotUrl": "/images/directors/peter-goetz.jpg",
+    "objectPosition": "50% 30%",
+    "projectSlugs": [],
+    "socialLinks": {}
+  },
+  {
+    "id": "nicole-gormley",
+    "slug": "nicole-gormley",
+    "name": "Nicole Gormley",
+    "title": "Director",
+    "bio": "",
+    "headshotUrl": "/images/directors/nicole-gormley.jpg",
+    "projectSlugs": [],
+    "socialLinks": {}
+  },
+  {
+    "id": "austin-hopkins",
+    "slug": "austin-hopkins",
+    "name": "Austin Hopkins",
+    "title": "Director",
+    "bio": "",
+    "headshotUrl": "/images/directors/austin-hopkins.jpg",
+    "projectSlugs": [],
+    "socialLinks": {}
+  },
+  {
+    "id": "carlos-betancourt",
+    "slug": "carlos-betancourt",
+    "name": "Carlos Betancourt",
+    "title": "Director",
+    "bio": "",
+    "headshotUrl": "/images/directors/carlos-betancourt.jpg",
+    "projectSlugs": [],
+    "socialLinks": {}
+  },
+  {
+    "id": "joey-pusateri",
+    "slug": "joey-pusateri",
+    "name": "Joey Pusateri",
+    "title": "Director",
+    "bio": "",
+    "headshotUrl": "/images/directors/joey-pusateri.jpeg",
+    "objectPosition": "50% 25%",
+    "projectSlugs": [],
+    "socialLinks": {}
+  },
+  {
+    "id": "eric-mwangi",
+    "slug": "eric-mwangi",
+    "name": "Eric M. Mwangi",
+    "title": "Director",
+    "bio": "",
+    "headshotUrl": "/images/directors/eric-mwangi.jpg",
+    "projectSlugs": [],
+    "socialLinks": {}
+  },
+  {
+    "id": "rachel-mcdonald",
+    "slug": "rachel-mcdonald",
+    "name": "Rachel McDonald",
+    "title": "Director",
+    "bio": "Rachel McDonald is an award-winning director and writer whose work spans commercials, music videos, documentaries, and narrative films. Born in a small coastal town in Mississippi, she has traveled the world to capture inspiring stories in locations such as Jordan, Uganda, Morocco, Nicaragua, Chile, and Egypt.\n\nRachel's debut short film \"Thirst,\" starring Melanie Griffith, premiered at the Locarno International Film Festival (2014) and won at the Emerging Cinematographer's Awards. Her film \"Behind the Post\" for the One Love Foundation won a Silver Cannes Lion and is used in educational programs on relationship abuse in schools across the United States. Her narrative short \"Hermanos,\" which follows the journey of two immigrant children escaping a detention center, premiered at the Social Justice Now Festival (2020) and her short documentary \"Dancing Warrior,\" about a Lakota youth horse racing team, premiered at the Mountain Film Festival in 2024.\n\nIn commercials, Rachel has been recognized with Cannes Lion (Film Craft), Webby Awards, LIA Awards, and more. She has directed global campaigns for major brands like BMW, Mercedes, Ikea, Toyota, Ford, Facebook, Gatorade, Volkswagen, Cadillac, Chevy, Microsoft, and HP, among others.\n\nRachel's deep love for the craft of filmmaking and her innate ability to tell human stories is apparent in all of her work.",
+    "headshotUrl": "/images/directors/rachel-mcdonald.jpeg",
+    "objectPosition": "50% 25%",
+    "projectSlugs": [],
+    "socialLinks": {}
+  },
+  {
+    "id": "jana-cruder",
+    "slug": "jana-cruder",
+    "name": "Jana Cruder",
+    "title": "Director",
+    "bio": "",
+    "headshotUrl": "/images/directors/jana-cruder.jpg",
+    "projectSlugs": [],
+    "socialLinks": {}
+  },
+  {
+    "id": "mick-kelleher",
+    "slug": "mick-kelleher",
+    "name": "Mick Kelleher",
+    "title": "Director",
+    "bio": "",
+    "headshotUrl": "/images/directors/mick-kelleher.jpg",
+    "projectSlugs": [],
+    "socialLinks": {}
+  },
+  {
+    "id": "jessa-williams",
+    "slug": "jessa-williams",
+    "name": "Jessa Williams",
+    "title": "Director",
+    "bio": "Jessa Williams is a Producer, Director and Surfer based in Los Angeles, California with 10+ years of experience in brand strategy and creative marketing. Jessa has produced brand storytelling campaigns for several global brands such as Uber, UberEATS, JUMP, Tinder and Cameo. Jessa is also the Founder of Intrsxtn Surf, an intersectional women's surf collective that exists to create a safe space for Black women and WOC to explore the outdoors through surfing. Through her work with Intrsxtn Surf, she's produced brand campaigns and events for Nike Swim, Adidas, Jolyn, Pattern, Moss and more. Jessa is proud to be the inaugural recipient of the Wading for Change x 5Point Film BIPOC Filmmakers' Grant.",
+    "headshotUrl": "/images/directors/jessa-williams.jpg",
+    "projectSlugs": [],
+    "socialLinks": {}
+  },
+  {
+    "id": "shawn-hanna",
+    "slug": "shawn-hanna",
+    "name": "Shawn Hanna",
+    "title": "Director",
+    "bio": "",
+    "headshotUrl": "/images/directors/shawn-hanna.jpeg",
+    "projectSlugs": [],
+    "socialLinks": {}
+  },
+  {
+    "id": "emmanuelle-pickett",
+    "slug": "emmanuelle-pickett",
+    "name": "Emmanuelle Pickett",
+    "title": "Director",
+    "bio": "",
+    "headshotUrl": "/images/directors/emmanuelle-pickett.jpg",
+    "projectSlugs": [],
+    "socialLinks": {}
+  }
+]

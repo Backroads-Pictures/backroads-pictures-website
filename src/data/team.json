@@ -17,16 +17,16 @@
   ],
   "team": [
     {
+      "id": "alison-schweickert",
+      "name": "Alison Schweickert",
+      "role": "Head of Operations & Marketing",
+      "photoUrl": "/images/team/alison-schweickert.png"
+    },
+    {
       "id": "sarah-rowland",
       "name": "Sarah Rowland",
       "role": "Creative Producer | Writer",
       "photoUrl": "/images/team/sarah-rowland.jpg"
-    },
-    {
-      "id": "alison-schweickert",
-      "name": "Alison Schweickert",
-      "role": "Head of Marketing",
-      "photoUrl": "/images/team/alison-schweickert.png"
     },
     {
       "id": "lukas-olesinski",

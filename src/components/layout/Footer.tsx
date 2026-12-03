@@ -13,11 +13,11 @@ const socialLinks = [
     ),
   },
   {
-    label: "Vimeo",
-    href: "https://vimeo.com/backroadspictures",
+    label: "LinkedIn",
+    href: "https://linkedin.com/company/backroads-pictures",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
-        <path d="M23.977 6.416c-.105 2.338-1.739 5.543-4.894 9.609C15.9 20.48 12.96 22.5 10.567 22.5c-1.473 0-2.72-1.362-3.747-4.09l-2.04-7.5C3.998 8.185 3.167 6.82 2.28 6.82c-.187 0-.84.394-1.96 1.18L0 7.434A318 318 0 0 0 3.508 4.15c1.583-1.368 2.765-2.09 3.558-2.162 1.868-.18 3.017 1.096 3.45 3.838.467 2.953.79 4.789.971 5.507.539 2.45 1.131 3.674 1.776 3.674.502 0 1.256-.793 2.263-2.383 1.005-1.59 1.544-2.8 1.617-3.63.144-1.37-.395-2.06-1.614-2.06-.575 0-1.167.132-1.777.394 1.18-3.868 3.434-5.746 6.762-5.63 2.471.076 3.634 1.674 3.463 4.714z" />
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
       </svg>
     ),
   },
@@ -34,7 +34,7 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-brand-green/10 bg-brand-bg-alt">
+    <footer data-site-footer className="border-t border-brand-green/10 bg-brand-bg-alt">
       <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-6 px-6 py-10 md:flex-row md:px-10">
         <p className="text-xs uppercase tracking-[0.15em] text-brand-text-muted font-[family-name:var(--font-anzeigen)]">
           &copy; {new Date().getFullYear()} Backroads Pictures. All rights reserved.

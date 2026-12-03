@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
-@theme inline {
-  --color-brand-bg: #f5f0e8;
-  --color-brand-bg-alt: #ebe4d6;
-  --color-brand-cream: #ebe4d9;
+@theme {
+  --color-brand-bg: #ede5d5;
+  --color-brand-bg-alt: #e5dccb;
+  --color-brand-cream: #e3d9c8;
   --color-brand-sand: #c4b494;
   --color-brand-green: #2b3a1e;
   --color-brand-green-light: #3d5229;
+  --color-brand-green-raw: #2b3a1e;
   --color-brand-text: #2b3a1e;
   --color-brand-text-muted: #7a7262;
   --color-brand-dark: #1a1a1a;
+  --color-brand-dark-deep: #0a0a0a;
   --color-brand-white: #fafafa;
-  --color-brand-card: #ede7da;
+  --color-brand-card: #e7dfd0;
+  --color-brand-accent: #c8ff00;
+  --color-brand-deck-bg: #1a2410;
 
   --font-sans: var(--font-garamond);
   --font-display: var(--font-anzeigen);
@@ -60,4 +64,38 @@
     background: var(--color-brand-green);
     color: var(--color-brand-bg);
   }
+
+  /* Deck page — hide site header/footer, override body bg */
+  html.deck-active body {
+    background: var(--color-brand-deck-bg);
+  }
+
+  html.deck-active header {
+    display: none !important;
+  }
+
+  html.deck-active [data-site-footer] {
+    display: none !important;
+  }
+
+  html.deck-active {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }

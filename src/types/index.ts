@@ -34,11 +34,13 @@ export interface Director {
   title: string;
   bio: string;
   headshotUrl: string;
+  /** CSS object-position value to center face in crop, e.g. "50% 30%" */
+  objectPosition?: string;
   projectSlugs: string[];
   socialLinks?: {
     instagram?: string;
     website?: string;
-    vimeo?: string;
+    linkedin?: string;
   };
 }
 
@@ -61,4 +63,26 @@ export interface TeamMember {
 export interface NavLink {
   label: string;
   href: string;
+}
+
+export interface DeckTeamMember {
+  name: string;
+  role: string;
+  initials: string;
+  bio: string;
+  photo?: string;
+}
+
+export interface Deck {
+  slug: string;
+  headline: string;
+  subtitle: string;
+  synopsis: string;
+  whyItMatters: string;
+  team: DeckTeamMember[];
+  festivals: string[];
+  ctaText: string;
+  ctaDescription: string;
+  images: string[];
+  frameGrabs: string[];
 }

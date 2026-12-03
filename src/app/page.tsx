@@ -25,10 +25,11 @@ export default function Home() {
             compelling visual narratives.
           </p>
         </div>
+
       </section>
 
       {/* Featured Work */}
-      <section className="min-h-screen px-6 py-20 md:px-10">
+      <section className="min-h-screen px-6 pt-8 pb-20 md:px-10">
         <div className="mx-auto max-w-[1600px]">
           <div className="flex items-end justify-between mb-12">
             <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-brand-green font-[family-name:var(--font-garamond)]">
@@ -45,6 +46,7 @@ export default function Home() {
           <ProjectGrid projects={featuredProjects} />
         </div>
       </section>
+
     </main>
   );
 }

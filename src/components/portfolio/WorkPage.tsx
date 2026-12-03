@@ -7,9 +7,10 @@ import ProjectGrid from "./ProjectGrid";
 
 interface WorkPageProps {
   projectsBySection: Record<WorkSection, Project[]>;
+  deckSlugs?: string[];
 }
 
-export default function WorkPage({ projectsBySection }: WorkPageProps) {
+export default function WorkPage({ projectsBySection, deckSlugs = [] }: WorkPageProps) {
   const [activeSection, setActiveSection] = useState<WorkSection>("featured");
 
   const projects = projectsBySection[activeSection];
@@ -22,7 +23,7 @@ export default function WorkPage({ projectsBySection }: WorkPageProps) {
       />
 
       {projects.length > 0 ? (
-        <ProjectGrid key={activeSection} projects={projects} />
+        <ProjectGrid key={activeSection} projects={projects} deckSlugs={deckSlugs} />
       ) : (
         <p className="text-brand-text-muted text-lg font-[family-name:var(--font-anzeigen)]">
           Coming soon.

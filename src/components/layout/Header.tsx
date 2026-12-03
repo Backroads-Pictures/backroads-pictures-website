@@ -1,69 +1,66 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { useIntro } from "@/providers/IntroProvider";
-import MobileMenu from "./MobileMenu";
-import type { NavLink } from "@/types";
-
-const navLinks: NavLink[] = [
-  { label: "Work", href: "/work" },
-  { label: "Clients", href: "/clients" },
-  { label: "Directors", href: "/directors" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
+import FullscreenNav from "./FullscreenNav";
 
 export default function Header() {
   const [isOverLight, setIsOverLight] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { hasPlayed } = useIntro();
-  const menuRef = useRef<HTMLDivElement>(null);
+  const { hasPlayed, introResolved } = useIntro();
+  const pathname = usePathname();
+  const isDeck = pathname === "/capabilities";
 
+  /* ── scroll-based theme detection ── */
   useEffect(() => {
+    if (isDeck) return;
     const heroSection = document.querySelector("[data-hero]");
     if (!heroSection) {
-      // No hero on this page — always light theme
       const frame = requestAnimationFrame(() => setIsOverLight(true));
       return () => cancelAnimationFrame(frame);
     }
 
-    // Switch when scrolled past the hero bottom minus the header height (80px)
     const handleScroll = () => {
       const heroBottom = heroSection.getBoundingClientRect().bottom;
-      // When the hero's bottom edge passes below the header (80px), switch to light
       setIsOverLight(heroBottom <= 80);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll(); // Check initial state
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isDeck]);
 
-  // Close menu when clicking outside
+  /* ── lock body scroll when nav is open ── */
   useEffect(() => {
-    if (!isMenuOpen) return;
-    const handleClickOutside = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-        setIsMenuOpen(false);
-      }
+    if (isDeck) return;
+    if (isMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
     };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [isMenuOpen]);
+  }, [isMenuOpen, isDeck]);
 
-  // When menu is open, always use cream (overlay darkens everything)
+  /* Hide on capabilities page — it has its own DeckNav */
+  if (isDeck) return null;
+
   const showDark = isOverLight && !isMenuOpen;
   const textColor = showDark ? "text-brand-green" : "text-brand-cream";
-  const logoSrc = showDark ? "/images/logo-green.png" : "/images/logo-cream.png";
+  const logoSrc = showDark
+    ? "/images/logo-green.png"
+    : "/images/logo-cream.png";
 
   return (
     <>
       <motion.header
         initial={{ opacity: 0 }}
-        animate={{ opacity: hasPlayed ? 1 : 0 }}
+        animate={{ opacity: introResolved && hasPlayed ? 1 : 0 }}
         transition={{ duration: 0.5 }}
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
           showDark
@@ -73,7 +70,11 @@ export default function Header() {
       >
         <div className="relative mx-auto flex h-20 max-w-[1600px] items-center justify-center px-6 md:px-10">
           {/* Logo — centered */}
-          <Link href="/" className="relative z-50">
+          <Link
+            href="/"
+            className="relative z-50"
+            onClick={() => setIsMenuOpen(false)}
+          >
             <div data-header-logo>
               <Image
                 src={logoSrc}
@@ -86,45 +87,44 @@ export default function Header() {
             </div>
           </Link>
 
-          {/* Menu button — top left */}
-          <div ref={menuRef} className="absolute left-6 md:left-10 z-50">
+          {/* Menu / Close button — top left */}
+          <div className="absolute left-6 md:left-10 z-50">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="flex items-center gap-2"
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             >
-              <span
-                className={`text-sm uppercase tracking-[0.15em] font-medium transition-colors duration-500 font-[family-name:var(--font-anzeigen)] ${textColor}`}
-              >
-                {isMenuOpen ? "Close" : "Menu"}
-              </span>
+              <div className="relative h-[18px] overflow-hidden">
+                <motion.span
+                  animate={{ y: isMenuOpen ? -18 : 0 }}
+                  transition={{
+                    duration: 0.4,
+                    ease: [0.16, 1, 0.3, 1] as const,
+                  }}
+                  className={`block text-sm leading-[18px] uppercase tracking-[0.15em] font-medium font-[family-name:var(--font-anzeigen)] ${textColor} transition-colors duration-500`}
+                >
+                  Menu
+                </motion.span>
+                <motion.span
+                  animate={{ y: isMenuOpen ? -18 : 0 }}
+                  transition={{
+                    duration: 0.4,
+                    ease: [0.16, 1, 0.3, 1] as const,
+                  }}
+                  className={`block text-sm leading-[18px] uppercase tracking-[0.15em] font-medium font-[family-name:var(--font-anzeigen)] ${textColor} transition-colors duration-500`}
+                >
+                  Close
+                </motion.span>
+              </div>
             </button>
           </div>
         </div>
       </motion.header>
 
-      {/* Darken overlay when menu is open */}
-      <AnimatePresence>
+      {/* Fullscreen Nav Overlay */}
+      <AnimatePresence mode="wait">
         {isMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 bg-black/30 z-30"
-            onClick={() => setIsMenuOpen(false)}
-          />
-        )}
-      </AnimatePresence>
-
-      {/* Dropdown Menu */}
-      <AnimatePresence>
-        {isMenuOpen && (
-          <MobileMenu
-            links={navLinks}
-            onClose={() => setIsMenuOpen(false)}
-            isOverDark={true}
-          />
+          <FullscreenNav onClose={() => setIsMenuOpen(false)} />
         )}
       </AnimatePresence>
     </>

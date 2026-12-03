@@ -33,9 +33,12 @@ export default function VideoModal({
     };
   }, [isOpen, handleKeyDown]);
 
-  const embedUrl = project.videoHash
-    ? `https://player.vimeo.com/video/${project.videoId}?h=${project.videoHash}&autoplay=1&title=0&byline=0&portrait=0`
-    : `https://player.vimeo.com/video/${project.videoId}?autoplay=1&title=0&byline=0&portrait=0`;
+  const embedUrl =
+    project.videoProvider === "youtube"
+      ? `https://www.youtube.com/embed/${project.videoId}?autoplay=1&rel=0&modestbranding=1`
+      : project.videoHash
+        ? `https://player.vimeo.com/video/${project.videoId}?h=${project.videoHash}&autoplay=1&title=0&byline=0&portrait=0`
+        : `https://player.vimeo.com/video/${project.videoId}?autoplay=1&title=0&byline=0&portrait=0`;
 
   return (
     <AnimatePresence>

@@ -41,37 +41,45 @@ export default function TeamGrid({ members, variant }: TeamGridProps) {
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-50px" }}
+      data-no-cursor-grow
       className={`grid gap-x-6 gap-y-10 ${gridCols}`}
     >
-      {members.map((member) => (
-        <motion.div key={member.id} variants={itemVariants} className="group">
-          {/* Photo */}
-          <div className="relative overflow-hidden rounded-sm bg-brand-card mb-3 aspect-[3/4]">
-            <Image
-              src={member.photoUrl}
-              alt={member.name}
-              fill
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              sizes={
-                variant === "row"
-                  ? "(max-width: 640px) 50vw, (max-width: 768px) 33vw, 20vw"
-                  : variant === "founder"
-                    ? "(max-width: 640px) 100vw, 50vw"
-                    : "(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
-              }
-              unoptimized
-            />
-          </div>
+      {members.map((member) => {
+        /* Lukas's photo has white borders baked in — scale up to crop into the portrait */
+        const needsCrop = member.id === "lukas-olesinski";
 
-          {/* Info */}
-          <h3 className="text-sm font-semibold text-brand-green font-[family-name:var(--font-garamond)]">
-            {member.name}
-          </h3>
-          <p className="text-xs text-brand-text-muted font-[family-name:var(--font-anzeigen)] mt-0.5 tracking-wide">
-            {member.role}
-          </p>
-        </motion.div>
-      ))}
+        return (
+          <motion.div key={member.id} variants={itemVariants} className="group">
+            {/* Photo */}
+            <div className="relative overflow-hidden rounded-sm bg-brand-card mb-3 aspect-[3/4]">
+              <Image
+                src={member.photoUrl}
+                alt={member.name}
+                fill
+                className={`object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
+                  needsCrop ? "scale-[1.5]" : ""
+                }`}
+                sizes={
+                  variant === "row"
+                    ? "(max-width: 640px) 50vw, (max-width: 768px) 33vw, 20vw"
+                    : variant === "founder"
+                      ? "(max-width: 640px) 100vw, 50vw"
+                      : "(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
+                }
+                unoptimized
+              />
+            </div>
+
+            {/* Info */}
+            <h3 className="text-sm font-semibold text-brand-green font-[family-name:var(--font-garamond)]">
+              {member.name}
+            </h3>
+            <p className="text-xs text-brand-text-muted font-[family-name:var(--font-anzeigen)] mt-0.5 tracking-wide">
+              {member.role}
+            </p>
+          </motion.div>
+        );
+      })}
     </motion.div>
   );
 }

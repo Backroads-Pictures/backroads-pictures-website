@@ -1,0 +1,203 @@
+"use client";
+
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+
+interface PictureConfig {
+  src: string;
+  scaleValue: number;
+  style: React.CSSProperties;
+}
+
+const pictures: PictureConfig[] = [
+  // ── Center hero (unchanged) ──
+  {
+    src: "/images/bts/bts-hero.jpg",
+    scaleValue: 4,
+    style: { width: "25vw", height: "25vh" },
+  },
+
+  // ── Inner ring (scale 5) — closest to center ──
+  // Top — Peru B&W courtyard
+  {
+    src: "/images/bts/bts-9.jpg",
+    scaleValue: 5,
+    style: { top: "-30vh", left: "5vw", width: "22vw", height: "16vh" },
+  },
+  // Top-left — glacier crew (portrait)
+  {
+    src: "/images/bts/bts-7.jpg",
+    scaleValue: 5,
+    style: { top: "-12vh", left: "-25vw", width: "14vw", height: "28vh" },
+  },
+  // Right — Africa red dirt road
+  {
+    src: "/images/bts/bts-4.jpg",
+    scaleValue: 5,
+    style: { top: "2vh", left: "25vw", width: "18vw", height: "14vh" },
+  },
+  // Bottom-center — Kenya school kids with camera
+  {
+    src: "/images/bts/bts-17.jpg",
+    scaleValue: 5,
+    style: { top: "25vh", left: "3vw", width: "18vw", height: "14vh" },
+  },
+  // Left — desert camera setup
+  {
+    src: "/images/bts/bts-3.jpg",
+    scaleValue: 5,
+    style: { top: "8vh", left: "-28vw", width: "18vw", height: "14vh" },
+  },
+  // Bottom-right — campfire mountains
+  {
+    src: "/images/bts/bts-15.jpg",
+    scaleValue: 5,
+    style: { top: "22vh", left: "22vw", width: "16vw", height: "12vh" },
+  },
+
+  // ── Middle ring (scale 7) ──
+  // Far top-left — mountain dog
+  {
+    src: "/images/bts/bts-5.jpg",
+    scaleValue: 7,
+    style: { top: "-32vh", left: "-18vw", width: "16vw", height: "12vh" },
+  },
+  // Far top-right — Alaska snow cameraman (portrait)
+  {
+    src: "/images/bts/bts-10.jpg",
+    scaleValue: 7,
+    style: { top: "-25vh", left: "25vw", width: "12vw", height: "22vh" },
+  },
+  // Far right — boat on river
+  {
+    src: "/images/bts/bts-12.jpg",
+    scaleValue: 7,
+    style: { top: "10vh", left: "30vw", width: "16vw", height: "12vh" },
+  },
+  // Far bottom — night street crew
+  {
+    src: "/images/bts/bts-13.jpg",
+    scaleValue: 7,
+    style: { top: "30vh", left: "-5vw", width: "16vw", height: "12vh" },
+  },
+  // Far left — divers collage
+  {
+    src: "/images/bts/bts-11.jpg",
+    scaleValue: 7,
+    style: { top: "-5vh", left: "-32vw", width: "13vw", height: "18vh" },
+  },
+  // Far bottom-left — B&W ruins
+  {
+    src: "/images/bts/bts-6.jpg",
+    scaleValue: 7,
+    style: { top: "28vh", left: "-22vw", width: "18vw", height: "14vh" },
+  },
+
+  // ── Outer ring (scale 10) — zoom fastest ──
+  // Corner top-left — beach camera crew (portrait)
+  {
+    src: "/images/bts/bts-8.jpg",
+    scaleValue: 10,
+    style: { top: "-33vh", left: "-30vw", width: "10vw", height: "18vh" },
+  },
+  // Corner top-right — crew group photo
+  {
+    src: "/images/bts/bts-1.jpg",
+    scaleValue: 10,
+    style: { top: "-35vh", left: "20vw", width: "14vw", height: "10vh" },
+  },
+  // Corner bottom-right — sound person + group collage
+  {
+    src: "/images/bts/bts-14.jpg",
+    scaleValue: 10,
+    style: { top: "30vh", left: "28vw", width: "12vw", height: "16vh" },
+  },
+  // Corner bottom-left — Kenya dancing with kids
+  {
+    src: "/images/bts/bts-18.jpg",
+    scaleValue: 10,
+    style: { top: "32vh", left: "-28vw", width: "14vw", height: "10vh" },
+  },
+  // Far left — jungle boat cameraman
+  {
+    src: "/images/bts/bts-16.jpg",
+    scaleValue: 10,
+    style: { top: "15vh", left: "-35vw", width: "10vw", height: "14vh" },
+  },
+  // Far right — bts-2
+  {
+    src: "/images/bts/bts-2.jpg",
+    scaleValue: 10,
+    style: { top: "-15vh", left: "35vw", width: "14vw", height: "10vh" },
+  },
+];
+
+export default function ZoomParallax() {
+  const container = useRef<HTMLDivElement>(null);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: container,
+    offset: ["start start", "end end"],
+  });
+
+  /* Each unique scale factor needs its own useTransform hook */
+  const scale4 = useTransform(scrollYProgress, [0, 1], [1, 4]);
+  const scale5 = useTransform(scrollYProgress, [0, 1], [1, 5]);
+  const scale7 = useTransform(scrollYProgress, [0, 1], [1, 7]);
+  const scale10 = useTransform(scrollYProgress, [0, 1], [1, 10]);
+
+  const scaleMap: Record<number, MotionValue<number>> = {
+    4: scale4,
+    5: scale5,
+    7: scale7,
+    10: scale10,
+  };
+
+  return (
+    <section ref={container} className="relative h-[300vh]">
+      <div className="sticky top-0 h-screen overflow-hidden bg-brand-bg flex items-center justify-center">
+        {/* Heading that fades as you scroll */}
+        <motion.h2
+          style={{ opacity: useTransform(scrollYProgress, [0, 0.15], [1, 0]) }}
+          className="absolute z-10 text-[11px] uppercase tracking-[0.3em] text-[#ede5d5] font-[family-name:var(--font-anzeigen)]"
+        >
+          On Location
+        </motion.h2>
+
+        {pictures.map((pic, index) => (
+          <motion.div
+            key={index}
+            style={{
+              scale: scaleMap[pic.scaleValue],
+              zIndex: hoveredIndex === index ? 50 : index,
+              willChange: "transform",
+            }}
+            className="absolute inset-0 flex items-center justify-center pointer-events-none"
+          >
+            <div
+              className="relative overflow-hidden rounded-md transition-transform duration-300 ease-out cursor-pointer pointer-events-auto"
+              style={{
+                ...pic.style,
+                backfaceVisibility: "hidden",
+                outline: "1px solid transparent",
+                transform: hoveredIndex === index ? "scale(1.15)" : "scale(1)",
+                boxShadow: hoveredIndex === index ? "0 8px 30px rgba(0,0,0,0.25)" : "none",
+              }}
+              onMouseEnter={() => setHoveredIndex(index)}
+              onMouseLeave={() => setHoveredIndex(null)}
+            >
+              <Image
+                src={pic.src}
+                fill
+                alt="Behind the scenes"
+                className="object-cover scale-[1.02]"
+                sizes="25vw"
+              />
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,89 @@
+[
+  {
+    "slug": "dancing-warrior",
+    "headline": "A Backroads Pictures Production",
+    "subtitle": "Pine Ridge Indian Reservation",
+    "synopsis": "On windswept hills surrounded by the bluffs of the Lakota Badlands sits the Pine Ridge Indian Reservation. For the native youth, living here can be a struggle \u2013 the teen suicide rate is among the highest in the country.\n\nBut many have found hope and purpose in the traditional sport of horse racing known as \u2018Indian Relay.\u2019 We follow one teen racing team, named Dancing Warrior, who come together to compete and support each other as they face the challenges of life on the reservation.\n\nWitness the coming-of-age story of Lakota teens, as they find strength in tradition and passion in competition.",
+    "whyItMatters": "Pine Ridge is home to the Oglala Lakota people and has some of the most challenging socioeconomic conditions in the United States. Unemployment hovers near 80%, and the life expectancy is the lowest in the Western Hemisphere outside of Haiti.\n\nYet within this community, there is resilience, pride, and a deep connection to tradition. Indian Relay racing \u2013 a bareback, multi-horse relay with roots in warrior culture \u2013 has become a source of identity and hope for Native youth.\n\nThe Dancing Warrior team represents something bigger than sport. It\u2019s about mentorship, cultural preservation, and giving young people a reason to believe in their future.",
+    "team": [
+      {
+        "name": "Rachel McDonald",
+        "role": "Director",
+        "initials": "RM",
+        "bio": "Award-winning director and writer whose work spans commercials, music videos, documentaries, and narrative films. Her debut short \u2018Thirst\u2019 premiered at Locarno International Film Festival. \u2018Behind the Post\u2019 for One Love Foundation won a Silver Cannes Lion. Commercial awards include Cannes Lion (Film Craft), Webby Awards, and The One Show.",
+        "photo": "/images/decks/dancing-warrior/team/rachel-mcdonald.webp"
+      },
+      {
+        "name": "Peter Goetz",
+        "role": "Producer / Executive Producer",
+        "initials": "PG",
+        "bio": "Film & television director, producer, and EP with twenty years of experience working with Netflix, Amazon, Hulu, HBO, and National Geographic. UC Berkeley alum who started as the youngest producer on \u2018Survivor,\u2019 Peter specializes in content with purpose.",
+        "photo": "/images/decks/dancing-warrior/team/peter-goetz.webp"
+      },
+      {
+        "name": "Amado Parame Stachenfeld",
+        "role": "Cinematographer",
+        "initials": "AS",
+        "bio": "Cinematographer for commercials, television, narrative, and documentary films. He has collaborated with Nike, Patagonia, New Balance, and Chevrolet, and was lead cinematographer for Apple TV\u2019s \u2018Dear X\u2019 series starring Jane Goodall.",
+        "photo": "/images/decks/dancing-warrior/team/amado-stachenfeld.webp"
+      }
+    ],
+    "festivals": [
+      "Mountain Film Festival 2024"
+    ],
+    "ctaText": "Get Involved",
+    "ctaDescription": "Dancing Warrior is supported by Sage to Saddle, a community organization providing youth equine programs for ages 8\u201318 on the Pine Ridge Reservation. Their goal is to build an indoor horse riding arena with after-school programming focused on equine relationships, horse care, and mentorship.\n\nIf you\u2019d like to learn more or support this project, reach out to our team.",
+    "images": [
+      "/images/decks/dancing-warrior/hero.jpg"
+    ],
+    "frameGrabs": [
+      "/images/decks/dancing-warrior/frames/frame-01.jpg",
+      "/images/decks/dancing-warrior/frames/frame-02.jpg",
+      "/images/decks/dancing-warrior/frames/frame-03.jpg",
+      "/images/decks/dancing-warrior/frames/frame-04.jpg",
+      "/images/decks/dancing-warrior/frames/frame-06.jpg",
+      "/images/decks/dancing-warrior/frames/frame-07.jpg",
+      "/images/decks/dancing-warrior/frames/frame-08.jpg",
+      "/images/decks/dancing-warrior/frames/frame-09.jpg"
+    ]
+  },
+  {
+    "slug": "moving-mountains",
+    "headline": "A Backroads Pictures Production",
+    "subtitle": "From Oklahoma to the North Shore",
+    "synopsis": "Tre'lan grew up in Oklahoma surrounded by hardship — parental incarceration, drug involvement, and a cycle that seemed impossible to break. By eighteen, he was facing drug charges and the very real possibility of prison.\n\nInstead, he chose a different path. He left everything behind and moved to Hawaii, seeking a fresh start on the shores of the Pacific. What he found was more than a new zip code — he found healing through big wave surfing and a deep connection with the ocean.\n\nMoving Mountains is an intimate portrait of a young man confronting his past while riding some of the most powerful waves on earth. Through surfing, Tre'lan processes the trauma, depression, and C-PTSD that followed him across the ocean — discovering that the path to inner peace runs straight through the impact zone.",
+    "whyItMatters": "The mental health crisis among young people in underserved communities is one of the most pressing issues of our time. For many, the outlets available for processing trauma are limited or inaccessible.\n\nTre'lan's story challenges the narrative of who belongs in outdoor spaces and extreme sports. His journey from Oklahoma to Hawaii's big wave lineups is a testament to the healing power of nature and physical pursuit — and a reminder that transformation is possible even when the odds are stacked against you.\n\nMoving Mountains aims to inspire others facing similar struggles to seek connection with the natural world as a pathway toward recovery and self-discovery.",
+    "team": [
+      {
+        "name": "Jessa Williams",
+        "role": "Director / Producer",
+        "initials": "JW",
+        "bio": "Jessa Williams brings over a decade of experience in brand strategy and creative marketing to her filmmaking. She is the founder of Intrsxtn Surf, an intersectional women's surf collective, and was the inaugural recipient of the Wading for Change x 5Point Film BIPOC Filmmakers' Grant.",
+        "photo": "/images/decks/moving-mountains/team/jessa-williams.jpg"
+      },
+      {
+        "name": "Peter Goetz",
+        "role": "Producer / Executive Producer",
+        "initials": "PG",
+        "bio": "Film & television director, producer, and EP with twenty years of experience working with Netflix, Amazon, Hulu, HBO, and National Geographic. UC Berkeley alum who started as the youngest producer on 'Survivor,' Peter specializes in content with purpose.",
+        "photo": "/images/decks/moving-mountains/team/peter-goetz.webp"
+      }
+    ],
+    "festivals": [],
+    "ctaText": "Learn More",
+    "ctaDescription": "Moving Mountains explores the intersection of mental health, outdoor adventure, and personal transformation. If this story resonates with you or you'd like to support the project, we'd love to hear from you.",
+    "images": [
+      "/images/decks/moving-mountains/hero.png"
+    ],
+    "frameGrabs": [
+      "/images/decks/moving-mountains/frames/frame-02.png",
+      "/images/decks/moving-mountains/frames/frame-03.png",
+      "/images/decks/moving-mountains/frames/frame-04.png",
+      "/images/decks/moving-mountains/frames/frame-06.png",
+      "/images/decks/moving-mountains/frames/frame-07.png",
+      "/images/decks/moving-mountains/frames/frame-08.png",
+      "/images/decks/moving-mountains/frames/frame-09.png",
+      "/images/decks/moving-mountains/frames/frame-11.jpg"
+    ]
+  }
+]

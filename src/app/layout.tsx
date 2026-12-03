@@ -5,6 +5,8 @@ import IntroProvider from "@/providers/IntroProvider";
 import IntroAnimation from "@/components/intro/IntroAnimation";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import ContentWrapper from "@/components/layout/ContentWrapper";
+import FooterWrapper from "@/components/layout/FooterWrapper";
 import CustomCursor from "@/components/ui/CustomCursor";
 
 const garamond = localFont({
@@ -78,8 +80,10 @@ export default function RootLayout({
           <CustomCursor />
           <IntroAnimation />
           <Header />
-          <div className="pt-20">{children}</div>
-          <Footer />
+          <ContentWrapper>{children}</ContentWrapper>
+          <FooterWrapper>
+            <Footer />
+          </FooterWrapper>
         </IntroProvider>
       </body>
     </html>

@@ -15,34 +15,36 @@ export default function IntroAnimation() {
   } | null>(null);
   const logoRef = useRef<HTMLDivElement>(null);
 
-  // Measure where the header logo lives so we can animate to it
+  // Calculate where the header logo sits so we can animate to it.
+  // The header is fixed, 80px tall (h-20) with the logo centered inside.
+  // We compute the target directly instead of measuring getBoundingClientRect
+  // to avoid race conditions with opacity / image-loading timing.
   useEffect(() => {
     if (hasPlayed || !isAnimating) return;
 
-    // Wait a tick for layout to settle, then measure the header logo position
     const frame = requestAnimationFrame(() => {
-      const headerLogo = document.querySelector("[data-header-logo]");
       const introLogo = logoRef.current;
-      if (headerLogo && introLogo) {
-        const headerRect = headerLogo.getBoundingClientRect();
-        const introRect = introLogo.getBoundingClientRect();
+      if (!introLogo) return;
 
-        // Calculate how far to translate and how much to scale
-        const scaleX = headerRect.width / introRect.width;
-        const scaleY = headerRect.height / introRect.height;
-        const scale = Math.min(scaleX, scaleY);
+      const introRect = introLogo.getBoundingClientRect();
+      const vw = window.innerWidth;
 
-        const dx =
-          headerRect.left +
-          headerRect.width / 2 -
-          (introRect.left + introRect.width / 2);
-        const dy =
-          headerRect.top +
-          headerRect.height / 2 -
-          (introRect.top + introRect.height / 2);
+      // Header logo: h-14 (56px), centred in an 80px-tall fixed header
+      const headerLogoHeight = 56;
+      const headerHeight = 80;
+      const targetCenterX = vw / 2;
+      const targetCenterY = headerHeight / 2;
 
-        setTargetRect({ x: dx, y: dy, scale });
-      }
+      const introCenterX = introRect.left + introRect.width / 2;
+      const introCenterY = introRect.top + introRect.height / 2;
+
+      const scale = headerLogoHeight / introRect.height;
+
+      setTargetRect({
+        x: targetCenterX - introCenterX,
+        y: targetCenterY - introCenterY,
+        scale,
+      });
     });
 
     return () => cancelAnimationFrame(frame);

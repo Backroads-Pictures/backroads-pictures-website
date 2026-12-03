@@ -11,12 +11,14 @@ import {
 interface IntroContextType {
   hasPlayed: boolean;
   isAnimating: boolean;
+  introResolved: boolean;
   completeIntro: () => void;
 }
 
 const IntroContext = createContext<IntroContextType>({
   hasPlayed: true,
   isAnimating: false,
+  introResolved: false,
   completeIntro: () => {},
 });
 
@@ -32,18 +34,20 @@ export default function IntroProvider({
   // Start with hasPlayed=true to match SSR (no flash of intro)
   const [hasPlayed, setHasPlayed] = useState(true);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [introResolved, setIntroResolved] = useState(false);
 
   // After mount, check sessionStorage and trigger intro if needed
   useEffect(() => {
     const played =
       sessionStorage.getItem("backroads-intro-played") === "true";
-    if (!played) {
-      const frame = requestAnimationFrame(() => {
+    const frame = requestAnimationFrame(() => {
+      if (!played) {
         setHasPlayed(false);
         setIsAnimating(true);
-      });
-      return () => cancelAnimationFrame(frame);
-    }
+      }
+      setIntroResolved(true);
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const completeIntro = useCallback(() => {
@@ -53,7 +57,7 @@ export default function IntroProvider({
   }, []);
 
   return (
-    <IntroContext.Provider value={{ hasPlayed, isAnimating, completeIntro }}>
+    <IntroContext.Provider value={{ hasPlayed, isAnimating, introResolved, completeIntro }}>
       {children}
     </IntroContext.Provider>
   );
