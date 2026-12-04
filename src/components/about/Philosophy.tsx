@@ -62,7 +62,7 @@ export default function Philosophy() {
   return (
     <section className="bg-brand-bg px-6 md:px-10 py-24 lg:py-32">
       <div className="mx-auto max-w-[1600px]">
-        <h2 className="text-[11px] uppercase tracking-[0.3em] text-brand-text-muted mb-14 font-[family-name:var(--font-anzeigen)]">
+        <h2 className="text-[12px] uppercase tracking-[0.14em] text-brand-text-muted mb-14">
           Our Philosophy
         </h2>
         <div ref={container} className="max-w-4xl">

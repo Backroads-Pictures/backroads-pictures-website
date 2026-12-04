@@ -49,7 +49,7 @@ const GREEN = hex("#3d5229"); // --color-brand-green-light
 
 /** Color at the top of each page — the hill's core becomes this color. */
 function pageColor(path: string): RGB {
-  if (path === "/" || path === "/work" || path.startsWith("/work/")) return BLACK;
+  if (path === "/" || path === "/work" || path.startsWith("/work/") || path === "/work-with-us") return BLACK;
   if (path === "/capabilities" || path.startsWith("/decks")) return DECK;
   return CREAM;
 }

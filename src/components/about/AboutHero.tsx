@@ -3,118 +3,74 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-const words = ["Explore", "Connect", "Protect"];
-
-const wordContainerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.2, delayChildren: 0.2 },
-  },
-};
-
-const wordVariants = {
-  hidden: { opacity: 0, y: 100, skewY: 4 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    skewY: 0,
-    transition: { duration: 1, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
-
-const missionContainerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.15, delayChildren: 1.0 },
-  },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 1, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export default function AboutHero() {
   return (
-    <section className="relative bg-brand-bg">
-      <div className="mx-auto max-w-[1600px] w-full px-6 md:px-10 pt-24 md:pt-28 pb-6 md:pb-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          <div>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8 }}
-              className="text-[11px] uppercase tracking-[0.3em] text-brand-text-muted mb-6 font-[family-name:var(--font-anzeigen)]"
-            >
-              About Backroads
-            </motion.p>
-            <motion.div
-              variants={wordContainerVariants}
-              initial="hidden"
-              animate="visible"
-              className="mb-8 md:mb-10"
-            >
-              {words.map((word, i) => (
-                <motion.div key={word} variants={wordVariants} className="overflow-hidden">
-                  <h1 className="text-[clamp(3.5rem,10vw,8rem)] font-bold leading-[0.9] tracking-tight text-brand-green font-[family-name:var(--font-anzeigen)] uppercase">
-                    {word}
-                    {i < words.length - 1 && (
-                      <span className="text-[#dda15e] ml-1 md:ml-3 inline-block align-middle text-[0.5em] leading-none">
-                        /
-                      </span>
-                    )}
-                  </h1>
-                </motion.div>
-              ))}
-            </motion.div>
+    <section className="bg-brand-bg">
+      <div className="mx-auto max-w-[1600px] px-6 md:px-10 pt-28 md:pt-36">
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8 }}
+          className="mb-5 text-[12px] uppercase tracking-[0.14em] text-brand-text-muted"
+        >
+          About Backroads
+        </motion.p>
+        <motion.div
+          initial={{ opacity: 0, y: 60 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.1, ease: EASE }}
+          className="flex gap-4 md:gap-6"
+        >
+          <span aria-hidden className="w-[2px] shrink-0 bg-[#606c38]" />
+          <h1 className="text-[clamp(3.5rem,9.5vw,10rem)] leading-[0.84] [word-spacing:-0.06em] uppercase text-brand-green font-[family-name:var(--font-anzeigen)]">
+            Explore,
+            <br />
+            connect,
+            <br />
+            protect
+          </h1>
+        </motion.div>
 
-            <motion.div
-              variants={missionContainerVariants}
-              initial="hidden"
-              animate="visible"
-              className="max-w-xl"
-            >
-              <motion.p
-                variants={fadeUp}
-                className="text-xl md:text-2xl lg:text-3xl text-brand-text leading-relaxed"
-              >
-                Backroads Pictures is an award-winning creative studio for branded
-                documentary and impact storytelling.
-              </motion.p>
-              <motion.p
-                variants={fadeUp}
-                className="mt-6 text-base md:text-lg text-brand-text-muted leading-relaxed"
-              >
-                From Los Angeles, New York and Lisbon, we&apos;ve spent more than a
-                decade making documentaries, brand films and impact campaigns with
-                partners like Patagonia, National Geographic and Conservation
-                International.
-              </motion.p>
-            </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.4, ease: EASE }}
+          className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-12"
+        >
+          <div className="md:col-span-6 md:col-start-7 space-y-5">
+            <p className="text-lg md:text-[20px] leading-[1.6] font-light text-brand-text">
+              Backroads Pictures is an award-winning creative studio for branded documentary and impact
+              storytelling.
+            </p>
+            <p className="text-[16px] md:text-[17px] leading-[1.7] font-light text-brand-text-muted">
+              From Los Angeles, New York and Lisbon, we&apos;ve spent more than a decade making
+              documentaries, brand films and impact campaigns with partners like Patagonia, National
+              Geographic and Conservation International.
+            </p>
           </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 60 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.9, ease: [0.16, 1, 0.3, 1] as const }}
-            className="relative aspect-[4/5] lg:aspect-[4/5] rounded-lg overflow-hidden"
-          >
-            <Image
-              src="/images/about-hero.jpg"
-              alt="Community filmmaking on location"
-              fill
-              className="object-cover"
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              unoptimized
-            />
-          </motion.div>
-        </div>
+        </motion.div>
       </div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.2, delay: 0.6 }}
+        className="mx-auto max-w-[1600px] px-6 md:px-10 pt-16 md:pt-20 pb-6"
+      >
+        <p className="mb-4 text-[12px] uppercase tracking-[0.14em] text-brand-text-muted">On location</p>
+        <div className="relative aspect-[16/9] md:aspect-[21/9] overflow-hidden bg-brand-card">
+          <Image
+            src="/images/about-hero.jpg"
+            alt="Community filmmaking on location"
+            fill
+            priority
+            className="object-cover"
+            sizes="100vw"
+          />
+        </div>
+      </motion.div>
     </section>
   );
 }

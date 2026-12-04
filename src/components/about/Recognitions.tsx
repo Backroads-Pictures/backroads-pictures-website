@@ -1,4 +1,5 @@
-import { Reveal } from "@/components/work-with-us/parts";
+import { Eyebrow, Heading, Reveal } from "@/components/work-with-us/parts";
+import { labelClass } from "@/components/work-with-us/styles";
 
 /* Press and recognition, newest first. Every row links to an outside source;
    keep descriptions to what that source actually says. */
@@ -42,46 +43,39 @@ const recognitions = [
 
 export default function Recognitions() {
   return (
-    <section data-header-dark className="bg-brand-green text-brand-cream px-6 md:px-10 py-24 lg:py-32">
+    <section className="bg-brand-bg px-6 md:px-10 py-24 lg:py-32">
       <div className="mx-auto max-w-[1600px]">
-        <h2 className="text-[11px] uppercase tracking-[0.3em] text-brand-cream/60 mb-14 md:mb-20 font-[family-name:var(--font-anzeigen)]">
-          Recognitions
-        </h2>
-
         <Reveal>
-        <ol className="border-t border-brand-cream/20">
-          {recognitions.map((r) => (
-            <li key={r.href} className="border-b border-brand-cream/20">
-              <div>
+          <Eyebrow>Press &amp; awards</Eyebrow>
+          <Heading size="md">In the news</Heading>
+        </Reveal>
+
+        <Reveal className="mt-12 md:mt-16">
+          <ol className="border-t border-brand-green/15">
+            {recognitions.map((r) => (
+              <li key={r.href} className="border-b border-brand-green/15">
                 <a
                   href={r.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group grid grid-cols-[4.5rem_1fr] md:grid-cols-[8rem_1fr_minmax(0,0.9fr)] gap-x-6 md:gap-x-10 gap-y-3 py-8 md:py-10 items-baseline"
+                  className="group grid grid-cols-[4rem_1fr] md:grid-cols-[9rem_minmax(0,1fr)_auto] gap-x-6 md:gap-x-10 gap-y-2 py-6 md:py-7 items-baseline"
                 >
-                  <time
-                    dateTime={String(r.year)}
-                    className="text-sm md:text-base text-brand-cream/70 font-[family-name:var(--font-mono)]"
-                  >
+                  <time dateTime={String(r.year)} className={labelClass}>
                     {r.year}
                   </time>
-                  <h3 className="text-2xl md:text-3xl lg:text-4xl leading-tight font-semibold transition-colors duration-300 group-hover:text-brand-sand">
-                    {r.title}
-                  </h3>
-                  <div className="col-start-2 md:col-start-3">
-                    <p className="text-base md:text-lg text-brand-cream/75 leading-relaxed">
-                      {r.body}
+                  <div>
+                    <p className="text-[17px] md:text-[19px] leading-snug text-brand-green transition-colors duration-300 group-hover:text-[#606c38]">
+                      {r.title}
                     </p>
-                    <span className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-brand-cream border-b border-brand-cream/30 pb-1 group-hover:border-brand-cream transition-colors duration-300 font-[family-name:var(--font-anzeigen)]">
-                      {r.outlet}
-                      <span aria-hidden>&#8599;</span>
-                    </span>
+                    <p className="mt-1 text-[15px] leading-relaxed font-light text-brand-text-muted max-w-2xl">{r.body}</p>
                   </div>
+                  <span className={`${labelClass} col-start-2 md:col-start-auto md:text-right whitespace-nowrap transition-colors duration-300 group-hover:text-brand-green`}>
+                    {r.outlet} <span aria-hidden>&#8599;</span>
+                  </span>
                 </a>
-              </div>
-            </li>
-          ))}
-        </ol>
+              </li>
+            ))}
+          </ol>
         </Reveal>
       </div>
     </section>

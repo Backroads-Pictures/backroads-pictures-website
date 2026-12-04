@@ -2,8 +2,15 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { ctaClass, labelClass } from "./styles";
 
-/* Shared building blocks for the Work With Us page. */
+/*
+ * Shared type for Work With Us and About.
+ *   Label   — small uppercase sans, quiet
+ *   Heading — tall condensed uppercase (Anzeigen) with an olive rule on the left
+ *   Lede    — one light line of body copy
+ *   CtaLink — small uppercase link with an arrow
+ */
 
 export function Reveal({
   children,
@@ -27,28 +34,55 @@ export function Reveal({
   );
 }
 
-export function Eyebrow({ children }: { children: React.ReactNode }) {
+
+export function Eyebrow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return <p className={`${labelClass} mb-5 ${className}`}>{children}</p>;
+}
+
+const headingSizes = {
+  xl: "text-[clamp(3.5rem,8.5vw,9rem)]",
+  lg: "text-[clamp(2.75rem,5.4vw,6rem)]",
+  md: "text-[clamp(2.5rem,4.2vw,4.25rem)]",
+};
+
+export function Heading({
+  children,
+  as: Tag = "h2",
+  size = "lg",
+  className = "",
+  tone = "green",
+}: {
+  children: React.ReactNode;
+  as?: "h1" | "h2" | "h3" | "p";
+  size?: keyof typeof headingSizes;
+  className?: string;
+  tone?: "green" | "cream";
+}) {
   return (
-    <p className="text-[11px] uppercase tracking-[0.3em] text-brand-text-muted mb-6 font-[family-name:var(--font-anzeigen)]">
+    <div className={`flex gap-4 md:gap-6 ${className}`}>
+      <span aria-hidden className={`w-[2px] shrink-0 ${tone === "cream" ? "bg-brand-cream/60" : "bg-[#606c38]"}`} />
+      <Tag
+        className={`${headingSizes[size]} leading-[0.86] uppercase font-[family-name:var(--font-anzeigen)] ${
+          tone === "cream" ? "text-brand-cream" : "text-brand-green"
+        } [text-wrap:pretty] [word-spacing:-0.06em]`}
+      >
+        {children}
+      </Tag>
+    </div>
+  );
+}
+
+export function Lede({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <p className={`text-lg md:text-[20px] leading-[1.6] font-light text-brand-text max-w-xl ${className}`}>
       {children}
     </p>
   );
 }
 
-export function Heading({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-[-0.035em] text-brand-green font-semibold">
-      {children}
-    </h2>
-  );
-}
-
 export function CtaLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link
-      href={href}
-      className="group inline-flex items-center gap-3 text-sm uppercase tracking-[0.15em] text-brand-green border-b border-brand-green/30 pb-1.5 hover:border-brand-green transition-colors duration-300 font-[family-name:var(--font-anzeigen)]"
-    >
+    <Link href={href} className={ctaClass}>
       {children}
       <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
         &rarr;

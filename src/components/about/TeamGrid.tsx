@@ -51,7 +51,7 @@ export default function TeamGrid({ members, variant }: TeamGridProps) {
         return (
           <motion.div key={member.id} variants={itemVariants} className="group">
             {/* Photo */}
-            <div className="relative overflow-hidden rounded-sm bg-brand-card mb-3 aspect-[3/4]">
+            <div className="relative overflow-hidden bg-brand-card mb-3 aspect-[3/4]">
               <Image
                 src={member.photoUrl}
                 alt={member.name}
@@ -71,10 +71,10 @@ export default function TeamGrid({ members, variant }: TeamGridProps) {
             </div>
 
             {/* Info */}
-            <h3 className="text-sm font-semibold text-brand-green">
+            <h3 className="mt-1 text-[13px] uppercase tracking-[0.08em] font-medium text-brand-green">
               {member.name}
             </h3>
-            <p className="text-xs text-brand-text-muted font-[family-name:var(--font-anzeigen)] mt-0.5 tracking-wide">
+            <p className="mt-1 text-[11px] uppercase tracking-[0.08em] font-light text-brand-text-muted">
               {member.role}
             </p>
           </motion.div>

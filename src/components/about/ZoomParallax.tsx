@@ -160,7 +160,7 @@ export default function ZoomParallax() {
         {/* Heading that fades as you scroll */}
         <motion.h2
           style={{ opacity: useTransform(scrollYProgress, [0, 0.15], [1, 0]) }}
-          className="absolute z-10 text-[11px] uppercase tracking-[0.3em] text-[#ede5d5] font-[family-name:var(--font-anzeigen)]"
+          className="absolute z-10 text-[12px] uppercase tracking-[0.14em] text-[#ede5d5]"
         >
           On Location
         </motion.h2>

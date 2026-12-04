@@ -4,6 +4,7 @@ import WorkWithUsHero from "@/components/work-with-us/WorkWithUsHero";
 import {
   Statement,
   WhatWeMake,
+  CaseStudies,
   Testimonials,
   HowWeWork,
   Engagement,
@@ -42,10 +43,10 @@ export default function WorkWithUsPage() {
       <WorkWithUsHero />
       <Statement />
       <WhatWeMake caseStudies={cards} />
-      <Testimonials items={testimonials} />
       <HowWeWork />
       <Engagement clients={getAllClients()} />
-      {/* Press & recognition (replaces the featured-work grid; the films are on /work) */}
+      <CaseStudies caseStudies={cards} />
+      <Testimonials items={testimonials} />
       <Recognitions />
       <StartProject />
     </main>

@@ -13,7 +13,7 @@ export default function ScrollLaurels({ children }: { children: React.ReactNode 
         className="py-10 md:py-14"
       >
         <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-          <h2 className="text-[11px] uppercase tracking-[0.3em] text-brand-text-muted mb-10 text-center font-[family-name:var(--font-anzeigen)]">
+          <h2 className="text-[12px] uppercase tracking-[0.14em] text-brand-text-muted mb-10 text-center">
             Awards &amp; Selections
           </h2>
           {children}

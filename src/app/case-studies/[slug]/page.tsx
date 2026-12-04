@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const serif = "font-[family-name:var(--font-garamond)]";
 const muted = "text-brand-text-muted";
-const label = "text-[11px] uppercase tracking-[0.25em] text-brand-text-muted font-[family-name:var(--font-anzeigen)]";
+const label = "text-[12px] uppercase tracking-[0.14em] text-brand-text-muted";
 
 export default async function CaseStudyPage({ params }: Props) {
   const { slug } = await params;

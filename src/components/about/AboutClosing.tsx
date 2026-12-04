@@ -1,26 +1,23 @@
-import Link from "next/link";
+import { CtaLink, Heading, Reveal } from "@/components/work-with-us/parts";
 
 export default function AboutClosing() {
   return (
-    <section className="bg-brand-bg px-6 md:px-10 py-24 lg:py-32 border-t border-brand-green/10">
-      <div className="mx-auto max-w-[1600px] text-center">
-        <p className="mx-auto max-w-4xl text-[clamp(2.25rem,5.5vw,4.75rem)] leading-[1.05] tracking-[-0.035em] text-brand-green font-semibold">
-          We believe storytelling has the power to change the world.
-        </p>
-        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10">
-          <Link
-            href="/work-with-us"
-            className="inline-flex items-center gap-2 rounded-full bg-brand-green px-8 py-3 text-sm font-semibold uppercase tracking-[0.15em] text-brand-bg transition-all duration-300 hover:bg-brand-green-light hover:scale-105 font-[family-name:var(--font-anzeigen)]"
-          >
-            Work with us <span aria-hidden>&rarr;</span>
-          </Link>
-          <a
-            href="mailto:info@backroadspictures.com"
-            className="text-lg md:text-xl text-brand-green underline underline-offset-8 decoration-brand-green/30 hover:decoration-brand-green transition-colors duration-300"
-          >
-            info@backroadspictures.com
-          </a>
-        </div>
+    <section className="bg-brand-bg px-6 md:px-10 pt-8 pb-24 lg:pb-32">
+      <div className="mx-auto max-w-[1600px] border-t border-brand-green/15 pt-14 md:pt-20">
+        <Reveal className="grid grid-cols-1 gap-10 md:grid-cols-12">
+          <div className="md:col-span-8">
+            <Heading>We believe storytelling has the power to change the world</Heading>
+          </div>
+          <div className="md:col-span-4 md:col-start-9 flex flex-col items-start justify-end gap-5">
+            <a
+              href="mailto:info@backroadspictures.com"
+              className="text-lg md:text-[20px] font-light text-brand-green underline decoration-brand-green/30 decoration-1 underline-offset-[6px] transition-colors duration-300 hover:decoration-brand-green"
+            >
+              info@backroadspictures.com
+            </a>
+            <CtaLink href="/work-with-us">Work with us</CtaLink>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

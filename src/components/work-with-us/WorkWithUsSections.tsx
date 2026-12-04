@@ -3,46 +3,71 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Client } from "@/types";
-import { CtaLink, Eyebrow, Heading, Reveal } from "./parts";
+import { CtaLink, Eyebrow, Heading, Lede, Reveal } from "./parts";
+import { ctaClass, labelClass } from "./styles";
 
-/* ── Statement ─────────────────────────────────────────── */
+/* ── Split: text on one side, picture on the other ─────── */
 
-export function Statement() {
+function Split({
+  label,
+  heading,
+  lede,
+  cta,
+  media,
+  reverse = false,
+}: {
+  label: string;
+  heading: React.ReactNode;
+  lede: React.ReactNode;
+  cta: React.ReactNode;
+  media: React.ReactNode;
+  reverse?: boolean;
+}) {
   return (
-    <section className="bg-brand-bg px-6 md:px-10 py-20 md:py-28 border-t border-brand-green/10">
-      <div className="mx-auto max-w-[1600px]">
-        <Reveal className="max-w-4xl">
-          <p className="text-3xl md:text-5xl lg:text-6xl leading-[1.1] tracking-tight text-brand-green">
-            We make films people lean into, not scroll past.
-          </p>
-          <p className="mt-6 max-w-xl text-base md:text-lg text-brand-text-muted leading-relaxed">
-            Documentary craft for brands, broadcasters and the causes that move them.
-          </p>
-          <div className="mt-10">
-            <CtaLink href="/about">About the studio</CtaLink>
-          </div>
+    <section className="bg-brand-bg px-6 md:px-10 py-20 md:py-28">
+      <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-12">
+        <Reveal className={`md:col-span-5 ${reverse ? "md:col-start-8 md:row-start-1" : ""}`}>
+          <Eyebrow>{label}</Eyebrow>
+          <Heading>{heading}</Heading>
+          <Lede className="mt-6">{lede}</Lede>
+          <div className="mt-8">{cta}</div>
+        </Reveal>
+        <Reveal delay={0.1} className={`md:col-span-7 ${reverse ? "md:col-start-1 md:row-start-1" : "md:col-start-6"}`}>
+          {media}
         </Reveal>
       </div>
     </section>
   );
 }
 
-/* ── What we make ──────────────────────────────────────── */
+function Picture({ src, alt, className = "aspect-[16/10]", sizes = "(max-width: 768px) 100vw, 58vw" }: {
+  src: string;
+  alt: string;
+  className?: string;
+  sizes?: string;
+}) {
+  return (
+    <div className={`relative overflow-hidden bg-brand-card ${className}`}>
+      <Image src={src} alt={alt} fill className="object-cover" sizes={sizes} />
+    </div>
+  );
+}
 
-const offerings = [
-  {
-    title: "Documentaries",
-    body: "Character-driven films about people the world rarely hears from and the places they call home. From the Himalayas to the Amazon, we go where the story leads.",
-  },
-  {
-    title: "Brand Films",
-    body: "Branded documentaries for brands brave enough to tell real stories. Cinematic in craft, honest in voice, global in reach.",
-  },
-  {
-    title: "Impact",
-    body: "Campaigns that carry a film off the screen and into the world, built with the nonprofits, foundations and communities at its heart.",
-  },
-];
+/* ── Who we are ────────────────────────────────────────── */
+
+export function Statement() {
+  return (
+    <Split
+      label="Who we are"
+      heading="Films people lean into, not scroll past"
+      lede="Documentary craft for brands, broadcasters and the causes that move them."
+      cta={<CtaLink href="/about">About the studio</CtaLink>}
+      media={<Picture src="/images/bts/bts-hero.jpg" alt="Backroads crew on location" />}
+    />
+  );
+}
+
+/* ── What we make ──────────────────────────────────────── */
 
 export interface CaseStudyCardData {
   slug: string;
@@ -54,95 +79,120 @@ export interface CaseStudyCardData {
   metrics: { value: string; label: string }[];
 }
 
-function CaseStudyCard({ cs }: { cs: CaseStudyCardData }) {
-  // Headline metric first (views or award), then the film count
-  const films = cs.metrics.find((m) => m.label === "Films");
-  const headline = cs.metrics.find((m) => m.label !== "Films");
-  const shown = [headline, films].filter((m): m is { value: string; label: string } => Boolean(m));
+export function WhatWeMake({ caseStudies }: { caseStudies: CaseStudyCardData[] }) {
+  const [a, b, c] = caseStudies;
   return (
-    // Six rows (image, partner, title, summary, numbers, link) shared with the
-    // other cards through subgrid, so every row lines up across the set.
-    <Link href={`/case-studies/${cs.slug}`} className="group row-span-6 grid grid-rows-subgrid">
-      <div className="relative aspect-video overflow-hidden rounded-sm bg-brand-card">
-        <Image
-          src={cs.imageSrc}
-          alt={cs.imageAlt}
-          fill
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
-        />
-      </div>
-      <p className="mt-5 text-[11px] uppercase tracking-[0.2em] text-brand-text-muted font-[family-name:var(--font-anzeigen)]">
-        {cs.partner}
-      </p>
-      <h3 className="mt-2 text-lg md:text-xl leading-snug font-semibold tracking-[-0.01em] text-brand-green">
-        {cs.title}
-      </h3>
-      <p className="mt-2 text-[15px] text-brand-text-muted leading-relaxed">
-        {cs.summary}
-      </p>
-      <dl className="mt-6 grid grid-cols-2 content-start gap-4 border-t border-brand-green/10 pt-5">
-        {shown.map((m) => (
-          <div key={m.label}>
-            <dt className="sr-only">{m.label}</dt>
-            <dd className="text-2xl md:text-3xl font-semibold tracking-[-0.03em] text-brand-green leading-none">
-              {m.value}
-            </dd>
-            <dd className="mt-1.5 text-[10px] uppercase tracking-[0.15em] text-brand-text-muted font-[family-name:var(--font-mono)]">
-              {m.label}
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <span className="mt-6 mb-14 lg:mb-0 justify-self-center self-start inline-flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-brand-green border-b border-brand-green/30 pb-1 group-hover:border-brand-green transition-colors duration-300 font-[family-name:var(--font-anzeigen)]">
-        Case study <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
-      </span>
-    </Link>
+    <Split
+      label="What we make"
+      heading="Documentaries, brand films, impact"
+      lede="Real people and real places, told with the care of a feature documentary."
+      cta={<CtaLink href="/work">See the work</CtaLink>}
+      media={
+        <div className="grid grid-cols-2 gap-2">
+          {a && <Picture src={a.imageSrc} alt={a.imageAlt} className="col-span-2 aspect-[16/7]" />}
+          {b && <Picture src={b.imageSrc} alt={b.imageAlt} className="aspect-video" sizes="(max-width: 768px) 50vw, 29vw" />}
+          {c && <Picture src={c.imageSrc} alt={c.imageAlt} className="aspect-video" sizes="(max-width: 768px) 50vw, 29vw" />}
+        </div>
+      }
+    />
   );
 }
 
-export function WhatWeMake({ caseStudies }: { caseStudies: CaseStudyCardData[] }) {
+/* ── How we work ───────────────────────────────────────── */
+
+export function HowWeWork() {
+  return (
+    <Split
+      reverse
+      label="How we work"
+      heading="Cinematic craft at any scale"
+      lede="From a one-day shoot to a feature filmed across continents, every project begins with time on the ground."
+      cta={<CtaLink href="#start">Start a project</CtaLink>}
+      media={<Picture src="/images/bts/bts-4.jpg" alt="Backroads crew filming on a red dirt road" />}
+    />
+  );
+}
+
+/* ── Flexible engagement ───────────────────────────────── */
+
+export function Engagement({ clients }: { clients: Client[] }) {
+  const row = [...clients, ...clients]; // doubled for a seamless loop
+  return (
+    <section className="overflow-hidden bg-brand-bg py-20 md:py-28">
+      <Reveal className="mx-auto max-w-[1600px] px-6 md:px-10">
+        <Eyebrow>Flexible engagement</Eyebrow>
+        <Heading className="max-w-5xl">An extension of your team</Heading>
+        <Lede className="mt-6">
+          Development, production and post under one roof, for a single film or a year-long partnership.
+        </Lede>
+      </Reveal>
+
+      <div className="relative mt-14 md:mt-20" aria-label="Some of the partners we've worked with">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-brand-bg to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-brand-bg to-transparent" />
+        <ul className="flex w-max items-center gap-14 md:gap-20 animate-[logo-marquee_60s_linear_infinite] motion-reduce:animate-none">
+          {row.map((cl, i) => (
+            <li key={`${cl.id}-${i}`} className="relative h-10 w-28 flex-shrink-0 md:h-12 md:w-32" aria-hidden={i >= clients.length}>
+              <Image
+                src={cl.logoUrl}
+                alt={i < clients.length ? cl.name : ""}
+                fill
+                unoptimized
+                className="object-contain opacity-40 brightness-0 grayscale"
+                sizes="128px"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ── Case studies ──────────────────────────────────────── */
+
+function metricLine(metrics: CaseStudyCardData["metrics"]) {
+  const films = metrics.find((m) => m.label === "Films");
+  const headline = metrics.find((m) => m.label !== "Films");
+  return [headline && `${headline.value} ${headline.label}`, films && `${films.value} films`].filter(Boolean).join(" · ");
+}
+
+export function CaseStudies({ caseStudies }: { caseStudies: CaseStudyCardData[] }) {
   return (
     <section className="bg-brand-bg px-6 md:px-10 py-20 md:py-28">
       <div className="mx-auto max-w-[1600px]">
-        <Reveal className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 mb-14 md:mb-20">
+        <Reveal className="mb-10 flex items-end justify-between gap-6 md:mb-14">
           <div>
-            <Eyebrow>What we make</Eyebrow>
-            <Heading>Documentaries, brand films and impact campaigns.</Heading>
+            <Eyebrow>Selected work</Eyebrow>
+            <Heading size="md">Case studies</Heading>
           </div>
-          <p className="self-end text-lg md:text-xl text-brand-text leading-relaxed max-w-xl">
-            Real people and real places, told with the care of a feature documentary,
-            for partners who want their story to mean something.
-          </p>
+          <CtaLink href="/work">All work</CtaLink>
         </Reveal>
 
-        {/* Case studies — one row */}
-        <p className="text-[11px] uppercase tracking-[0.3em] text-brand-text-muted mb-6 font-[family-name:var(--font-anzeigen)]">
-          Case studies
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-0 md:gap-x-7">
+        {/* Three shared rows (picture, title, numbers) so captions line up */}
+        <div className="grid grid-cols-1 gap-x-5 sm:grid-cols-2 lg:grid-cols-5">
           {caseStudies.map((cs, i) => (
-            <Reveal key={cs.slug} delay={i * 0.08} className="row-span-6 grid grid-rows-subgrid">
-              <CaseStudyCard cs={cs} />
+            <Reveal key={cs.slug} delay={i * 0.06} className="row-span-3 grid grid-rows-subgrid">
+              <Link href={`/case-studies/${cs.slug}`} className="group row-span-3 grid grid-rows-subgrid pb-10 lg:pb-0">
+                <div className="relative aspect-video overflow-hidden bg-brand-card">
+                  <Image
+                    src={cs.imageSrc}
+                    alt={cs.imageAlt}
+                    fill
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                  />
+                </div>
+                <p className="mt-4 text-[13px] uppercase leading-snug tracking-[0.08em]">
+                  <span className="font-medium text-brand-green">{cs.partner}</span>
+                  <span className="font-light text-brand-text-muted"> — {cs.title}</span>
+                </p>
+                <p className="mt-1.5 text-[12px] uppercase tracking-[0.08em] font-light text-brand-text-muted">
+                  {metricLine(cs.metrics)}
+                </p>
+              </Link>
             </Reveal>
           ))}
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16 mt-16 md:mt-24 border-t border-brand-green/10 pt-12">
-          {offerings.map((o, i) => (
-            <Reveal key={o.title} delay={i * 0.1}>
-              <h3 className="text-2xl md:text-3xl font-bold text-brand-green mb-4 font-[family-name:var(--font-anzeigen)] uppercase tracking-wide">
-                {o.title}
-              </h3>
-              <p className="text-base md:text-lg text-brand-text-muted leading-relaxed">
-                {o.body}
-              </p>
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="mt-14">
-          <CtaLink href="/work">See the work</CtaLink>
         </div>
       </div>
     </section>
@@ -160,31 +210,25 @@ export interface TestimonialCardData {
 
 export function Testimonials({ items }: { items: TestimonialCardData[] }) {
   return (
-    <section className="bg-brand-bg-alt px-6 md:px-10 py-20 md:py-28">
+    <section className="bg-brand-bg px-6 md:px-10 py-20 md:py-28">
       <div className="mx-auto max-w-[1600px]">
         <Reveal>
           <Eyebrow>What partners say</Eyebrow>
         </Reveal>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 mt-4">
+        <div className="mt-6 grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20">
           {items.map((t, i) => (
             <Reveal key={t.slug} delay={i * 0.1}>
-              <figure className="h-full flex flex-col">
-                <span aria-hidden className="text-6xl leading-none text-brand-sand font-[family-name:var(--font-garamond)]">
-                  &ldquo;
-                </span>
-                <blockquote className="mt-2 text-2xl md:text-3xl leading-snug text-brand-green italic font-[family-name:var(--font-garamond)]">
-                  {t.excerpt}
+              <figure className="flex h-full flex-col border-t border-brand-green/15 pt-8">
+                <blockquote className="text-[24px] md:text-[30px] leading-snug italic text-brand-green font-[family-name:var(--font-garamond)]">
+                  &ldquo;{t.excerpt}&rdquo;
                 </blockquote>
-                <figcaption className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-brand-green/15 pt-5">
-                  <span className="text-xs uppercase tracking-[0.2em] text-brand-text-muted font-[family-name:var(--font-anzeigen)]">
-                    {t.name ? `${t.name} · ` : ""}
+                <figcaption className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
+                  <span className={labelClass}>
+                    {t.name ? `${t.name} — ` : ""}
                     {t.role}
                   </span>
-                  <Link
-                    href={`/case-studies/${t.slug}`}
-                    className="text-xs uppercase tracking-[0.15em] text-brand-green border-b border-brand-green/30 pb-1 hover:border-brand-green transition-colors duration-300 font-[family-name:var(--font-anzeigen)]"
-                  >
-                    Read the case study &rarr;
+                  <Link href={`/case-studies/${t.slug}`} className={ctaClass}>
+                    Read the case study <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                   </Link>
                 </figcaption>
               </figure>
@@ -196,90 +240,14 @@ export function Testimonials({ items }: { items: TestimonialCardData[] }) {
   );
 }
 
-/* ── How we work ───────────────────────────────────────── */
-
-export function HowWeWork() {
-  return (
-    <section className="bg-brand-bg px-6 md:px-10 py-20 md:py-28 border-t border-brand-green/10">
-      <div className="mx-auto max-w-[1600px] grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-        <Reveal>
-          <Eyebrow>How we work</Eyebrow>
-          <Heading>Cinematic craft, at any scale.</Heading>
-          <div className="mt-8 space-y-5 max-w-xl text-lg md:text-xl text-brand-text leading-relaxed">
-            <p>
-              From a one-day shoot to a feature filmed across continents, every project
-              begins with time on the ground. We get to know the people and places we
-              film, and we earn their trust before the camera ever rolls.
-            </p>
-            <p className="text-base md:text-lg text-brand-text-muted">
-              For our partners, how we work is part of what we make. Clear communication
-              and careful preparation keep the shoot steady and leave the edit room to
-              create, not scramble. The result is work you&apos;re proud to put your name on.
-            </p>
-          </div>
-          <div className="mt-10">
-            <CtaLink href="#start">Start a project</CtaLink>
-          </div>
-        </Reveal>
-        <Reveal delay={0.15}>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
-            <Image
-              src="/images/bts/bts-4.jpg"
-              alt="Backroads crew filming on a red dirt road"
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* ── Flexible engagement ───────────────────────────────── */
-
-export function Engagement({ clients }: { clients: Client[] }) {
-  const row = [...clients, ...clients]; // doubled for a seamless loop
-  return (
-    <section className="bg-brand-bg py-20 md:py-28 border-t border-brand-green/10 overflow-hidden">
-      <div className="mx-auto max-w-[1600px] px-6 md:px-10 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 mb-14 md:mb-20">
-        <Reveal>
-          <Eyebrow>Flexible engagement</Eyebrow>
-          <Heading>An extension of your team.</Heading>
-        </Reveal>
-        <Reveal delay={0.1} className="self-end">
-          <p className="text-lg md:text-xl text-brand-text leading-relaxed max-w-xl">
-            Development, production and post under one roof, for a single film or a
-            year-long partnership. Bring us a brief, a cause or just a feeling, and
-            we&apos;ll help you find the story.
-          </p>
-        </Reveal>
-      </div>
-
-      <div className="relative" aria-label="Some of the partners we've worked with">
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 z-10 bg-gradient-to-r from-brand-bg to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 z-10 bg-gradient-to-l from-brand-bg to-transparent" />
-        <ul className="flex w-max items-center gap-14 md:gap-20 animate-[logo-marquee_60s_linear_infinite] motion-reduce:animate-none">
-          {row.map((c, i) => (
-            <li key={`${c.id}-${i}`} className="relative h-10 w-28 md:h-12 md:w-32 flex-shrink-0" aria-hidden={i >= clients.length}>
-              <Image
-                src={c.logoUrl}
-                alt={i < clients.length ? c.name : ""}
-                fill
-                unoptimized
-                className="object-contain grayscale brightness-0 opacity-40"
-                sizes="128px"
-              />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 /* ── Start a project ───────────────────────────────────── */
+
+const pages = [
+  { label: "Work", href: "/work" },
+  { label: "Directors", href: "/directors" },
+  { label: "About", href: "/about" },
+  { label: "Clients", href: "/clients" },
+];
 
 const socials = [
   { label: "Instagram", href: "https://instagram.com/backroadspictures" },
@@ -290,38 +258,42 @@ const socials = [
 
 export function StartProject() {
   return (
-    <section id="start" className="scroll-mt-24 bg-brand-bg px-6 md:px-10 py-24 md:py-32 border-t border-brand-green/10">
-      <div className="mx-auto max-w-[1600px]">
-        <Reveal>
-          <Eyebrow>Start a project</Eyebrow>
-          <p className="text-[clamp(2.5rem,7vw,6rem)] leading-[1] tracking-[-0.035em] text-brand-green font-semibold">
-            Have a story to tell?
-          </p>
+    <section id="start" className="scroll-mt-24 bg-brand-bg px-6 md:px-10 pt-20 pb-24 md:pt-28 md:pb-32">
+      <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-12 border-t border-brand-green/15 pt-14 md:grid-cols-12 md:pt-20">
+        <Reveal className="md:col-span-7">
+          <Heading size="lg">Have a story to tell?</Heading>
           <a
             href="mailto:info@backroadspictures.com"
-            className="mt-8 inline-block text-2xl md:text-4xl text-brand-green underline underline-offset-8 decoration-brand-green/30 hover:decoration-brand-green transition-colors duration-300"
+            className="mt-8 inline-block text-lg md:text-[20px] font-light text-brand-green underline decoration-brand-green/30 decoration-1 underline-offset-[6px] transition-colors duration-300 hover:decoration-brand-green"
           >
             info@backroadspictures.com
           </a>
         </Reveal>
-        <Reveal delay={0.1} className="mt-16 flex flex-col md:flex-row md:items-center md:justify-between gap-6 border-t border-brand-green/10 pt-8">
-          <p className="text-xs uppercase tracking-[0.2em] text-brand-text-muted font-[family-name:var(--font-anzeigen)]">
-            Los Angeles · New York · Lisbon
-          </p>
-          <ul className="flex flex-wrap gap-x-8 gap-y-3">
+        <Reveal delay={0.1} className="grid grid-cols-2 gap-8 md:col-span-4 md:col-start-9">
+          <ul className="space-y-3">
+            {pages.map((p) => (
+              <li key={p.href}>
+                <Link href={p.href} className={`${labelClass} hover:text-brand-green transition-colors duration-300`}>
+                  {p.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="space-y-3">
             {socials.map((s) => (
               <li key={s.label}>
                 <a
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs uppercase tracking-[0.2em] text-brand-text-muted hover:text-brand-green transition-colors duration-300 font-[family-name:var(--font-anzeigen)]"
+                  className={`${labelClass} hover:text-brand-green transition-colors duration-300`}
                 >
                   {s.label}
                 </a>
               </li>
             ))}
           </ul>
+          <p className={`${labelClass} col-span-2 mt-4`}>Los Angeles · New York · Lisbon</p>
         </Reveal>
       </div>
     </section>

@@ -496,7 +496,7 @@ export default function GlobeSection() {
           className="absolute top-24 left-0 right-0 text-center z-10 transition-opacity duration-700"
           style={{ opacity: labelsVisible ? 1 : 0 }}
         >
-          <p className="text-[11px] uppercase tracking-[0.3em] text-brand-text-muted font-[family-name:var(--font-anzeigen)]">
+          <p className="text-[12px] uppercase tracking-[0.14em] text-brand-text-muted">
             Where We&rsquo;ve Been
           </p>
         </div>
