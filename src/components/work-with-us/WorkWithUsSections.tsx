@@ -195,53 +195,6 @@ export function Engagement({ clients }: { clients: Client[] }) {
   );
 }
 
-/* ── Selected work ─────────────────────────────────────── */
-
-export function SelectedWork({ projects }: { projects: Project[] }) {
-  return (
-    <section className="bg-brand-bg px-6 md:px-10 py-20 md:py-28 border-t border-brand-green/10">
-      <div className="mx-auto max-w-[1600px]">
-        <Reveal className="flex items-end justify-between gap-6 mb-12 md:mb-16">
-          <div>
-            <Eyebrow>Selected work</Eyebrow>
-            <Heading>Featured.</Heading>
-          </div>
-          <div className="hidden md:block">
-            <CtaLink href="/work">All work</CtaLink>
-          </div>
-        </Reveal>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 md:gap-x-8 md:gap-y-14">
-          {projects.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 3) * 0.1}>
-              <Link href={`/work/${p.slug}`} className="group block">
-                <div className="relative aspect-video overflow-hidden rounded-sm bg-brand-card">
-                  <Image
-                    src={p.thumbnailUrl}
-                    alt={`${p.title} — ${p.client}`}
-                    fill
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
-                </div>
-                <h3 className="mt-4 text-xl md:text-2xl text-brand-green font-[family-name:var(--font-garamond)] font-bold">
-                  {p.title}
-                </h3>
-                <p className="mt-1 text-xs uppercase tracking-[0.15em] text-brand-text-muted font-[family-name:var(--font-anzeigen)]">
-                  {p.client}
-                  {p.director ? ` · Dir. ${p.director}` : ""}
-                </p>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-        <div className="mt-12 md:hidden">
-          <CtaLink href="/work">All work</CtaLink>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ── Start a project ───────────────────────────────────── */
 
 const socials = [

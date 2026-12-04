@@ -6,9 +6,9 @@ import {
   WhatWeMake,
   HowWeWork,
   Engagement,
-  SelectedWork,
   StartProject,
 } from "@/components/work-with-us/WorkWithUsSections";
+import Recognitions from "@/components/about/Recognitions";
 
 export const metadata = {
   title: "Work With Us | Backroads Pictures",
@@ -33,7 +33,8 @@ export default function WorkWithUsPage() {
       <WhatWeMake hero={hero} stills={stills} />
       <HowWeWork />
       <Engagement clients={getAllClients()} />
-      <SelectedWork projects={featured.slice(0, 6)} />
+      {/* Press & recognition (replaces the featured-work grid; the films are on /work) */}
+      <Recognitions />
       <StartProject />
     </main>
   );
