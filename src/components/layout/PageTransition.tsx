@@ -6,8 +6,9 @@
  * Clicking an internal link raises a soft hill of color bands from the bottom
  * of the screen. The outer band starts in the color of the page you're on, the
  * bands pass through brand green, and the core is the next page's color. Once
- * the core fills the screen the route changes underneath, then the hill hangs
- * from the top and retracts upward, revealing the new page.
+ * the core fills the screen the route changes underneath, and the color fades
+ * away to reveal the new page — one swoosh. Because the core already matches
+ * the new page's background, the fade reads as the content simply appearing.
  *
  * Internal <a>/<Link> clicks are picked up automatically (window capture
  * listener + preventDefault, which Next's Link respects). For programmatic
@@ -91,7 +92,7 @@ const PAD = 90; // canvas overhangs the viewport so the blur never shows an edge
 const MAX_BLUR = 18;
 const EASE: [number, number, number, number] = [0.65, 0, 0.35, 1];
 const COVER_S = 0.85;
-const REVEAL_S = 0.95;
+const FADE_S = 0.55;
 
 /** Superellipse profile: k=2 is a round dome, higher k flattens the shoulders. */
 const profile = (u: number, k: number) => {
@@ -105,7 +106,6 @@ function drawHill(
   H: number,
   p: number,
   colors: string[],
-  fromTop: boolean,
   leanPx: number
 ) {
   ctx.setTransform(RES, 0, 0, RES, 0, 0);
@@ -128,9 +128,7 @@ function drawHill(
     const j = BANDS - 1 - i; // distance from the core
     const h = hCore * (1 + j * 0.16); // bands are thick at the peak…
     const hw = hwCore * (1 + j * 0.05); // …and compressed at the base
-    const base = fromTop ? -PAD : H + PAD;
-    const dir = fromTop ? 1 : -1;
-    const edge = fromTop ? 0 : H;
+    const base = H + PAD;
 
     ctx.beginPath();
     ctx.moveTo(cx - hw, base);
@@ -138,7 +136,7 @@ function drawHill(
       const u = (s / STEPS) * 2 - 1;
       const rise = h * profile(u, k);
       const x = cx + u * hw + leanPx * (rise / Math.max(h, 1));
-      ctx.lineTo(x, edge + dir * rise);
+      ctx.lineTo(x, H - rise);
     }
     ctx.lineTo(cx + hw, base);
     ctx.closePath();
@@ -191,17 +189,16 @@ export default function PageTransitionProvider({ children }: { children: React.R
 
       const from = sampleBottomColor();
       const to = pageColor(url.pathname);
-      const coverColors = ramp(from, GREEN, to, BANDS);
-      const revealColors = ramp(to, mix(to, GREEN, 0.75), to, BANDS);
+      const colors = ramp(from, GREEN, to, BANDS);
       const solid = `rgb(${to[0]},${to[1]},${to[2]})`;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const lean = (p: number) =>
         pointerX.current === null ? 0 : (pointerX.current - W / 2) * 0.18 * (1 - p);
 
-      const frame = (p: number, fromTop: boolean) => {
+      const frame = (p: number) => {
         canvas.style.filter = `blur(${(3 + (MAX_BLUR - 3) * p).toFixed(1)}px)`;
-        drawHill(ctx, W, H, p, fromTop ? revealColors : coverColors, fromTop, lean(p));
+        drawHill(ctx, W, H, p, colors, lean(p));
       };
 
       /* 1. Cover: hill rises until its core fills the screen. */
@@ -212,7 +209,7 @@ export default function PageTransitionProvider({ children }: { children: React.R
         canvas.style.filter = "none";
         await animate(0, 1, { duration: 0.2, onUpdate: (v) => (canvas.style.opacity = String(v)) });
       } else {
-        await animate(0, 1, { duration: COVER_S, ease: EASE, onUpdate: (p) => frame(p, false) });
+        await animate(0, 1, { duration: COVER_S, ease: EASE, onUpdate: frame });
       }
 
       /* 2. Swap the page underneath while the screen is a solid color. */
@@ -229,12 +226,12 @@ export default function PageTransitionProvider({ children }: { children: React.R
       await nextFrame();
       await wait(80);
 
-      /* 3. Reveal: the hill hangs from the top and retracts upward. */
-      if (reduced) {
-        await animate(1, 0, { duration: 0.25, onUpdate: (v) => (canvas.style.opacity = String(v)) });
-      } else {
-        await animate(1, 0, { duration: REVEAL_S, ease: EASE, onUpdate: (p) => frame(p, true) });
-      }
+      /* 3. Reveal: the color simply fades away over the new page. */
+      await animate(1, 0, {
+        duration: reduced ? 0.25 : FADE_S,
+        ease: [0.33, 0, 0.2, 1],
+        onUpdate: (v) => (canvas.style.opacity = String(v)),
+      });
 
       canvas.style.display = "none";
       canvas.style.pointerEvents = "none";
