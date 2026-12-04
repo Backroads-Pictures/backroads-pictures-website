@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState, useCallback } from "react";
 import * as THREE from "three";
+import coastlines from "@/data/coastlines.json";
 
 // ─── Shooting locations ───
 const LOCATIONS = [
@@ -83,552 +84,10 @@ const LOCATIONS = [
 const GLOBE_RADIUS = 1.5;
 const LINE_SPREAD = 12;
 
-// ─── Continent outlines (high-detail coastlines) ───
-const CONTINENT_OUTLINES: [number, number][][] = [
-  // ── Africa (clockwise from Strait of Gibraltar) ──
-  [
-    // Mediterranean coast: Morocco → Tunisia
-    [35.8, -5.3], [35.9, -5.0], [35.4, -2.4], [36.4, 1.2], [36.7, 3.1],
-    [36.9, 6.6], [37.1, 8.9], [37.3, 9.8], [37.0, 10.8], [34.5, 11.3],
-    [33.9, 10.1], [34.2, 11.5],
-    // Libya coast
-    [32.9, 12.3], [32.4, 15.1], [31.0, 16.5], [30.8, 18.0],
-    [31.0, 20.0], [32.1, 23.1], [31.5, 25.2],
-    // Egypt Mediterranean coast → Suez
-    [31.5, 27.2], [31.2, 29.9], [31.5, 30.5], [31.5, 32.0],
-    [30.4, 32.6], [29.5, 32.6],
-    // Red Sea coast (Egypt → Eritrea → Djibouti)
-    [27.2, 33.8], [24.0, 35.5], [22.0, 36.8], [19.6, 37.2],
-    [17.8, 38.6], [15.6, 39.6], [14.0, 41.0], [12.5, 43.0],
-    [11.6, 43.3],
-    // Horn of Africa
-    [11.0, 45.0], [11.5, 49.0], [11.8, 50.4], [10.4, 51.0],
-    [8.0, 49.5], [5.5, 47.0], [4.0, 46.0], [2.0, 45.3],
-    // East coast south: Somalia → Mozambique
-    [0.0, 42.5], [-1.3, 41.0], [-4.1, 39.6], [-6.8, 39.3],
-    [-8.5, 39.5], [-10.2, 40.2], [-12.5, 40.0], [-14.5, 40.6],
-    [-16.0, 39.8], [-18.0, 37.0], [-19.8, 34.9], [-22.0, 35.5],
-    [-23.5, 35.5], [-25.5, 33.5], [-27.0, 32.7], [-28.8, 32.1],
-    [-30.5, 30.8], [-32.0, 29.0], [-33.0, 28.0], [-34.0, 25.8],
-    // Southern tip
-    [-34.8, 20.0], [-34.4, 18.5], [-33.9, 18.0], [-33.1, 17.9],
-    // West coast: South Africa → Namibia → Angola → Congo
-    [-32.5, 18.1], [-31.0, 17.6], [-29.0, 16.5], [-27.0, 15.2],
-    [-24.5, 14.5], [-22.5, 14.0], [-19.5, 12.7], [-17.8, 12.0],
-    [-15.0, 12.1], [-12.5, 13.5], [-10.5, 13.8], [-8.5, 13.2],
-    [-6.0, 12.3], [-4.3, 11.8], [-2.5, 10.2], [-0.7, 9.3],
-    // Gulf of Guinea: Cameroon → Nigeria → Ghana → Senegal
-    [1.5, 9.4], [2.3, 9.6], [4.0, 9.8], [4.5, 8.5],
-    [6.3, 5.5], [6.4, 3.3], [6.3, 2.5], [6.2, 1.0],
-    [5.6, -1.5], [5.2, -3.0], [4.8, -5.0], [4.3, -7.5],
-    [5.5, -9.5], [6.5, -10.8], [7.5, -13.0], [8.5, -13.3],
-    [9.8, -14.5], [11.5, -15.7], [12.3, -16.5], [14.7, -17.4],
-    // Mauritania → Western Sahara → Morocco
-    [16.5, -16.5], [18.0, -16.0], [20.8, -17.0], [23.0, -16.2],
-    [25.0, -14.8], [27.7, -13.2], [29.5, -10.5], [30.4, -9.8],
-    [32.0, -8.0], [33.5, -7.5], [35.8, -5.3],
-  ],
-  // ── South America ──
-  [
-    // Caribbean coast: Venezuela → Guianas
-    [12.5, -71.5], [11.8, -70.2], [10.7, -68.0], [10.6, -66.0],
-    [10.5, -64.0], [10.7, -62.0], [10.4, -61.0], [8.5, -60.0],
-    [7.0, -57.5], [6.0, -55.0], [5.0, -52.5], [4.3, -51.6],
-    // Brazil east coast (the distinctive bulge)
-    [2.8, -50.5], [1.5, -49.0], [0.0, -47.0], [-1.0, -44.3],
-    [-2.5, -41.0], [-3.0, -38.5], [-4.0, -37.5], [-5.5, -35.2],
-    [-7.2, -34.8], [-8.4, -35.0], [-10.5, -36.5], [-12.6, -38.2],
-    [-13.5, -38.9], [-15.0, -39.0], [-16.5, -39.2], [-18.3, -39.8],
-    [-20.3, -40.3], [-22.0, -41.0], [-23.0, -43.2], [-24.0, -46.3],
-    [-25.3, -48.5], [-26.3, -48.6], [-28.5, -48.7], [-29.3, -49.7],
-    // Southern coast: Uruguay → Argentina → Patagonia
-    [-31.0, -51.0], [-33.0, -52.5], [-34.5, -55.0], [-35.5, -56.7],
-    [-37.0, -57.0], [-38.0, -57.5], [-39.0, -62.0], [-40.8, -63.5],
-    [-42.5, -64.0], [-43.5, -65.5], [-45.5, -67.0], [-47.5, -66.0],
-    [-50.0, -68.5], [-51.5, -69.5], [-52.3, -70.0], [-53.8, -70.9],
-    // Tierra del Fuego → Strait of Magellan
-    [-54.5, -69.5], [-55.0, -67.5], [-54.8, -65.0],
-    // Pacific coast north: Chile → Peru → Ecuador
-    [-53.0, -70.5], [-51.5, -73.0], [-49.0, -74.0], [-47.0, -75.5],
-    [-44.5, -74.0], [-42.5, -73.5], [-40.5, -73.5], [-38.0, -73.5],
-    [-35.0, -72.0], [-33.4, -71.5], [-30.0, -71.3], [-27.0, -70.5],
-    [-24.0, -70.5], [-22.0, -70.1], [-19.5, -70.2], [-18.3, -70.4],
-    [-16.5, -73.0], [-14.2, -76.2], [-12.0, -77.0], [-10.5, -78.5],
-    [-7.5, -80.0], [-5.5, -81.0], [-3.5, -80.2], [-1.5, -80.0],
-    [0.0, -80.0], [1.5, -79.5], [3.0, -78.0], [5.0, -77.5],
-    [7.0, -77.5], [8.5, -77.0], [10.5, -75.5], [11.5, -72.0],
-    [12.5, -71.5],
-  ],
-  // ── North America (clockwise from Arctic) ──
-  [
-    // Arctic coast: east to west
-    [75.0, -95.0], [73.5, -88.0], [73.0, -85.0], [70.5, -79.0],
-    [70.0, -76.0], [67.5, -76.0], [65.0, -73.5], [64.0, -68.0],
-    [62.5, -66.0], [60.5, -64.5],
-    // Labrador & Newfoundland
-    [58.5, -63.0], [56.0, -60.5], [54.0, -57.0], [53.0, -56.0],
-    [52.0, -55.5], [48.5, -53.0], [47.5, -53.0], [46.6, -52.6],
-    [47.5, -55.5], [47.0, -57.5], [46.5, -59.0], [45.5, -61.0],
-    [44.6, -63.6],
-    // Maritime & New England coast
-    [43.8, -66.0], [43.5, -65.5], [42.5, -66.5], [42.0, -70.0],
-    [41.6, -70.5], [41.3, -71.8], [41.0, -72.5], [40.6, -74.0],
-    // Mid-Atlantic & Southeast
-    [39.5, -74.5], [38.5, -75.5], [37.5, -76.0], [36.5, -76.0],
-    [35.5, -75.5], [34.5, -77.0], [33.5, -78.0], [32.5, -79.5],
-    [32.0, -80.8], [31.0, -81.3], [30.5, -81.5],
-    // Florida peninsula
-    [29.5, -81.0], [28.5, -80.5], [27.5, -80.2], [26.5, -80.0],
-    [25.5, -80.3], [25.0, -80.7], [24.5, -81.5], [24.7, -81.8],
-    [25.5, -81.8], [26.2, -82.0], [27.0, -82.5], [28.0, -82.8],
-    [28.5, -83.0], [29.5, -83.5], [30.0, -84.0],
-    // Gulf coast: Florida panhandle → Texas
-    [30.3, -85.5], [30.3, -87.0], [30.2, -88.5], [29.5, -89.5],
-    [29.0, -89.2], [29.3, -90.5], [29.5, -91.5], [29.3, -93.5],
-    [29.0, -95.0], [28.5, -96.5], [27.0, -97.3], [26.0, -97.2],
-    // Mexico Gulf coast → Isthmus of Tehuantepec
-    [24.0, -97.5], [22.5, -97.5], [21.0, -97.3], [20.0, -96.5],
-    [19.5, -96.0], [18.5, -94.5], [16.5, -95.0],
-    // Mexico Pacific coast north
-    [16.0, -96.0], [16.5, -99.0], [17.0, -101.0], [18.0, -102.5],
-    [19.5, -105.3], [21.0, -105.5], [22.8, -106.0],
-    // Baja California
-    [23.5, -106.5], [23.0, -110.0], [24.5, -110.5], [25.5, -111.5],
-    [28.0, -112.5], [30.0, -114.5], [31.5, -115.0], [32.5, -117.0],
-    // US Pacific coast
-    [32.7, -117.2], [33.5, -118.0], [34.0, -118.5], [34.5, -120.5],
-    [35.5, -121.0], [36.5, -121.8], [37.8, -122.4], [38.5, -123.0],
-    [39.0, -123.5], [40.5, -124.3], [42.0, -124.5], [43.5, -124.2],
-    [46.0, -124.0], [47.5, -124.5], [48.5, -124.7],
-    // Pacific Northwest & BC
-    [49.0, -125.5], [50.0, -127.5], [51.0, -127.8], [51.5, -128.0],
-    [52.5, -128.5], [54.0, -130.0], [55.0, -130.5], [56.5, -132.5],
-    [57.5, -135.0], [58.0, -136.0], [59.0, -136.5],
-    // Alaska
-    [59.8, -136.5], [60.0, -140.0], [60.5, -145.0], [61.0, -150.0],
-    [60.0, -152.0], [59.0, -157.0], [58.5, -162.0], [60.0, -165.0],
-    [62.0, -166.5], [64.5, -164.0], [66.0, -164.5],
-    [68.0, -165.5], [70.0, -161.5], [71.3, -156.8],
-    // Arctic Alaska coast east → Canada
-    [71.0, -152.0], [70.8, -148.5], [70.5, -143.0],
-    [70.0, -139.0], [69.5, -137.0],
-    [70.0, -130.0], [71.5, -120.0], [73.0, -110.0], [75.0, -95.0],
-  ],
-  // Yucatan peninsula
-  [
-    [18.5, -91.5], [19.5, -90.5], [20.5, -90.0], [21.2, -89.5],
-    [21.5, -87.5], [21.3, -86.8], [20.5, -87.0], [19.5, -87.5],
-    [18.5, -88.0], [18.0, -88.5],
-  ],
-  // Central America (Caribbean side)
-  [
-    [18.0, -88.5], [17.0, -88.2], [16.0, -88.5], [15.5, -87.5],
-    [14.5, -87.5], [13.5, -84.0], [12.5, -83.5], [11.0, -83.8],
-    [10.0, -83.5], [9.5, -82.5], [9.0, -79.5], [8.0, -77.5],
-  ],
-  // Central America (Pacific side)
-  [
-    [16.5, -95.0], [15.5, -93.0], [14.0, -90.5], [13.5, -89.5],
-    [13.0, -88.0], [12.0, -87.5], [11.0, -86.0], [10.5, -85.5],
-    [9.5, -84.0], [8.5, -83.0], [8.0, -82.5], [7.5, -78.0],
-  ],
-  // ── Europe (Atlantic coast: Iberia → Scandinavia) ──
-  [
-    // Iberian peninsula
-    [36.0, -5.6], [36.7, -6.3], [37.0, -7.5], [37.0, -8.5],
-    [38.7, -9.4], [39.5, -9.4], [40.3, -8.8], [41.2, -8.8],
-    [42.0, -8.8], [43.0, -9.2], [43.3, -8.3], [43.5, -8.0],
-    // Bay of Biscay → France
-    [43.5, -3.8], [43.4, -1.8], [44.0, -1.3], [45.5, -1.2],
-    [46.2, -1.8], [47.3, -2.5], [48.4, -4.8], [48.7, -3.5],
-    // Brittany → Normandy → Channel
-    [48.6, -3.0], [48.8, -1.5], [49.3, -1.3], [49.7, -1.9],
-    // Southwest England → Wales
-    [50.5, -5.0], [51.2, -4.5], [51.6, -5.0],
-    // Southeast England
-    [51.5, 1.2], [52.0, 1.7], [53.0, 0.0],
-    // Northeast England → Scotland
-    [54.0, -1.5], [55.0, -1.8], [55.5, -2.0],
-    [56.5, -3.5], [57.5, -4.0], [58.0, -5.0], [58.5, -3.0],
-    // North Sea coast: Netherlands → Denmark
-    [53.5, 5.0], [53.0, 6.5], [55.0, 8.5], [55.7, 8.0],
-    [57.0, 10.0], [57.7, 10.5], [58.0, 11.0],
-    // Norway coast
-    [59.5, 5.0], [60.5, 5.0], [62.0, 5.5], [63.4, 10.4],
-    [65.0, 12.0], [66.0, 13.0], [68.0, 15.0], [70.0, 19.0],
-    [71.0, 25.8],
-  ],
-  // ── Europe (Mediterranean: Gibraltar → Turkey) ──
-  [
-    // Spain Med coast
-    [36.0, -5.6], [36.3, -4.5], [36.7, -2.5], [37.5, -1.0],
-    [38.3, -0.3], [39.5, 0.3], [40.5, 0.5], [41.3, 2.1],
-    // French Riviera → Italian Riviera
-    [42.5, 3.0], [43.3, 3.5], [43.5, 4.0], [43.3, 5.0],
-    [43.5, 6.5], [44.0, 8.0], [44.3, 8.9],
-    // Italian peninsula (boot shape)
-    [44.0, 9.8], [43.5, 10.3], [42.5, 11.0], [41.9, 12.5],
-    [41.2, 13.5], [40.8, 14.0], [40.5, 14.8], [40.0, 15.5],
-    [39.5, 16.0], [39.0, 16.5], [38.7, 16.5], [38.1, 15.6],
-    // Toe → across to heel
-    [37.9, 15.6], [37.5, 15.1], [38.0, 16.2], [38.5, 16.5],
-    [39.0, 17.0], [40.0, 18.5], [40.5, 18.5],
-    // Adriatic coast going south → Greece
-    [40.0, 19.5], [39.6, 20.0], [39.0, 20.5], [38.5, 20.5],
-    [38.0, 21.5], [37.7, 21.5],
-    // Peloponnese
-    [37.5, 22.0], [36.8, 22.3], [36.4, 22.5], [36.4, 23.0],
-    // Aegean → Turkey
-    [37.5, 24.0], [38.3, 24.5], [38.5, 26.0], [39.5, 26.0],
-    [40.0, 26.0], [40.5, 27.5], [41.0, 29.0],
-  ],
-  // ── Europe (Baltic & east coast) ──
-  [
-    // Scandinavia east → Finland → Baltic
-    [71.0, 25.8], [70.5, 28.0], [70.0, 32.0], [69.0, 33.0],
-    [67.5, 33.5], [66.5, 30.0], [65.5, 29.5], [64.5, 28.0],
-    // Finland/Gulf of Finland
-    [63.5, 28.0], [62.0, 29.5], [60.5, 28.0], [60.2, 25.0],
-    [59.3, 24.4], [59.5, 23.0], [59.8, 22.5],
-    // Baltic states → Poland
-    [59.0, 21.0], [57.5, 22.0], [56.0, 21.0], [55.5, 20.0],
-    [54.5, 18.5], [54.5, 14.2], [53.5, 14.3],
-    // Germany → Austria → Adriatic
-    [52.5, 14.5], [51.0, 14.5], [50.0, 14.5], [48.5, 17.0],
-    [48.0, 17.0], [47.5, 17.5], [47.0, 18.5], [46.5, 17.0],
-    [46.0, 16.0], [45.5, 14.5], [45.5, 14.0], [45.0, 13.8],
-    // Down Adriatic (Croatian coast → Montenegro)
-    [44.5, 14.5], [43.5, 15.5], [43.0, 16.5], [42.5, 18.0],
-    [42.0, 18.5], [41.5, 19.5], [41.0, 29.0],
-  ],
-  // ── Middle East & Arabian Peninsula ──
-  [
-    // Turkey south coast → Levant
-    [41.0, 29.0], [40.5, 30.0], [39.0, 35.5], [37.0, 36.0],
-    [36.2, 36.0], [35.8, 36.0], [35.0, 35.8],
-    // Levant coast
-    [34.5, 36.0], [33.5, 35.5], [33.0, 35.2], [32.5, 34.8],
-    [32.0, 34.5], [31.5, 34.3], [31.0, 34.5],
-    // Sinai → Red Sea
-    [30.0, 34.8], [29.5, 34.8], [28.5, 33.2], [27.8, 34.0],
-    // Arabian Red Sea coast
-    [26.5, 36.0], [24.0, 38.0], [22.0, 39.5], [19.5, 41.0],
-    [17.0, 42.0], [15.0, 42.5], [12.5, 43.5], [12.0, 45.0],
-    // Gulf of Aden → Oman
-    [14.0, 48.5], [16.5, 52.5], [19.0, 57.0], [20.0, 58.0],
-    [22.0, 59.5],
-    // UAE → Qatar → Persian Gulf
-    [23.5, 58.5], [24.0, 57.0], [25.3, 56.3], [25.5, 55.5],
-    [26.0, 56.3], [26.0, 56.0], [26.2, 51.5], [26.0, 50.5],
-    // Kuwait → Iraq → Iran coast to Pakistan
-    [29.0, 49.0], [30.0, 48.5], [30.5, 47.5],
-  ],
-  // ── India & Southeast Asia ──
-  [
-    // Iran → Pakistan coast
-    [30.5, 47.5], [29.0, 50.5], [27.0, 56.5], [25.5, 57.5],
-    [25.2, 60.5], [25.0, 62.5], [24.8, 66.0],
-    // Pakistan → India west coast
-    [23.5, 68.0], [22.5, 69.0], [21.5, 72.0], [20.5, 72.8],
-    [19.0, 73.0], [17.5, 73.2], [16.0, 73.5], [15.0, 74.0],
-    [14.0, 74.5], [12.5, 75.0], [11.5, 75.8], [10.5, 76.0],
-    [9.0, 76.5], [8.0, 77.0],
-    // India southern tip (Cape Comorin)
-    [7.5, 77.5], [7.0, 78.0], [8.0, 78.0],
-    // India east coast (Coromandel)
-    [9.5, 79.0], [10.5, 80.0], [11.5, 80.0], [13.0, 80.3],
-    [14.5, 80.2], [16.0, 82.3], [17.5, 83.5], [19.0, 85.0],
-    [20.0, 87.0], [21.0, 87.0],
-    // Bangladesh → Myanmar
-    [22.0, 88.5], [22.5, 91.5], [21.5, 92.0], [20.0, 92.5],
-    [18.0, 94.5], [16.0, 97.5],
-    // Thailand → Malay Peninsula
-    [14.0, 99.5], [13.0, 99.5], [12.0, 99.5], [10.0, 98.5],
-    [8.0, 98.5], [6.5, 100.0], [5.0, 103.0], [3.0, 103.5],
-    [1.5, 104.0], [1.0, 104.0],
-  ],
-  // ── East Asia coast ──
-  [
-    // Malay → Vietnam → China
-    [1.0, 104.0], [1.5, 109.0], [4.5, 114.0], [7.0, 116.5],
-    [10.5, 109.0], [12.0, 109.0], [14.0, 109.2],
-    [16.0, 108.0], [18.0, 106.5],
-    // Vietnam → Hainan
-    [20.0, 106.5], [21.0, 107.8], [21.5, 108.5],
-    [20.0, 110.3], [18.5, 109.5],
-    // South China coast
-    [21.5, 110.5], [22.0, 113.5], [23.0, 114.0], [23.5, 117.0],
-    [24.5, 118.5], [25.0, 121.5],
-    // Taiwan Strait → East China coast
-    [26.5, 120.0], [28.2, 121.5], [29.0, 121.8], [30.6, 122.0],
-    [31.0, 122.0], [32.0, 121.5],
-    // Yangtze → Yellow Sea
-    [33.0, 121.0], [34.5, 119.5], [35.0, 119.5], [36.0, 120.5],
-    [37.0, 122.5], [37.5, 121.5],
-    // Bohai → Liaodong
-    [38.5, 118.0], [39.0, 118.0], [39.5, 119.0], [40.0, 120.0],
-    [40.5, 121.5], [41.0, 122.5],
-    // North Korea → Russia
-    [40.0, 124.5], [42.0, 130.5], [43.0, 131.0],
-    [44.5, 135.5], [46.0, 138.0], [46.5, 142.0],
-    [49.0, 140.0], [51.0, 141.0], [53.0, 142.0],
-    [55.0, 142.5], [57.5, 143.0], [59.0, 143.5],
-    [59.5, 150.0], [61.0, 155.0], [61.5, 159.0],
-    [63.0, 165.0], [64.0, 170.0], [66.0, 178.0],
-  ],
-  // ── Russia arctic coast ──
-  [
-    [66.0, 178.0], [68.0, 175.0], [69.5, 170.0], [70.0, 162.0],
-    [70.5, 155.0], [71.5, 150.0], [72.0, 140.0], [73.0, 135.0],
-    [73.5, 130.0], [73.0, 120.0], [73.5, 110.0], [73.0, 100.0],
-    [72.5, 90.0], [73.0, 80.0], [72.5, 75.0], [72.0, 70.0],
-    [70.5, 60.0], [69.0, 55.0], [68.0, 50.0], [66.5, 45.0],
-    [64.0, 40.0], [60.0, 38.0], [56.0, 38.0],
-    [50.0, 37.5], [46.0, 37.0], [43.0, 36.5], [41.0, 29.0],
-  ],
-  // ── Australia ──
-  [
-    // Top (Darwin area) clockwise
-    [-12.0, 130.0], [-12.5, 131.0], [-11.5, 132.0], [-12.0, 133.5],
-    [-14.7, 129.0], [-14.5, 132.5], [-14.8, 135.5], [-15.5, 137.0],
-    // East coast north (Gulf of Carpentaria → Queensland)
-    [-16.5, 139.5], [-17.5, 141.0], [-16.0, 142.5], [-15.0, 143.5],
-    [-14.5, 145.0], [-16.0, 145.5], [-17.0, 146.0], [-19.0, 146.5],
-    [-21.0, 149.0], [-22.5, 150.0], [-23.5, 150.5], [-24.5, 152.0],
-    [-25.5, 153.0], [-27.0, 153.5], [-28.0, 153.5],
-    // East coast south (NSW → Victoria)
-    [-29.5, 153.3], [-31.5, 152.5], [-33.0, 151.8], [-33.8, 151.3],
-    [-34.5, 150.8], [-36.0, 150.0], [-37.0, 150.0], [-37.5, 150.0],
-    // Bass Strait → South Australia
-    [-38.5, 146.0], [-38.0, 144.5], [-37.5, 142.0], [-37.0, 140.0],
-    [-36.0, 138.0], [-35.5, 137.5], [-35.0, 137.0],
-    // Great Australian Bight
-    [-34.5, 135.5], [-33.5, 134.0], [-32.5, 133.5], [-32.5, 131.5],
-    [-33.0, 129.5], [-33.5, 126.0], [-34.0, 123.0], [-34.0, 121.0],
-    [-34.5, 118.0], [-34.0, 116.0],
-    // Western Australia coast north
-    [-33.5, 115.5], [-31.5, 115.5], [-30.0, 115.0], [-28.5, 114.0],
-    [-26.0, 113.5], [-24.0, 113.5], [-22.5, 114.0],
-    [-21.5, 115.0], [-20.0, 118.5], [-18.5, 121.0],
-    [-17.5, 122.0], [-16.5, 123.0], [-15.5, 124.5],
-    [-14.0, 126.0], [-13.0, 128.0], [-12.0, 130.0],
-  ],
-  // ── Greenland ──
-  [
-    [60.0, -43.0], [61.5, -42.0], [63.0, -41.5], [64.5, -40.0],
-    [66.0, -35.5], [68.0, -30.0], [69.5, -27.0], [71.0, -24.0],
-    [73.0, -21.0], [76.0, -18.0], [77.5, -18.0], [79.0, -19.5],
-    [80.5, -20.0], [82.0, -24.0], [83.0, -29.0], [83.5, -34.0],
-    [83.0, -40.0], [82.5, -45.0], [82.0, -48.0], [81.0, -54.0],
-    [79.0, -60.0], [77.5, -65.0], [76.0, -68.0], [74.0, -58.0],
-    [72.0, -54.0], [70.0, -52.0], [68.0, -50.0], [66.0, -52.0],
-    [64.0, -51.0], [62.0, -49.0], [60.0, -43.0],
-  ],
-  // ── Korean Peninsula ──
-  [
-    [35.0, 126.0], [34.5, 127.5], [35.0, 129.0], [36.0, 129.5],
-    [37.5, 129.5], [39.0, 128.5], [40.5, 129.5], [42.0, 130.0],
-    [43.0, 131.0], [42.0, 129.5], [41.0, 128.5], [40.0, 126.5],
-    [39.5, 125.5], [38.5, 125.0], [37.5, 126.5], [36.5, 126.5],
-    [35.0, 126.0],
-  ],
-  // ── Japan (Honshu/Hokkaido) ──
-  [
-    [31.0, 131.0], [32.5, 131.5], [33.0, 132.5], [33.5, 133.5],
-    [34.0, 134.0], [34.5, 135.0], [34.8, 136.5], [35.0, 137.0],
-    [35.5, 137.0], [35.5, 139.5], [36.0, 140.0], [36.5, 140.5],
-    [38.0, 140.0], [39.5, 140.0], [40.5, 139.5], [41.0, 140.5],
-    [41.5, 141.0], [42.0, 141.0], [42.5, 143.0], [43.5, 145.0],
-    [45.5, 142.0], [44.5, 143.0], [43.0, 141.5], [42.0, 140.0],
-    [41.5, 140.0], [40.5, 140.5], [39.0, 139.5], [37.0, 137.0],
-    [35.0, 135.5], [34.0, 133.0], [33.0, 131.0], [31.0, 131.0],
-  ],
-  // ── Taiwan ──
-  [
-    [25.0, 121.5], [24.5, 121.5], [23.5, 121.0], [22.5, 120.5],
-    [22.0, 120.5], [22.5, 121.0], [23.5, 121.5], [24.0, 121.5],
-    [25.0, 121.5],
-  ],
-  // ── UK (Great Britain) ──
-  [
-    [50.0, -5.5], [50.2, -5.0], [51.0, -5.0], [51.5, -5.0],
-    [51.6, -4.0], [52.0, -4.5], [52.5, -5.0], [53.0, -4.5],
-    [53.5, -3.5], [54.0, -3.2], [54.5, -4.0], [54.5, -5.5],
-    [55.0, -5.0], [55.5, -5.8], [56.0, -5.5], [56.5, -6.0],
-    [57.0, -5.5], [57.5, -5.0], [58.0, -5.0], [58.5, -3.0],
-    [57.5, -1.8], [56.5, -2.0], [55.5, -1.5], [54.5, -1.0],
-    [54.0, 0.0], [53.5, 0.0], [53.0, 0.5], [52.5, 1.5],
-    [52.0, 1.5], [51.5, 1.2], [51.0, 1.3], [50.7, 0.0],
-    [50.5, -1.0], [50.7, -2.5], [50.0, -5.5],
-  ],
-  // ── Ireland ──
-  [
-    [51.5, -10.0], [51.8, -9.8], [52.0, -10.3], [52.5, -10.0],
-    [53.0, -10.0], [53.3, -10.0], [53.5, -9.5], [54.0, -10.0],
-    [54.5, -8.5], [55.3, -7.5], [55.2, -6.5], [54.5, -6.0],
-    [54.0, -6.0], [53.5, -6.0], [53.0, -6.3], [52.5, -6.3],
-    [52.0, -6.5], [51.5, -8.0], [51.5, -9.5], [51.5, -10.0],
-  ],
-  // ── Madagascar ──
-  [
-    [-12.3, 49.3], [-13.5, 48.5], [-15.5, 46.0], [-17.0, 44.5],
-    [-19.0, 44.3], [-20.0, 44.5], [-22.0, 43.5], [-23.5, 43.8],
-    [-25.5, 45.0], [-25.5, 46.5], [-24.0, 47.0], [-22.0, 48.0],
-    [-20.0, 48.5], [-18.0, 49.5], [-16.0, 50.0], [-14.5, 49.8],
-    [-12.3, 49.3],
-  ],
-  // ── New Zealand (North Island) ──
-  [
-    [-34.5, 173.0], [-35.5, 174.0], [-36.5, 174.5], [-37.0, 176.0],
-    [-37.5, 177.0], [-38.5, 178.0], [-39.5, 177.0], [-40.5, 176.0],
-    [-41.0, 175.5], [-41.5, 174.8], [-41.0, 174.0], [-39.5, 174.0],
-    [-38.5, 174.5], [-37.5, 175.0], [-37.0, 174.5], [-36.0, 174.0],
-    [-34.5, 173.0],
-  ],
-  // ── New Zealand (South Island) ──
-  [
-    [-41.0, 174.0], [-41.5, 172.0], [-42.0, 171.0], [-43.0, 170.5],
-    [-43.5, 170.0], [-44.5, 168.5], [-45.5, 167.0], [-46.5, 166.5],
-    [-47.0, 167.5], [-46.5, 168.5], [-45.5, 170.5],
-    [-44.0, 172.0], [-43.5, 172.5], [-43.0, 173.5],
-    [-42.0, 174.0], [-41.5, 174.5], [-41.0, 174.0],
-  ],
-  // ── Sri Lanka ──
-  [
-    [9.8, 80.0], [9.0, 80.5], [8.0, 81.5], [7.0, 81.5],
-    [6.0, 80.8], [6.0, 80.0], [6.9, 79.8],
-    [8.0, 79.8], [9.3, 80.0], [9.8, 80.0],
-  ],
-  // ── Indonesia (Sumatra) ──
-  [
-    [5.5, 95.0], [4.5, 97.5], [3.0, 99.0], [2.0, 100.0],
-    [0.0, 101.0], [-1.0, 102.5], [-2.0, 104.5],
-    [-3.5, 105.5], [-5.5, 105.5], [-6.0, 106.0],
-  ],
-  // ── Indonesia (Java) ──
-  [
-    [-6.0, 106.0], [-6.5, 107.0], [-7.0, 109.0], [-7.5, 110.5],
-    [-8.0, 112.5], [-8.5, 114.0], [-8.0, 115.0],
-  ],
-  // ── Indonesia (Borneo) ──
-  [
-    [7.0, 117.0], [6.0, 118.0], [4.5, 118.5], [3.0, 118.0],
-    [2.0, 118.0], [0.5, 117.5], [0.0, 117.0], [-1.0, 116.0],
-    [-2.5, 116.0], [-3.5, 116.0], [-4.0, 114.5], [-3.5, 112.0],
-    [-2.5, 111.0], [-1.0, 109.5], [0.0, 109.5],
-    [1.5, 109.5], [2.5, 111.0], [4.5, 114.0], [6.0, 116.0],
-    [7.0, 117.0],
-  ],
-  // ── Indonesia (Sulawesi) ──
-  [
-    [-1.5, 121.0], [-2.0, 121.5], [-3.5, 121.5], [-5.0, 120.5],
-    [-5.5, 119.5], [-3.5, 118.5], [-2.0, 120.0], [-1.0, 120.5],
-    [0.0, 121.0], [0.5, 123.0], [0.0, 124.5], [-1.5, 124.0],
-    [-1.5, 121.0],
-  ],
-  // ── Papua New Guinea ──
-  [
-    [-2.5, 141.0], [-4.0, 144.5], [-5.5, 146.0], [-6.5, 147.5],
-    [-7.5, 148.0], [-8.5, 148.5], [-9.0, 147.5], [-8.0, 146.0],
-    [-7.0, 144.5], [-6.0, 142.5], [-5.5, 141.0], [-4.5, 141.0],
-    [-3.5, 141.0], [-2.5, 141.0],
-  ],
-  // ── Philippines (Luzon) ──
-  [
-    [18.5, 120.5], [17.0, 121.5], [15.5, 121.0], [14.5, 121.0],
-    [14.0, 122.0], [13.5, 123.5], [14.0, 124.5], [15.0, 121.5],
-    [16.5, 120.5], [18.5, 120.5],
-  ],
-  // ── Hawaiian Islands (Big Island only) ──
-  [
-    [20.2, -155.0], [19.7, -155.9], [19.0, -155.7], [19.0, -155.1],
-    [19.5, -154.8], [19.9, -155.0], [20.2, -155.0],
-  ],
-  // ── Japan (Kyushu) ──
-  [
-    [33.5, 130.0], [33.0, 131.0], [32.0, 131.5], [31.0, 131.0],
-    [31.3, 130.5], [32.0, 130.0], [32.7, 130.5], [33.5, 130.0],
-  ],
-  // ── Japan (Shikoku) ──
-  [
-    [34.3, 134.0], [33.8, 134.5], [33.0, 133.5], [33.3, 132.5],
-    [33.8, 132.8], [34.0, 133.5], [34.3, 134.0],
-  ],
-  // ── Cuba ──
-  [
-    [23.2, -82.0], [22.5, -84.0], [22.0, -84.0], [21.5, -83.0],
-    [20.0, -77.5], [20.0, -76.0], [20.5, -74.2], [21.5, -77.0],
-    [22.0, -79.5], [23.0, -81.0], [23.2, -82.0],
-  ],
-  // ── Hispaniola (Haiti/Dominican Republic) ──
-  [
-    [20.0, -72.0], [19.8, -73.5], [19.0, -73.0], [18.2, -72.5],
-    [18.0, -71.5], [18.5, -70.0], [19.0, -69.0], [19.5, -69.5],
-    [19.8, -70.5], [20.0, -72.0],
-  ],
-  // ── Jamaica ──
-  [
-    [18.5, -77.0], [18.2, -78.3], [18.0, -77.5], [17.8, -76.5],
-    [18.0, -76.2], [18.5, -77.0],
-  ],
-  // ── Puerto Rico ──
-  [
-    [18.5, -66.0], [18.4, -67.2], [18.0, -67.0], [18.0, -65.6],
-    [18.3, -65.6], [18.5, -66.0],
-  ],
-  // ── Iceland ──
-  [
-    [66.5, -18.0], [66.0, -19.5], [65.5, -22.0], [64.0, -24.0],
-    [63.5, -22.5], [63.5, -20.0], [63.8, -18.0], [64.0, -15.5],
-    [64.5, -14.0], [65.5, -14.0], [66.0, -15.0], [66.5, -16.5],
-    [66.5, -18.0],
-  ],
-  // ── Corsica ──
-  [
-    [43.0, 9.5], [42.5, 9.5], [41.5, 9.2], [41.5, 8.8],
-    [42.0, 8.5], [42.5, 9.0], [43.0, 9.5],
-  ],
-  // ── Sardinia ──
-  [
-    [41.2, 9.5], [40.5, 9.8], [39.2, 9.5], [38.8, 8.5],
-    [39.0, 8.2], [40.0, 8.2], [40.8, 8.5], [41.2, 9.5],
-  ],
-  // ── Sicily ──
-  [
-    [38.2, 13.0], [37.5, 15.3], [37.0, 15.0], [36.7, 14.5],
-    [37.0, 13.5], [37.5, 12.5], [38.0, 12.5], [38.2, 13.0],
-  ],
-  // ── Crete ──
-  [
-    [35.5, 24.0], [35.3, 25.5], [35.0, 26.0], [34.9, 25.0],
-    [35.0, 24.0], [35.2, 23.5], [35.5, 24.0],
-  ],
-  // ── Antarctica (approximate coastline) ──
-  [
-    [-70.0, -60.0], [-69.0, -55.0], [-68.0, -50.0], [-67.5, -45.0],
-    [-67.0, -40.0], [-67.5, -35.0], [-68.0, -30.0], [-69.0, -25.0],
-    [-69.5, -20.0], [-70.0, -15.0], [-70.5, -10.0], [-70.0, -5.0],
-    [-70.0, 0.0], [-69.5, 5.0], [-69.0, 10.0], [-68.5, 15.0],
-    [-68.0, 20.0], [-67.5, 25.0], [-67.0, 30.0], [-66.5, 35.0],
-    [-66.5, 40.0], [-66.0, 45.0], [-66.0, 50.0], [-66.5, 55.0],
-    [-66.5, 60.0], [-67.0, 65.0], [-67.0, 70.0], [-67.5, 75.0],
-    [-67.5, 80.0], [-68.0, 85.0], [-68.0, 90.0], [-67.5, 95.0],
-    [-67.0, 100.0], [-66.5, 105.0], [-66.0, 110.0], [-66.0, 115.0],
-    [-66.5, 120.0], [-66.5, 125.0], [-66.5, 130.0], [-67.0, 135.0],
-    [-67.0, 140.0], [-67.0, 145.0], [-67.0, 150.0], [-67.5, 155.0],
-    [-68.0, 160.0], [-69.0, 165.0], [-70.0, 170.0], [-71.0, 175.0],
-    [-72.0, 180.0],
-  ],
-  [
-    [-72.0, -180.0], [-73.0, -175.0], [-74.0, -170.0], [-75.0, -165.0],
-    [-76.0, -160.0], [-77.0, -155.0], [-77.5, -150.0], [-78.0, -145.0],
-    [-77.5, -140.0], [-77.0, -135.0], [-76.0, -130.0], [-75.0, -125.0],
-    [-74.5, -120.0], [-74.0, -115.0], [-73.5, -110.0], [-73.0, -105.0],
-    [-73.0, -100.0], [-73.5, -95.0], [-74.0, -90.0], [-74.5, -85.0],
-    [-74.0, -80.0], [-73.0, -75.0], [-72.0, -70.0], [-71.0, -65.0],
-    [-70.0, -60.0],
-  ],
-];
+// ─── Coastlines ───
+// Natural Earth 1:50m land (public domain), simplified to ~0.2° and stored as
+// flat [lng, lat, lng, lat, …] polylines. Regenerate from world-atlas if needed.
+const COASTLINES = coastlines as number[][];
 
 // ─── Utilities ───
 function latLngToXYZ(lat: number, lng: number, r: number): [number, number, number] {
@@ -651,105 +110,168 @@ const COLOR_MARKER = [188 / 255, 108 / 255, 37 / 255]; // Bourbon #bc6c25
 const OUTLINE_ALPHA = 1.0;
 
 // ─── Shaders ───
+// Morphing happens on the GPU: every vertex has a "line" position (aLine) and a
+// "globe" position (position); uT blends between them as you scroll.
+// Once the globe has formed, anything on the far side is hidden so only the
+// front hemisphere reads — the near-limb fade keeps the edge soft.
+const DEPTH_FADE = `
+  float depthFade(float depth, float t) {
+    float far = mix(6.5, 5.62, t);
+    float near = mix(4.5, 5.05, t);
+    return smoothstep(far, near, depth);
+  }
+`;
+
 const LINE_VERT = `
+  attribute vec3 aLine;
   attribute vec3 aColor;
   attribute float aAlpha;
+  uniform float uT;
   varying vec3 vColor;
   varying float vAlpha;
   varying float vDepth;
   void main() {
     vColor = aColor;
     vAlpha = aAlpha;
-    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vec4 mv = modelViewMatrix * vec4(mix(aLine, position, uT), 1.0);
     vDepth = -mv.z;
     gl_Position = projectionMatrix * mv;
   }
 `;
 
 const LINE_FRAG = `
+  uniform float uT;
+  uniform float uOpacity;
   varying vec3 vColor;
   varying float vAlpha;
   varying float vDepth;
+  ${DEPTH_FADE}
   void main() {
-    float depthFade = smoothstep(6.5, 4.5, vDepth);
-    float a = vAlpha * mix(0.0, 1.0, depthFade);
-    gl_FragColor = vec4(vColor, a);
+    gl_FragColor = vec4(vColor, vAlpha * uOpacity * depthFade(vDepth, uT));
   }
 `;
 
 const POINT_VERT = `
+  attribute vec3 aLine;
   attribute float aSize;
   attribute vec3 aColor;
   attribute float aAlpha;
+  uniform float uT;
+  uniform float uPixelRatio;
   varying vec3 vColor;
   varying float vAlpha;
   varying float vDepth;
   void main() {
     vColor = aColor;
     vAlpha = aAlpha;
-    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vec4 mv = modelViewMatrix * vec4(mix(aLine, position, uT), 1.0);
     vDepth = -mv.z;
-    gl_PointSize = aSize * 7.0;
+    gl_PointSize = aSize * 3.5 * uPixelRatio;
     gl_Position = projectionMatrix * mv;
   }
 `;
 
 const POINT_FRAG = `
+  uniform float uT;
   varying vec3 vColor;
   varying float vAlpha;
   varying float vDepth;
+  ${DEPTH_FADE}
   void main() {
     float d = length(gl_PointCoord - vec2(0.5));
     if (d > 0.5) discard;
-    float depthFade = smoothstep(6.5, 4.5, vDepth);
     // Crisp solid circle with tight anti-aliased edge
-    float edge = smoothstep(0.5, 0.45, d);
-    float a = edge * vAlpha * mix(0.0, 1.0, depthFade);
-    gl_FragColor = vec4(vColor, a);
+    float edge = smoothstep(0.5, 0.42, d);
+    gl_FragColor = vec4(vColor, edge * vAlpha * depthFade(vDepth, uT));
   }
 `;
 
-// ─── Generate continent outline segments ───
-function generateOutlines(color: number[]) {
-  const positions: number[] = [];
-  const colors: number[] = [];
-  const alphas: number[] = [];
+// ─── Geometry builders ───
+type Segments = { sphere: number[]; colors: number[]; alphas: number[] };
 
-  for (const outline of CONTINENT_OUTLINES) {
-    for (let i = 0; i < outline.length - 1; i++) {
-      const [latA, lngA] = outline[i];
-      const [latB, lngB] = outline[i + 1];
-      const dlat = latB - latA;
-      const dlng = lngB - lngA;
-      const dist = Math.sqrt(dlat * dlat + dlng * dlng);
-      const steps = Math.max(1, Math.ceil(dist / 3.0));
-      for (let s = 0; s < steps; s++) {
-        const t0 = s / steps;
-        const t1 = (s + 1) / steps;
-        const ptA = latLngToXYZ(latA + dlat * t0, lngA + dlng * t0, GLOBE_RADIUS);
-        const ptB = latLngToXYZ(latA + dlat * t1, lngA + dlng * t1, GLOBE_RADIUS);
-        positions.push(...ptA, ...ptB);
-        colors.push(
-          color[0], color[1], color[2],
-          color[0], color[1], color[2],
-        );
-        alphas.push(OUTLINE_ALPHA, OUTLINE_ALPHA);
-      }
+/** Add a lat/lng polyline as line segments on the sphere, subdividing long hops so they curve. */
+function addPolyline(out: Segments, pts: [number, number][], color: number[], alpha: number) {
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [latA, lngA] = pts[i];
+    const [latB, lngBRaw] = pts[i + 1];
+    let lngB = lngBRaw;
+    if (lngB - lngA > 180) lngB -= 360; // cross the antimeridian the short way
+    if (lngA - lngB > 180) lngB += 360;
+    const dlat = latB - latA;
+    const dlng = lngB - lngA;
+    const steps = Math.max(1, Math.ceil(Math.hypot(dlat, dlng) / 2));
+    for (let s = 0; s < steps; s++) {
+      const a = latLngToXYZ(latA + (dlat * s) / steps, lngA + (dlng * s) / steps, GLOBE_RADIUS);
+      const b = latLngToXYZ(latA + (dlat * (s + 1)) / steps, lngA + (dlng * (s + 1)) / steps, GLOBE_RADIUS);
+      out.sphere.push(...a, ...b);
+      out.colors.push(...color, ...color);
+      out.alphas.push(alpha, alpha);
     }
   }
+}
 
-  return {
-    positions: new Float32Array(positions),
-    colors: new Float32Array(colors),
-    alphas: new Float32Array(alphas),
-    vertexCount: positions.length / 3,
-  };
+function generateCoastlines(color: number[]) {
+  const out: Segments = { sphere: [], colors: [], alphas: [] };
+  for (const flat of COASTLINES) {
+    const pts: [number, number][] = [];
+    for (let i = 0; i < flat.length; i += 2) pts.push([flat[i + 1], flat[i]]);
+    addPolyline(out, pts, color, OUTLINE_ALPHA);
+  }
+  return out;
+}
+
+/** Faint latitude/longitude grid every 30°, drawn once the globe has formed. */
+function generateGraticule(color: number[]) {
+  const out: Segments = { sphere: [], colors: [], alphas: [] };
+  for (let lat = -60; lat <= 60; lat += 30) {
+    const ring: [number, number][] = [];
+    for (let lng = -180; lng <= 180; lng += 4) ring.push([lat, lng]);
+    addPolyline(out, ring, color, lat === 0 ? 1 : 0.7);
+  }
+  for (let lng = -180; lng < 180; lng += 30) {
+    const meridian: [number, number][] = [];
+    for (let lat = -80; lat <= 80; lat += 4) meridian.push([lat, lng]);
+    addPolyline(out, meridian, color, 0.7);
+  }
+  return out;
+}
+
+/** Build a LineSegments mesh whose vertices morph from a flat line into the sphere. */
+function morphingLines(seg: Segments, spread: number | null, opacity: number) {
+  const count = seg.sphere.length / 3;
+  const line = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    if (spread === null) {
+      // No morph: start already on the sphere
+      line[i * 3] = seg.sphere[i * 3];
+      line[i * 3 + 1] = seg.sphere[i * 3 + 1];
+      line[i * 3 + 2] = seg.sphere[i * 3 + 2];
+    } else {
+      line[i * 3] = (i / Math.max(count - 1, 1) - 0.5) * spread;
+    }
+  }
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute("position", new THREE.BufferAttribute(new Float32Array(seg.sphere), 3));
+  geom.setAttribute("aLine", new THREE.BufferAttribute(line, 3));
+  geom.setAttribute("aColor", new THREE.BufferAttribute(new Float32Array(seg.colors), 3));
+  geom.setAttribute("aAlpha", new THREE.BufferAttribute(new Float32Array(seg.alphas), 1));
+  const mat = new THREE.ShaderMaterial({
+    vertexShader: LINE_VERT,
+    fragmentShader: LINE_FRAG,
+    uniforms: { uT: { value: 0 }, uOpacity: { value: opacity } },
+    transparent: true,
+    depthWrite: false,
+  });
+  const mesh = new THREE.LineSegments(geom, mat);
+  mesh.frustumCulled = false; // vertices travel outside the sphere's bounds while morphing
+  return { mesh, geom, mat };
 }
 
 // ─── Three.js scene ───
 function createGlobeScene(canvas: HTMLCanvasElement) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const pixelRatio = Math.min(window.devicePixelRatio, 2);
+  renderer.setPixelRatio(pixelRatio);
 
   const scene = new THREE.Scene();
   const frustumSize = 4.2;
@@ -763,81 +285,60 @@ function createGlobeScene(canvas: HTMLCanvasElement) {
   const group = new THREE.Group();
   scene.add(group);
 
-  // ── Continent outlines ──
-  const outlineColor = COLOR_OUTLINE;
-  const outlines = generateOutlines(outlineColor);
-  const outlineCount = outlines.vertexCount;
+  // ── Coastlines (morph from a line into the globe) ──
+  const coast = morphingLines(generateCoastlines(COLOR_OUTLINE), LINE_SPREAD, 1);
+  group.add(coast.mesh);
 
-  const outlineSpherePos = outlines.positions;
-  const outlineLinePos = new Float32Array(outlineCount * 3);
-  for (let i = 0; i < outlineCount; i++) {
-    outlineLinePos[i * 3] = ((i / (outlineCount - 1)) - 0.5) * LINE_SPREAD;
-    outlineLinePos[i * 3 + 1] = 0;
-    outlineLinePos[i * 3 + 2] = 0;
+  // ── Graticule (fades in once the globe has formed) ──
+  const grid = morphingLines(generateGraticule(COLOR_OUTLINE), null, 0);
+  group.add(grid.mesh);
+
+  // ── Globe edge (screen-facing circle, not rotated with the globe) ──
+  const limbPts: THREE.Vector3[] = [];
+  for (let i = 0; i <= 160; i++) {
+    const a = (i / 160) * Math.PI * 2;
+    limbPts.push(new THREE.Vector3(Math.cos(a) * GLOBE_RADIUS, Math.sin(a) * GLOBE_RADIUS, 0));
   }
-
-  const outlinePosAttr = new THREE.BufferAttribute(new Float32Array(outlineLinePos), 3);
-  const outlineColorAttr = new THREE.BufferAttribute(outlines.colors, 3);
-  const outlineGeom = new THREE.BufferGeometry();
-  outlineGeom.setAttribute("position", outlinePosAttr);
-  outlineGeom.setAttribute("aColor", outlineColorAttr);
-  outlineGeom.setAttribute("aAlpha", new THREE.BufferAttribute(outlines.alphas, 1));
-
-  const outlineMat = new THREE.ShaderMaterial({
-    vertexShader: LINE_VERT,
-    fragmentShader: LINE_FRAG,
+  const limbGeom = new THREE.BufferGeometry().setFromPoints(limbPts);
+  const limbMat = new THREE.LineBasicMaterial({
+    color: new THREE.Color(COLOR_OUTLINE[0], COLOR_OUTLINE[1], COLOR_OUTLINE[2]),
     transparent: true,
+    opacity: 0,
     depthWrite: false,
   });
-
-  group.add(new THREE.LineSegments(outlineGeom, outlineMat));
+  scene.add(new THREE.Line(limbGeom, limbMat));
 
   // ── Location markers (dots) ──
-  const locPts = LOCATIONS.map((l) => latLngToXYZ(l.lat, l.lng, GLOBE_RADIUS));
-  const markerCount = locPts.length;
-
-  const markerSpherePos = new Float32Array(markerCount * 3);
-  locPts.forEach(([x, y, z], i) => {
-    markerSpherePos[i * 3] = x;
-    markerSpherePos[i * 3 + 1] = y;
-    markerSpherePos[i * 3 + 2] = z;
-  });
-
-  const markerLinePos = new Float32Array(markerCount * 3);
-  for (let i = 0; i < markerCount; i++) {
-    markerLinePos[i * 3] = ((i / Math.max(markerCount - 1, 1)) - 0.5) * LINE_SPREAD * 0.6;
-    markerLinePos[i * 3 + 1] = 0;
-    markerLinePos[i * 3 + 2] = 0;
-  }
-
+  const markerCount = LOCATIONS.length;
+  const markerSphere = new Float32Array(markerCount * 3);
+  const markerLine = new Float32Array(markerCount * 3);
   const markerColors = new Float32Array(markerCount * 3);
-  const markerAlphas = new Float32Array(markerCount);
-  const markerSizes = new Float32Array(markerCount);
-  for (let i = 0; i < markerCount; i++) {
-    markerColors[i * 3] = COLOR_MARKER[0];
-    markerColors[i * 3 + 1] = COLOR_MARKER[1];
-    markerColors[i * 3 + 2] = COLOR_MARKER[2];
-    markerAlphas[i] = 1.0;
-    markerSizes[i] = 3.0;
-  }
-
-  const markerPosAttr = new THREE.BufferAttribute(new Float32Array(markerLinePos), 3);
+  const markerAlphas = new Float32Array(markerCount).fill(1);
+  const markerSizes = new Float32Array(markerCount).fill(3);
+  LOCATIONS.forEach((l, i) => {
+    const [x, y, z] = latLngToXYZ(l.lat, l.lng, GLOBE_RADIUS * 1.002);
+    markerSphere.set([x, y, z], i * 3);
+    markerLine[i * 3] = (i / Math.max(markerCount - 1, 1) - 0.5) * LINE_SPREAD * 0.6;
+    markerColors.set(COLOR_MARKER, i * 3);
+  });
   const markerGeom = new THREE.BufferGeometry();
-  markerGeom.setAttribute("position", markerPosAttr);
+  markerGeom.setAttribute("position", new THREE.BufferAttribute(markerSphere, 3));
+  markerGeom.setAttribute("aLine", new THREE.BufferAttribute(markerLine, 3));
   markerGeom.setAttribute("aColor", new THREE.BufferAttribute(markerColors, 3));
   markerGeom.setAttribute("aAlpha", new THREE.BufferAttribute(markerAlphas, 1));
   markerGeom.setAttribute("aSize", new THREE.BufferAttribute(markerSizes, 1));
-
   const markerMat = new THREE.ShaderMaterial({
     vertexShader: POINT_VERT,
     fragmentShader: POINT_FRAG,
+    uniforms: { uT: { value: 0 }, uPixelRatio: { value: pixelRatio } },
     transparent: true,
     depthWrite: false,
   });
+  const markers = new THREE.Points(markerGeom, markerMat);
+  markers.frustumCulled = false;
+  group.add(markers);
 
-  group.add(new THREE.Points(markerGeom, markerMat));
-
-  let rotation = 0;
+  let rotation = 0; // Americas face the viewer first
 
   function resize(w: number, h: number) {
     renderer.setSize(w, h, false);
@@ -851,20 +352,13 @@ function createGlobeScene(canvas: HTMLCanvasElement) {
 
   function update(progress: number, delta: number) {
     const t = easeInOutQuart(progress);
+    const formed = Math.min(1, Math.max(0, (t - 0.65) / 0.35)); // 0 → 1 over the last stretch
 
-    // Morph outlines
-    const outlineArr = outlinePosAttr.array as Float32Array;
-    for (let i = 0; i < outlineCount * 3; i++) {
-      outlineArr[i] = outlineLinePos[i] + (outlineSpherePos[i] - outlineLinePos[i]) * t;
-    }
-    outlinePosAttr.needsUpdate = true;
-
-    // Morph markers
-    const markerArr = markerPosAttr.array as Float32Array;
-    for (let i = 0; i < markerCount * 3; i++) {
-      markerArr[i] = markerLinePos[i] + (markerSpherePos[i] - markerLinePos[i]) * t;
-    }
-    markerPosAttr.needsUpdate = true;
+    coast.mat.uniforms.uT.value = t;
+    grid.mat.uniforms.uT.value = t;
+    grid.mat.uniforms.uOpacity.value = 0.13 * formed;
+    markerMat.uniforms.uT.value = t;
+    limbMat.opacity = 0.45 * formed;
 
     // Tilt grows with progress
     group.rotation.x = 0.2 * t;
@@ -874,15 +368,19 @@ function createGlobeScene(canvas: HTMLCanvasElement) {
     if (t > 0.4) {
       const speed = 0.12 * Math.min(1, (t - 0.4) * 2.5);
       rotation += delta * speed;
-      group.rotation.y = rotation;
     }
+    group.rotation.y = rotation;
 
     renderer.render(scene, camera);
   }
 
   function dispose() {
-    outlineGeom.dispose();
-    outlineMat.dispose();
+    coast.geom.dispose();
+    coast.mat.dispose();
+    grid.geom.dispose();
+    grid.mat.dispose();
+    limbGeom.dispose();
+    limbMat.dispose();
     markerGeom.dispose();
     markerMat.dispose();
     renderer.dispose();
