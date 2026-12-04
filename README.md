@@ -52,6 +52,12 @@ Download the repo (**Code → Download ZIP**), unzip it, and open `index.html` i
 - The menu pages (Work, Directors, Clients, About, Contact) and the footer links currently go nowhere.
 - Cards 3–12 are placeholders with made-up titles and are hidden until real films replace them.
 
+## Keeping the repo light
+
+- Videos live on Vimeo. Never upload video files here.
+- Stills should be WebP and under about 300 KB each (the two sizes above usually come to ~130 KB per film).
+- GitHub won't take a file over 25 MB through the browser, and the whole repo should stay under about 1 GB. Following the two rules above, that's thousands of films.
+
 ## Notes
 
 - The fonts (ITC Garamond, Anzeigen Grotesk, Basis Grotesk Mono) are commercial. Make sure Backroads' licenses cover web use.
