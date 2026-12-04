@@ -63,9 +63,12 @@ export default function Header() {
         animate={{ opacity: introResolved && hasPlayed ? 1 : 0 }}
         transition={{ duration: 0.5 }}
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-          showDark
-            ? "bg-brand-bg/80 backdrop-blur-md shadow-sm"
-            : "bg-transparent"
+          isMenuOpen
+            ? "bg-transparent"
+            : showDark
+              ? "bg-brand-bg/80 backdrop-blur-md shadow-sm"
+              : /* over the hero video: dark frosted bar so the cream logo and menu stay readable */
+                "bg-brand-dark-deep/25 backdrop-blur-md border-b border-brand-cream/10"
         }`}
       >
         <div className="relative mx-auto flex h-20 max-w-[1600px] items-center justify-center px-6 md:px-10">
