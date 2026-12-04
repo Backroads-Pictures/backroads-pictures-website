@@ -1,36 +1,64 @@
 import Image from "next/image";
 
+/* Festival laurels and awards, in priority order (from the "Laurels" folder on the
+   team Drive). Recolored to Mallard Green #283618 and trimmed; 192px tall at source. */
 const laurels = [
-  { src: "/images/laurels/tribeca-2024.png", greenSrc: "/images/laurels/green/tribecaaward24_green.png", alt: "Tribeca Festival 2024" },
-  { src: "/images/laurels/webby-award-2025.png", greenSrc: "/images/laurels/green/webby25_flour.png", alt: "Webby Award Winner 2025" },
-  { src: "/images/laurels/raindance-2024.png", greenSrc: "/images/laurels/green/raindance24_green.png", alt: "Raindance Film Festival 2024" },
-  { src: "/images/laurels/jackson-wild-finalist-2024.png", greenSrc: "/images/laurels/green/jacksonwildfinalist24_green.png", alt: "Jackson Wild Finalist 2024" },
-  { src: "/images/laurels/kendal-2024.png", greenSrc: "/images/laurels/green/kendal24_green.png", alt: "Kendal Mountain Festival 2024" },
-  { src: "/images/laurels/mountainfilm-2024.png", greenSrc: "/images/laurels/green/mountainfilm24_green.png", alt: "Mountainfilm 2024" },
-  { src: "/images/laurels/5point-2024.png", greenSrc: "/images/laurels/green/5point_green.png", alt: "5 Point Adventure Film Festival 2024" },
-  { src: "/images/laurels/climate-film-fest-2024.png", greenSrc: "/images/laurels/green/climatefilmfest24_green.png", alt: "Climate Film Fest 2024" },
-  { src: "/images/laurels/uninterrupted-2024.png", greenSrc: "/images/laurels/green/uninterrupted24_green.png", alt: "Uninterrupted Film Festival 2024" },
-  { src: "/images/laurels/jackson-wild-2023.png", greenSrc: "/images/laurels/green/jacksonwild23_green.png", alt: "Jackson Wild Awards 2023" },
-  { src: "/images/laurels/mountainfilm-2023.png", greenSrc: "/images/laurels/green/mountainfilm23_green.png", alt: "Mountainfilm 2023" },
+  { src: "/images/laurels/01-emmy-nominee-2026.png", alt: "Emmy Nominee 2026, Outstanding Social Issue Documentary — Searching for Amani", width: 836, height: 192 },
+  { src: "/images/laurels/02-webby-winner-2025.png", alt: "Webby Award Winner 2025 — The Passport Sessions", width: 192, height: 192 },
+  { src: "/images/laurels/03-tribeca-maysles-award-2024.png", alt: "Tribeca Festival 2024, Albert Maysles Award for Best New Documentary Director — Searching for Amani", width: 317, height: 192 },
+  { src: "/images/laurels/04-raindance-best-doc-2024.png", alt: "Raindance Film Festival 2024, Winner Best Documentary Feature — Searching for Amani", width: 298, height: 192 },
+  { src: "/images/laurels/05-jackson-wild-2023.png", alt: "Jackson Wild Awards 2023", width: 262, height: 192 },
+  { src: "/images/laurels/06-jackson-wild-finalist-2024.png", alt: "Jackson Wild Finalist 2024 — Searching for Amani", width: 262, height: 192 },
+  { src: "/images/laurels/07-kendal-best-environment-2024.png", alt: "Kendal Mountain Festival 2024, Winner Best Environment Film", width: 309, height: 192 },
+  { src: "/images/laurels/08-climate-film-fest-winner-2024.png", alt: "Climate Film Fest 2024 Award Winner", width: 859, height: 192 },
+  { src: "/images/laurels/09-5point-hayden-kennedy-2024.png", alt: "5Point Adventure Film Festival 2024, Hayden Kennedy Award", width: 320, height: 192 },
+  { src: "/images/laurels/10-mountainfilm-2024.png", alt: "Mountainfilm 2024 Official Selection", width: 254, height: 192 },
+  { src: "/images/laurels/11-mountainfilm-2023.png", alt: "Mountainfilm 2023 Official Selection", width: 254, height: 192 },
+  { src: "/images/laurels/12-uninterrupted-2024.png", alt: "Uninterrupted Film Festival 2024 Official Selection", width: 430, height: 192 },
+  { src: "/images/laurels/13-tribeca-selection-2024.png", alt: "Tribeca Festival 2024 Official Selection — Searching for Amani", width: 338, height: 192 },
+  { src: "/images/laurels/14-climate-film-fest-selection-2024.png", alt: "Climate Film Fest 2024 Official Selection", width: 1007, height: 192 },
+  { src: "/images/laurels/15-kendal-selection-2024.png", alt: "Kendal Mountain Festival 2024 Official Selection", width: 310, height: 192 },
+  { src: "/images/laurels/16-all-living-things-2025.png", alt: "All Living Things Environmental Film Festival 2025 Official Selection", width: 548, height: 192 },
+  { src: "/images/laurels/17-alt-eff-2025.png", alt: "ALT EFF 2025 Official Selection", width: 229, height: 192 },
+  { src: "/images/laurels/18-lookout-wild-2025.png", alt: "Lookout Wild Film Festival 2025 Official Selection", width: 287, height: 192 },
+  { src: "/images/laurels/19-american-black-film-festival-2025.png", alt: "American Black Film Festival 2025 Official Selection", width: 429, height: 192 },
+  { src: "/images/laurels/20-micheaux-2025.png", alt: "Micheaux Film Festival 2025 Official Selection", width: 334, height: 192 },
+  { src: "/images/laurels/21-newport-beach-2025.png", alt: "Newport Beach Film Festival 2025 Official Selection", width: 260, height: 192 },
+  { src: "/images/laurels/22-pan-african-2026.png", alt: "Pan African Film Festival 2026 Official Selection", width: 296, height: 192 },
+  { src: "/images/laurels/23-catalina-2023.png", alt: "Catalina Film Festival 2023 Official Selection", width: 292, height: 192 },
+  { src: "/images/laurels/24-portuguese-surf-best-short-2026.png", alt: "Portuguese Surf Film Festival 2026, Best Short — Nio Ko Bokk", width: 188, height: 192 },
 ];
 
-export default function Laurels({ variant = "default" }: { variant?: "default" | "green" }) {
+/* Wide badges (Emmy, Climate Film Fest) read heavier than round laurels at the same
+   height, so scale each one by its shape to keep the row visually even. */
+function scale(width: number, height: number) {
+  const aspect = width / height;
+  return Math.max(0.5, Math.min(1, Math.sqrt(1.6 / aspect)));
+}
+
+export default function Laurels() {
   return (
-    <div className="flex items-center justify-center gap-3 md:gap-5 lg:gap-6 w-full">
-      {laurels.map((laurel) => (
-        <div
-          key={laurel.src}
-          className="relative h-10 w-14 md:h-12 md:w-20 lg:h-14 lg:w-24 flex-shrink-0"
-        >
-          <Image
-            src={variant === "green" ? laurel.greenSrc : laurel.src}
-            alt={laurel.alt}
-            fill
-            className="object-contain opacity-70"
-            sizes="(max-width: 768px) 64px, (max-width: 1024px) 96px, 112px"
-          />
-        </div>
-      ))}
-    </div>
+    <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-6 md:gap-x-10 md:gap-y-8 w-full">
+      {laurels.map((l) => {
+        const s = scale(l.width, l.height);
+        return (
+          <li
+            key={l.src}
+            className="h-[calc(var(--laurel-h)*var(--s))] [--laurel-h:2.75rem] md:[--laurel-h:3.5rem] lg:[--laurel-h:4rem]"
+            style={{ ["--s" as string]: s }}
+          >
+            <Image
+              src={l.src}
+              alt={l.alt}
+              title={l.alt}
+              width={l.width}
+              height={l.height}
+              className="h-full w-auto opacity-80"
+              sizes="(max-width: 768px) 160px, 260px"
+            />
+          </li>
+        );
+      })}
+    </ul>
   );
 }

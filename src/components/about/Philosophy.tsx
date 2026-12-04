@@ -4,10 +4,10 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 
 const paragraphs = [
-  "We begin with a simple question: how do we tell your story authentically?",
-  "We approach each project with humility and curiosity, building trust until strangers become friends and the unfamiliar feels understood. We discover culture, complexity, and the quiet poetry between a place and its people. We carry a responsibility to honor our subjects, to consider what we take, what we leave, and how we give back.",
-  "On the client side, we believe how we work is inseparable from what we make, so we lead with calm, clear communication, meticulous preparation keeps productions steady, and makes post feel creative rather than chaotic. We are the partner who earns trust in the field and in the edit, then delivers work your organization is proud to put its name on.",
-  "Collaboration keeps us human, feeds our craft, gives us purpose.",
+  "Every film begins with one question: how do we tell this story truthfully?",
+  "We arrive with humility and curiosity, and we stay until strangers become friends. We look for culture, complexity and the quiet poetry between a place and its people, and we never lose sight of what we take, what we leave and how we give back.",
+  "For our partners, how we work is part of what we make. Clear communication and careful preparation keep the shoot steady and leave the edit room to create, not scramble. The result is work you're proud to put your name on.",
+  "Collaboration keeps us human. It feeds our craft and gives us purpose.",
 ];
 
 function Word({

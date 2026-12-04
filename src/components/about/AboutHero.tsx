@@ -74,15 +74,15 @@ export default function AboutHero() {
                 variants={fadeUp}
                 className="text-xl md:text-2xl lg:text-3xl text-brand-text leading-relaxed font-[family-name:var(--font-garamond)]"
               >
-                Backroads is an award-winning, global production studio. We give a
-                voice to stories that aim to connect, empower and impact.
+                Backroads Pictures is an award-winning creative studio for branded
+                documentary and impact storytelling.
               </motion.p>
               <motion.p
                 variants={fadeUp}
                 className="mt-6 text-base md:text-lg text-brand-text-muted leading-relaxed font-[family-name:var(--font-garamond)]"
               >
-                Seeking narratives that focus on community and our planet, we
-                believe that storytelling has the capacity to change the world.
+                We seek stories that connect, empower and impact our world, because
+                we believe storytelling has the power to change it.
               </motion.p>
             </motion.div>
           </div>

@@ -13,7 +13,7 @@ import TeamGrid from "@/components/about/TeamGrid";
 export const metadata = {
   title: "About | Backroads Pictures",
   description:
-    "Backroads Pictures is an award-winning, global production studio giving voice to stories that connect, empower, and impact.",
+    "Award-winning creative studio for branded documentary and impact storytelling, behind the Emmy-nominated Searching for Amani.",
 };
 
 export default function AboutPage() {
@@ -28,7 +28,7 @@ export default function AboutPage() {
 
       {/* Award Laurels — slide up on scroll */}
       <ScrollLaurels>
-        <Laurels variant="green" />
+        <Laurels />
       </ScrollLaurels>
 
       {/* Globe — scroll-driven 3D animation */}

@@ -12,9 +12,9 @@ export default function WhatWeDo() {
                 Documentaries
               </h3>
               <p className="text-base md:text-lg text-brand-text-muted leading-relaxed font-[family-name:var(--font-garamond)]">
-                Long-form storytelling that illuminates underrepresented
-                communities and the environments they call home. From the
-                Himalayas to the Amazon, we go where the story takes us.
+                Character-driven films about people the world rarely hears
+                from and the places they call home. From the Himalayas to the
+                Amazon, we go where the story leads.
               </p>
             </div>
             <div>
@@ -22,9 +22,8 @@ export default function WhatWeDo() {
                 Brand Films
               </h3>
               <p className="text-base md:text-lg text-brand-text-muted leading-relaxed font-[family-name:var(--font-garamond)]">
-                Strategic branded content that aligns purpose-driven narratives
-                with the brands brave enough to tell them. Cinematic quality,
-                authentic voice, global reach.
+                Branded documentaries for brands brave enough to tell real
+                stories. Cinematic in craft, honest in voice, global in reach.
               </p>
             </div>
             <div>
@@ -32,9 +31,9 @@ export default function WhatWeDo() {
                 Impact
               </h3>
               <p className="text-base md:text-lg text-brand-text-muted leading-relaxed font-[family-name:var(--font-garamond)]">
-                Purpose-driven campaigns and impact initiatives that leverage the
-                power of story to drive meaningful change in communities around
-                the world.
+                Campaigns that carry a film off the screen and into the world,
+                built with the nonprofits, foundations and communities at its
+                heart.
               </p>
             </div>
           </div>
