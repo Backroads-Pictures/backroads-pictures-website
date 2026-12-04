@@ -44,26 +44,48 @@ const offerings = [
   },
 ];
 
-function Still({ project, large = false }: { project: Project; large?: boolean }) {
+export interface CaseStudy {
+  project: Project;
+  client: string;
+  title: string;
+  summary: string;
+  meta: string;
+}
+
+function CaseStudyCard({ cs }: { cs: CaseStudy }) {
   return (
-    <Link href={`/work/${project.slug}`} className="group block">
-      <div className={`relative overflow-hidden rounded-sm bg-brand-card ${large ? "aspect-[21/9]" : "aspect-video"}`}>
+    <Link href={`/work/${cs.project.slug}`} className="group flex h-full flex-col">
+      <div className="relative aspect-video overflow-hidden rounded-sm bg-brand-card">
         <Image
-          src={project.thumbnailUrl}
-          alt={`${project.title} — ${project.client}`}
+          src={cs.project.thumbnailUrl}
+          alt={`${cs.title} — ${cs.client}`}
           fill
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-          sizes={large ? "(max-width: 768px) 100vw, 1600px" : "(max-width: 768px) 100vw, 33vw"}
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
         />
       </div>
-      <p className="mt-3 text-xs uppercase tracking-[0.15em] text-brand-text-muted font-[family-name:var(--font-anzeigen)]">
-        {project.title} <span className="text-brand-text-muted/60">· {project.client}</span>
+      <p className="mt-5 text-[11px] uppercase tracking-[0.2em] text-brand-text-muted font-[family-name:var(--font-anzeigen)]">
+        {cs.client}
       </p>
+      <h3 className="mt-2 text-2xl md:text-[1.7rem] leading-tight text-brand-green font-[family-name:var(--font-garamond)] font-bold">
+        {cs.title}
+      </h3>
+      <p className="mt-3 text-base text-brand-text-muted leading-relaxed font-[family-name:var(--font-garamond)]">
+        {cs.summary}
+      </p>
+      <div className="mt-auto pt-5 flex items-center justify-between gap-4 border-t border-brand-green/10">
+        <span className="text-[11px] uppercase tracking-[0.15em] text-brand-text-muted font-[family-name:var(--font-mono)]">
+          {cs.meta}
+        </span>
+        <span className="text-xs uppercase tracking-[0.15em] text-brand-green font-[family-name:var(--font-anzeigen)] transition-transform duration-300 group-hover:translate-x-1">
+          See the project &rarr;
+        </span>
+      </div>
     </Link>
   );
 }
 
-export function WhatWeMake({ hero, stills }: { hero?: Project; stills: Project[] }) {
+export function WhatWeMake({ caseStudies }: { caseStudies: CaseStudy[] }) {
   return (
     <section className="bg-brand-bg px-6 md:px-10 py-20 md:py-28">
       <div className="mx-auto max-w-[1600px]">
@@ -78,15 +100,14 @@ export function WhatWeMake({ hero, stills }: { hero?: Project; stills: Project[]
           </p>
         </Reveal>
 
-        {hero && (
-          <Reveal className="mb-6 md:mb-8">
-            <Still project={hero} large />
-          </Reveal>
-        )}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-          {stills.map((p, i) => (
-            <Reveal key={p.id} delay={i * 0.1}>
-              <Still project={p} />
+        {/* Case studies — one row */}
+        <p className="text-[11px] uppercase tracking-[0.3em] text-brand-text-muted mb-6 font-[family-name:var(--font-anzeigen)]">
+          Case studies
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12 md:gap-x-8">
+          {caseStudies.map((cs, i) => (
+            <Reveal key={cs.project.id} delay={i * 0.08} className="h-full">
+              <CaseStudyCard cs={cs} />
             </Reveal>
           ))}
         </div>
