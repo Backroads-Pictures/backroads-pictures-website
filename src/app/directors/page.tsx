@@ -15,7 +15,7 @@ export default function DirectorsPage() {
     <main className="min-h-screen">
       <DirectorsHero />
 
-      <section className="px-6 pb-24 pt-8 md:px-10 lg:pb-32 bg-brand-bg">
+      <section className="px-6 pb-24 md:px-10 lg:pb-32 bg-brand-bg">
         <div className="mx-auto max-w-[1600px]">
           <DirectorsGallery directors={directors} />
         </div>
