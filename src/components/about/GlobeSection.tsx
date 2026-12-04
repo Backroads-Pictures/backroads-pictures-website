@@ -82,7 +82,7 @@ const LOCATIONS = [
 ];
 
 const GLOBE_RADIUS = 1.5;
-const LINE_SPREAD = 12;
+const LINE_DOT_SPAN = 0.9; // share of the page width the dots spread across before the globe forms
 
 // ─── Coastlines ───
 // Natural Earth 1:50m land (public domain), simplified to ~0.2° and stored as
@@ -116,9 +116,22 @@ const OUTLINE_ALPHA = 1.0;
 // front hemisphere reads — the near-limb fade keeps the edge soft.
 const DEPTH_FADE = `
   float depthFade(float depth, float t) {
-    float far = mix(6.5, 5.62, t);
-    float near = mix(4.5, 5.05, t);
+    float far = mix(7.5, 5.62, t);
+    float near = mix(6.0, 5.05, t);
     return smoothstep(far, near, depth);
+  }
+`;
+
+// The globe spins on its own axis in the shader, so the flat line is never
+// rotated (it stays straight and spread across the page while you scroll back).
+const MORPH = `
+  uniform float uT;
+  uniform float uRotY;
+  uniform float uSpread;
+  vec3 morph(vec3 lineP, vec3 globeP) {
+    float c = cos(uRotY), s = sin(uRotY);
+    vec3 spun = vec3(c * globeP.x + s * globeP.z, globeP.y, -s * globeP.x + c * globeP.z);
+    return mix(vec3(lineP.x * uSpread, lineP.yz), spun, uT);
   }
 `;
 
@@ -126,14 +139,14 @@ const LINE_VERT = `
   attribute vec3 aLine;
   attribute vec3 aColor;
   attribute float aAlpha;
-  uniform float uT;
   varying vec3 vColor;
   varying float vAlpha;
   varying float vDepth;
+  ${MORPH}
   void main() {
     vColor = aColor;
     vAlpha = aAlpha;
-    vec4 mv = modelViewMatrix * vec4(mix(aLine, position, uT), 1.0);
+    vec4 mv = modelViewMatrix * vec4(morph(aLine, position), 1.0);
     vDepth = -mv.z;
     gl_Position = projectionMatrix * mv;
   }
@@ -156,17 +169,19 @@ const POINT_VERT = `
   attribute float aSize;
   attribute vec3 aColor;
   attribute float aAlpha;
-  uniform float uT;
   uniform float uPixelRatio;
+  uniform float uLineSize;
   varying vec3 vColor;
   varying float vAlpha;
   varying float vDepth;
+  ${MORPH}
   void main() {
     vColor = aColor;
     vAlpha = aAlpha;
-    vec4 mv = modelViewMatrix * vec4(mix(aLine, position, uT), 1.0);
+    vec4 mv = modelViewMatrix * vec4(morph(aLine, position), 1.0);
     vDepth = -mv.z;
-    gl_PointSize = aSize * 3.5 * uPixelRatio;
+    // Dots shrink on narrow screens while in a line so they never overlap
+    gl_PointSize = mix(uLineSize, aSize * 3.5, uT) * uPixelRatio;
     gl_Position = projectionMatrix * mv;
   }
 `;
@@ -236,19 +251,14 @@ function generateGraticule(color: number[]) {
   return out;
 }
 
-/** Build a LineSegments mesh whose vertices morph from a flat line into the sphere. */
-function morphingLines(seg: Segments, spread: number | null, opacity: number) {
+/** Build a LineSegments mesh whose vertices morph from a flat line into the sphere.
+ *  `flat`: true → starts as a line across the page (x in −0.5…0.5, scaled by uSpread);
+ *  false → no line state (the mesh only fades in on the sphere). */
+function morphingLines(seg: Segments, flat: boolean, opacity: number) {
   const count = seg.sphere.length / 3;
   const line = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
-    if (spread === null) {
-      // No morph: start already on the sphere
-      line[i * 3] = seg.sphere[i * 3];
-      line[i * 3 + 1] = seg.sphere[i * 3 + 1];
-      line[i * 3 + 2] = seg.sphere[i * 3 + 2];
-    } else {
-      line[i * 3] = (i / Math.max(count - 1, 1) - 0.5) * spread;
-    }
+    if (flat) line[i * 3] = i / Math.max(count - 1, 1) - 0.5;
   }
   const geom = new THREE.BufferGeometry();
   geom.setAttribute("position", new THREE.BufferAttribute(new Float32Array(seg.sphere), 3));
@@ -258,7 +268,12 @@ function morphingLines(seg: Segments, spread: number | null, opacity: number) {
   const mat = new THREE.ShaderMaterial({
     vertexShader: LINE_VERT,
     fragmentShader: LINE_FRAG,
-    uniforms: { uT: { value: 0 }, uOpacity: { value: opacity } },
+    uniforms: {
+      uT: { value: 0 },
+      uRotY: { value: 0 },
+      uSpread: { value: 1 },
+      uOpacity: { value: opacity },
+    },
     transparent: true,
     depthWrite: false,
   });
@@ -286,11 +301,11 @@ function createGlobeScene(canvas: HTMLCanvasElement) {
   scene.add(group);
 
   // ── Coastlines (morph from a line into the globe) ──
-  const coast = morphingLines(generateCoastlines(COLOR_OUTLINE), LINE_SPREAD, 1);
+  const coast = morphingLines(generateCoastlines(COLOR_OUTLINE), true, 1);
   group.add(coast.mesh);
 
   // ── Graticule (fades in once the globe has formed) ──
-  const grid = morphingLines(generateGraticule(COLOR_OUTLINE), null, 0);
+  const grid = morphingLines(generateGraticule(COLOR_OUTLINE), false, 0);
   group.add(grid.mesh);
 
   // ── Globe edge (screen-facing circle, not rotated with the globe) ──
@@ -315,10 +330,15 @@ function createGlobeScene(canvas: HTMLCanvasElement) {
   const markerColors = new Float32Array(markerCount * 3);
   const markerAlphas = new Float32Array(markerCount).fill(1);
   const markerSizes = new Float32Array(markerCount).fill(3);
-  LOCATIONS.forEach((l, i) => {
+  // Evenly spaced across the page, ordered west → east as seen when the globe
+  // forms (Americas in the middle), so each dot drops roughly straight to its place.
+  const ordered = [...LOCATIONS].sort(
+    (a, b) => ((a.lng + 270) % 360) - ((b.lng + 270) % 360)
+  );
+  ordered.forEach((l, i) => {
     const [x, y, z] = latLngToXYZ(l.lat, l.lng, GLOBE_RADIUS * 1.002);
     markerSphere.set([x, y, z], i * 3);
-    markerLine[i * 3] = (i / Math.max(markerCount - 1, 1) - 0.5) * LINE_SPREAD * 0.6;
+    markerLine[i * 3] = i / Math.max(markerCount - 1, 1) - 0.5;
     markerColors.set(COLOR_MARKER, i * 3);
   });
   const markerGeom = new THREE.BufferGeometry();
@@ -330,7 +350,13 @@ function createGlobeScene(canvas: HTMLCanvasElement) {
   const markerMat = new THREE.ShaderMaterial({
     vertexShader: POINT_VERT,
     fragmentShader: POINT_FRAG,
-    uniforms: { uT: { value: 0 }, uPixelRatio: { value: pixelRatio } },
+    uniforms: {
+      uT: { value: 0 },
+      uRotY: { value: 0 },
+      uSpread: { value: 1 },
+      uPixelRatio: { value: pixelRatio },
+      uLineSize: { value: 10.5 },
+    },
     transparent: true,
     depthWrite: false,
   });
@@ -343,11 +369,20 @@ function createGlobeScene(canvas: HTMLCanvasElement) {
   function resize(w: number, h: number) {
     renderer.setSize(w, h, false);
     const aspect = w / h;
-    camera.left = (-frustumSize * aspect) / 2;
-    camera.right = (frustumSize * aspect) / 2;
-    camera.top = frustumSize / 2;
-    camera.bottom = -frustumSize / 2;
+    // On narrow (phone) screens, zoom out so the whole globe fits the width
+    const size = Math.max(frustumSize, (GLOBE_RADIUS * 2 * 1.1) / aspect);
+    camera.left = (-size * aspect) / 2;
+    camera.right = (size * aspect) / 2;
+    camera.top = size / 2;
+    camera.bottom = -size / 2;
     camera.updateProjectionMatrix();
+
+    // Line state: coastline runs edge to edge, dots spread across ~90% of the page
+    const viewWidth = size * aspect;
+    coast.mat.uniforms.uSpread.value = viewWidth * 1.02;
+    markerMat.uniforms.uSpread.value = viewWidth * LINE_DOT_SPAN;
+    const gapPx = (w * LINE_DOT_SPAN) / Math.max(markerCount - 1, 1);
+    markerMat.uniforms.uLineSize.value = Math.min(10.5, gapPx * 0.6);
   }
 
   function update(progress: number, delta: number) {
@@ -364,12 +399,14 @@ function createGlobeScene(canvas: HTMLCanvasElement) {
     group.rotation.x = 0.2 * t;
     group.rotation.z = -0.08 * t;
 
-    // Auto-rotate once globe is mostly formed
+    // Spin on its own axis once the globe is mostly formed
     if (t > 0.4) {
       const speed = 0.12 * Math.min(1, (t - 0.4) * 2.5);
-      rotation += delta * speed;
+      rotation = (rotation + delta * speed) % (Math.PI * 2);
     }
-    group.rotation.y = rotation;
+    coast.mat.uniforms.uRotY.value = rotation;
+    grid.mat.uniforms.uRotY.value = rotation;
+    markerMat.uniforms.uRotY.value = rotation;
 
     renderer.render(scene, camera);
   }
