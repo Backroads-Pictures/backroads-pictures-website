@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { Client, Project } from "@/types";
+import type { Client } from "@/types";
 import { CtaLink, Eyebrow, Heading, Reveal } from "./parts";
 
 /* ── Statement ─────────────────────────────────────────── */
@@ -44,48 +44,64 @@ const offerings = [
   },
 ];
 
-export interface CaseStudy {
-  project: Project;
-  client: string;
+export interface CaseStudyCardData {
+  slug: string;
+  partner: string;
   title: string;
   summary: string;
-  meta: string;
+  imageSrc: string;
+  imageAlt: string;
+  metrics: { value: string; label: string }[];
 }
 
-function CaseStudyCard({ cs }: { cs: CaseStudy }) {
+function CaseStudyCard({ cs }: { cs: CaseStudyCardData }) {
+  // Headline metric first (views or award), then the film count
+  const films = cs.metrics.find((m) => m.label === "Films");
+  const headline = cs.metrics.find((m) => m.label !== "Films");
+  const shown = [headline, films].filter((m): m is { value: string; label: string } => Boolean(m));
   return (
-    <Link href={`/work/${cs.project.slug}`} className="group flex h-full flex-col">
+    <Link href={`/case-studies/${cs.slug}`} className="group flex h-full flex-col">
       <div className="relative aspect-video overflow-hidden rounded-sm bg-brand-card">
         <Image
-          src={cs.project.thumbnailUrl}
-          alt={`${cs.title} — ${cs.client}`}
+          src={cs.imageSrc}
+          alt={cs.imageAlt}
           fill
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
         />
       </div>
       <p className="mt-5 text-[11px] uppercase tracking-[0.2em] text-brand-text-muted font-[family-name:var(--font-anzeigen)]">
-        {cs.client}
+        {cs.partner}
       </p>
-      <h3 className="mt-2 text-2xl md:text-[1.7rem] leading-tight text-brand-green font-[family-name:var(--font-garamond)] font-bold">
+      <h3 className="mt-2 text-2xl leading-tight text-brand-green font-[family-name:var(--font-garamond)] font-bold">
         {cs.title}
       </h3>
       <p className="mt-3 text-base text-brand-text-muted leading-relaxed font-[family-name:var(--font-garamond)]">
         {cs.summary}
       </p>
-      <div className="mt-auto pt-5 flex items-center justify-between gap-4 border-t border-brand-green/10">
-        <span className="text-[11px] uppercase tracking-[0.15em] text-brand-text-muted font-[family-name:var(--font-mono)]">
-          {cs.meta}
-        </span>
-        <span className="text-xs uppercase tracking-[0.15em] text-brand-green font-[family-name:var(--font-anzeigen)] transition-transform duration-300 group-hover:translate-x-1">
-          See the project &rarr;
+      <div className="mt-auto pt-6">
+        <dl className="grid grid-cols-2 gap-4 border-t border-brand-green/10 pt-5">
+          {shown.map((m) => (
+            <div key={m.label}>
+              <dt className="sr-only">{m.label}</dt>
+              <dd className="text-2xl md:text-3xl font-bold text-brand-green font-[family-name:var(--font-garamond)] leading-none">
+                {m.value}
+              </dd>
+              <dd className="mt-1.5 text-[10px] uppercase tracking-[0.15em] text-brand-text-muted font-[family-name:var(--font-mono)]">
+                {m.label}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <span className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-brand-green border-b border-brand-green/30 pb-1 group-hover:border-brand-green transition-colors duration-300 font-[family-name:var(--font-anzeigen)]">
+          Case study <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
         </span>
       </div>
     </Link>
   );
 }
 
-export function WhatWeMake({ caseStudies }: { caseStudies: CaseStudy[] }) {
+export function WhatWeMake({ caseStudies }: { caseStudies: CaseStudyCardData[] }) {
   return (
     <section className="bg-brand-bg px-6 md:px-10 py-20 md:py-28">
       <div className="mx-auto max-w-[1600px]">
@@ -104,9 +120,9 @@ export function WhatWeMake({ caseStudies }: { caseStudies: CaseStudy[] }) {
         <p className="text-[11px] uppercase tracking-[0.3em] text-brand-text-muted mb-6 font-[family-name:var(--font-anzeigen)]">
           Case studies
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12 md:gap-x-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-12 md:gap-x-7">
           {caseStudies.map((cs, i) => (
-            <Reveal key={cs.project.id} delay={i * 0.08} className="h-full">
+            <Reveal key={cs.slug} delay={i * 0.08} className="h-full">
               <CaseStudyCard cs={cs} />
             </Reveal>
           ))}
@@ -127,6 +143,53 @@ export function WhatWeMake({ caseStudies }: { caseStudies: CaseStudy[] }) {
 
         <div className="mt-14">
           <CtaLink href="/work">See the work</CtaLink>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── Testimonials ──────────────────────────────────────── */
+
+export interface TestimonialCardData {
+  slug: string;
+  excerpt: string;
+  name?: string;
+  role: string;
+}
+
+export function Testimonials({ items }: { items: TestimonialCardData[] }) {
+  return (
+    <section className="bg-brand-bg-alt px-6 md:px-10 py-20 md:py-28">
+      <div className="mx-auto max-w-[1600px]">
+        <Reveal>
+          <Eyebrow>What partners say</Eyebrow>
+        </Reveal>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 mt-4">
+          {items.map((t, i) => (
+            <Reveal key={t.slug} delay={i * 0.1}>
+              <figure className="h-full flex flex-col">
+                <span aria-hidden className="text-6xl leading-none text-brand-sand font-[family-name:var(--font-garamond)]">
+                  &ldquo;
+                </span>
+                <blockquote className="mt-2 text-2xl md:text-3xl leading-snug text-brand-green font-[family-name:var(--font-garamond)]">
+                  {t.excerpt}
+                </blockquote>
+                <figcaption className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-brand-green/15 pt-5">
+                  <span className="text-xs uppercase tracking-[0.2em] text-brand-text-muted font-[family-name:var(--font-anzeigen)]">
+                    {t.name ? `${t.name} · ` : ""}
+                    {t.role}
+                  </span>
+                  <Link
+                    href={`/case-studies/${t.slug}`}
+                    className="text-xs uppercase tracking-[0.15em] text-brand-green border-b border-brand-green/30 pb-1 hover:border-brand-green transition-colors duration-300 font-[family-name:var(--font-anzeigen)]"
+                  >
+                    Read the case study &rarr;
+                  </Link>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
