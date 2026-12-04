@@ -40,6 +40,15 @@ export interface Laurel {
   image?: string;
 }
 
+export interface PartnerLogo {
+  /** Mallard Green silhouette in /public/images/case-studies/logos */
+  src: string;
+  width: number;
+  height: number;
+  /** Rendered height in px on desktop — set per logo so wordmarks look the same size */
+  displayHeight: number;
+}
+
 export interface CaseStudyData {
   slug: string;
   partner: string;
@@ -52,6 +61,8 @@ export interface CaseStudyData {
   imageProject?: string;
   image?: string;
   imageAlt: string;
+  /** Shown in place of the partner name on the case-study page */
+  logos?: PartnerLogo[];
   metrics: Metric[];
   laurels?: Laurel[];
   testimonial?: Testimonial;
@@ -66,6 +77,9 @@ export const caseStudies: CaseStudyData[] = [
   {
     slug: "patagonia",
     partner: "Patagonia",
+    logos: [
+      { src: "/images/case-studies/logos/patagonia.png", width: 1216, height: 240, displayHeight: 64 },
+    ],
     title: "Daughter of the Sea",
     summary:
       "A film series for Patagonia's Marine Protected Areas campaign, led by the story of a woman who returns to Mara Island to dive with the haenyeo.",
@@ -100,6 +114,10 @@ export const caseStudies: CaseStudyData[] = [
   {
     slug: "spotify-delta",
     partner: "Spotify & Delta",
+    logos: [
+      { src: "/images/case-studies/logos/spotify.png", width: 797, height: 240, displayHeight: 54 },
+      { src: "/images/case-studies/logos/delta.png", width: 1552, height: 240, displayHeight: 40 },
+    ],
     title: "The Passport Sessions",
     summary: "A Webby Award-winning music and travel series made with Spotify and Delta.",
     story: [
@@ -172,6 +190,10 @@ export const caseStudies: CaseStudyData[] = [
   {
     slug: "conservation-international",
     partner: "Conservation International & Mastercard",
+    logos: [
+      { src: "/images/case-studies/logos/conservation-international.png", width: 749, height: 240, displayHeight: 58 },
+      { src: "/images/case-studies/logos/mastercard.png", width: 309, height: 240, displayHeight: 58 },
+    ],
     title: "Priceless Planet Coalition",
     summary:
       "Restoration stories for the Priceless Planet Coalition, from Colombia and Mexico to Cambodia, the Philippines and West Papua.",

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { caseStudies } from "@/data/caseStudies";
 import { getResolvedCaseStudy } from "@/lib/caseStudies";
 import { getAllProjects } from "@/lib/projects";
@@ -84,9 +85,29 @@ export default async function CaseStudyPage({ params }: Props) {
 
             {/* Brand */}
             <div className="mt-10 border-t border-brand-green/15 pt-6">
-              <h1 className="text-[clamp(2.25rem,4.5vw,4rem)] font-bold leading-[0.95] tracking-tight text-brand-green font-[family-name:var(--font-anzeigen)] uppercase">
-                {cs.partner}
-              </h1>
+              {cs.logos && cs.logos.length > 0 ? (
+                <h1 className="flex items-center gap-x-4 md:gap-x-8">
+                  <span className="sr-only">{cs.partner}</span>
+                  {cs.logos.map((logo, i) => (
+                    <span key={logo.src} className="flex shrink-0 items-center gap-x-4 md:gap-x-8" aria-hidden="true">
+                      {i > 0 && <span className="text-xl md:text-3xl font-light text-brand-green/40">×</span>}
+                      <Image
+                        src={logo.src}
+                        alt=""
+                        width={logo.width}
+                        height={logo.height}
+                        priority
+                        className="w-auto h-[calc(var(--logo-h)*0.55)] sm:h-[calc(var(--logo-h)*0.75)] md:h-[var(--logo-h)]"
+                        style={{ "--logo-h": `${logo.displayHeight}px` } as CSSProperties}
+                      />
+                    </span>
+                  ))}
+                </h1>
+              ) : (
+                <h1 className="text-[clamp(2.25rem,4.5vw,4rem)] font-bold leading-[0.95] tracking-tight text-brand-green font-[family-name:var(--font-anzeigen)] uppercase">
+                  {cs.partner}
+                </h1>
+              )}
               <p className="mt-3 text-[16px] leading-snug">
                 {cs.title !== cs.partner && <span className="text-brand-green">{cs.title}</span>}
                 {cs.title !== cs.partner && yearLabel && <span className={muted}> · </span>}
@@ -129,11 +150,13 @@ export default async function CaseStudyPage({ params }: Props) {
           </aside>
         </div>
 
-        {/* Story — runs the full width, under the videos and the laurels */}
-        <section className="mt-10 border-t border-brand-green/15 pt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_22rem] gap-6 lg:gap-12 text-[16px] leading-relaxed text-brand-text">
-          {cs.story.map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
-          ))}
+        {/* Story — stacked paragraphs across the page, under the videos and the laurels */}
+        <section className="mt-10 border-t border-brand-green/15 pt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_22rem] gap-8 lg:gap-12 text-brand-text">
+          <div className={`space-y-5 text-[17px] md:text-[19px] leading-relaxed ${moreFilms.length === 0 ? "lg:col-span-2" : ""}`}>
+            {cs.story.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
+          </div>
           {moreFilms.length > 0 && (
             <div className={`text-[14px] ${muted}`}>
               <p className="mb-1">Also in the series</p>
