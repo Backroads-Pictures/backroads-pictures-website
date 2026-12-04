@@ -25,7 +25,7 @@ export default function WorkPage({ projectsBySection, deckSlugs = [] }: WorkPage
       {projects.length > 0 ? (
         <ProjectGrid key={activeSection} projects={projects} deckSlugs={deckSlugs} />
       ) : (
-        <p className="text-brand-text-muted text-lg font-[family-name:var(--font-anzeigen)]">
+        <p className="text-brand-cream/50 text-lg font-[family-name:var(--font-anzeigen)]">
           Coming soon.
         </p>
       )}

@@ -99,3 +99,23 @@
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+
+/* Work section — cinematic black.
+   The `cinematic` class is set by src/app/work/layout.tsx. These rules sit
+   outside any @layer so they win over Tailwind utility classes. */
+html.cinematic body {
+  background: #000;
+}
+
+html.cinematic [data-site-footer] {
+  background: #000;
+  border-color: rgb(227 217 200 / 0.1);
+}
+
+html.cinematic [data-site-footer] a:hover {
+  color: var(--color-brand-cream);
+}
+
+html.cinematic [data-project-card] {
+  background: #141414;
+}

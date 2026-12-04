@@ -178,6 +178,7 @@ export default function ProjectCard({ project, hasDeck }: ProjectCardProps) {
     <>
       <div
         ref={cardRef}
+        data-project-card
         className="group relative aspect-video overflow-hidden rounded-lg bg-brand-card cursor-pointer"
         onClick={handleClick}
         onMouseEnter={handleMouseEnter}

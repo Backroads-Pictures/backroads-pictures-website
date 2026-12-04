@@ -14,6 +14,8 @@ export default function Header() {
   const { hasPlayed, introResolved } = useIntro();
   const pathname = usePathname();
   const isDeck = pathname === "/capabilities";
+  /* Work section is black, so the header always uses its dark (cream) style there */
+  const isCinematic = pathname.startsWith("/work");
 
   /* ── scroll-based theme detection ── */
   useEffect(() => {
@@ -50,7 +52,7 @@ export default function Header() {
   /* Hide on capabilities page — it has its own DeckNav */
   if (isDeck) return null;
 
-  const showDark = isOverLight && !isMenuOpen;
+  const showDark = isOverLight && !isMenuOpen && !isCinematic;
   const textColor = showDark ? "text-brand-green" : "text-brand-cream";
   const logoSrc = showDark
     ? "/images/logo-green.png"
