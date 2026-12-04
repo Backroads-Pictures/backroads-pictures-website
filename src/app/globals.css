@@ -17,7 +17,8 @@
   --color-brand-accent: #c8ff00;
   --color-brand-deck-bg: #1a2410;
 
-  --font-sans: var(--font-garamond);
+  --font-sans: "Inter Variable", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-garamond);
   --font-display: var(--font-anzeigen);
   --font-mono: var(--font-mono);
 
@@ -38,7 +39,8 @@
   body {
     background: var(--color-brand-bg);
     color: var(--color-brand-text);
-    font-family: var(--font-sans), system-ui, sans-serif;
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

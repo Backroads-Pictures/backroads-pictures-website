@@ -17,7 +17,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/40 z-[1]" />
 
         <div className="relative z-10 text-center max-w-5xl mx-auto">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-brand-cream leading-[1.1] whitespace-nowrap font-[family-name:var(--font-garamond)]">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold tracking-[-0.035em] text-brand-cream leading-[1.1] whitespace-nowrap">
             We tell stories that move.
           </h1>
           <p className="mt-6 text-lg md:text-xl text-brand-cream/80 mx-auto leading-relaxed text-center whitespace-nowrap font-[family-name:var(--font-anzeigen)]">
@@ -32,7 +32,7 @@ export default function Home() {
       <section className="min-h-screen px-6 pt-8 pb-20 md:px-10">
         <div className="mx-auto max-w-[1600px]">
           <div className="flex items-end justify-between mb-12">
-            <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-brand-green font-[family-name:var(--font-garamond)]">
+            <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-brand-green">
               Featured Work
             </h2>
             <Link

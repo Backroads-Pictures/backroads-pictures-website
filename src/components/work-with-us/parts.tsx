@@ -37,7 +37,7 @@ export function Eyebrow({ children }: { children: React.ReactNode }) {
 
 export function Heading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-brand-green font-[family-name:var(--font-garamond)] font-bold">
+    <h2 className="text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-[-0.035em] text-brand-green font-semibold">
       {children}
     </h2>
   );

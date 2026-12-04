@@ -128,7 +128,7 @@ export default function FullscreenNav({ onClose }: FullscreenNavProps) {
                     ? "open"
                     : "closed"
                 }
-                className="text-[clamp(2.5rem,6vw,5.5rem)] font-bold leading-[1.05] tracking-tight text-brand-cream font-[family-name:var(--font-garamond)] cursor-pointer"
+                className="text-[clamp(2.5rem,6vw,5.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-brand-cream cursor-pointer"
               >
                 {getChars(item.label, index)}
               </motion.p>

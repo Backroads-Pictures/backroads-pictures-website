@@ -22,11 +22,11 @@ export default function Capabilities() {
             <h2 className="text-[11px] uppercase tracking-[0.3em] text-brand-text-muted mb-6 font-[family-name:var(--font-anzeigen)]">
               Capabilities
             </h2>
-            <p className="text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-brand-green font-[family-name:var(--font-garamond)] font-bold">
+            <p className="text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-[-0.035em] text-brand-green font-semibold">
               Everything a story needs.
             </p>
           </div>
-          <p className="self-end max-w-xl text-lg md:text-xl text-brand-text-muted leading-relaxed font-[family-name:var(--font-garamond)]">
+          <p className="self-end max-w-xl text-lg md:text-xl text-brand-text-muted leading-relaxed">
             From the first conversation to the premiere, under one roof.
           </p>
         </div>
@@ -42,7 +42,7 @@ export default function Capabilities() {
                   {c.title}
                   {c.href && <span aria-hidden className="ml-2 text-lg align-middle">&rarr;</span>}
                 </span>
-                <span className="mt-3 block text-base md:text-lg text-brand-text-muted leading-relaxed font-[family-name:var(--font-garamond)]">
+                <span className="mt-3 block text-base md:text-lg text-brand-text-muted leading-relaxed">
                   {c.body}
                 </span>
               </>

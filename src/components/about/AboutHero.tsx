@@ -80,14 +80,14 @@ export default function AboutHero() {
             >
               <motion.p
                 variants={fadeUp}
-                className="text-xl md:text-2xl lg:text-3xl text-brand-text leading-relaxed font-[family-name:var(--font-garamond)]"
+                className="text-xl md:text-2xl lg:text-3xl text-brand-text leading-relaxed"
               >
                 Backroads Pictures is an award-winning creative studio for branded
                 documentary and impact storytelling.
               </motion.p>
               <motion.p
                 variants={fadeUp}
-                className="mt-6 text-base md:text-lg text-brand-text-muted leading-relaxed font-[family-name:var(--font-garamond)]"
+                className="mt-6 text-base md:text-lg text-brand-text-muted leading-relaxed"
               >
                 From Los Angeles, New York and Lisbon, we&apos;ve spent more than a
                 decade making documentaries, brand films and impact campaigns with

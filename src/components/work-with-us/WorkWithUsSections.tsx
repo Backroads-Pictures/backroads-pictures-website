@@ -12,10 +12,10 @@ export function Statement() {
     <section className="bg-brand-bg px-6 md:px-10 py-20 md:py-28 border-t border-brand-green/10">
       <div className="mx-auto max-w-[1600px]">
         <Reveal className="max-w-4xl">
-          <p className="text-3xl md:text-5xl lg:text-6xl leading-[1.1] tracking-tight text-brand-green font-[family-name:var(--font-garamond)]">
+          <p className="text-3xl md:text-5xl lg:text-6xl leading-[1.1] tracking-tight text-brand-green">
             We make films people lean into, not scroll past.
           </p>
-          <p className="mt-6 max-w-xl text-base md:text-lg text-brand-text-muted leading-relaxed font-[family-name:var(--font-garamond)]">
+          <p className="mt-6 max-w-xl text-base md:text-lg text-brand-text-muted leading-relaxed">
             Documentary craft for brands, broadcasters and the causes that move them.
           </p>
           <div className="mt-10">
@@ -73,10 +73,10 @@ function CaseStudyCard({ cs }: { cs: CaseStudyCardData }) {
       <p className="mt-5 text-[11px] uppercase tracking-[0.2em] text-brand-text-muted font-[family-name:var(--font-anzeigen)]">
         {cs.partner}
       </p>
-      <h3 className="mt-2 text-2xl leading-tight text-brand-green font-[family-name:var(--font-garamond)] font-bold">
+      <h3 className="mt-2 text-2xl leading-tight text-brand-green font-bold">
         {cs.title}
       </h3>
-      <p className="mt-3 text-base text-brand-text-muted leading-relaxed font-[family-name:var(--font-garamond)]">
+      <p className="mt-3 text-base text-brand-text-muted leading-relaxed">
         {cs.summary}
       </p>
       <div className="mt-auto pt-6">
@@ -84,7 +84,7 @@ function CaseStudyCard({ cs }: { cs: CaseStudyCardData }) {
           {shown.map((m) => (
             <div key={m.label}>
               <dt className="sr-only">{m.label}</dt>
-              <dd className="text-2xl md:text-3xl font-bold text-brand-green font-[family-name:var(--font-garamond)] leading-none">
+              <dd className="text-2xl md:text-3xl font-bold text-brand-green leading-none">
                 {m.value}
               </dd>
               <dd className="mt-1.5 text-[10px] uppercase tracking-[0.15em] text-brand-text-muted font-[family-name:var(--font-mono)]">
@@ -110,7 +110,7 @@ export function WhatWeMake({ caseStudies }: { caseStudies: CaseStudyCardData[] }
             <Eyebrow>What we make</Eyebrow>
             <Heading>Documentaries, brand films and impact campaigns.</Heading>
           </div>
-          <p className="self-end text-lg md:text-xl text-brand-text leading-relaxed font-[family-name:var(--font-garamond)] max-w-xl">
+          <p className="self-end text-lg md:text-xl text-brand-text leading-relaxed max-w-xl">
             Real people and real places, told with the care of a feature documentary,
             for partners who want their story to mean something.
           </p>
@@ -134,7 +134,7 @@ export function WhatWeMake({ caseStudies }: { caseStudies: CaseStudyCardData[] }
               <h3 className="text-2xl md:text-3xl font-bold text-brand-green mb-4 font-[family-name:var(--font-anzeigen)] uppercase tracking-wide">
                 {o.title}
               </h3>
-              <p className="text-base md:text-lg text-brand-text-muted leading-relaxed font-[family-name:var(--font-garamond)]">
+              <p className="text-base md:text-lg text-brand-text-muted leading-relaxed">
                 {o.body}
               </p>
             </Reveal>
@@ -172,7 +172,7 @@ export function Testimonials({ items }: { items: TestimonialCardData[] }) {
                 <span aria-hidden className="text-6xl leading-none text-brand-sand font-[family-name:var(--font-garamond)]">
                   &ldquo;
                 </span>
-                <blockquote className="mt-2 text-2xl md:text-3xl leading-snug text-brand-green font-[family-name:var(--font-garamond)]">
+                <blockquote className="mt-2 text-2xl md:text-3xl leading-snug text-brand-green italic font-[family-name:var(--font-garamond)]">
                   {t.excerpt}
                 </blockquote>
                 <figcaption className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-brand-green/15 pt-5">
@@ -205,7 +205,7 @@ export function HowWeWork() {
         <Reveal>
           <Eyebrow>How we work</Eyebrow>
           <Heading>Cinematic craft, at any scale.</Heading>
-          <div className="mt-8 space-y-5 max-w-xl text-lg md:text-xl text-brand-text leading-relaxed font-[family-name:var(--font-garamond)]">
+          <div className="mt-8 space-y-5 max-w-xl text-lg md:text-xl text-brand-text leading-relaxed">
             <p>
               From a one-day shoot to a feature filmed across continents, every project
               begins with time on the ground. We get to know the people and places we
@@ -249,7 +249,7 @@ export function Engagement({ clients }: { clients: Client[] }) {
           <Heading>An extension of your team.</Heading>
         </Reveal>
         <Reveal delay={0.1} className="self-end">
-          <p className="text-lg md:text-xl text-brand-text leading-relaxed font-[family-name:var(--font-garamond)] max-w-xl">
+          <p className="text-lg md:text-xl text-brand-text leading-relaxed max-w-xl">
             Development, production and post under one roof, for a single film or a
             year-long partnership. Bring us a brief, a cause or just a feeling, and
             we&apos;ll help you find the story.
@@ -294,12 +294,12 @@ export function StartProject() {
       <div className="mx-auto max-w-[1600px]">
         <Reveal>
           <Eyebrow>Start a project</Eyebrow>
-          <p className="text-[clamp(2.5rem,7vw,6rem)] leading-[1] tracking-tight text-brand-green font-[family-name:var(--font-garamond)] font-bold">
+          <p className="text-[clamp(2.5rem,7vw,6rem)] leading-[1] tracking-[-0.035em] text-brand-green font-semibold">
             Have a story to tell?
           </p>
           <a
             href="mailto:info@backroadspictures.com"
-            className="mt-8 inline-block text-2xl md:text-4xl text-brand-green font-[family-name:var(--font-garamond)] underline underline-offset-8 decoration-brand-green/30 hover:decoration-brand-green transition-colors duration-300"
+            className="mt-8 inline-block text-2xl md:text-4xl text-brand-green underline underline-offset-8 decoration-brand-green/30 hover:decoration-brand-green transition-colors duration-300"
           >
             info@backroadspictures.com
           </a>

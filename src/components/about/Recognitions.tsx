@@ -65,11 +65,11 @@ export default function Recognitions() {
                   >
                     {r.year}
                   </time>
-                  <h3 className="text-2xl md:text-3xl lg:text-4xl leading-tight font-bold font-[family-name:var(--font-garamond)] transition-colors duration-300 group-hover:text-brand-sand">
+                  <h3 className="text-2xl md:text-3xl lg:text-4xl leading-tight font-semibold transition-colors duration-300 group-hover:text-brand-sand">
                     {r.title}
                   </h3>
                   <div className="col-start-2 md:col-start-3">
-                    <p className="text-base md:text-lg text-brand-cream/75 leading-relaxed font-[family-name:var(--font-garamond)]">
+                    <p className="text-base md:text-lg text-brand-cream/75 leading-relaxed">
                       {r.body}
                     </p>
                     <span className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-brand-cream border-b border-brand-cream/30 pb-1 group-hover:border-brand-cream transition-colors duration-300 font-[family-name:var(--font-anzeigen)]">

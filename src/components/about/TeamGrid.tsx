@@ -71,7 +71,7 @@ export default function TeamGrid({ members, variant }: TeamGridProps) {
             </div>
 
             {/* Info */}
-            <h3 className="text-sm font-semibold text-brand-green font-[family-name:var(--font-garamond)]">
+            <h3 className="text-sm font-semibold text-brand-green">
               {member.name}
             </h3>
             <p className="text-xs text-brand-text-muted font-[family-name:var(--font-anzeigen)] mt-0.5 tracking-wide">

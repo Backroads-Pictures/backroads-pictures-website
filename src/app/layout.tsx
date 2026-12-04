@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import "@fontsource-variable/inter/opsz.css";
+import "@fontsource-variable/inter/opsz-italic.css";
 import "./globals.css";
 import IntroProvider from "@/providers/IntroProvider";
 import IntroAnimation from "@/components/intro/IntroAnimation";

@@ -60,7 +60,7 @@ export default async function CaseStudyPage({ params }: Props) {
   const views = cs.metrics.filter((m) => /views/i.test(m.label));
 
   return (
-    <main className={`min-h-screen bg-brand-bg px-6 md:px-10 pt-6 pb-16 ${serif}`}>
+    <main className="min-h-screen bg-brand-bg px-6 md:px-10 pt-6 pb-16">
       <div className="mx-auto max-w-[1600px]">
         <div className="mt-4 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_22rem] gap-10 lg:gap-12">
           {/* Left: videos, brand, story */}
@@ -104,7 +104,7 @@ export default async function CaseStudyPage({ params }: Props) {
                   ))}
                 </h1>
               ) : (
-                <h1 className="text-[clamp(2.25rem,4.5vw,4rem)] font-bold leading-[0.95] tracking-tight text-brand-green font-[family-name:var(--font-anzeigen)] uppercase">
+                <h1 className="text-[clamp(2.25rem,4.5vw,4rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-brand-green">
                   {cs.partner}
                 </h1>
               )}
@@ -123,13 +123,13 @@ export default async function CaseStudyPage({ params }: Props) {
               {views.map((m) => (
                 <div key={m.label} className="flex items-baseline justify-between gap-4 border-b border-brand-green/15 py-4">
                   <dt className={`text-[14px] ${muted}`}>{m.label}</dt>
-                  <dd className="text-4xl font-bold leading-none text-brand-green">{m.value}</dd>
+                  <dd className="text-4xl font-semibold tracking-[-0.035em] leading-none text-brand-green">{m.value}</dd>
                 </div>
               ))}
               {filmCount && (
                 <div className="flex items-baseline justify-between gap-4 border-b border-brand-green/15 py-4">
                   <dt className={`text-[14px] ${muted}`}>Films</dt>
-                  <dd className="text-4xl font-bold leading-none text-brand-green">{filmCount.value}</dd>
+                  <dd className="text-4xl font-semibold tracking-[-0.035em] leading-none text-brand-green">{filmCount.value}</dd>
                 </div>
               )}
             </dl>
@@ -185,7 +185,7 @@ export default async function CaseStudyPage({ params }: Props) {
             <figure className="grid grid-cols-1 lg:grid-cols-[12rem_minmax(0,1fr)] gap-6 lg:gap-12">
               <p className={label}>Testimonial</p>
               <div>
-                <blockquote className="max-w-4xl space-y-4 text-xl md:text-2xl leading-relaxed text-brand-green italic">
+                <blockquote className={`max-w-4xl space-y-4 text-2xl md:text-3xl leading-snug text-brand-green italic ${serif}`}>
                   {cs.testimonial.quote.split("\n\n").map((p, i, all) => (
                     <p key={p.slice(0, 24)}>
                       {i === 0 && "“"}

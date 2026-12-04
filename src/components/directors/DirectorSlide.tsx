@@ -41,7 +41,7 @@ export default function DirectorSlide({ director }: DirectorSlideProps) {
         onMouseLeave={() => setIsHovered(false)}
         onClick={hasBio ? () => setIsExpanded(!isExpanded) : undefined}
       >
-        <span className="text-[clamp(2rem,5.5vw,5rem)] font-bold leading-none tracking-tight text-brand-green font-[family-name:var(--font-garamond)]">
+        <span className="text-[clamp(2rem,5.5vw,5rem)] font-semibold leading-none tracking-[-0.035em] text-brand-green">
           {firstName}
         </span>
 
@@ -64,7 +64,7 @@ export default function DirectorSlide({ director }: DirectorSlideProps) {
           </div>
         </motion.div>
 
-        <span className="text-[clamp(2rem,5.5vw,5rem)] font-bold leading-none tracking-tight text-brand-green font-[family-name:var(--font-garamond)]">
+        <span className="text-[clamp(2rem,5.5vw,5rem)] font-semibold leading-none tracking-[-0.035em] text-brand-green">
           {lastName}
         </span>
       </div>
@@ -105,7 +105,7 @@ export default function DirectorSlide({ director }: DirectorSlideProps) {
               {director.bio.split("\n\n").map((paragraph, i) => (
                 <p
                   key={i}
-                  className="text-base text-brand-text-muted leading-relaxed font-[family-name:var(--font-garamond)] mb-3 last:mb-0"
+                  className="text-base text-brand-text-muted leading-relaxed mb-3 last:mb-0"
                 >
                   {paragraph}
                 </p>

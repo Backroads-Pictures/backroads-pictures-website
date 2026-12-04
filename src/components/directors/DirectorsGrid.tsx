@@ -83,7 +83,7 @@ export default function DirectorsGrid({ directors }: DirectorsGridProps) {
 
             {/* Info below card */}
             <div className="mt-4">
-              <h3 className="text-base lg:text-lg font-semibold text-brand-green font-[family-name:var(--font-garamond)]">
+              <h3 className="text-base lg:text-lg font-semibold text-brand-green">
                 {director.name}
               </h3>
               <p className="text-xs text-brand-text-muted font-[family-name:var(--font-anzeigen)] mt-1 tracking-wide uppercase">
@@ -118,7 +118,7 @@ export default function DirectorsGrid({ directors }: DirectorsGridProps) {
                     {director.bio.split("\n\n").map((paragraph, i) => (
                       <p
                         key={i}
-                        className="text-base text-brand-text-muted leading-relaxed font-[family-name:var(--font-garamond)] mb-3 last:mb-0"
+                        className="text-base text-brand-text-muted leading-relaxed mb-3 last:mb-0"
                       >
                         {paragraph}
                       </p>

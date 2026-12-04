@@ -69,7 +69,7 @@ export default function Philosophy() {
           {paragraphGroups.map((group, pIdx) => (
             <p
               key={pIdx}
-              className="text-xl sm:text-2xl md:text-3xl lg:text-[2.1rem] leading-[1.4] text-brand-green font-[family-name:var(--font-garamond)] mb-8 md:mb-12 flex flex-wrap"
+              className="text-xl sm:text-2xl md:text-3xl lg:text-[2.1rem] leading-[1.4] text-brand-green mb-8 md:mb-12 flex flex-wrap"
             >
               {group.map(({ word, globalIndex }) => {
                 const start = globalIndex / totalWords;
