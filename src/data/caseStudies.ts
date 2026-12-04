@@ -80,10 +80,20 @@ export const caseStudies: CaseStudyData[] = [
       { value: "3.1M", label: "Instagram views" },
       { value: "1.05M", label: "YouTube views" },
     ],
+    // Official laurels from the team Drive "Laurels" folder
     laurels: [
-      { top: "Winner", name: "Jackson Wild", detail: "Best People & Nature Short" },
-      { top: "Festival Winner", name: "Mountainfilm" },
-      { top: "Director's Choice", name: "Woods Hole Film Festival" },
+      {
+        top: "Winner",
+        name: "Jackson Wild Awards",
+        year: "2023",
+        image: "/images/laurels/05-jackson-wild-2023.png",
+      },
+      {
+        top: "Official Selection",
+        name: "Mountainfilm",
+        year: "2023",
+        image: "/images/laurels/11-mountainfilm-2023.png",
+      },
     ],
     projectSlugs: ["daughter-of-the-sea", "lessons-from-jeju", "hot-pink-dolphins", "jalpi"],
   },
@@ -131,6 +141,7 @@ export const caseStudies: CaseStudyData[] = [
       { value: "2.2M", label: "YouTube views" },
       { value: "Gold", label: "Telly Award 2024" },
     ],
+    // No laurel artwork for these in the Drive folder yet — drawn badges until we have it
     laurels: [
       { top: "Gold", name: "Telly Awards", detail: "Life Afloat", year: "2024" },
       { top: "Best Cinematography", name: "Golden State Film Festival", detail: "Life Afloat", year: "2025" },
