@@ -17,24 +17,27 @@ export default function Header() {
   /* Work section is black, so the header always uses its dark (cream) style there */
   const isCinematic = pathname === "/work" || pathname.startsWith("/work/");
 
-  /* ── scroll-based theme detection ── */
+  /* ── scroll-based theme detection ──
+     Dark style while the home hero video, or any section marked
+     data-header-dark, sits under the header; light style everywhere else. */
   useEffect(() => {
     if (isDeck) return;
-    const heroSection = document.querySelector("[data-hero]");
-    if (!heroSection) {
-      const frame = requestAnimationFrame(() => setIsOverLight(true));
-      return () => cancelAnimationFrame(frame);
-    }
 
     const handleScroll = () => {
-      const heroBottom = heroSection.getBoundingClientRect().bottom;
-      setIsOverLight(heroBottom <= 80);
+      const probe = 40; // middle of the 80px header
+      const hero = document.querySelector("[data-hero]");
+      const overHero = hero ? hero.getBoundingClientRect().bottom > 80 : false;
+      const overDark = Array.from(document.querySelectorAll("[data-header-dark]")).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= probe && r.bottom >= probe;
+      });
+      setIsOverLight(!(overHero || overDark));
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [isDeck]);
+  }, [isDeck, pathname]);
 
   /* ── lock body scroll when nav is open ── */
   useEffect(() => {

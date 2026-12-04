@@ -8,6 +8,7 @@ import ZoomParallax from "@/components/about/ZoomParallax";
 import Capabilities from "@/components/about/Capabilities";
 import AboutStudio from "@/components/about/AboutStudio";
 import TeamGrid from "@/components/about/TeamGrid";
+import Recognitions from "@/components/about/Recognitions";
 import AboutClosing from "@/components/about/AboutClosing";
 
 export const metadata = {
@@ -55,6 +56,9 @@ export default function AboutPage() {
           <TeamGrid members={allMembers} variant="row" />
         </div>
       </section>
+
+      {/* Recognitions — press and awards, with sources */}
+      <Recognitions />
 
       {/* Closing line + Work with us */}
       <AboutClosing />
