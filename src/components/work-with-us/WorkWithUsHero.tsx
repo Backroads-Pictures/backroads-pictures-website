@@ -1,16 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
+import HeroVideo from "@/components/hero/HeroVideo";
 
 const VIMEO_ID = "1168603518";
 const VIMEO_HASH = "841c99f66c";
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-/* Full-bleed reel behind the page title, like a title card. */
+/* The home page reel, full-bleed behind the page title. */
 export default function WorkWithUsHero() {
-  const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -25,37 +24,16 @@ export default function WorkWithUsHero() {
   }, [open]);
 
   return (
-    <section data-hero className="relative flex h-[100svh] min-h-[560px] items-end overflow-hidden bg-brand-dark-deep">
-      <Image src="/images/reel-cover.jpg" alt="" fill priority className="object-cover" sizes="100vw" />
-      <iframe
-        src={`https://player.vimeo.com/video/${VIMEO_ID}?h=${VIMEO_HASH}&background=1&autoplay=1&loop=1&muted=1&quality=auto`}
-        title="Backroads Pictures reel (background)"
-        allow="autoplay; fullscreen"
-        tabIndex={-1}
-        aria-hidden
-        onLoad={() => setTimeout(() => setReady(true), 600)}
-        className={`pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 transition-opacity duration-1000 ${
-          ready ? "opacity-100" : "opacity-0"
-        }`}
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/40" />
+    <section data-hero className="relative -mt-20 flex h-[100svh] min-h-[560px] items-end overflow-hidden bg-brand-dark-deep">
+      <HeroVideo />
+      <div className="absolute inset-0 z-[1] bg-gradient-to-t from-black/75 via-black/30 to-black/40" />
 
-      <div className="relative mx-auto w-full max-w-[1600px] px-6 md:px-10 pb-10 md:pb-14">
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mb-5 text-[12px] uppercase tracking-[0.14em] text-brand-cream/70"
-        >
-          Backroads Pictures — Los Angeles · New York · Lisbon
-        </motion.p>
+      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 md:px-10 pb-10 md:pb-14">
         <motion.div
           initial={{ opacity: 0, y: 60 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, ease: EASE }}
-          className="flex gap-4 md:gap-6"
         >
-          <span aria-hidden className="w-[2px] shrink-0 bg-brand-cream/60" />
           <h1 className="text-[clamp(3.75rem,11vw,11.5rem)] leading-[0.84] [word-spacing:-0.06em] uppercase text-brand-cream font-[family-name:var(--font-anzeigen)]">
             Work with us
           </h1>
