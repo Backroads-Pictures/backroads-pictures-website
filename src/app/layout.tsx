@@ -8,6 +8,7 @@ import Footer from "@/components/layout/Footer";
 import ContentWrapper from "@/components/layout/ContentWrapper";
 import FooterWrapper from "@/components/layout/FooterWrapper";
 import CustomCursor from "@/components/ui/CustomCursor";
+import PageTransitionProvider from "@/components/layout/PageTransition";
 
 const garamond = localFont({
   src: [
@@ -77,13 +78,15 @@ export default function RootLayout({
         className={`${garamond.variable} ${anzeigen.variable} ${basisMono.variable} antialiased`}
       >
         <IntroProvider>
-          <CustomCursor />
-          <IntroAnimation />
-          <Header />
-          <ContentWrapper>{children}</ContentWrapper>
-          <FooterWrapper>
-            <Footer />
-          </FooterWrapper>
+          <PageTransitionProvider>
+            <CustomCursor />
+            <IntroAnimation />
+            <Header />
+            <ContentWrapper>{children}</ContentWrapper>
+            <FooterWrapper>
+              <Footer />
+            </FooterWrapper>
+          </PageTransitionProvider>
         </IntroProvider>
       </body>
     </html>

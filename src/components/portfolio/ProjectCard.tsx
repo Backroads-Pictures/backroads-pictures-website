@@ -2,7 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { usePageTransition } from "@/components/layout/PageTransition";
 import type { Project } from "@/types";
 import VideoModal from "./VideoModal";
 
@@ -27,7 +27,7 @@ export default function ProjectCard({ project, hasDeck }: ProjectCardProps) {
   const [preloaded, setPreloaded] = useState(false);
   const [iframeReady, setIframeReady] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
-  const router = useRouter();
+  const { navigate } = usePageTransition();
 
   const canPreview =
     !!project.videoId &&
@@ -69,11 +69,11 @@ export default function ProjectCard({ project, hasDeck }: ProjectCardProps) {
 
   const handleClick = useCallback(() => {
     if (hasDeck) {
-      router.push(`/decks/${project.slug}`);
+      navigate(`/decks/${project.slug}`);
     } else {
       setIsModalOpen(true);
     }
-  }, [hasDeck, project.slug, router]);
+  }, [hasDeck, project.slug, navigate]);
 
   /* Show video only when hovering AND iframe has finished loading */
   const showVideo = isHovering && iframeReady;
