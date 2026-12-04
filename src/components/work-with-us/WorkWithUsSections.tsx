@@ -60,7 +60,9 @@ function CaseStudyCard({ cs }: { cs: CaseStudyCardData }) {
   const headline = cs.metrics.find((m) => m.label !== "Films");
   const shown = [headline, films].filter((m): m is { value: string; label: string } => Boolean(m));
   return (
-    <Link href={`/case-studies/${cs.slug}`} className="group flex h-full flex-col">
+    // Six rows (image, partner, title, summary, numbers, link) shared with the
+    // other cards through subgrid, so every row lines up across the set.
+    <Link href={`/case-studies/${cs.slug}`} className="group row-span-6 grid grid-rows-subgrid">
       <div className="relative aspect-video overflow-hidden rounded-sm bg-brand-card">
         <Image
           src={cs.imageSrc}
@@ -73,30 +75,28 @@ function CaseStudyCard({ cs }: { cs: CaseStudyCardData }) {
       <p className="mt-5 text-[11px] uppercase tracking-[0.2em] text-brand-text-muted font-[family-name:var(--font-anzeigen)]">
         {cs.partner}
       </p>
-      <h3 className="mt-2 text-2xl leading-tight text-brand-green font-bold">
+      <h3 className="mt-2 text-lg md:text-xl leading-snug font-semibold tracking-[-0.01em] text-brand-green">
         {cs.title}
       </h3>
-      <p className="mt-3 text-base text-brand-text-muted leading-relaxed">
+      <p className="mt-2 text-[15px] text-brand-text-muted leading-relaxed">
         {cs.summary}
       </p>
-      <div className="mt-auto pt-6">
-        <dl className="grid grid-cols-2 gap-4 border-t border-brand-green/10 pt-5">
-          {shown.map((m) => (
-            <div key={m.label}>
-              <dt className="sr-only">{m.label}</dt>
-              <dd className="text-2xl md:text-3xl font-bold text-brand-green leading-none">
-                {m.value}
-              </dd>
-              <dd className="mt-1.5 text-[10px] uppercase tracking-[0.15em] text-brand-text-muted font-[family-name:var(--font-mono)]">
-                {m.label}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <span className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-brand-green border-b border-brand-green/30 pb-1 group-hover:border-brand-green transition-colors duration-300 font-[family-name:var(--font-anzeigen)]">
-          Case study <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
-        </span>
-      </div>
+      <dl className="mt-6 grid grid-cols-2 content-start gap-4 border-t border-brand-green/10 pt-5">
+        {shown.map((m) => (
+          <div key={m.label}>
+            <dt className="sr-only">{m.label}</dt>
+            <dd className="text-2xl md:text-3xl font-semibold tracking-[-0.03em] text-brand-green leading-none">
+              {m.value}
+            </dd>
+            <dd className="mt-1.5 text-[10px] uppercase tracking-[0.15em] text-brand-text-muted font-[family-name:var(--font-mono)]">
+              {m.label}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <span className="mt-6 mb-14 lg:mb-0 justify-self-center self-start inline-flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-brand-green border-b border-brand-green/30 pb-1 group-hover:border-brand-green transition-colors duration-300 font-[family-name:var(--font-anzeigen)]">
+        Case study <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+      </span>
     </Link>
   );
 }
@@ -120,9 +120,9 @@ export function WhatWeMake({ caseStudies }: { caseStudies: CaseStudyCardData[] }
         <p className="text-[11px] uppercase tracking-[0.3em] text-brand-text-muted mb-6 font-[family-name:var(--font-anzeigen)]">
           Case studies
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-12 md:gap-x-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-0 md:gap-x-7">
           {caseStudies.map((cs, i) => (
-            <Reveal key={cs.slug} delay={i * 0.08} className="h-full">
+            <Reveal key={cs.slug} delay={i * 0.08} className="row-span-6 grid grid-rows-subgrid">
               <CaseStudyCard cs={cs} />
             </Reveal>
           ))}
