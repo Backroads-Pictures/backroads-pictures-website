@@ -92,13 +92,14 @@ document.addEventListener('DOMContentLoaded', function () {
     setTimeout(endIntro, 2200);
   }
 
-  // ── Menu ─────────────────────────────────────────────
+  // ── Menu ─────────────────────────────────────────────────
   var menuBtn  = document.getElementById('menuBtn');
   var dropdown = document.getElementById('navDropdown');
   var menuLbl  = menuBtn.querySelector('.menu-label');
 
   function setMenu(open) {
     menuOpen = open;
+    root.classList.toggle('menu-open', open);
     dropdown.classList.toggle('open', open);
     menuBtn.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -176,7 +177,7 @@ document.addEventListener('DOMContentLoaded', function () {
     card.addEventListener('mouseleave', function () { if (ifr) vimeo(ifr, 'pause'); });
   });
 
-  // ── Lightbox ─────────────────────────────────────────────
+  // ── Lightbox ─────────────────────────────────────────────────
   var lb       = document.getElementById('lightbox');
   var lbIframe = document.getElementById('lightboxIframe');
   var lbTitle  = document.getElementById('lightboxTitle');
@@ -194,6 +195,7 @@ document.addEventListener('DOMContentLoaded', function () {
     lb.classList.add('open');
     lb.setAttribute('aria-hidden', 'false');
     lbOpen = true;
+    root.classList.add('lb-open');
     syncScrollLock();
     vimeo(heroIframe, 'pause');
     lbClose.focus({ preventScroll: true });
@@ -204,6 +206,7 @@ document.addEventListener('DOMContentLoaded', function () {
     lb.setAttribute('aria-hidden', 'true');
     lbIframe.src = 'about:blank';
     lbOpen = false;
+    root.classList.remove('lb-open');
     syncScrollLock();
     if (heroVisible) vimeo(heroIframe, 'play');
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
