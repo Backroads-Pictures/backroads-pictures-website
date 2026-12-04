@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backroads Pictures</title>
+<meta name="description" content="Backroads Pictures — we seek meaningful narratives that connect, empower, and impact our world.">
+<meta name="theme-color" content="#283618">
+
+<!-- Social sharing (SEO: swap og:image to a full https:// URL once the domain is live) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Backroads Pictures">
+<meta property="og:description" content="We seek meaningful narratives that connect, empower, and impact our world.">
+<meta property="og:image" content="assets/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" href="assets/images/favicon.png">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+<!-- Start connections to video/script hosts early -->
+<link rel="preconnect" href="https://player.vimeo.com">
+<link rel="preconnect" href="https://i.vimeocdn.com">
+<link rel="preconnect" href="https://f.vimeocdn.com">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+<!-- Fonts used above the fold -->
+<link rel="preload" href="assets/fonts/itc-garamond-bold-cond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/basis-grotesk-mono.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="css/styles.css">
+
+<!-- Decide on the intro before first paint (no flash) -->
+<script>
+(function (d) {
+  var c = d.documentElement.classList, skip = false;
+  c.add('js');
+  try { skip = !!sessionStorage.getItem('brp_intro'); } catch (e) {}
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { skip = true; c.add('static'); }
+  c.add(skip ? 'intro-skip' : 'intro-running');
+  // Safety net: never leave the intro covering the page
+  setTimeout(function () { if (c.contains('intro-running')) { c.remove('intro-running'); c.add('intro-done'); } }, 4000);
+})(document);
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+
+<h1 class="visually-hidden">Backroads Pictures</h1>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- Intro -->
+<div id="introOverlay" aria-hidden="true"></div>
+<img id="introLogo" src="assets/images/logo.png" width="600" height="512" alt="" aria-hidden="true">
+
+<!-- Nav -->
+<nav>
+  <button class="nav-menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navDropdown">
+    <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="menu-label">Menu</span>
+  </button>
+  <a href="./" class="nav-logo" id="homeLogo" aria-label="Backroads Pictures — back to top">
+    <img class="nav-logo-img" id="navLogoImg" src="assets/images/logo.png" width="600" height="512" alt="Backroads Pictures">
+  </a>
+</nav>
+
+<!-- Fullscreen menu -->
+<div class="nav-dropdown" id="navDropdown">
+  <ul>
+    <li><a href="#">Work</a></li>
+    <li><a href="#">Directors</a></li>
+    <li><a href="#">Clients</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-dropdown-meta">
+    <span>Backroads Pictures</span>
+    <span>&copy; <span class="js-year">2026</span></span>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-video-wrap">
+    <iframe
+      src="https://player.vimeo.com/video/985870393?background=1&autoplay=1&loop=1&muted=1&controls=0&byline=0&title=0&playsinline=1&autopause=0&dnt=1"
+      title="Backroads Pictures showreel"
+      allow="autoplay; fullscreen; picture-in-picture"
+      tabindex="-1"
+      allowfullscreen>
+    </iframe>
+  </div>
+  <div class="hero-overlay"></div>
+  <p class="hero-tagline">
+    <span class="word" data-from="top">We</span>
+    <span class="word" data-from="left">seek</span>
+    <span class="word" data-from="bottom">meaningful</span>
+    <span class="word" data-from="right">narratives</span>
+    <span class="word" data-from="top">that</span>
+    <span class="word" data-from="left">connect,</span>
+    <span class="word" data-from="bottom">empower,</span>
+    <span class="word" data-from="right">and</span>
+    <span class="word" data-from="top">impact</span>
+    <span class="word" data-from="left">our</span>
+    <span class="word" data-from="bottom">world.</span>
+  </p>
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- Film grid
+     To ADD a film: copy a card, change the text, the Vimeo IDs and the image.
+     To SHOW a placeholder card: delete its `hidden` attribute.
+     See README.md for step-by-step instructions. -->
+<main class="grid-container">
+  <div class="film-grid">
+
+    <!-- Card 1: Yachapa / Paka — FEATURED -->
+    <article class="film-card" data-category="featured"
+      data-vimeo="1138979616" data-vimeo-hash="fce91bec93">
+      <img class="film-thumb"
+        src="assets/images/yachapa-800.webp"
+        srcset="assets/images/yachapa-800.webp 800w, assets/images/yachapa-1400.webp 1400w"
+        sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+        width="1400" height="788" loading="lazy" decoding="async" alt="Still from Yachapa">
+      <div class="film-video-vimeo" data-preview-id="1138101032" data-preview-hash="f10e66762b"></div>
+      <div class="film-info">
+        <div class="film-info-client">Paka</div>
+        <h2 class="film-info-title">Yachapa</h2>
+        <div class="film-info-director">dir. Sandra Winther</div>
+      </div>
+      <div class="film-name-strip">
+        <span class="name">Yachapa</span>
+        <span class="client">Paka</span>
+      </div>
+    </article>
+
+    <!-- Card 2: Daughter of the Sea / Patagonia — FEATURED -->
+    <article class="film-card" data-category="featured"
+      data-vimeo="800663420" data-vimeo-hash="">
+      <img class="film-thumb"
+        src="assets/images/daughter-of-the-sea-800.webp"
+        srcset="assets/images/daughter-of-the-sea-800.webp 800w, assets/images/daughter-of-the-sea-1400.webp 1400w"
+        sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+        width="1400" height="787" loading="lazy" decoding="async" alt="Still from Daughter of the Sea">
+      <div class="film-video-vimeo" data-preview-id="800663420" data-preview-hash=""></div>
+      <div class="film-info">
+        <div class="film-info-client">Patagonia</div>
+        <h2 class="film-info-title">Daughter of the Sea</h2>
+        <div class="film-info-director">dir. Sandra Winther</div>
+      </div>
+      <div class="film-name-strip">
+        <span class="name">Daughter of the Sea</span>
+        <span class="client">Patagonia</span>
+      </div>
+    </article>
+
+    <!-- Cards 3–12: placeholders (hidden on the home page until real films replace them) -->
+    <article class="film-card" data-category="branded" hidden>
+      <div class="film-thumb-placeholder" style="background:linear-gradient(135deg,#dda15e,#bc6c25);"></div>
+      <div class="film-info"><div class="film-info-client">Yeti</div><h2 class="film-info-title">Built Different</h2></div>
+      <div class="film-name-strip"><span class="name">Built Different</span><span class="client">Yeti</span></div>
+    </article>
+    <article class="film-card" data-category="branded" hidden>
+      <div class="film-thumb-placeholder" style="background:linear-gradient(135deg,#427aa1,#283618);"></div>
+      <div class="film-info"><div class="film-info-client">Ford</div><h2 class="film-info-title">Disappear</h2></div>
+      <div class="film-name-strip"><span class="name">Disappear</span><span class="client">Ford</span></div>
+    </article>
+    <article class="film-card" data-category="originals" hidden>
+      <div class="film-thumb-placeholder" style="background:linear-gradient(135deg,#283618,#606c38);"></div>
+      <div class="film-info"><div class="film-info-client">Nat Geo</div><h2 class="film-info-title">At the Edge</h2></div>
+      <div class="film-name-strip"><span class="name">At the Edge</span><span class="client">Nat Geo</span></div>
+    </article>
+    <article class="film-card" data-category="filmtv" hidden>
+      <div class="film-thumb-placeholder" style="background:linear-gradient(135deg,#bc6c25,#427aa1);"></div>
+      <div class="film-info"><div class="film-info-client">Subaru</div><h2 class="film-info-title">Roots &amp; Routes</h2></div>
+      <div class="film-name-strip"><span class="name">Roots &amp; Routes</span><span class="client">Subaru</span></div>
+    </article>
+    <article class="film-card" data-category="branded" hidden>
+      <div class="film-thumb-placeholder" style="background:linear-gradient(135deg,#606c38,#dda15e);"></div>
+      <div class="film-info"><div class="film-info-client">Levi's</div><h2 class="film-info-title">Worn In</h2></div>
+      <div class="film-name-strip"><span class="name">Worn In</span><span class="client">Levi's</span></div>
+    </article>
+    <article class="film-card" data-category="branded" hidden>
+      <div class="film-thumb-placeholder" style="background:linear-gradient(135deg,#427aa1,#606c38);"></div>
+      <div class="film-info"><div class="film-info-client">Orvis</div><h2 class="film-info-title">Slow Water</h2></div>
+      <div class="film-name-strip"><span class="name">Slow Water</span><span class="client">Orvis</span></div>
+    </article>
+    <article class="film-card" data-category="originals" hidden>
+      <div class="film-thumb-placeholder" style="background:linear-gradient(135deg,#283618,#bc6c25);"></div>
+      <div class="film-info"><div class="film-info-client">Pendleton</div><h2 class="film-info-title">Thread &amp; Territory</h2></div>
+      <div class="film-name-strip"><span class="name">Thread &amp; Territory</span><span class="client">Pendleton</span></div>
+    </article>
+    <article class="film-card" data-category="filmtv" hidden>
+      <div class="film-thumb-placeholder" style="background:linear-gradient(135deg,#dda15e,#283618);"></div>
+      <div class="film-info"><div class="film-info-client">Arc'teryx</div><h2 class="film-info-title">Above the Line</h2></div>
+      <div class="film-name-strip"><span class="name">Above the Line</span><span class="client">Arc'teryx</span></div>
+    </article>
+    <article class="film-card" data-category="featured" hidden>
+      <div class="film-thumb-placeholder" style="background:linear-gradient(135deg,#606c38,#427aa1);"></div>
+      <div class="film-info"><div class="film-info-client">Toyota</div><h2 class="film-info-title">Further</h2></div>
+      <div class="film-name-strip"><span class="name">Further</span><span class="client">Toyota</span></div>
+    </article>
+    <article class="film-card" data-category="branded" hidden>
+      <div class="film-thumb-placeholder" style="background:linear-gradient(135deg,#427aa1,#bc6c25);"></div>
+      <div class="film-info"><div class="film-info-client">Columbia</div><h2 class="film-info-title">Under Open Sky</h2></div>
+      <div class="film-name-strip"><span class="name">Under Open Sky</span><span class="client">Columbia</span></div>
+    </article>
+
+  </div>
+</main>
+
+<!-- Lightbox (video player) -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+  <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightboxClose">&#x2715; Close</button>
+    <div class="lightbox-video-wrap">
+      <iframe id="lightboxIframe" src="about:blank" title="Film player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="lightbox-meta">
+      <h2 class="lightbox-title" id="lightboxTitle"></h2>
+      <span class="lightbox-client" id="lightboxClient"></span>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <span class="foot-logo">Backroads Pictures</span>
+  <ul class="foot-links">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">Vimeo</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <span class="foot-copy">&copy; <span class="js-year">2026</span> Backroads Pictures</span>
+</footer>
+
+</body>
+</html>
