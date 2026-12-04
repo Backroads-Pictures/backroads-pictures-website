@@ -3,12 +3,12 @@ import AboutHero from "@/components/about/AboutHero";
 import Laurels from "@/components/home/Laurels";
 import ScrollLaurels from "@/components/about/ScrollLaurels";
 import GlobeWrapper from "@/components/about/GlobeWrapper";
-import ReelPlayer from "@/components/about/ReelPlayer";
 import Philosophy from "@/components/about/Philosophy";
-import WhatWeDo from "@/components/about/WhatWeDo";
 import ZoomParallax from "@/components/about/ZoomParallax";
+import Capabilities from "@/components/about/Capabilities";
 import AboutStudio from "@/components/about/AboutStudio";
 import TeamGrid from "@/components/about/TeamGrid";
+import AboutClosing from "@/components/about/AboutClosing";
 
 export const metadata = {
   title: "About | Backroads Pictures",
@@ -34,28 +34,16 @@ export default function AboutPage() {
       {/* Globe — scroll-driven 3D animation */}
       <GlobeWrapper />
 
-      {/* Company Reel */}
-      <section className="px-6 py-24 md:px-10 lg:py-32 bg-brand-bg">
-        <div className="mx-auto max-w-[1600px]">
-          <h2 className="text-[11px] uppercase tracking-[0.3em] text-brand-text-muted mb-14 text-center font-[family-name:var(--font-anzeigen)]">
-            Our Reel
-          </h2>
-          <div className="max-w-5xl mx-auto">
-            <ReelPlayer />
-          </div>
-        </div>
-      </section>
-
       {/* Our Philosophy — scroll gradient text */}
       <Philosophy />
 
-      {/* What We Do (with mask effect) */}
-      <WhatWeDo />
-
-      {/* BTS Zoom Parallax */}
+      {/* Behind the scenes — zoom parallax */}
       <ZoomParallax />
 
-      {/* About the Studio (with mask effect) */}
+      {/* Capabilities — numbered 01–06 */}
+      <Capabilities />
+
+      {/* Our Story — origin */}
       <AboutStudio />
 
       {/* Team */}
@@ -67,6 +55,9 @@ export default function AboutPage() {
           <TeamGrid members={allMembers} variant="row" />
         </div>
       </section>
+
+      {/* Closing line + Work with us */}
+      <AboutClosing />
     </main>
   );
 }

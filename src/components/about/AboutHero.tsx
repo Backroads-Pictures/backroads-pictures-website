@@ -44,6 +44,14 @@ export default function AboutHero() {
       <div className="mx-auto max-w-[1600px] w-full px-6 md:px-10 pt-24 md:pt-28 pb-6 md:pb-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <div>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8 }}
+              className="text-[11px] uppercase tracking-[0.3em] text-brand-text-muted mb-6 font-[family-name:var(--font-anzeigen)]"
+            >
+              About Backroads
+            </motion.p>
             <motion.div
               variants={wordContainerVariants}
               initial="hidden"
@@ -81,8 +89,10 @@ export default function AboutHero() {
                 variants={fadeUp}
                 className="mt-6 text-base md:text-lg text-brand-text-muted leading-relaxed font-[family-name:var(--font-garamond)]"
               >
-                We seek stories that connect, empower and impact our world, because
-                we believe storytelling has the power to change it.
+                From Los Angeles, New York and Lisbon, we&apos;ve spent more than a
+                decade making documentaries, brand films and impact campaigns with
+                partners like Patagonia, National Geographic and Conservation
+                International.
               </motion.p>
             </motion.div>
           </div>

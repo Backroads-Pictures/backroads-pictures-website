@@ -6,7 +6,6 @@ import { motion, useScroll, useTransform, type MotionValue } from "framer-motion
 const paragraphs = [
   "Every film begins with one question: how do we tell this story truthfully?",
   "We arrive with humility and curiosity, and we stay until strangers become friends. We look for culture, complexity and the quiet poetry between a place and its people, and we never lose sight of what we take, what we leave and how we give back.",
-  "For our partners, how we work is part of what we make. Clear communication and careful preparation keep the shoot steady and leave the edit room to create, not scramble. The result is work you're proud to put your name on.",
   "Collaboration keeps us human. It feeds our craft and gives us purpose.",
 ];
 

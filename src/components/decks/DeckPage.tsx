@@ -448,10 +448,10 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
               ))}
             </div>
             <Link
-              href="/contact"
+              href="/work-with-us#start"
               className="inline-flex items-center gap-2 rounded-full bg-brand-sand px-8 py-3 text-sm font-semibold uppercase tracking-[0.15em] text-brand-green transition-all duration-300 hover:bg-brand-cream hover:scale-105 font-[family-name:var(--font-anzeigen)]"
             >
-              Contact Us
+              Start a Project
               <svg
                 viewBox="0 0 24 24"
                 fill="none"

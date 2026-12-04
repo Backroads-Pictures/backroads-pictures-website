@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Contact became Work With Us — keep old links and search results working
+  async redirects() {
+    return [{ source: "/contact", destination: "/work-with-us", permanent: true }];
+  },
 };
 
 export default nextConfig;

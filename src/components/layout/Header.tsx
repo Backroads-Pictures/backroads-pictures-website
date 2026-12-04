@@ -15,7 +15,7 @@ export default function Header() {
   const pathname = usePathname();
   const isDeck = pathname === "/capabilities";
   /* Work section is black, so the header always uses its dark (cream) style there */
-  const isCinematic = pathname.startsWith("/work");
+  const isCinematic = pathname === "/work" || pathname.startsWith("/work/");
 
   /* ── scroll-based theme detection ── */
   useEffect(() => {

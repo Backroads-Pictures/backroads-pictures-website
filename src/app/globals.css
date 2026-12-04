@@ -119,3 +119,9 @@ html.cinematic [data-site-footer] a:hover {
 html.cinematic [data-project-card] {
   background: #141414;
 }
+
+/* Work With Us — client logo marquee (list is doubled, so -50% loops seamlessly) */
+@keyframes logo-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
