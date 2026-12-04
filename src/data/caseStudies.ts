@@ -29,6 +29,17 @@ export interface ExtraFilm {
   videoHash?: string;
 }
 
+export interface Laurel {
+  /** e.g. "Winner", "Official Selection" */
+  top: string;
+  /** Festival or award name */
+  name: string;
+  detail?: string;
+  year?: string;
+  /** Use an official laurel image instead of the drawn badge */
+  image?: string;
+}
+
 export interface CaseStudyData {
   slug: string;
   partner: string;
@@ -42,8 +53,10 @@ export interface CaseStudyData {
   image?: string;
   imageAlt: string;
   metrics: Metric[];
-  awards?: string[];
+  laurels?: Laurel[];
   testimonial?: Testimonial;
+  /** The four videos at the top of the page (projects.json slugs). Defaults to the first four films. */
+  featuredVideos?: string[];
   /** Films on the site (projects.json slugs), in display order */
   projectSlugs: string[];
   extraFilms?: ExtraFilm[];
@@ -67,10 +80,10 @@ export const caseStudies: CaseStudyData[] = [
       { value: "3.1M", label: "Instagram views" },
       { value: "1.05M", label: "YouTube views" },
     ],
-    awards: [
-      "Jackson Wild — Best People & Nature Short Documentary (Daughter of the Sea)",
-      "Mountainfilm — festival win",
-      "Woods Hole Film Festival — Director's Choice",
+    laurels: [
+      { top: "Winner", name: "Jackson Wild", detail: "Best People & Nature Short" },
+      { top: "Festival Winner", name: "Mountainfilm" },
+      { top: "Director's Choice", name: "Woods Hole Film Festival" },
     ],
     projectSlugs: ["daughter-of-the-sea", "lessons-from-jeju", "hot-pink-dolphins", "jalpi"],
   },
@@ -90,7 +103,15 @@ export const caseStudies: CaseStudyData[] = [
       { value: "1.1M", label: "Instagram views" },
       { value: "Webby", label: "2025 Award Winner" },
     ],
-    awards: ["Webby Award 2025 — Social Content Series: Arts, Culture & Lifestyle"],
+    laurels: [
+      {
+        top: "Winner",
+        name: "Webby Awards",
+        detail: "Social Content Series",
+        year: "2025",
+        image: "/images/laurels/02-webby-winner-2025.png",
+      },
+    ],
     projectSlugs: ["passport-sessions-la", "passport-sessions-colombia"],
   },
   {
@@ -110,12 +131,13 @@ export const caseStudies: CaseStudyData[] = [
       { value: "2.2M", label: "YouTube views" },
       { value: "Gold", label: "Telly Award 2024" },
     ],
-    awards: [
-      "Life Afloat — Gold Telly Award 2024 (Non-Broadcast, General – ESG)",
-      "Life Afloat — Best Cinematography, Documentary Short, Golden State Film Festival 2025",
-      "Life Afloat — Honorable Mention for Cinematography, LA Film & Documentary Awards 2025",
-      "Mr. Trash Wheel — Best Documentary, Environmental Short, Dana Point Film Festival 2024",
-      "Official selections — Wild & Scenic, Lookout Wild, Colorado Environmental, Dana Point, Cambodia International and Golden State film festivals",
+    laurels: [
+      { top: "Gold", name: "Telly Awards", detail: "Life Afloat", year: "2024" },
+      { top: "Best Cinematography", name: "Golden State Film Festival", detail: "Life Afloat", year: "2025" },
+      { top: "Best Documentary", name: "Dana Point Film Festival", detail: "Mr. Trash Wheel", year: "2024" },
+      { top: "Official Selection", name: "Wild & Scenic", year: "2024" },
+      { top: "Official Selection", name: "Lookout Wild", year: "2024" },
+      { top: "Official Selection", name: "Colorado Environmental Film Festival", year: "2024" },
     ],
     testimonial: {
       quote:

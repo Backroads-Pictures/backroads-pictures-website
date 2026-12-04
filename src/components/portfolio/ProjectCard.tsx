@@ -19,9 +19,11 @@ const CROP_BORDER_SLUGS = new Set([
 interface ProjectCardProps {
   project: Project;
   hasDeck?: boolean;
+  /** Small tile: no title overlay, smaller play button, no rounded corners */
+  compact?: boolean;
 }
 
-export default function ProjectCard({ project, hasDeck }: ProjectCardProps) {
+export default function ProjectCard({ project, hasDeck, compact = false }: ProjectCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
   const [preloaded, setPreloaded] = useState(false);
@@ -126,7 +128,7 @@ export default function ProjectCard({ project, hasDeck }: ProjectCardProps) {
           isHovering ? "opacity-100" : "opacity-0"
         }`}
       >
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-bg/90 backdrop-blur-sm">
+        <div className={`flex items-center justify-center rounded-full bg-brand-bg/90 backdrop-blur-sm ${compact ? "h-9 w-9" : "h-14 w-14"}`}>
           {hasDeck ? (
             <svg
               viewBox="0 0 24 24"
@@ -151,7 +153,7 @@ export default function ProjectCard({ project, hasDeck }: ProjectCardProps) {
 
       {/* Project info */}
       <div
-        className={`absolute bottom-0 left-0 right-0 p-5 transition-all duration-300 ease-out ${
+        className={`absolute bottom-0 left-0 right-0 p-5 transition-all duration-300 ease-out ${compact ? "hidden" : ""} ${
           isHovering
             ? "translate-y-0 opacity-100"
             : "translate-y-2 opacity-0"
@@ -179,7 +181,7 @@ export default function ProjectCard({ project, hasDeck }: ProjectCardProps) {
       <div
         ref={cardRef}
         data-project-card
-        className="group relative aspect-video overflow-hidden rounded-lg bg-brand-card cursor-pointer"
+        className={`group relative aspect-video overflow-hidden bg-brand-card cursor-pointer ${compact ? "rounded-sm" : "rounded-lg"}`}
         onClick={handleClick}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}

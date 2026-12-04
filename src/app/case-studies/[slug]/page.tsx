@@ -4,8 +4,16 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { caseStudies } from "@/data/caseStudies";
 import { getResolvedCaseStudy } from "@/lib/caseStudies";
-import ProjectGrid from "@/components/portfolio/ProjectGrid";
-import { Reveal } from "@/components/work-with-us/parts";
+import { getAllProjects } from "@/lib/projects";
+import ProjectCard from "@/components/portfolio/ProjectCard";
+import TextLaurel from "@/components/case-studies/TextLaurel";
+
+/*
+ * Case study — minimal one-pager:
+ *   top left   four videos (2 × 2), brand name and story underneath
+ *   right      viewership numbers and laurels
+ *   bottom     testimonial
+ */
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -25,8 +33,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-const label =
-  "text-[11px] uppercase tracking-[0.3em] text-brand-text-muted font-[family-name:var(--font-anzeigen)]";
+const serif = "font-[family-name:var(--font-garamond)]";
+const muted = "text-brand-text-muted";
+const label = "text-[11px] uppercase tracking-[0.25em] text-brand-text-muted font-[family-name:var(--font-anzeigen)]";
 
 export default async function CaseStudyPage({ params }: Props) {
   const { slug } = await params;
@@ -35,153 +44,163 @@ export default async function CaseStudyPage({ params }: Props) {
 
   const index = caseStudies.findIndex((c) => c.slug === slug);
   const next = caseStudies[(index + 1) % caseStudies.length];
+  const pageSlugs = new Set(getAllProjects().map((p) => p.slug));
+
+  const featured = cs.featuredVideos
+    ? cs.featuredVideos.map((s) => cs.films.find((f) => f.slug === s)).filter((f): f is NonNullable<typeof f> => Boolean(f))
+    : cs.films.slice(0, 4);
+  const moreFilms = cs.films.filter((f) => !featured.includes(f));
+
+  const years = cs.films.map((f) => f.year).filter((y) => y > 0);
+  const yearLabel = years.length
+    ? Math.min(...years) === Math.max(...years)
+      ? `${Math.min(...years)}`
+      : `${Math.min(...years)}–${Math.max(...years)}`
+    : "";
+  const filmCount = cs.metrics.find((m) => m.label === "Films");
+  const views = cs.metrics.filter((m) => /views/i.test(m.label));
 
   return (
-    <main className="min-h-screen bg-brand-bg">
-      {/* Header */}
-      <section className="px-6 md:px-10 pt-10 md:pt-14 pb-12 md:pb-16">
-        <div className="mx-auto max-w-[1600px]">
-          <Link
-            href="/work-with-us"
-            className="text-xs uppercase tracking-[0.2em] text-brand-text-muted hover:text-brand-green transition-colors duration-300 font-[family-name:var(--font-anzeigen)]"
-          >
+    <main className={`min-h-screen bg-brand-bg px-6 md:px-10 pt-6 pb-16 ${serif}`}>
+      <div className="mx-auto max-w-[1600px]">
+        {/* Top line */}
+        <div className={`flex items-center justify-between gap-4 border-b border-brand-green/15 pb-3 text-[14px] ${muted}`}>
+          <Link href="/work-with-us" className="hover:text-brand-green transition-colors duration-300">
             &larr; Work With Us
           </Link>
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-end">
-            <div>
-              <p className={`${label} mb-5`}>Case study · {cs.partner}</p>
-              <h1 className="text-[clamp(2.75rem,6.5vw,6rem)] font-bold leading-[0.95] tracking-tight text-brand-green font-[family-name:var(--font-anzeigen)] uppercase">
-                {cs.title}
-              </h1>
-            </div>
-            <p className="max-w-xl text-lg md:text-xl text-brand-text-muted leading-relaxed font-[family-name:var(--font-garamond)] italic lg:text-right">
-              {cs.summary}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Hero image */}
-      <section className="px-6 md:px-10">
-        <div className="mx-auto max-w-[1600px]">
-          <Reveal>
-            <div className="relative aspect-[21/9] overflow-hidden rounded-sm bg-brand-card">
-              <Image src={cs.imageSrc} alt={cs.imageAlt} fill priority className="object-cover" sizes="100vw" />
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Metrics */}
-      <section className="px-6 md:px-10 pt-12 md:pt-16">
-        <div className="mx-auto max-w-[1600px]">
-          <dl className="grid grid-cols-2 md:grid-cols-4 gap-8 border-y border-brand-green/15 py-10">
-            {cs.metrics.map((m) => (
-              <div key={m.label}>
-                <dt className="sr-only">{m.label}</dt>
-                <dd className="text-4xl md:text-6xl font-bold leading-none text-brand-green font-[family-name:var(--font-garamond)]">
-                  {m.value}
-                </dd>
-                <dd className="mt-3 text-[11px] uppercase tracking-[0.15em] text-brand-text-muted font-[family-name:var(--font-mono)]">
-                  {m.label}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* Story + awards */}
-      <section className="px-6 md:px-10 py-16 md:py-24">
-        <div className="mx-auto max-w-[1600px] grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-          <Reveal>
-            <p className={`${label} mb-6`}>The story</p>
-            <div className="space-y-5 max-w-2xl text-lg md:text-xl text-brand-text leading-relaxed font-[family-name:var(--font-garamond)]">
-              {cs.story.map((p) => (
-                <p key={p.slice(0, 24)}>{p}</p>
-              ))}
-            </div>
-          </Reveal>
-          {cs.awards && cs.awards.length > 0 && (
-            <Reveal delay={0.1}>
-              <p className={`${label} mb-6`}>Awards &amp; festivals</p>
-              <ul className="border-t border-brand-green/15">
-                {cs.awards.map((a) => (
-                  <li
-                    key={a}
-                    className="border-b border-brand-green/15 py-4 text-base md:text-lg text-brand-text leading-snug font-[family-name:var(--font-garamond)]"
-                  >
-                    {a}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          )}
-        </div>
-      </section>
-
-      {/* Testimonial */}
-      {cs.testimonial && (
-        <section data-header-dark className="bg-brand-green text-brand-cream px-6 md:px-10 py-20 md:py-28">
-          <div className="mx-auto max-w-[1600px]">
-            <Reveal>
-              <figure className="max-w-4xl">
-                <span aria-hidden className="block text-7xl leading-none text-brand-sand font-[family-name:var(--font-garamond)]">
-                  &ldquo;
-                </span>
-                <blockquote className="mt-2 space-y-5 text-xl md:text-2xl leading-relaxed font-[family-name:var(--font-garamond)]">
-                  {cs.testimonial.quote.split("\n\n").map((p) => (
-                    <p key={p.slice(0, 24)}>{p}</p>
-                  ))}
-                </blockquote>
-                <figcaption className="mt-10 text-xs uppercase tracking-[0.2em] text-brand-cream/70 font-[family-name:var(--font-anzeigen)]">
-                  {cs.testimonial.name ? `${cs.testimonial.name} · ` : ""}
-                  {cs.testimonial.role}
-                </figcaption>
-              </figure>
-            </Reveal>
-          </div>
-        </section>
-      )}
-
-      {/* Films */}
-      {cs.films.length > 0 && (
-        <section className="px-6 md:px-10 py-16 md:py-24">
-          <div className="mx-auto max-w-[1600px]">
-            <div className="flex items-end justify-between mb-10">
-              <p className={label}>The films</p>
-              <p className="text-[11px] uppercase tracking-[0.15em] text-brand-text-muted font-[family-name:var(--font-mono)]">
-                {cs.films.length} {cs.films.length === 1 ? "film" : "films"}
-              </p>
-            </div>
-            <ProjectGrid projects={cs.films} />
-          </div>
-        </section>
-      )}
-
-      {/* Next + start a project */}
-      <section className="px-6 md:px-10 pb-24 md:pb-32">
-        <div className="mx-auto max-w-[1600px] grid grid-cols-1 md:grid-cols-2 gap-10 border-t border-brand-green/15 pt-12">
-          <Link href={`/case-studies/${next.slug}`} className="group">
-            <p className={`${label} mb-3`}>Next case study</p>
-            <p className="text-3xl md:text-4xl font-bold text-brand-green font-[family-name:var(--font-garamond)]">
-              {next.partner}{" "}
-              <span aria-hidden className="inline-block transition-transform duration-300 group-hover:translate-x-1">
-                &rarr;
-              </span>
-            </p>
+          <span className="hidden sm:inline">
+            Case study {index + 1} / {caseStudies.length}
+          </span>
+          <Link href={`/case-studies/${next.slug}`} className="hover:text-brand-green transition-colors duration-300">
+            Next: {next.partner} &rarr;
           </Link>
-          <div className="md:text-right">
-            <p className={`${label} mb-3`}>Have a story to tell?</p>
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_22rem] gap-10 lg:gap-12">
+          {/* Left: videos, brand, story */}
+          <div>
+            {featured.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-5">
+                {featured.map((f) => (
+                  <figure key={f.id}>
+                    <ProjectCard project={f} compact />
+                    <figcaption className="mt-2 text-[14px] leading-snug">
+                      {f.title}
+                      {f.year > 0 && <em className={muted}>, {f.year}</em>}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : (
+              <div className="relative aspect-video overflow-hidden rounded-sm bg-brand-card">
+                <Image src={cs.imageSrc} alt={cs.imageAlt} fill priority className="object-cover" sizes="(max-width: 1024px) 100vw, 66vw" />
+              </div>
+            )}
+
+            {/* Brand */}
+            <div className="mt-10 border-t border-brand-green/15 pt-6 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-6 md:gap-10">
+              <div>
+                <h1 className="text-[clamp(2.25rem,4.5vw,4rem)] font-bold leading-[0.95] tracking-tight text-brand-green font-[family-name:var(--font-anzeigen)] uppercase">
+                  {cs.partner}
+                </h1>
+                <p className="mt-3 text-[16px] leading-snug">
+                  {cs.title !== cs.partner && <span className="text-brand-green">{cs.title}</span>}
+                  {cs.title !== cs.partner && yearLabel && <span className={muted}> · </span>}
+                  {yearLabel && <em className={muted}>{yearLabel}</em>}
+                </p>
+              </div>
+              <div className="space-y-4 text-[16px] leading-relaxed text-brand-text">
+                {cs.story.map((p) => (
+                  <p key={p.slice(0, 24)}>{p}</p>
+                ))}
+                {moreFilms.length > 0 && (
+                  <div className={`text-[14px] ${muted}`}>
+                    <p className="mb-1">Also in the series</p>
+                    <ul className="text-brand-text">
+                      {moreFilms.map((f) => (
+                        <li key={f.id}>
+                          <span className={muted}>-- </span>
+                          {pageSlugs.has(f.slug) ? (
+                            <Link href={`/work/${f.slug}`} className="hover:text-brand-green hover:underline underline-offset-4">
+                              {f.title}
+                            </Link>
+                          ) : (
+                            f.title
+                          )}
+                          {f.year > 0 && <em className={muted}>, {f.year}</em>}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Right: viewership + laurels */}
+          <aside className="lg:sticky lg:top-24 self-start">
+            <p className={label}>Viewership</p>
+            <dl className="mt-4 border-t border-brand-green/15">
+              {views.map((m) => (
+                <div key={m.label} className="flex items-baseline justify-between gap-4 border-b border-brand-green/15 py-4">
+                  <dt className={`text-[14px] ${muted}`}>{m.label}</dt>
+                  <dd className="text-4xl font-bold leading-none text-brand-green">{m.value}</dd>
+                </div>
+              ))}
+              {filmCount && (
+                <div className="flex items-baseline justify-between gap-4 border-b border-brand-green/15 py-4">
+                  <dt className={`text-[14px] ${muted}`}>Films</dt>
+                  <dd className="text-4xl font-bold leading-none text-brand-green">{filmCount.value}</dd>
+                </div>
+              )}
+            </dl>
+
+            {cs.laurels && cs.laurels.length > 0 && (
+              <>
+                <p className={`${label} mt-10`}>Laurels</p>
+                <ul className="mt-4 grid grid-cols-2 gap-x-2 gap-y-4">
+                  {cs.laurels.map((l) => (
+                    <li key={`${l.top}-${l.name}`} className={cs.laurels!.length === 1 ? "col-span-2" : ""}>
+                      <TextLaurel laurel={l} />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+
             <Link
               href="/work-with-us#start"
-              className="inline-flex items-center gap-2 rounded-full bg-brand-green px-8 py-3 text-sm font-semibold uppercase tracking-[0.15em] text-brand-bg transition-all duration-300 hover:bg-brand-green-light font-[family-name:var(--font-anzeigen)]"
+              className="mt-10 inline-flex items-center gap-2 text-[15px] text-brand-green border-b border-brand-green/30 pb-1 hover:border-brand-green transition-colors duration-300"
             >
-              Start a project <span aria-hidden>&rarr;</span>
+              Start a project &rarr;
             </Link>
-          </div>
+          </aside>
         </div>
-      </section>
+
+        {/* Bottom: testimonial */}
+        {cs.testimonial && (
+          <section className="mt-16 border-t border-brand-green/15 pt-10">
+            <figure className="grid grid-cols-1 lg:grid-cols-[12rem_minmax(0,1fr)] gap-6 lg:gap-12">
+              <p className={label}>Testimonial</p>
+              <div>
+                <blockquote className="max-w-4xl space-y-4 text-xl md:text-2xl leading-relaxed text-brand-green italic">
+                  {cs.testimonial.quote.split("\n\n").map((p, i, all) => (
+                    <p key={p.slice(0, 24)}>
+                      {i === 0 && "“"}
+                      {p}
+                      {i === all.length - 1 && "”"}
+                    </p>
+                  ))}
+                </blockquote>
+                <figcaption className={`mt-6 text-[14px] ${muted}`}>
+                  {cs.testimonial.name ? `${cs.testimonial.name}, ` : ""}
+                  {cs.testimonial.role}
+                </figcaption>
+              </div>
+            </figure>
+          </section>
+        )}
+      </div>
     </main>
   );
 }
