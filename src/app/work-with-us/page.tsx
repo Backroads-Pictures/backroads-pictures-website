@@ -11,12 +11,15 @@ import {
   StartProject,
 } from "@/components/work-with-us/WorkWithUsSections";
 import Recognitions from "@/components/about/Recognitions";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Work With Us | Backroads Pictures",
+export const metadata = pageMetadata({
+  title: "Branded Documentary Production | Backroads Pictures",
+  absoluteTitle: true,
   description:
-    "Branded documentaries, documentaries and impact campaigns, from development to delivery. Start a project with Backroads Pictures.",
-};
+    "Premium branded documentary production for brands, networks and nonprofits, from an Emmy-nominated, Webby-winning studio. Tell us about your story.",
+  path: "/work-with-us",
+});
 
 export default function WorkWithUsPage() {
   const studies = getAllCaseStudies();

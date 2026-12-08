@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import type { CSSProperties } from "react";
 import { caseStudies } from "@/data/caseStudies";
 import { getResolvedCaseStudy } from "@/lib/caseStudies";
@@ -28,10 +29,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const cs = getResolvedCaseStudy(slug);
   if (!cs) return { title: "Not Found" };
-  return {
-    title: `${cs.partner === cs.title ? cs.title : `${cs.partner} — ${cs.title}`} | Case Study | Backroads Pictures`,
+  const showPartner = cs.partner && cs.partner !== cs.title;
+  return pageMetadata({
+    title: showPartner ? `${cs.title} | ${cs.partner} | Backroads Pictures` : `${cs.title} | Backroads Pictures`,
+    absoluteTitle: true,
     description: cs.summary,
-  };
+    path: `/case-studies/${cs.slug}`,
+    image: cs.imageSrc ? { url: cs.imageSrc, alt: cs.imageAlt } : undefined,
+  });
 }
 
 const serif = "font-[family-name:var(--font-garamond)]";

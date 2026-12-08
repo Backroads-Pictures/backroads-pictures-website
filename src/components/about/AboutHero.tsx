@@ -36,9 +36,9 @@ export default function AboutHero() {
         transition={{ duration: 1.1, delay: 0.3, ease: EASE }}
         className="absolute left-6 bottom-8 md:bottom-auto md:left-10 md:top-[3.5vw] text-[clamp(3rem,14vw,5rem)] md:text-[4.6vw] leading-[0.84] uppercase text-brand-cream md:text-brand-green font-[family-name:var(--font-anzeigen)]"
       >
-        Explore,
+        Explore,{" "}
         <br />
-        connect,
+        connect,{" "}
         <br />
         protect
       </motion.h1>

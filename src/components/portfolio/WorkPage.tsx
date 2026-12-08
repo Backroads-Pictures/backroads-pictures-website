@@ -40,6 +40,13 @@ const cardVariants: Variants = {
   },
 };
 
+const SECTION_NAMES: Record<WorkSection, string> = {
+  featured: "Featured work",
+  branded: "Branded films",
+  "tv-film": "TV and film",
+  originals: "Originals",
+};
+
 const fadeVariants: Variants = {
   hidden: { opacity: 0, filter: "blur(8px)" },
   show: { opacity: 1, filter: "blur(0px)", transition: { duration: 0.6, ease: EASE_OUT } },
@@ -54,6 +61,7 @@ export default function WorkPage({ projectsBySection, deckSlugs = [] }: WorkPage
   return (
     <MotionConfig reducedMotion="user">
       <WorkNav activeSection={activeSection} onSectionChange={setActiveSection} />
+      <h2 className="sr-only" aria-live="polite">{SECTION_NAMES[activeSection]}</h2>
 
       {/* initial={false}: the first category renders instantly (no flash on page load);
           switching categories dissolves the old cards, then fades the new ones in. */}

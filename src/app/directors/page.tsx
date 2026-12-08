@@ -1,12 +1,14 @@
 import { getAllDirectors } from "@/lib/directors";
 import DirectorsHero from "@/components/directors/DirectorsHero";
 import DirectorsGallery from "@/components/directors/DirectorsGallery";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Directors | Backroads Pictures",
+export const metadata = pageMetadata({
+  title: "Directors",
   description:
-    "Meet the directors of Backroads Pictures — a collective of visionary filmmakers telling stories that connect, empower, and impact.",
-};
+    "Meet the directors behind Backroads Pictures' documentaries and branded films, from climate and conservation stories to music and culture.",
+  path: "/directors",
+});
 
 export default function DirectorsPage() {
   const directors = getAllDirectors();

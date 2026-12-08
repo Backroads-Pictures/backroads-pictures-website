@@ -2,6 +2,15 @@ import Link from "next/link";
 import { getFeaturedProjects } from "@/lib/projects";
 import ProjectGrid from "@/components/portfolio/ProjectGrid";
 import HeroVideo from "@/components/hero/HeroVideo";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Backroads Pictures | Award-Winning Documentary & Branded Film Studio",
+  absoluteTitle: true,
+  description:
+    "An award-winning independent studio making documentaries, series and branded films about people, place and the planet. Emmy-nominated. Webby-winning.",
+  path: "/",
+});
 
 export default function Home() {
   const featuredProjects = getFeaturedProjects().slice(0, 6);

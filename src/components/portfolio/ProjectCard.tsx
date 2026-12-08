@@ -152,27 +152,19 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
       </div>
 
       {/* Project info */}
-      <div
-        className={`absolute bottom-0 left-0 right-0 p-5 transition-all duration-300 ease-out ${compact ? "hidden" : ""} ${
-          isHovering
-            ? "translate-y-0 opacity-100"
-            : "translate-y-2 opacity-0"
-        }`}
-      >
-        {project.client && (
-          <p className="text-xs uppercase tracking-[0.15em] text-brand-cream/70 mb-1">
-            {project.client}
-          </p>
-        )}
-        <h3 className="text-lg font-semibold text-brand-cream">
-          {project.title}
-        </h3>
-        {project.director && (
-          <p className="text-xs text-brand-cream/60 mt-1">
-            Dir. {project.director}
-          </p>
-        )}
-      </div>
+      {!compact && (
+        <div
+          className={`absolute bottom-0 left-0 right-0 p-5 transition-all duration-300 ease-out ${
+            isHovering ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+          }`}
+        >
+          {project.client && (
+            <p className="text-xs uppercase tracking-[0.15em] text-brand-cream/70 mb-1">{project.client}</p>
+          )}
+          <h3 className="text-lg font-semibold text-brand-cream">{project.title}</h3>
+          {project.director && <p className="text-xs text-brand-cream/60 mt-1">Dir. {project.director}</p>}
+        </div>
+      )}
     </>
   );
 

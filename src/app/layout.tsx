@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "@fontsource-variable/inter/opsz.css";
 import "@fontsource-variable/inter/opsz-italic.css";
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE_NAME, SITE_URL, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
 import IntroProvider from "@/providers/IntroProvider";
 import IntroAnimation from "@/components/intro/IntroAnimation";
@@ -57,16 +59,27 @@ const basisMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Backroads Pictures | Production Company & Creative Studio",
-  description:
-    "Backroads Pictures is a full-service production company and creative studio crafting compelling visual narratives for brands, agencies, and networks.",
-  openGraph: {
-    title: "Backroads Pictures",
-    description:
-      "A full-service production company and creative studio crafting compelling visual narratives.",
-    siteName: "Backroads Pictures",
-    type: "website",
+  metadataBase: new URL(SITE_URL),
+  // Pages set their own title; this template adds the brand unless a page opts out
+  title: {
+    default: "Backroads Pictures | Award-Winning Documentary & Branded Film Studio",
+    template: "%s | Backroads Pictures",
   },
+  description:
+    "An award-winning independent studio making documentaries, series and branded films about people, place and the planet. Emmy-nominated. Webby-winning.",
+  applicationName: SITE_NAME,
+  // Canonical URL and og:url are set per page (pageMetadata), so no page inherits "/"
+  openGraph: {
+    siteName: SITE_NAME,
+    type: "website",
+    locale: "en_US",
+    title: "Backroads Pictures | Award-Winning Documentary & Branded Film Studio",
+    description:
+      "An award-winning independent studio making documentaries, series and branded films about people, place and the planet.",
+    images: [{ url: "/images/reel-cover.jpg", width: 2048, height: 1368, alt: "Backroads Pictures" }],
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-video-preview": -1 },
 };
 
 export default function RootLayout({
@@ -79,6 +92,7 @@ export default function RootLayout({
       <body
         className={`${garamond.variable} ${anzeigen.variable} ${basisMono.variable} antialiased`}
       >
+        <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
         <IntroProvider>
           <PageTransitionProvider>
             <CustomCursor />

@@ -10,12 +10,16 @@ import AboutStudio from "@/components/about/AboutStudio";
 import TeamGrid from "@/components/about/TeamGrid";
 import Recognitions from "@/components/about/Recognitions";
 import AboutClosing from "@/components/about/AboutClosing";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "About | Backroads Pictures",
+export const metadata = pageMetadata({
+  title: "About Backroads Pictures | Independent Documentary Studio",
+  absoluteTitle: true,
   description:
-    "Award-winning creative studio for branded documentary and impact storytelling, behind the Emmy-nominated Searching for Amani.",
-};
+    "Founded in 2016 by Peter Goetz and Kevin Hoban, Backroads Pictures makes character-driven documentary and branded films with filmmakers worldwide.",
+  path: "/about",
+  image: { url: "/images/about-hero.jpg", width: 2048, height: 1366, alt: "Backroads Pictures filming on location" },
+});
 
 export default function AboutPage() {
   const founders = getFounders();

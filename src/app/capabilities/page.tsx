@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import CapabilitiesDeck from "@/components/capabilities/CapabilitiesDeck";
 
 export const metadata: Metadata = {
-  title: "Capabilities | Backroads Pictures",
+  title: "Capabilities",
   description:
     "Backroads Pictures is a leading storytelling studio for adventure, sustainability, and innovation, creating films that move people and drive real-world change.",
   robots: {

@@ -1,12 +1,14 @@
 import { getAllClients } from "@/lib/clients";
 import ClientsHero from "@/components/clients/ClientsHero";
 import ClientsGrid from "@/components/clients/ClientsGrid";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Clients | Backroads Pictures",
+export const metadata = pageMetadata({
+  title: "Clients",
   description:
     "Backroads Pictures has partnered with world-class brands, networks, and organizations including Netflix, HBO, National Geographic, Rolex, and the United Nations.",
-};
+  path: "/clients",
+});
 
 export default function ClientsPage() {
   const clients = getAllClients();
