@@ -1,30 +1,32 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useMotionValue } from "framer-motion";
 
 /*
- * Site cursor. Follows the pointer exactly (no lag) and changes with what is under it:
+ * Site cursor. Follows the pointer exactly (no lag):
  *   default — small dot: green on light backgrounds, flour on dark ones
  *   link    — larger dot over links and buttons
- *   image   — frosted glass disc over photos and video (blurs what is behind it, like the header)
- *   text    — large disc that inverts what's behind it: dark disc, flour-toned letters
+ *   text    — large disc over body copy and multi-word headlines that inverts what's
+ *             behind it (dark disc, flour letters). It only turns on over larger copy
+ *             (not labels, single words, or type sitting on photos/video), and once
+ *             on it holds while the pointer stays around that block, so moving
+ *             between lines or paragraphs doesn't shrink and regrow it.
  */
 
-type Mode = "default" | "link" | "image" | "text";
+type Mode = "default" | "link" | "text";
 
 const FLOUR = "#ebe4d9";
 const GREEN = "#2b3a1e";
-const SIZES: Record<Mode, number> = { default: 18, link: 40, image: 64, text: 200 };
-const BACKDROP: Record<Mode, string> = {
-  default: "none",
-  link: "none",
-  image: "blur(12px)", // frosted, like the header over the hero
-  text: "invert(1) grayscale(1) sepia(0.3)", // dark disc, warm flour letters
-};
+const SIZES: Record<Mode, number> = { default: 18, link: 40, text: 200 };
 
 const INTERACTIVE = 'a, button, [role="button"], input, textarea, select, label, [data-cursor-hover]';
-const MEDIA = new Set(["IMG", "VIDEO", "IFRAME", "PICTURE"]);
+const MEDIA = new Set(["IMG", "VIDEO", "IFRAME", "PICTURE", "CANVAS"]);
+const BLOCK = "p, h1, h2, h3, h4, h5, h6, blockquote, li, figcaption, dd";
+const MIN_FONT_PX = 17; // smaller type (labels, captions, nav) never grows the cursor
+const MIN_WORDS = 4; // single words and short titles don't either
+const HOLD_PX = 56; // how far outside a block the large cursor holds on
+const EXIT_DELAY_MS = 180;
 
 function alphaOf(bg: string) {
   const m = bg.match(/[\d.]+/g);
@@ -45,38 +47,27 @@ function isDarkBehind(el: Element | null) {
   return false;
 }
 
-/* A photo or video under the pointer, not hidden behind something opaque. */
+/* Is there a photo or video under this point that isn't covered by a solid fill? */
 function mediaUnder(stack: Element[]) {
-  for (const el of stack.slice(0, 8)) {
+  for (const el of stack.slice(0, 10)) {
     if (MEDIA.has(el.tagName)) return true;
     const cs = getComputedStyle(el);
-    if (cs.backgroundImage.startsWith("url(")) return true; // photo set as a background
-    if (alphaOf(cs.backgroundColor) > 0.95) return false; // solid fill hides anything beneath
+    if (cs.backgroundImage.startsWith("url(")) return true;
+    if (alphaOf(cs.backgroundColor) > 0.95) return false;
   }
   return false;
 }
 
-/* True only when the pointer is over actual letters, not the empty part of a text block. */
-function overText(x: number, y: number) {
+/* The text node under the pointer, if the pointer is on a line of it. */
+function textNodeAt(x: number, y: number): Text | null {
   const doc = document as Document & {
-    caretPositionFromPoint?: (x: number, y: number) => { offsetNode: Node; offset: number } | null;
+    caretPositionFromPoint?: (x: number, y: number) => { offsetNode: Node } | null;
     caretRangeFromPoint?: (x: number, y: number) => Range | null;
   };
-  let node: Node | null = null;
-  if (doc.caretPositionFromPoint) {
-    const p = doc.caretPositionFromPoint(x, y);
-    if (p) {
-      node = p.offsetNode;
-    }
-  } else if (doc.caretRangeFromPoint) {
-    const r = doc.caretRangeFromPoint(x, y);
-    if (r) {
-      node = r.startContainer;
-    }
-  }
-  if (!node || node.nodeType !== Node.TEXT_NODE || !(node.textContent ?? "").trim()) return false;
-  // Each line of the text node, padded to its full line height so the gaps between
-  // lines and the spaces between words don't flicker the cursor back to a dot
+  const node = doc.caretPositionFromPoint
+    ? doc.caretPositionFromPoint(x, y)?.offsetNode
+    : doc.caretRangeFromPoint?.(x, y)?.startContainer;
+  if (!node || node.nodeType !== Node.TEXT_NODE || !(node.textContent ?? "").trim()) return null;
   const parent = node.parentElement;
   let pad = 2;
   if (parent) {
@@ -88,9 +79,24 @@ function overText(x: number, y: number) {
   const range = document.createRange();
   range.selectNodeContents(node);
   for (const r of Array.from(range.getClientRects())) {
-    if (x >= r.left - 4 && x <= r.right + 4 && y >= r.top - pad && y <= r.bottom + pad) return true;
+    if (x >= r.left - 4 && x <= r.right + 4 && y >= r.top - pad && y <= r.bottom + pad) return node as Text;
   }
-  return false;
+  return null;
+}
+
+/* The copy block for a text node, if it's large, multi-word copy. */
+function copyBlock(node: Text): Element | null {
+  const parent = node.parentElement;
+  if (!parent) return null;
+  if (parseFloat(getComputedStyle(parent).fontSize) < MIN_FONT_PX) return null;
+  const block = parent.closest(BLOCK) ?? parent;
+  const words = (block.textContent ?? "").trim().split(/\s+/).filter(Boolean).length;
+  return words >= MIN_WORDS ? block : null;
+}
+
+function near(el: Element, x: number, y: number) {
+  const r = el.getBoundingClientRect();
+  return x >= r.left - HOLD_PX && x <= r.right + HOLD_PX && y >= r.top - HOLD_PX && y <= r.bottom + HOLD_PX;
 }
 
 export default function CustomCursor() {
@@ -100,41 +106,71 @@ export default function CustomCursor() {
   const [clicking, setClicking] = useState(false);
   const x = useMotionValue(-200);
   const y = useMotionValue(-200);
-  const pos = useRef({ x: -200, y: -200 });
-  const raf = useRef<number | null>(null);
 
   useEffect(() => {
     // Touch screens keep their own behaviour; the cursor stays hidden (never visible)
     if (!window.matchMedia("(pointer: fine)").matches) return;
 
+    let px = -200;
+    let py = -200;
+    let raf: number | null = null;
+    let current: Mode = "default";
+    let block: Element | null = null; // copy block the large cursor is holding on
+    let exitTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const apply = (next: Mode) => {
+      if (next === "text" || next === current) {
+        if (exitTimer) clearTimeout(exitTimer);
+        exitTimer = null;
+      }
+      if (next === current) return;
+      if (current === "text" && next !== "text") {
+        // Leave the large state only if the pointer stays away for a moment
+        if (exitTimer) return;
+        exitTimer = setTimeout(() => {
+          exitTimer = null;
+          block = null;
+          current = next;
+          setMode(next);
+        }, EXIT_DELAY_MS);
+        return;
+      }
+      current = next;
+      setMode(next);
+    };
+
     const inspect = () => {
-      raf.current = null;
-      const { x: px, y: py } = pos.current;
+      raf = null;
       const stack = document.elementsFromPoint(px, py);
       const top = stack[0] ?? null;
       setOnDark(isDarkBehind(top));
-      if (!top) return setMode("default");
+      if (!top) return apply("default");
 
       const interactive = top.closest(INTERACTIVE);
-      const media = mediaUnder(stack);
-      if (interactive && !interactive.closest("[data-no-cursor-grow]")) {
-        setMode(media ? "image" : "link");
-      } else if (!interactive && overText(px, py)) {
-        setMode("text");
-      } else if (media) {
-        setMode("image");
-      } else {
-        setMode("default");
+      if (interactive && !interactive.closest("[data-no-cursor-grow]")) return apply("link");
+
+      const overMedia = mediaUnder(stack);
+      if (!interactive && !overMedia) {
+        const node = textNodeAt(px, py);
+        const b = node ? copyBlock(node) : null;
+        if (b) {
+          block = b;
+          return apply("text");
+        }
+        // Still around the block we were on (between lines or paragraphs): stay large
+        if (current === "text" && block && near(block, px, py)) return apply("text");
       }
+      apply("default");
     };
     const schedule = () => {
-      if (raf.current === null) raf.current = requestAnimationFrame(inspect);
+      if (raf === null) raf = requestAnimationFrame(inspect);
     };
 
     const onMove = (e: MouseEvent) => {
-      pos.current = { x: e.clientX, y: e.clientY };
-      x.set(e.clientX);
-      y.set(e.clientY);
+      px = e.clientX;
+      py = e.clientY;
+      x.set(px);
+      y.set(py);
       setVisible(true);
       schedule();
     };
@@ -160,18 +196,13 @@ export default function CustomCursor() {
       window.removeEventListener("mouseup", onUp);
       document.documentElement.removeEventListener("mouseleave", onLeave);
       style.remove();
-      if (raf.current !== null) cancelAnimationFrame(raf.current);
+      if (raf !== null) cancelAnimationFrame(raf);
+      if (exitTimer) clearTimeout(exitTimer);
     };
   }, [x, y]);
 
   const size = SIZES[mode] * (clicking ? 0.85 : 1);
-  const solid = onDark ? FLOUR : GREEN;
-  const look =
-    mode === "image"
-      ? { backgroundColor: "rgba(235, 228, 217, 0.14)", borderColor: "rgba(235, 228, 217, 0.55)" }
-      : mode === "text"
-        ? { backgroundColor: "rgba(235, 228, 217, 0)", borderColor: "rgba(235, 228, 217, 0)" }
-        : { backgroundColor: solid, borderColor: "rgba(235, 228, 217, 0)" };
+  const isText = mode === "text";
 
   return (
     <motion.div
@@ -182,10 +213,22 @@ export default function CustomCursor() {
       transition={{ opacity: { duration: 0.15 } }}
     >
       <motion.div
-        className="-translate-x-1/2 -translate-y-1/2 rounded-full border"
-        style={{ backdropFilter: BACKDROP[mode], WebkitBackdropFilter: BACKDROP[mode] }}
-        animate={{ width: size, height: size, ...look }}
-        transition={{ type: "tween", ease: [0.16, 1, 0.3, 1], duration: 0.35 }}
+        className="-translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{
+          // dark disc, warm flour letters
+          backdropFilter: isText ? "invert(1) grayscale(1) sepia(0.3)" : "none",
+          WebkitBackdropFilter: isText ? "invert(1) grayscale(1) sepia(0.3)" : "none",
+        }}
+        animate={{
+          width: size,
+          height: size,
+          backgroundColor: isText ? "rgba(235, 228, 217, 0)" : onDark ? FLOUR : GREEN,
+        }}
+        transition={{
+          width: { type: "spring", stiffness: 260, damping: 28, mass: 0.6 },
+          height: { type: "spring", stiffness: 260, damping: 28, mass: 0.6 },
+          backgroundColor: { duration: 0.2 },
+        }}
       />
     </motion.div>
   );

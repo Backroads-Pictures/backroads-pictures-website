@@ -1,23 +1,30 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import { COUNTRIES_WORKED } from "@/data/locations";
 import { Eyebrow, Heading, Lede } from "@/components/work-with-us/parts";
 
 /*
  * "Born in Alaska" as a word stream: while the section is pinned, scrolling reads
- * through every country we've worked in. Each word lights up as it reaches the band,
- * then drifts up into a blur; the list ends on Alaska, which slides into the title.
+ * through every country we've worked in. The words are driven every frame from a
+ * smoothed scroll position (no stepping): upcoming words wait dim and soft, the
+ * last few read stay lit, older ones drift up into a blur. The list ends on Alaska,
+ * which slides into the title.
  */
 
 const WORDS = [...COUNTRIES_WORKED, "Alaska"];
 const LAST = WORDS.length - 1;
-const STREAM_END = 0.82; // share of the pinned scroll spent reading the list
-const TITLE_AT = 0.87; // when Alaska becomes the title
+const STREAM_END = 0.8; // share of the pinned scroll spent reading the list
+const CLEAR_END = 0.85; // everything but Alaska has faded by here
+const TITLE_AT = 0.88; // when Alaska becomes the title
+const LIT = 4; // words that stay lit behind the newest one
+const FADE = 3; // words over which an old word blurs away
+const AHEAD = 7; // how far ahead words are visible at all
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const WORD_CLASS =
-  "text-[clamp(2.75rem,5.4vw,6rem)] leading-[0.95] [word-spacing:-0.14em] uppercase font-[family-name:var(--font-anzeigen)]";
+  "text-[clamp(2.25rem,4.2vw,4.75rem)] leading-[1.02] [word-spacing:-0.12em] uppercase font-[family-name:var(--font-anzeigen)]";
 
 function Story({ animate }: { animate: boolean }) {
   const fade = (delay: number) =>
@@ -60,27 +67,78 @@ function Title({ alaska }: { alaska: React.ReactNode }) {
 export default function AboutStudio() {
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const [active, setActive] = useState(0);
   const [titled, setTitled] = useState(false);
-  const [shift, setShift] = useState(0);
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    setActive(Math.min(LAST, Math.max(0, Math.floor((p / STREAM_END) * WORDS.length))));
-    setTitled(p >= TITLE_AT);
-  });
+  useMotionValueEvent(scrollYProgress, "change", (p) => setTitled(p >= TITLE_AT));
 
-  // Keep the lit word centred on the band
-  const align = useCallback(() => {
-    const el = wordRefs.current[active];
-    if (el) setShift(-(el.offsetTop + el.offsetHeight / 2));
-  }, [active]);
-  useLayoutEffect(align, [align, titled]);
+  // Drive the stream every frame from an eased copy of the scroll position
   useEffect(() => {
-    window.addEventListener("resize", align);
-    return () => window.removeEventListener("resize", align);
-  }, [align]);
+    if (reduce || titled) return;
+    let raf = 0;
+    let inView = false;
+    let sp = scrollYProgress.get();
+    let listY: number | null = null;
+    const io = new IntersectionObserver(([e]) => (inView = e.isIntersecting));
+    if (sectionRef.current) io.observe(sectionRef.current);
+
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      if (!inView) return;
+      sp += (scrollYProgress.get() - sp) * 0.14;
+      const t = clamp01(sp / STREAM_END) * LAST; // reading position, in words
+      const clear = clamp01((sp - STREAM_END) / (CLEAR_END - STREAM_END));
+
+      wordRefs.current.forEach((el, i) => {
+        if (!el) return;
+        const d = i - t; // > 0 still to come, < 0 already read
+        let o: number, b: number, y: number;
+        if (d > 0) {
+          const k = clamp01(d / AHEAD);
+          o = 0.5 - 0.5 * k;
+          b = 3.5 * k;
+          y = 0;
+        } else if (d > -LIT) {
+          o = 1;
+          b = 0;
+          y = 0;
+        } else {
+          const k = clamp01((-d - LIT) / FADE);
+          o = 1 - k;
+          b = 10 * k;
+          y = -26 * k;
+        }
+        if (i !== LAST && clear > 0) {
+          o *= 1 - clear;
+          b = Math.max(b, 10 * clear);
+          y = Math.min(y, -26 * clear);
+        }
+        el.style.opacity = o.toFixed(3);
+        el.style.filter = b > 0.05 ? `blur(${b.toFixed(2)}px)` : "none";
+        el.style.transform = y !== 0 ? `translateY(${y.toFixed(1)}px)` : "none";
+      });
+
+      // Glide the line being read onto the band
+      const i0 = Math.floor(t);
+      const i1 = Math.min(LAST, i0 + 1);
+      const e0 = wordRefs.current[i0];
+      const e1 = wordRefs.current[i1];
+      if (e0 && e1 && listRef.current) {
+        const c0 = e0.offsetTop + e0.offsetHeight / 2;
+        const c1 = e1.offsetTop + e1.offsetHeight / 2;
+        const target = -(c0 + (c1 - c0) * (t - i0));
+        listY = listY === null ? target : listY + (target - listY) * 0.1;
+        listRef.current.style.transform = `translateY(${listY.toFixed(1)}px)`;
+      }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+    };
+  }, [reduce, titled, scrollYProgress]);
 
   if (reduce) {
     return (
@@ -108,46 +166,48 @@ export default function AboutStudio() {
           <Eyebrow className="absolute top-24 md:top-28">Our story</Eyebrow>
 
           {!titled ? (
-            /* The stream */
             <>
-            <h2 className="sr-only">Born in Alaska</h2>
-            <div
-              className="absolute inset-x-6 md:inset-x-10 top-[48%] mx-auto max-w-[1520px] flex flex-wrap gap-x-[0.55em] gap-y-[0.12em] text-brand-green transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-              style={{ transform: `translateY(${shift}px)` }}
-              aria-hidden
-            >
-              {WORDS.map((word, i) => {
-                const state = i < active ? "gone" : i === active ? "lit" : "waiting";
-                return (
-                  <motion.span
-                    key={word}
-                    ref={(el) => {
-                      wordRefs.current[i] = el;
-                    }}
-                    layoutId={i === LAST ? "born-in-alaska" : undefined}
-                    className={`${WORD_CLASS} inline-block whitespace-nowrap`}
-                    initial={false}
-                    animate={
-                      state === "lit"
-                        ? { opacity: 1, filter: "blur(0px)", y: 0 }
-                        : state === "gone"
-                          ? { opacity: 0, filter: "blur(10px)", y: -28 }
-                          : { opacity: 0.16, filter: "blur(2.5px)", y: 0 }
-                    }
-                    transition={{ duration: 0.5, ease: EASE }}
-                  >
-                    {word}
-                  </motion.span>
-                );
-              })}
-            </div>
+              <h2 className="sr-only">Born in Alaska</h2>
+              {/* The stream */}
+              <div
+                ref={listRef}
+                className="absolute inset-x-6 md:inset-x-10 top-[50%] mx-auto max-w-[1300px] text-brand-green will-change-transform"
+                aria-hidden
+              >
+                {WORDS.map((word, i) => (
+                  <span key={word}>
+                    {i === LAST ? (
+                      <motion.span
+                        ref={(el) => {
+                          wordRefs.current[i] = el;
+                        }}
+                        layoutId="born-in-alaska"
+                        className={`${WORD_CLASS} inline-block whitespace-nowrap`}
+                        style={{ opacity: 0.5 }}
+                      >
+                        {word}
+                      </motion.span>
+                    ) : (
+                      <span
+                        ref={(el) => {
+                          wordRefs.current[i] = el;
+                        }}
+                        className={`${WORD_CLASS} inline-block whitespace-nowrap`}
+                        style={{ opacity: i === 0 ? 1 : 0.5 }}
+                      >
+                        {word},
+                      </span>
+                    )}{" "}
+                  </span>
+                ))}
+              </div>
             </>
           ) : (
             /* Alaska lands in the title */
             <div className="grid h-full grid-cols-1 content-center gap-10 md:grid-cols-12 md:gap-12">
               <Title
                 alaska={
-                  <motion.span layoutId="born-in-alaska" className="inline-block" transition={{ duration: 0.7, ease: EASE }}>
+                  <motion.span layoutId="born-in-alaska" className="inline-block" transition={{ duration: 0.8, ease: EASE }}>
                     Alaska
                   </motion.span>
                 }
