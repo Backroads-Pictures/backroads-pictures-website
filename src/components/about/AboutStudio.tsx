@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import { COUNTRIES_WORKED } from "@/data/locations";
 import { Eyebrow, Heading, Lede } from "@/components/work-with-us/parts";
@@ -51,15 +52,47 @@ function Story({ animate }: { animate: boolean }) {
   );
 }
 
-function Title({ alaska }: { alaska: React.ReactNode }) {
+/* Peter's photo from the glacier, under the word Alaska. Wipes up once the title lands. */
+function GlacierPhoto({ animate }: { animate: boolean }) {
+  const reveal = animate
+    ? {
+        initial: { opacity: 0, clipPath: "inset(100% 0% 0% 0%)" },
+        animate: { opacity: 1, clipPath: "inset(0% 0% 0% 0%)" },
+        transition: { duration: 1.1, delay: 0.45, ease: EASE },
+      }
+    : {};
+  return (
+    <motion.figure {...reveal} className="mt-4 md:mt-8 ml-[calc(2px+1rem)] md:ml-[calc(2px+1.5rem)]">
+      <div className="relative aspect-[2000/1287] max-h-[22vh] md:max-h-[44vh] w-full overflow-hidden bg-brand-card">
+        <Image
+          src="/images/about/hayes-glacier-tordrillos-peter-goetz.jpg"
+          alt="A Backroads crew resting on Hayes Glacier in Alaska's Tordrillo Mountains"
+          fill
+          className="object-cover"
+          sizes="(max-width: 768px) 100vw, 45vw"
+        />
+      </div>
+      <figcaption className="mt-3 text-[12px] uppercase tracking-[0.14em] text-brand-text-muted">
+        Hayes Glacier, Tordrillo Mountains · Photo by Peter Goetz
+      </figcaption>
+    </motion.figure>
+  );
+}
+
+function Title({ alaska, animate = true }: { alaska: React.ReactNode; animate?: boolean }) {
   return (
     <div className="md:col-span-6">
       <Heading>
-        <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.2 }}>
+        <motion.span
+          initial={animate ? { opacity: 0 } : false}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
           Born in{" "}
         </motion.span>
         {alaska}
       </Heading>
+      <GlacierPhoto animate={animate} />
     </div>
   );
 }
@@ -147,6 +180,7 @@ export default function AboutStudio() {
           <div className="md:col-span-6">
             <Eyebrow>Our story</Eyebrow>
             <Heading>Born in Alaska</Heading>
+            <GlacierPhoto animate={false} />
           </div>
           <Story animate={false} />
         </div>
@@ -204,7 +238,7 @@ export default function AboutStudio() {
             </>
           ) : (
             /* Alaska lands in the title */
-            <div className="grid h-full grid-cols-1 content-center gap-10 md:grid-cols-12 md:gap-12">
+            <div className="grid h-full grid-cols-1 content-start gap-6 pt-36 md:grid-cols-12 md:content-center md:gap-12 md:pt-0">
               <Title
                 alaska={
                   <motion.span layoutId="born-in-alaska" className="inline-block" transition={{ duration: 0.8, ease: EASE }}>
