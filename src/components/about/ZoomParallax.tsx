@@ -10,14 +10,16 @@ interface PictureConfig {
   style: React.CSSProperties;
 }
 
-const pictures: PictureConfig[] = [
-  // ── Center hero (unchanged) ──
-  {
-    src: "/images/bts/bts-hero.jpg",
-    scaleValue: 4,
-    style: { width: "25vw", height: "25vh" },
-  },
+/*
+ * Centre picture: shown whole (landscape, never cropped) and sized to its
+ * final full-screen box, then scaled DOWN to a quarter at the start. Scaling
+ * down from the full size keeps it sharp at the end of the zoom; scaling a
+ * small picture up (as the ring does) would blur it. Bars are fine where the
+ * screen and picture shapes differ.
+ */
+const CENTER = { src: "/images/bts/bts-hero.jpg", ratio: 1200 / 684 };
 
+const pictures: PictureConfig[] = [
   // ── Inner ring (scale 5) — closest to center ──
   // Top — Peru B&W courtyard
   {
@@ -142,13 +144,13 @@ export default function ZoomParallax() {
   });
 
   /* Each unique scale factor needs its own useTransform hook */
-  const scale4 = useTransform(scrollYProgress, [0, 1], [1, 4]);
+  const centerScale = useTransform(scrollYProgress, [0, 1], [0.25, 1]);
+  const centerRadius = useTransform(scrollYProgress, [0, 1], [24, 0]);
   const scale5 = useTransform(scrollYProgress, [0, 1], [1, 5]);
   const scale7 = useTransform(scrollYProgress, [0, 1], [1, 7]);
   const scale10 = useTransform(scrollYProgress, [0, 1], [1, 10]);
 
   const scaleMap: Record<number, MotionValue<number>> = {
-    4: scale4,
     5: scale5,
     7: scale7,
     10: scale10,
@@ -165,12 +167,38 @@ export default function ZoomParallax() {
           On Location
         </motion.h2>
 
+        <motion.div
+          style={{ scale: centerScale, zIndex: hoveredIndex === -1 ? 50 : 0, willChange: "transform" }}
+          className="absolute inset-0 flex items-center justify-center pointer-events-none"
+        >
+          <motion.div
+            className="relative overflow-hidden pointer-events-auto"
+            style={{
+              width: `min(100vw, calc(100vh * ${CENTER.ratio}))`,
+              aspectRatio: CENTER.ratio,
+              borderRadius: centerRadius,
+            }}
+            onMouseEnter={() => setHoveredIndex(-1)}
+            onMouseLeave={() => setHoveredIndex(null)}
+          >
+            <Image
+              src={CENTER.src}
+              fill
+              alt="Backroads crew filming on a mountain ridge"
+              className="object-contain"
+              sizes="100vw"
+              unoptimized
+              priority
+            />
+          </motion.div>
+        </motion.div>
+
         {pictures.map((pic, index) => (
           <motion.div
             key={index}
             style={{
               scale: scaleMap[pic.scaleValue],
-              zIndex: hoveredIndex === index ? 50 : index,
+              zIndex: hoveredIndex === index ? 50 : index + 1,
               willChange: "transform",
             }}
             className="absolute inset-0 flex items-center justify-center pointer-events-none"
@@ -192,7 +220,7 @@ export default function ZoomParallax() {
                 fill
                 alt="Behind the scenes"
                 className="object-cover scale-[1.02]"
-                sizes="25vw"
+                sizes="(max-width: 768px) 60vw, 40vw"
               />
             </div>
           </motion.div>
