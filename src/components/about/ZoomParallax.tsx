@@ -159,9 +159,9 @@ export default function ZoomParallax() {
   return (
     <section ref={container} className="relative h-[300vh]">
       <div className="sticky top-0 h-screen overflow-hidden bg-brand-bg flex items-center justify-center">
-        {/* Heading that fades as you scroll */}
+        {/* Label stays through the zoom and fades as the photo reaches full size */}
         <motion.h2
-          style={{ opacity: useTransform(scrollYProgress, [0, 0.15], [1, 0]) }}
+          style={{ opacity: useTransform(scrollYProgress, [0.75, 0.95], [1, 0]) }}
           className="absolute z-10 text-[12px] uppercase tracking-[0.14em] text-[#ede5d5]"
         >
           On Location
