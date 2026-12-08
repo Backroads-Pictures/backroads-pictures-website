@@ -27,13 +27,26 @@ const itemVariants = {
   },
 };
 
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
 export default function TeamGrid({ members, variant }: TeamGridProps) {
-  const gridCols =
+  // The row is centred: fixed-width cards (a fifth of the row on desktop) that wrap
+  const layout =
     variant === "row"
-      ? "grid-cols-2 sm:grid-cols-3 md:grid-cols-5"
+      ? "flex flex-wrap justify-center gap-x-6 gap-y-10"
       : variant === "founder"
-        ? "grid-cols-1 sm:grid-cols-2 max-w-3xl"
-        : "grid-cols-2 sm:grid-cols-3 md:grid-cols-4";
+        ? "grid gap-x-6 gap-y-10 grid-cols-1 sm:grid-cols-2 max-w-3xl"
+        : "grid gap-x-6 gap-y-10 grid-cols-2 sm:grid-cols-3 md:grid-cols-4";
+  const itemWidth =
+    variant === "row"
+      ? "w-[calc(50%-12px)] sm:w-[calc((100%-48px)/3)] md:w-[calc((100%-96px)/5)]"
+      : "";
 
   return (
     <motion.div
@@ -42,27 +55,44 @@ export default function TeamGrid({ members, variant }: TeamGridProps) {
       whileInView="visible"
       viewport={{ once: true, margin: "-50px" }}
       data-no-cursor-grow
-      className={`grid gap-x-6 gap-y-10 ${gridCols}`}
+      className={layout}
     >
       {members.map((member) => {
         return (
-          <motion.div key={member.id} variants={itemVariants} className="group">
+          <motion.div
+            key={member.id}
+            variants={itemVariants}
+            className={`group ${itemWidth}`}
+          >
             {/* Photo */}
             <div className="relative overflow-hidden bg-brand-card mb-3 aspect-[3/4]">
-              <Image
-                src={member.photoUrl}
-                alt={member.name}
-                fill
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                sizes={
-                  variant === "row"
-                    ? "(max-width: 640px) 50vw, (max-width: 768px) 33vw, 20vw"
-                    : variant === "founder"
-                      ? "(max-width: 640px) 100vw, 50vw"
-                      : "(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
-                }
-                unoptimized
-              />
+              {member.photoUrl ? (
+                <Image
+                  src={member.photoUrl}
+                  alt={member.name}
+                  fill
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  sizes={
+                    variant === "row"
+                      ? "(max-width: 640px) 50vw, (max-width: 768px) 33vw, 20vw"
+                      : variant === "founder"
+                        ? "(max-width: 640px) 100vw, 50vw"
+                        : "(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
+                  }
+                  unoptimized
+                />
+              ) : (
+                /* Placeholder until a photo is in */
+                <div
+                  role="img"
+                  aria-label={member.name}
+                  className="absolute inset-0 flex items-center justify-center bg-[#c4b494]/35"
+                >
+                  <span className="text-[clamp(2.5rem,4vw,3.5rem)] uppercase text-brand-green/40 font-[family-name:var(--font-anzeigen)]">
+                    {initials(member.name)}
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Info */}

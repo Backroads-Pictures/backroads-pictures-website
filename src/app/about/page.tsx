@@ -54,7 +54,7 @@ export default function AboutPage() {
       {/* Team */}
       <section className="px-6 pb-24 md:px-10 lg:pb-32 bg-brand-bg">
         <div className="mx-auto max-w-[1600px]">
-          <h2 className="text-[12px] uppercase tracking-[0.14em] text-brand-text-muted mb-10">Our team</h2>
+          <h2 className="text-center text-[12px] uppercase tracking-[0.14em] text-brand-text-muted mb-10">Our team</h2>
           <TeamGrid members={allMembers} variant="row" />
         </div>
       </section>

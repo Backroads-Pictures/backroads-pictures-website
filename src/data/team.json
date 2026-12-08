@@ -20,6 +20,12 @@
       "name": "Lukas Olesinski",
       "role": "Creative Producer | Photographer",
       "photoUrl": "/images/team/lukas-olesinski-portrait.jpg"
+    },
+    {
+      "id": "alejandra-melian",
+      "name": "Alejandra Melian",
+      "role": "Associate Producer",
+      "photoUrl": ""
     }
   ]
 }
