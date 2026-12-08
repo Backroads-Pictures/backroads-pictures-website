@@ -45,9 +45,6 @@ export default function TeamGrid({ members, variant }: TeamGridProps) {
       className={`grid gap-x-6 gap-y-10 ${gridCols}`}
     >
       {members.map((member) => {
-        /* Lukas's photo has white borders baked in — scale up to crop into the portrait */
-        const needsCrop = member.id === "lukas-olesinski";
-
         return (
           <motion.div key={member.id} variants={itemVariants} className="group">
             {/* Photo */}
@@ -56,9 +53,7 @@ export default function TeamGrid({ members, variant }: TeamGridProps) {
                 src={member.photoUrl}
                 alt={member.name}
                 fill
-                className={`object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
-                  needsCrop ? "scale-[1.5]" : ""
-                }`}
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 sizes={
                   variant === "row"
                     ? "(max-width: 640px) 50vw, (max-width: 768px) 33vw, 20vw"

@@ -6,13 +6,6 @@
       "role": "Director | Creative Director",
       "photoUrl": "/images/team/peter-goetz.png",
       "bio": ""
-    },
-    {
-      "id": "kevin-hoban",
-      "name": "Kevin Hoban",
-      "role": "EP | Director",
-      "photoUrl": "/images/team/kevin-hoban.jpg",
-      "bio": ""
     }
   ],
   "team": [
@@ -23,16 +16,10 @@
       "photoUrl": "/images/team/alison-schweickert.png"
     },
     {
-      "id": "sarah-rowland",
-      "name": "Sarah Rowland",
-      "role": "Creative Producer | Writer",
-      "photoUrl": "/images/team/sarah-rowland.jpg"
-    },
-    {
       "id": "lukas-olesinski",
       "name": "Lukas Olesinski",
       "role": "Associate Producer | Photographer",
-      "photoUrl": "/images/team/lukas-olesinski.jpg"
+      "photoUrl": "/images/team/lukas-olesinski-portrait.jpg"
     }
   ]
 }
