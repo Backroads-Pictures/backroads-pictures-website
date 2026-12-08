@@ -25,7 +25,7 @@ export const TEAM = [
   },
   {
     name: "Lukas Olesinski",
-    role: "Associate Producer",
+    role: "Creative Producer",
     photo: "/images/capabilities/team/lukas-olesinski.jpg",
   },
 ];
