@@ -32,6 +32,9 @@ export default function AboutPage() {
         <Laurels />
       </ScrollLaurels>
 
+      {/* Our Story — every country we've worked in, ending on Alaska */}
+      <AboutStudio />
+
       {/* Globe — scroll-driven 3D animation */}
       <GlobeWrapper />
 
@@ -43,9 +46,6 @@ export default function AboutPage() {
 
       {/* Capabilities — numbered 01–06 */}
       <Capabilities />
-
-      {/* Our Story — origin */}
-      <AboutStudio />
 
       {/* Team */}
       <section className="px-6 pb-24 md:px-10 lg:pb-32 bg-brand-bg">
