@@ -52,7 +52,7 @@ function Story({ animate }: { animate: boolean }) {
   );
 }
 
-/* Peter's photo from the glacier, under the word Alaska. Wipes up once the title lands. */
+/* Peter's photo of a ski plane on an Alaskan glacier, under the word Alaska. Wipes up once the title lands. */
 function GlacierPhoto({ animate }: { animate: boolean }) {
   const reveal = animate
     ? {
@@ -63,17 +63,17 @@ function GlacierPhoto({ animate }: { animate: boolean }) {
     : {};
   return (
     <motion.figure {...reveal} className="mt-4 md:mt-8 ml-[calc(2px+1rem)] md:ml-[calc(2px+1.5rem)]">
-      <div className="relative aspect-[2000/1287] max-h-[22vh] md:max-h-[44vh] w-full overflow-hidden bg-brand-card">
+      <div className="relative aspect-[1.6] max-h-[22vh] md:max-h-[44vh] w-full overflow-hidden bg-brand-card">
         <Image
-          src="/images/about/hayes-glacier-tordrillos-peter-goetz.jpg"
-          alt="A Backroads crew resting on Hayes Glacier in Alaska's Tordrillo Mountains"
+          src="/images/about/glacier-landing-peter-goetz.jpg"
+          alt="A ski plane landed on a glacier in Alaska, with three people standing beside it"
           fill
           className="object-cover"
           sizes="(max-width: 768px) 100vw, 45vw"
         />
       </div>
       <figcaption className="mt-3 text-[12px] uppercase tracking-[0.14em] text-brand-text-muted">
-        Hayes Glacier, Tordrillo Mountains · Photo by Peter Goetz
+        Glacier landing, Alaska · Photo by Peter Goetz
       </figcaption>
     </motion.figure>
   );
