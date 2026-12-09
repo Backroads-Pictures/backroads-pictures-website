@@ -21,11 +21,16 @@ import { Eyebrow, Heading, Lede, Reveal } from "@/components/work-with-us/parts"
 
 const PEOPLE = [
   { src: "/images/about/people/person-01.jpg", alt: "An elder in a red headscarf and neckerchief" },
+  { src: "/images/about/people/person-09.jpg", alt: "An elder fisherman in the shallows holding his catch and a coiled net" },
   { src: "/images/about/people/person-02.jpg", alt: "A woman framed by bright orange and blue weaving threads" },
+  { src: "/images/about/people/person-12.jpg", alt: "A man in a straw hat against teal shutters and a yellow wall" },
   { src: "/images/about/people/person-03.jpg", alt: "A man and a boy riding a white donkey past date palms, in black and white" },
   { src: "/images/about/people/person-04.jpg", alt: "A man in the rainforest resting a machete on his shoulder" },
+  { src: "/images/about/people/person-10.jpg", alt: "A woman cooking tortillas on a clay comal" },
   { src: "/images/about/people/person-05.jpg", alt: "A smiling man in a Bhutanese gho" },
+  { src: "/images/about/people/person-13.jpg", alt: "A face beneath a knitted Andean hat, layered with clouds in a double exposure" },
   { src: "/images/about/people/person-06.jpg", alt: "A man in a fur-lined hood holding a rifle in deep snow" },
+  { src: "/images/about/people/person-11.jpg", alt: "A sculptor beside shelves of his carved stone faces, in black and white" },
   { src: "/images/about/people/person-07.jpg", alt: "A smiling woman in a red shawl beside the water" },
   { src: "/images/about/people/person-08.jpg", alt: "A woman in a bowler hat with her alpaca, snowy peaks behind" },
 ];
