@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import { COUNTRIES_WORKED } from "@/data/locations";
-import { Eyebrow, Heading, Lede } from "@/components/work-with-us/parts";
+import { Eyebrow, Heading } from "@/components/work-with-us/parts";
 
 /*
  * "Born in Alaska" as a word stream: while the section is pinned, scrolling reads
@@ -27,72 +27,111 @@ const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const WORD_CLASS =
   "text-[clamp(2.25rem,4.2vw,4.75rem)] leading-[1.02] [word-spacing:-0.12em] uppercase font-[family-name:var(--font-anzeigen)]";
 
-function Story({ animate }: { animate: boolean }) {
-  const fade = (delay: number) =>
+const FLOUR = "#ebe4d9";
+
+/*
+ * Peter's glacier photo, full bleed: "Born in Alaska" sits in the blue sky at
+ * the top left, in flour; the story sits on the snow at the bottom. On phones
+ * Peter's square edit takes the top of the frame and fades into snow-coloured
+ * ground (background colours sampled from each photo's snow), so the copy has
+ * room without covering the plane.
+ */
+function GlacierScene({ alaska, animate }: { alaska: React.ReactNode; animate: boolean }) {
+  const show = (delay: number, y = 20) =>
     animate
       ? {
-          initial: { opacity: 0, y: 24 },
+          initial: { opacity: 0, y },
           animate: { opacity: 1, y: 0 },
           transition: { duration: 0.8, delay, ease: EASE },
         }
       : {};
   return (
-    <motion.div {...fade(0.25)} className="md:col-span-5 md:col-start-8 md:self-center space-y-5">
-      <Lede>
-        Backroads began on National Geographic expeditions through Alaska&apos;s fishing villages and
-        retreating glaciers. Seeing a changing planet up close gave us our purpose.
-      </Lede>
-      <p className="text-[16px] md:text-[17px] leading-[1.7] font-light text-brand-text-muted">
-        For more than a decade since, we&apos;ve followed the road to the far corners of the globe to
-        bring unheard voices to the world. Our work has screened from Tribeca to festivals around the
-        world, and our feature <em>Searching for Amani</em> earned a 2026 News &amp; Documentary Emmy
-        nomination.
-      </p>
-    </motion.div>
-  );
-}
-
-/* Peter's photo of a ski plane on an Alaskan glacier, under the word Alaska. Wipes up once the title lands. */
-function GlacierPhoto({ animate }: { animate: boolean }) {
-  const reveal = animate
-    ? {
-        initial: { opacity: 0, clipPath: "inset(100% 0% 0% 0%)" },
-        animate: { opacity: 1, clipPath: "inset(0% 0% 0% 0%)" },
-        transition: { duration: 1.1, delay: 0.45, ease: EASE },
-      }
-    : {};
-  return (
-    <motion.figure {...reveal} className="mt-4 md:mt-8 ml-[calc(2px+1rem)] md:ml-[calc(2px+1.5rem)]">
-      <div className="relative aspect-[1.6] max-h-[22vh] md:max-h-[44vh] w-full overflow-hidden bg-brand-card">
-        <Image
-          src="/images/about/glacier-landing-peter-goetz.jpg"
-          alt="A ski plane landed on a glacier in Alaska, with three people standing beside it"
-          fill
-          className="object-cover"
-          sizes="(max-width: 768px) 100vw, 45vw"
-        />
-      </div>
-      <figcaption className="mt-3 text-[12px] uppercase tracking-[0.14em] text-brand-text-muted">
-        Glacier landing, Alaska · Photo by Peter Goetz
-      </figcaption>
-    </motion.figure>
-  );
-}
-
-function Title({ alaska, animate = true }: { alaska: React.ReactNode; animate?: boolean }) {
-  return (
-    <div className="md:col-span-6">
-      <Heading>
-        <motion.span
-          initial={animate ? { opacity: 0 } : false}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+    <div className="absolute inset-0 bg-[#eddcf6] md:bg-[#ebe1ea]">
+      {/* The photo wipes down from the top, so the sky is behind the title first */}
+      {/* Phones: the photo starts under the header; this strip continues the dark top edge of its sky */}
+      <div aria-hidden className="absolute inset-x-0 top-0 h-20 bg-[#0e1b0e] md:hidden" />
+      <motion.div
+        className="absolute inset-x-0 top-16 h-[62%] overflow-hidden md:top-0 md:h-full [mask-image:linear-gradient(to_bottom,black_74%,transparent)] md:[mask-image:none]"
+        initial={animate ? { clipPath: "inset(0% 0% 100% 0%)" } : false}
+        animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+        transition={{ duration: 1.2, delay: 0.1, ease: EASE }}
+      >
+        <motion.div
+          className="absolute inset-0"
+          initial={animate ? { scale: 1.08 } : false}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.8, delay: 0.1, ease: EASE }}
         >
-          Born in{" "}
-        </motion.span>
-        {alaska}
-      </Heading>
-      <GlacierPhoto animate={animate} />
+          {/* Phones: Peter's square edit, which has more sky above the peaks for the title */}
+          <Image
+            src="/images/about/glacier-landing-peter-goetz-square.jpg"
+            alt="A ski plane landed on a glacier in Alaska, with three people standing beside it"
+            fill
+            priority
+            quality={90}
+            sizes="(min-width: 768px) 1px, 100vw"
+            className="object-cover object-[70%_50%] md:hidden"
+          />
+          <Image
+            src="/images/about/glacier-landing-peter-goetz.jpg"
+            alt="A ski plane landed on a glacier in Alaska, with three people standing beside it"
+            fill
+            priority
+            quality={90}
+            sizes="(min-width: 768px) 100vw, 1px"
+            className="hidden object-cover object-[50%_72%] md:block"
+          />
+        </motion.div>
+      </motion.div>
+
+      {/* Title in the sky */}
+      <div className="relative mx-auto h-full max-w-[1600px] px-6 md:px-10">
+        <motion.p
+          className="absolute top-24 md:top-28 text-[12px] uppercase tracking-[0.14em]"
+          initial={animate ? { color: "#7a7262" } : false}
+          animate={{ color: FLOUR }}
+          transition={{ duration: 0.5, delay: 0.25 }}
+        >
+          Our story
+        </motion.p>
+        <div className="absolute top-[8.5rem] md:top-[10.5rem]">
+          <Heading tone="cream">
+            <motion.span
+              initial={animate ? { opacity: 0 } : false}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              style={{ color: FLOUR }}
+            >
+              Born in{" "}
+            </motion.span>
+            {alaska}
+          </Heading>
+        </div>
+
+        {/* Story on the snow */}
+        <motion.div
+          {...show(0.7)}
+          className="absolute inset-x-6 bottom-14 space-y-4 md:inset-x-auto md:left-10 md:bottom-12 md:max-w-[min(34rem,44vw)] md:space-y-5"
+        >
+          <p className="text-[17px] md:text-[20px] leading-[1.5] md:leading-[1.55] text-brand-green">
+            Backroads began on National Geographic expeditions through Alaska&apos;s fishing villages and
+            retreating glaciers. Seeing a changing planet up close gave us our purpose.
+          </p>
+          <p className="text-[14px] md:text-[16px] leading-[1.65] font-light text-brand-green/85">
+            For more than a decade since, we&apos;ve followed the road to the far corners of the globe to
+            bring unheard voices to the world. Our work has screened from Tribeca to festivals around the
+            world, and our feature <em>Searching for Amani</em> earned a 2026 News &amp; Documentary Emmy
+            nomination.
+          </p>
+        </motion.div>
+
+        <motion.p
+          {...show(0.9, 0)}
+          className="absolute right-6 bottom-5 md:right-10 md:bottom-12 text-[10px] md:text-[11px] uppercase tracking-[0.14em] text-brand-green/70"
+        >
+          Glacier landing, Alaska · Photo by Peter Goetz
+        </motion.p>
+      </div>
     </div>
   );
 }
@@ -175,15 +214,9 @@ export default function AboutStudio() {
 
   if (reduce) {
     return (
-      <section className="bg-brand-bg px-6 md:px-10 py-24 lg:py-32">
-        <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
-          <div className="md:col-span-6">
-            <Eyebrow>Our story</Eyebrow>
-            <Heading>Born in Alaska</Heading>
-            <GlacierPhoto animate={false} />
-          </div>
-          <Story animate={false} />
-        </div>
+      <section className="relative h-[100svh] min-h-[640px] overflow-hidden" aria-label="Our story">
+        <h2 className="sr-only">Born in Alaska</h2>
+        <GlacierScene animate={false} alaska={<span style={{ color: FLOUR }}>Alaska</span>} />
       </section>
     );
   }
@@ -197,10 +230,9 @@ export default function AboutStudio() {
     >
       <div className="sticky top-0 h-screen overflow-hidden">
         <div className="mx-auto h-full max-w-[1600px] px-6 md:px-10">
-          <Eyebrow className="absolute top-24 md:top-28">Our story</Eyebrow>
-
           {!titled ? (
             <>
+              <Eyebrow className="absolute top-24 md:top-28">Our story</Eyebrow>
               <h2 className="sr-only">Born in Alaska</h2>
               {/* The stream */}
               <div
@@ -236,20 +268,25 @@ export default function AboutStudio() {
                 ))}
               </div>
             </>
-          ) : (
-            /* Alaska lands in the title */
-            <div className="grid h-full grid-cols-1 content-start gap-6 pt-36 md:grid-cols-12 md:content-center md:gap-12 md:pt-0">
-              <Title
-                alaska={
-                  <motion.span layoutId="born-in-alaska" className="inline-block" transition={{ duration: 0.8, ease: EASE }}>
-                    Alaska
-                  </motion.span>
-                }
-              />
-              <Story animate />
-            </div>
-          )}
+          ) : null}
         </div>
+        {titled && (
+          /* Alaska lands in the title, over Peter's glacier */
+          <GlacierScene
+            animate
+            alaska={
+              <motion.span
+                layoutId="born-in-alaska"
+                className="inline-block"
+                initial={{ color: "#2b3a1e" }}
+                animate={{ color: FLOUR }}
+                transition={{ duration: 0.8, ease: EASE, color: { duration: 0.5, delay: 0.25 } }}
+              >
+                Alaska
+              </motion.span>
+            }
+          />
+        )}
       </div>
     </section>
   );
