@@ -37,7 +37,7 @@ function Story({ animate }: { animate: boolean }) {
         }
       : {};
   return (
-    <motion.div {...fade(0.25)} className="md:col-span-5 md:col-start-8 self-end space-y-5">
+    <motion.div {...fade(0.25)} className="md:col-span-5 md:col-start-8 md:self-center space-y-5">
       <Lede>
         Backroads began on National Geographic expeditions through Alaska&apos;s fishing villages and
         retreating glaciers. Seeing a changing planet up close gave us our purpose.
