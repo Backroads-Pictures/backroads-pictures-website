@@ -4,6 +4,7 @@ import Laurels from "@/components/home/Laurels";
 import ScrollLaurels from "@/components/about/ScrollLaurels";
 import GlobeWrapper from "@/components/about/GlobeWrapper";
 import Philosophy from "@/components/about/Philosophy";
+import PeopleSlider from "@/components/about/PeopleSlider";
 import ZoomParallax from "@/components/about/ZoomParallax";
 import Capabilities from "@/components/about/Capabilities";
 import AboutStudio from "@/components/about/AboutStudio";
@@ -44,6 +45,9 @@ export default function AboutPage() {
 
       {/* Our Philosophy — scroll gradient text */}
       <Philosophy />
+
+      {/* The people — portraits in a looping scale slider */}
+      <PeopleSlider />
 
       {/* Behind the scenes — zoom parallax */}
       <ZoomParallax />
