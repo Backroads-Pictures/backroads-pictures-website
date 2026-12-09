@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
+import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import { COUNTRIES_WORKED } from "@/data/locations";
 import { Eyebrow, Heading } from "@/components/work-with-us/parts";
 
@@ -16,9 +16,16 @@ import { Eyebrow, Heading } from "@/components/work-with-us/parts";
 
 const WORDS = [...COUNTRIES_WORKED, "Alaska"];
 const LAST = WORDS.length - 1;
-const STREAM_END = 0.8; // share of the pinned scroll spent reading the list
-const CLEAR_END = 0.85; // everything but Alaska has faded by here
-const TITLE_AT = 0.88; // when Alaska becomes the title
+const BASE_VH = 60 + WORDS.length * 5; // pinned scroll for the stream and the title
+const HOLD_VH = 30; // extra pinned scroll so the glacier rests before it fades
+const PINNED_VH = BASE_VH + HOLD_VH;
+const STREAM_END = (0.8 * BASE_VH) / PINNED_VH; // share of the pinned scroll spent reading the list
+const CLEAR_END = (0.85 * BASE_VH) / PINNED_VH; // everything but Alaska has faded by here
+const TITLE_AT = (0.88 * BASE_VH) / PINNED_VH; // when Alaska becomes the title
+// The glacier fades out as the section leaves: fully shown while the section's
+// bottom edge is 1.3 screens down, gone once it reaches 0.4 of the way up the screen.
+const FADE_FROM = 1.3;
+const FADE_TO = 0.4;
 const LIT = 4; // words that stay lit behind the newest one
 const FADE = 3; // words over which an old word blurs away
 const AHEAD = 7; // how far ahead words are visible at all
@@ -146,6 +153,18 @@ export default function AboutStudio() {
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   useMotionValueEvent(scrollYProgress, "change", (p) => setTitled(p >= TITLE_AT));
 
+  // Fade the glacier away as you scroll past it (progress stops at 1 once the
+  // section unpins, so read the page scroll instead)
+  const sceneOpacity = useMotionValue(1);
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, "change", () => {
+    const sec = sectionRef.current;
+    if (!sec) return;
+    const vh = window.innerHeight;
+    const bottom = sec.getBoundingClientRect().bottom / vh;
+    sceneOpacity.set(clamp01((bottom - FADE_TO) / (FADE_FROM - FADE_TO)));
+  });
+
   // Drive the stream every frame from an eased copy of the scroll position
   useEffect(() => {
     if (reduce || titled) return;
@@ -225,7 +244,7 @@ export default function AboutStudio() {
     <section
       ref={sectionRef}
       className="relative bg-brand-bg"
-      style={{ height: `${160 + WORDS.length * 5}vh` }}
+      style={{ height: `${100 + PINNED_VH}vh` }}
       aria-label="Our story"
     >
       <div className="sticky top-0 h-screen overflow-hidden">
@@ -272,20 +291,22 @@ export default function AboutStudio() {
         </div>
         {titled && (
           /* Alaska lands in the title, over Peter's glacier */
-          <GlacierScene
-            animate
-            alaska={
-              <motion.span
-                layoutId="born-in-alaska"
-                className="inline-block"
-                initial={{ color: "#2b3a1e" }}
-                animate={{ color: FLOUR }}
-                transition={{ duration: 0.8, ease: EASE, color: { duration: 0.5, delay: 0.25 } }}
-              >
-                Alaska
-              </motion.span>
-            }
-          />
+          <motion.div className="absolute inset-0" style={{ opacity: sceneOpacity }}>
+            <GlacierScene
+              animate
+              alaska={
+                <motion.span
+                  layoutId="born-in-alaska"
+                  className="inline-block"
+                  initial={{ color: "#2b3a1e" }}
+                  animate={{ color: FLOUR }}
+                  transition={{ duration: 0.8, ease: EASE, color: { duration: 0.5, delay: 0.25 } }}
+                >
+                  Alaska
+                </motion.span>
+              }
+            />
+          </motion.div>
         )}
       </div>
     </section>
