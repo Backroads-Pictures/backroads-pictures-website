@@ -39,12 +39,7 @@ const pictures: PictureConfig[] = [
     scaleValue: 5,
     style: { top: "2vh", left: "25vw", width: "18vw", height: "14vh" },
   },
-  // Bottom-center — Kenya school kids with camera
-  {
-    src: "/images/bts/bts-17.jpg",
-    scaleValue: 5,
-    style: { top: "25vh", left: "3vw", width: "18vw", height: "14vh" },
-  },
+  // (Kenya school kids with camera now sits beside Our Philosophy)
   // Left — desert camera setup
   {
     src: "/images/bts/bts-3.jpg",

@@ -1,7 +1,13 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import Image from "next/image";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
 
 const paragraphs = [
   "Every film begins with one question: how do we tell this story truthfully?",
@@ -65,23 +71,48 @@ export default function Philosophy() {
         <h2 className="text-[12px] uppercase tracking-[0.14em] text-brand-text-muted mb-14">
           Our Philosophy
         </h2>
-        <div ref={container} className="max-w-4xl">
-          {paragraphGroups.map((group, pIdx) => (
-            <p
-              key={pIdx}
-              className="text-xl sm:text-2xl md:text-3xl lg:text-[2.1rem] leading-[1.4] text-brand-green mb-8 md:mb-12 flex flex-wrap"
-            >
-              {group.map(({ word, globalIndex }) => {
-                const start = globalIndex / totalWords;
-                const end = start + 1 / totalWords;
-                return (
-                  <Word key={globalIndex} progress={scrollYProgress} range={[start, end]}>
-                    {word}
-                  </Word>
-                );
-              })}
-            </p>
-          ))}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 lg:items-center">
+          <div ref={container} className="max-w-4xl lg:col-span-7">
+            {paragraphGroups.map((group, pIdx) => (
+              <p
+                key={pIdx}
+                className="text-xl sm:text-2xl md:text-3xl lg:text-[2.1rem] leading-[1.4] text-brand-green mb-8 md:mb-12 flex flex-wrap"
+              >
+                {group.map(({ word, globalIndex }) => {
+                  const start = globalIndex / totalWords;
+                  const end = start + 1 / totalWords;
+                  return (
+                    <Word
+                      key={globalIndex}
+                      progress={scrollYProgress}
+                      range={[start, end]}
+                    >
+                      {word}
+                    </Word>
+                  );
+                })}
+              </p>
+            ))}
+          </div>
+
+          {/* On location in Kenya */}
+          <motion.figure
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5"
+          >
+            <div className="relative aspect-[3/2] overflow-hidden bg-brand-card">
+              <Image
+                src="/images/bts/bts-17.jpg"
+                alt="A Backroads filmmaker shows camera footage to a group of schoolchildren in Kenya"
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+              />
+            </div>
+          </motion.figure>
         </div>
       </div>
     </section>
