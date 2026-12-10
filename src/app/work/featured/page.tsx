@@ -17,7 +17,7 @@ export default function FeaturedWorkPage() {
   const projects = getFeaturedProjects();
 
   return (
-    <main className="min-h-screen px-6 py-12 md:px-10">
+    <main className="min-h-svh px-6 py-12 md:px-10">
       <div className="mx-auto max-w-[1600px]">
         <div className="mb-12">
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-brand-cream">

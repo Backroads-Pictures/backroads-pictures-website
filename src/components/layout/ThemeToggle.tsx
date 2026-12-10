@@ -34,7 +34,7 @@ export default function ThemeToggle({ tone }: { tone: "green" | "cream" }) {
       aria-label="Dark view"
       title={dark ? "Switch to light view" : "Switch to dark view"}
       onClick={() => setTheme(dark ? "light" : "dark")}
-      className={`flex h-7 w-[52px] items-center rounded-full p-[3px] transition-colors duration-500 ${
+      className={`tap-target flex h-7 w-[52px] items-center rounded-full p-[3px] transition-colors duration-500 ${
         dark ? "justify-end" : "justify-start"
       } ${green ? "bg-brand-green/12 hover:bg-brand-green/20" : "bg-brand-cream/20 hover:bg-brand-cream/30"}`}
     >

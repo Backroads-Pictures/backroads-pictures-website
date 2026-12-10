@@ -4,4 +4,4 @@
 export const labelClass = "text-[12px] uppercase tracking-[0.14em] text-brand-text-muted";
 
 export const ctaClass =
-  "group inline-flex items-center gap-3 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-green hover:text-[#606c38] transition-colors duration-300";
+  "tap-target group inline-flex items-center gap-3 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-green hover:text-[#606c38] transition-colors duration-300";

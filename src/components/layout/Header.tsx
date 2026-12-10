@@ -93,7 +93,7 @@ export default function Header() {
                 "bg-brand-dark-deep/25 backdrop-blur-md border-b border-brand-cream/10"
         }`}
       >
-        <div className="relative mx-auto flex h-20 max-w-[1600px] items-center justify-center px-6 md:px-10">
+        <div className="relative mx-auto flex h-20 max-w-[1600px] items-center justify-center px-safe">
           {/* Logo — centered */}
           <Link
             href="/"
@@ -113,10 +113,10 @@ export default function Header() {
           </Link>
 
           {/* Menu / Close button — top left */}
-          <div className="absolute left-6 md:left-10 z-50">
+          <div className="absolute left-[max(1.5rem,env(safe-area-inset-left))] md:left-[max(2.5rem,env(safe-area-inset-left))] z-50">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="flex items-center gap-2"
+              className="tap-target flex items-center gap-2"
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             >
               <div className="relative h-[18px] overflow-hidden">
@@ -145,7 +145,7 @@ export default function Header() {
           </div>
 
           {/* Light / dark view — top right */}
-          <div className="absolute right-6 md:right-10 z-50">
+          <div className="absolute right-[max(1.5rem,env(safe-area-inset-right))] md:right-[max(2.5rem,env(safe-area-inset-right))] z-50">
             <ThemeToggle tone={showDark ? "green" : "cream"} />
           </div>
         </div>

@@ -21,7 +21,7 @@ export default function Work() {
   const deckSlugs = getDeckSlugs();
 
   return (
-    <main className="min-h-screen px-6 pt-12 pb-20 md:px-10">
+    <main className="min-h-svh px-6 pt-12 pb-20 md:px-10">
       <div className="mx-auto max-w-[1600px]">
         <h1 className="sr-only">Work: documentaries, series and branded films by Backroads Pictures</h1>
         <WorkPage projectsBySection={projectsBySection} deckSlugs={deckSlugs} />

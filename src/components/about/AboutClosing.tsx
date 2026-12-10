@@ -11,7 +11,7 @@ export default function AboutClosing() {
           <div className="md:col-span-4 md:col-start-9 flex flex-col items-start justify-end gap-5">
             <a
               href="mailto:info@backroadspictures.com"
-              className="text-lg md:text-[20px] font-light text-brand-green underline decoration-brand-green/30 decoration-1 underline-offset-[6px] transition-colors duration-300 hover:decoration-brand-green"
+              className="tap-target text-lg md:text-[20px] font-light text-brand-green underline decoration-brand-green/30 decoration-1 underline-offset-[6px] transition-colors duration-300 hover:decoration-brand-green"
             >
               info@backroadspictures.com
             </a>

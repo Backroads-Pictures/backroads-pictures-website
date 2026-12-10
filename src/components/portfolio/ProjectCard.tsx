@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePageTransition } from "@/components/layout/PageTransition";
 import type { Project } from "@/types";
 import VideoModal from "./VideoModal";
+import { useIsTouch } from "@/lib/device";
 
 /* Slugs whose Vimeo thumbnails have baked-in letterbox / pillarbox bars.
    We apply an extra zoom so `object-cover` crops the black borders out. */
@@ -26,6 +27,9 @@ interface ProjectCardProps {
 export default function ProjectCard({ project, hasDeck, compact = false }: ProjectCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
+  /* Phones can't hover, so the title and shade stay on */
+  const touch = useIsTouch();
+  const showInfo = isHovering || touch;
   const [preloaded, setPreloaded] = useState(false);
   const [iframeReady, setIframeReady] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -118,7 +122,7 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
       {/* Hover overlay */}
       <div
         className={`absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent transition-opacity duration-300 ease-out ${
-          isHovering ? "opacity-100" : "opacity-0"
+          showInfo ? "opacity-100" : "opacity-0"
         }`}
       />
 
@@ -155,7 +159,7 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
       {!compact && (
         <div
           className={`absolute bottom-0 left-0 right-0 p-5 transition-all duration-300 ease-out ${
-            isHovering ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+            showInfo ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
           }`}
         >
           {project.client && (

@@ -37,6 +37,21 @@
 
   html {
     scroll-behavior: smooth;
+    /* Phones: keep our type sizes on rotate, no grey flash on tap */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* No double-tap-to-zoom delay on anything you can press */
+  a,
+  button,
+  [role="button"],
+  [role="switch"],
+  [role="slider"],
+  summary,
+  label {
+    touch-action: manipulation;
   }
 
   body {
@@ -159,4 +174,36 @@ html.cinematic [data-project-card] {
 ::view-transition-new(root) {
   animation-duration: 0.45s;
   animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ── Phone foundations ──────────────────────────────────── */
+
+/* Grows a small control's hit area to at least 44×44 (Apple's minimum)
+   without changing how it looks */
+@utility tap-target {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Side padding that also clears the notch in landscape */
+@utility px-safe {
+  padding-left: max(1.5rem, env(safe-area-inset-left));
+  padding-right: max(1.5rem, env(safe-area-inset-right));
+  @media (width >= 48rem) {
+    padding-left: max(2.5rem, env(safe-area-inset-left));
+    padding-right: max(2.5rem, env(safe-area-inset-right));
+  }
+}
+
+/* Room for the home indicator under the last thing on the page */
+@utility pb-safe {
+  padding-bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 0.75rem));
 }

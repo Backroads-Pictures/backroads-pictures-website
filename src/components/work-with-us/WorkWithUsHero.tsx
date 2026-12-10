@@ -25,7 +25,7 @@ export default function WorkWithUsHero() {
   }, [open]);
 
   return (
-    <section data-hero className="relative -mt-20 flex h-[100svh] min-h-[560px] items-end overflow-hidden bg-brand-dark-deep">
+    <section data-hero className="relative -mt-20 flex h-[100svh] min-h-[min(560px,100svh)] items-end overflow-hidden bg-brand-dark-deep">
       <HeroVideo />
       <div className="absolute inset-0 z-[1] bg-gradient-to-t from-black/75 via-black/30 to-black/40" />
 
@@ -51,7 +51,7 @@ export default function WorkWithUsHero() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="group inline-flex items-center gap-3 self-start md:self-auto text-[12px] uppercase tracking-[0.14em] font-medium text-brand-cream"
+            className="tap-target group inline-flex items-center gap-3 self-start md:self-auto text-[12px] uppercase tracking-[0.14em] font-medium text-brand-cream"
           >
             Watch the reel
             <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>

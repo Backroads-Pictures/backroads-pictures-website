@@ -452,17 +452,27 @@ export default function VideoPlayer({
     );
   }
 
-  /* Touch: Vimeo's native player in the same black frame */
+  /* Touch: Vimeo's native player in the same black frame, over a soft
+     still so the frame isn't empty while Vimeo loads */
   if (!custom) {
     return (
       <div className={frame}>
+        {poster && (
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{ filter: "blur(18px) brightness(0.85)", transform: "scale(1.08)" }}
+          >
+            <Image src={poster} alt="" fill quality={70} sizes="100vw" className="object-cover" />
+          </div>
+        )}
         {touch !== null && (
           <iframe
             src={`${vimeoSrc(videoId, videoHash, false)}${autoPlay ? "&autoplay=1" : ""}`}
             title={title}
             allow="autoplay; fullscreen; picture-in-picture"
             allowFullScreen
-            className="absolute inset-0 h-full w-full border-0"
+            onLoad={() => setReady(true)}
+            className={`absolute inset-0 h-full w-full border-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}
           />
         )}
       </div>

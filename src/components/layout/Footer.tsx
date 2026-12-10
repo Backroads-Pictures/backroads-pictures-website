@@ -35,7 +35,7 @@ const socialLinks = [
 export default function Footer() {
   return (
     <footer data-site-footer className="border-t border-brand-green/10 bg-brand-bg-alt">
-      <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-6 px-6 py-10 md:flex-row md:px-10">
+      <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-6 px-safe pt-10 pb-safe md:flex-row md:pb-10">
         <p className="text-xs uppercase tracking-[0.15em] text-brand-text-muted font-[family-name:var(--font-anzeigen)]">
           &copy; {new Date().getFullYear()} Backroads Pictures. All rights reserved.
         </p>
@@ -48,7 +48,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={social.label}
-              className="text-brand-text-muted hover:text-brand-green transition-colors duration-300"
+              className="tap-target text-brand-text-muted hover:text-brand-green transition-colors duration-300"
             >
               {social.icon}
             </Link>

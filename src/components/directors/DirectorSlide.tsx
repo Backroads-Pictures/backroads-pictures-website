@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Director } from "@/types";
+import { useIsTouch } from "@/lib/device";
 
 const slideVariants = {
   initial: { width: 0 },
@@ -25,6 +26,8 @@ interface DirectorSlideProps {
 
 export default function DirectorSlide({ director, isExpanded, onToggle }: DirectorSlideProps) {
   const [isHovered, setIsHovered] = useState(false);
+  /* Phones can't hover to reveal the headshot, so it opens with the bio */
+  const touch = useIsTouch();
 
   const nameParts = director.name.split(" ");
   const firstName = nameParts[0];
@@ -38,7 +41,7 @@ export default function DirectorSlide({ director, isExpanded, onToggle }: Direct
         className={`flex items-center justify-center gap-3 md:gap-5 py-3 md:py-5 ${
           hasBio ? "cursor-pointer" : ""
         }`}
-        onMouseEnter={() => setIsHovered(true)}
+        onMouseEnter={() => !touch && setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onClick={hasBio ? (e) => onToggle(e.currentTarget) : undefined}
       >
@@ -100,6 +103,19 @@ export default function DirectorSlide({ director, isExpanded, onToggle }: Direct
             className="overflow-hidden"
           >
             <div className="max-w-2xl mx-auto pb-8 pt-2 px-4 text-center">
+              {touch && (
+                <div className="relative mx-auto mb-5 aspect-[4/5] w-40 overflow-hidden rounded-sm">
+                  <Image
+                    src={director.headshotUrl}
+                    alt={director.name}
+                    fill
+                    className="object-cover"
+                    style={{ objectPosition: director.objectPosition || "50% 0%" }}
+                    sizes="160px"
+                    quality={90}
+                  />
+                </div>
+              )}
               <p className="text-xs uppercase tracking-[0.2em] text-brand-text-muted font-[family-name:var(--font-anzeigen)] mb-4">
                 {director.title}
               </p>

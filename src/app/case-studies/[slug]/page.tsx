@@ -65,7 +65,7 @@ export default async function CaseStudyPage({ params }: Props) {
   const views = cs.metrics.filter((m) => /views/i.test(m.label));
 
   return (
-    <main className="min-h-screen bg-brand-bg px-6 md:px-10 pt-6 pb-16">
+    <main className="min-h-svh bg-brand-bg px-6 md:px-10 pt-6 pb-16">
       <div className="mx-auto max-w-[1600px]">
         <div className="mt-4 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_22rem] gap-10 lg:gap-12">
           {/* Left: videos, brand, story */}

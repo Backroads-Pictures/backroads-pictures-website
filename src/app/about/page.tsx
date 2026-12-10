@@ -28,7 +28,7 @@ export default function AboutPage() {
   const allMembers = [...founders, ...team];
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-svh">
       {/* Hero — tagline + mission */}
       <AboutHero />
 

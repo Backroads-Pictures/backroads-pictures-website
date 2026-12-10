@@ -14,7 +14,7 @@ export default function ClientsPage() {
   const clients = getAllClients();
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-svh">
       <ClientsHero />
 
       <section className="px-6 pb-24 md:px-10 lg:pb-32 bg-brand-bg">

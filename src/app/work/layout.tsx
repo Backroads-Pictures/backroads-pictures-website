@@ -18,7 +18,7 @@ export default function WorkLayout({
   }, []);
 
   return (
-    <div className="-mt-20 min-h-screen bg-black pt-20 text-brand-cream">
+    <div className="-mt-20 min-h-svh bg-black pt-20 text-brand-cream">
       {children}
     </div>
   );

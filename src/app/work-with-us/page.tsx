@@ -43,7 +43,7 @@ export default function WorkWithUsPage() {
   });
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-svh">
       <WorkWithUsHero />
       <Statement
         films={thumb("spotify-delta", "brand films,", "/images/capabilities/work-hd/spotify-delta-la.jpg")}

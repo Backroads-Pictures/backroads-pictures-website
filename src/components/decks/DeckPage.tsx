@@ -141,12 +141,12 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
   const heroImage = deck.images[0] || project.thumbnailUrl;
 
   return (
-    <div className="min-h-screen bg-brand-deck-bg text-brand-cream font-[family-name:var(--font-garamond)]">
+    <div className="min-h-svh bg-brand-deck-bg text-brand-cream font-[family-name:var(--font-garamond)]">
       {/* Back link */}
-      <div className="fixed top-0 left-0 right-0 z-50 px-6 py-5 md:px-10">
+      <div className="fixed top-0 left-0 right-0 z-50 px-safe py-5 bg-gradient-to-b from-brand-deck-bg via-brand-deck-bg/80 to-transparent md:bg-none">
         <Link
           href="/work"
-          className="inline-flex items-center gap-2 text-sm uppercase tracking-[0.15em] text-brand-cream/60 hover:text-brand-sand transition-colors duration-300 font-[family-name:var(--font-anzeigen)]"
+          className="tap-target inline-flex items-center gap-2 text-sm uppercase tracking-[0.15em] text-brand-cream/60 hover:text-brand-sand transition-colors duration-300 font-[family-name:var(--font-anzeigen)]"
         >
           <svg
             viewBox="0 0 24 24"
@@ -162,7 +162,7 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
       </div>
 
       {/* Hero Section */}
-      <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section ref={heroRef} className="relative h-svh flex items-center justify-center overflow-hidden">
         {/* Background image with parallax */}
         <motion.div
           style={{ scale: heroScale }}
@@ -465,7 +465,7 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
         <div className="mx-auto max-w-5xl flex flex-col md:flex-row items-center justify-between gap-6">
           <Link
             href="/work"
-            className="text-sm uppercase tracking-[0.15em] text-brand-cream/40 hover:text-brand-sand transition-colors duration-300 font-[family-name:var(--font-anzeigen)]"
+            className="tap-target text-sm uppercase tracking-[0.15em] text-brand-cream/40 hover:text-brand-sand transition-colors duration-300 font-[family-name:var(--font-anzeigen)]"
           >
             &larr; Back to Work
           </Link>

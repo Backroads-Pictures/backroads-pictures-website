@@ -154,7 +154,7 @@ export default function ZoomParallax() {
 
   return (
     <section ref={container} className="relative h-[300vh]">
-      <div className="sticky top-0 h-screen overflow-hidden bg-brand-bg flex items-center justify-center">
+      <div className="sticky top-0 h-svh overflow-hidden bg-brand-bg flex items-center justify-center">
         {/* Label stays through the zoom and fades as the photo reaches full size */}
         <motion.h2
           style={{ opacity: useTransform(scrollYProgress, [0.75, 0.95], [1, 0]) }}
@@ -170,7 +170,7 @@ export default function ZoomParallax() {
           <motion.div
             className="relative overflow-hidden pointer-events-auto"
             style={{
-              width: `min(100vw, calc(100vh * ${CENTER.ratio}))`,
+              width: `min(100vw, calc(100svh * ${CENTER.ratio}))`,
               aspectRatio: CENTER.ratio,
               borderRadius: centerRadius,
             }}

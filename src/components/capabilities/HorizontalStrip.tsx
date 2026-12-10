@@ -1,7 +1,18 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+
+/* Phones stack the slides vertically; the sideways scroll is desktop-only */
+const WIDE = "(min-width: 768px)";
+const subscribeWide = (cb: () => void) => {
+  const mq = window.matchMedia(WIDE);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+function useWide() {
+  return useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => false);
+}
 
 /* ------------------------------------------------------------------ */
 /*  Self-contained horizontal scroll zone                              */
@@ -36,16 +47,18 @@ export default function HorizontalStrip({
     ["0vw", `-${(slideCount - 1) * 100}vw`],
   );
 
+  const wide = useWide();
+
   return (
     <section
       ref={containerRef}
-      style={{ height: `${slideCount * 100}vh` }}
-      className="relative"
+      style={{ "--strip-h": `${slideCount * 100}vh` } as React.CSSProperties}
+      className="relative md:h-[var(--strip-h)]"
     >
-      <div className="sticky top-0 h-screen overflow-hidden">
+      <div className="md:sticky md:top-0 md:h-svh md:overflow-hidden">
         <motion.div
-          className="flex h-full"
-          style={{ x, willChange: "transform" }}
+          className="flex flex-col md:flex-row md:h-full"
+          style={wide ? { x, willChange: "transform" } : undefined}
         >
           {children}
         </motion.div>
@@ -67,7 +80,7 @@ export function Slide({
 }) {
   return (
     <div
-      className={`w-screen h-screen shrink-0 relative overflow-hidden ${className}`}
+      className={`relative w-full min-h-svh shrink-0 overflow-hidden md:w-screen md:h-svh md:min-h-0 ${className}`}
     >
       {children}
     </div>

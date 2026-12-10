@@ -261,7 +261,7 @@ export function Statement({ films, series, impact }: { films: StatementLink; ser
               className="object-cover object-[50%_40%]"
             />
           </div>
-          <figcaption className="mt-2.5 flex justify-center text-[10px] uppercase leading-none tracking-[0.16em] text-brand-text-muted font-[family-name:var(--font-mono)] md:justify-between">
+          <figcaption className="mt-2.5 flex justify-center text-[11px] uppercase leading-none tracking-[0.16em] text-brand-text-muted font-[family-name:var(--font-mono)] md:justify-between">
             <span className="hidden md:inline">Who we are</span>
             <span>Peru</span>
           </figcaption>

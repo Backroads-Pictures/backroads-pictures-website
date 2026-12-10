@@ -134,7 +134,7 @@ function GlacierScene({ alaska, animate }: { alaska: React.ReactNode; animate: b
 
         <motion.p
           {...show(0.9, 0)}
-          className="absolute right-6 bottom-5 md:right-10 md:bottom-12 text-[10px] md:text-[11px] uppercase tracking-[0.14em] text-[#2b3a1e]/70"
+          className="absolute right-6 bottom-5 md:right-10 md:bottom-12 text-[11px] uppercase tracking-[0.14em] text-[#2b3a1e]/70"
         >
           Glacier landing, Alaska · Photo by Peter Goetz
         </motion.p>
@@ -277,7 +277,7 @@ export default function AboutStudio() {
       style={{ height: `${100 + PINNED_VH}vh` }}
       aria-label="Our story"
     >
-      <div className="sticky top-0 h-screen overflow-hidden">
+      <div className="sticky top-0 h-svh overflow-hidden">
         <div className="mx-auto h-full max-w-[1600px] px-6 md:px-10">
           {!titled ? (
             <>

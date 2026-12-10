@@ -110,7 +110,7 @@ export default function FullscreenNav({ onClose }: FullscreenNavProps) {
       exit="exit"
       className="fixed inset-x-0 top-0 z-30 bg-brand-green-raw overflow-hidden"
     >
-      <div className="h-dvh flex flex-col px-6 md:px-10 pt-28 pb-8 md:pb-10">
+      <div className="h-dvh flex flex-col px-safe pt-28 pb-safe md:pb-10">
         {/* ── links ── */}
         <nav className="flex flex-col gap-1 md:gap-3 flex-1">
           {navItems.map((item, index) => (
@@ -163,7 +163,7 @@ export default function FullscreenNav({ onClose }: FullscreenNavProps) {
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs uppercase tracking-[0.15em] text-brand-cream/30 hover:text-brand-cream transition-colors duration-300 font-[family-name:var(--font-anzeigen)]"
+              className="tap-target text-xs uppercase tracking-[0.15em] text-brand-cream/50 hover:text-brand-cream transition-colors duration-300 font-[family-name:var(--font-anzeigen)]"
             >
               {s.label}
             </a>

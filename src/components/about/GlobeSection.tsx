@@ -454,7 +454,7 @@ export default function GlobeSection() {
       className="relative bg-brand-bg"
       style={{ height: "250vh" }}
     >
-      <div className="sticky top-0 h-screen flex flex-col items-center justify-center overflow-hidden">
+      <div className="sticky top-0 h-svh flex flex-col items-center justify-center overflow-hidden">
         {/* Title */}
         <div
           className="absolute top-24 left-0 right-0 text-center z-10 transition-opacity duration-700"
@@ -492,7 +492,7 @@ export default function GlobeSection() {
                 <p className="text-3xl md:text-4xl font-bold text-brand-green font-[family-name:var(--font-anzeigen)]">
                   {stat.value}
                 </p>
-                <p className="text-[10px] md:text-[11px] uppercase tracking-[0.2em] text-brand-text-muted mt-1 font-[family-name:var(--font-anzeigen)]">
+                <p className="text-[11px] uppercase tracking-[0.2em] text-brand-text-muted mt-1 font-[family-name:var(--font-anzeigen)]">
                   {stat.label}
                 </p>
               </div>

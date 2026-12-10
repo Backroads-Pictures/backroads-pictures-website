@@ -10,12 +10,12 @@ interface ProjectDetailProps {
 
 export default function ProjectDetail({ project }: ProjectDetailProps) {
   return (
-    <main className="min-h-screen px-6 py-12 md:px-10">
+    <main className="min-h-svh px-6 py-12 md:px-10">
       <div className="mx-auto max-w-[1200px]">
         {/* Back link */}
         <Link
           href="/work"
-          className="inline-flex items-center gap-2 text-sm uppercase tracking-[0.15em] text-brand-cream/50 hover:text-brand-cream transition-colors duration-300 mb-8"
+          className="tap-target inline-flex items-center gap-2 text-sm uppercase tracking-[0.15em] text-brand-cream/50 hover:text-brand-cream transition-colors duration-300 mb-8"
         >
           <svg
             viewBox="0 0 24 24"

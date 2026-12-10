@@ -27,7 +27,7 @@ export function Panel({
 }) {
   return (
     <div
-      className={`w-screen h-screen shrink-0 relative overflow-hidden ${className}`}
+      className={`w-screen h-svh shrink-0 relative overflow-hidden ${className}`}
     >
       {children}
     </div>
@@ -62,7 +62,7 @@ export default function HorizontalScrollContainer({
         style={{ height: `${panelCount * 100}vh` }}
         className="relative"
       >
-        <div className="sticky top-0 h-screen overflow-hidden">
+        <div className="sticky top-0 h-svh overflow-hidden">
           <motion.div style={{ x }} className="flex h-full">
             {children}
           </motion.div>

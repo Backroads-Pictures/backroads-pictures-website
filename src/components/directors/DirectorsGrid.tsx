@@ -73,7 +73,7 @@ export default function DirectorsGrid({ directors }: DirectorsGridProps) {
                 {/* "Read Bio" indicator for directors with bios */}
                 {hasBio && (
                   <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-white/80 font-[family-name:var(--font-anzeigen)]">
+                    <span className="text-[11px] uppercase tracking-[0.2em] text-white/80 font-[family-name:var(--font-anzeigen)]">
                       {isExpanded ? "Close" : "Read Bio"}
                     </span>
                   </div>
