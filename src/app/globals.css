@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* dark: utilities follow the site's own light/dark switch, not the OS */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   --color-brand-bg: #ede5d5;
   --color-brand-bg-alt: #e5dccb;
@@ -126,4 +129,34 @@ html.cinematic [data-project-card] {
 @keyframes logo-marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+
+/* ── Dark view ───────────────────────────────────────────
+   Set by the header switch (<html data-theme="dark">). Swaps the palette
+   tokens so every bg-brand-* / text-brand-* utility follows: black page,
+   flour type, flour cursor. Outside any layer so it wins over @theme. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-brand-bg: #000000;
+  --color-brand-bg-alt: #0a0a0a;
+  --color-brand-card: #141414;
+  --color-brand-cream: #ebe4d9;
+  --color-brand-green: #ebe4d9;
+  --color-brand-green-raw: #0a0a0a;
+  --color-brand-green-light: #1a1a1a;
+  --color-brand-text: #ebe4d9;
+  --color-brand-text-muted: #a39d93;
+  --color-brand-deck-bg: #000000;
+}
+
+/* Dark artwork (logos, laurels) turns flour on black */
+[data-theme="dark"] .dark-art {
+  filter: brightness(0) invert(92%) sepia(7%) saturate(320%) hue-rotate(345deg);
+}
+
+/* Theme cross-fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
 }

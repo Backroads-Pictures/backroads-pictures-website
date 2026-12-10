@@ -327,7 +327,7 @@ export function WhatWeDo({ clients }: { clients: Client[] }) {
                 alt={i < clients.length ? cl.name : ""}
                 fill
                 quality={90}
-                className="object-contain opacity-40 brightness-0 grayscale"
+                className="object-contain opacity-40 brightness-0 grayscale dark:invert-[0.92] dark:opacity-50"
                 sizes="128px"
               />
             </li>

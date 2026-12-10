@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useEffect, useState, useCallback } from "react";
+import { useTheme } from "@/lib/theme";
 import * as THREE from "three";
 import coastlines from "@/data/coastlines.json";
 import { SHOOTING_LOCATIONS } from "@/data/locations";
@@ -33,6 +34,7 @@ function easeInOutQuart(t: number): number {
 
 // ─── Brand colors (RGB 0-1) ───
 const COLOR_OUTLINE = [40 / 255, 54 / 255, 24 / 255];  // Mallard Green #283618
+const COLOR_OUTLINE_DARK = [235 / 255, 228 / 255, 217 / 255]; // Flour #ebe4d9, for the dark view
 const COLOR_MARKER = [188 / 255, 108 / 255, 37 / 255]; // Bourbon #bc6c25
 const OUTLINE_ALPHA = 1.0;
 
@@ -210,7 +212,7 @@ function morphingLines(seg: Segments, flat: boolean, opacity: number) {
 }
 
 // ─── Three.js scene ───
-function createGlobeScene(canvas: HTMLCanvasElement) {
+function createGlobeScene(canvas: HTMLCanvasElement, outline: number[] = COLOR_OUTLINE) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   const pixelRatio = Math.min(window.devicePixelRatio, 2);
   renderer.setPixelRatio(pixelRatio);
@@ -228,11 +230,11 @@ function createGlobeScene(canvas: HTMLCanvasElement) {
   scene.add(group);
 
   // ── Coastlines (morph from a line into the globe) ──
-  const coast = morphingLines(generateCoastlines(COLOR_OUTLINE), true, 1);
+  const coast = morphingLines(generateCoastlines(outline), true, 1);
   group.add(coast.mesh);
 
   // ── Graticule (fades in once the globe has formed) ──
-  const grid = morphingLines(generateGraticule(COLOR_OUTLINE), false, 0);
+  const grid = morphingLines(generateGraticule(outline), false, 0);
   group.add(grid.mesh);
 
   // ── Globe edge (screen-facing circle, not rotated with the globe) ──
@@ -243,7 +245,7 @@ function createGlobeScene(canvas: HTMLCanvasElement) {
   }
   const limbGeom = new THREE.BufferGeometry().setFromPoints(limbPts);
   const limbMat = new THREE.LineBasicMaterial({
-    color: new THREE.Color(COLOR_OUTLINE[0], COLOR_OUTLINE[1], COLOR_OUTLINE[2]),
+    color: new THREE.Color(outline[0], outline[1], outline[2]),
     transparent: true,
     opacity: 0,
     depthWrite: false,
@@ -365,6 +367,7 @@ export default function GlobeSection() {
 
   const inViewRef = useRef(false);
   const kickRef = useRef<() => void>(() => {});
+  const dark = useTheme() === "dark";
 
   const handleScroll = useCallback(() => {
     if (!sectionRef.current || !inViewRef.current) return;
@@ -382,7 +385,7 @@ export default function GlobeSection() {
   useEffect(() => {
     if (!canvasRef.current) return;
 
-    const globe = createGlobeScene(canvasRef.current);
+    const globe = createGlobeScene(canvasRef.current, dark ? COLOR_OUTLINE_DARK : COLOR_OUTLINE);
     sceneRef.current = globe;
 
     const container = canvasRef.current.parentElement!;
@@ -443,7 +446,7 @@ export default function GlobeSection() {
       window.removeEventListener("scroll", handleScroll);
       globe.dispose();
     };
-  }, [handleScroll]);
+  }, [handleScroll, dark]);
 
   return (
     <section

@@ -13,6 +13,7 @@ import ContentWrapper from "@/components/layout/ContentWrapper";
 import FooterWrapper from "@/components/layout/FooterWrapper";
 import CustomCursor from "@/components/ui/CustomCursor";
 import PageTransitionProvider from "@/components/layout/PageTransition";
+import { themeScript } from "@/lib/theme";
 
 const garamond = localFont({
   src: [
@@ -88,7 +89,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
         className={`${garamond.variable} ${anzeigen.variable} ${basisMono.variable} antialiased`}
       >

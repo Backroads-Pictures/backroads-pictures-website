@@ -15,6 +15,7 @@ import {
   PORTFOLIO_IMAGES,
 } from "@/data/capabilities";
 import type { CaseStudy, ProjectVideo } from "@/data/capabilities";
+import VideoPlayer from "@/components/video/VideoPlayer";
 
 /* ------------------------------------------------------------------ */
 /*  Animation helpers                                                  */
@@ -191,22 +192,22 @@ const LAURELS = [
 function VideoModal({
   videoId,
   videoHash,
+  title,
+  poster,
   onClose,
 }: {
   videoId: string;
   videoHash?: string;
+  title?: string;
+  poster?: string;
   onClose: () => void;
 }) {
-  const src = videoHash
-    ? `https://player.vimeo.com/video/${videoId}?h=${videoHash}&autoplay=1&title=0&byline=0&portrait=0`
-    : `https://player.vimeo.com/video/${videoId}?autoplay=1&title=0&byline=0&portrait=0`;
-
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95"
       onClick={onClose}
     >
       <motion.div
@@ -214,15 +215,10 @@ function VideoModal({
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.9, opacity: 0 }}
         transition={{ duration: 0.3, ease }}
-        className="relative w-[90vw] max-w-5xl aspect-video"
+        className="relative w-[92vw] max-w-6xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <iframe
-          src={src}
-          className="absolute inset-0 w-full h-full rounded-lg"
-          allow="autoplay; fullscreen; picture-in-picture"
-          allowFullScreen
-        />
+        <VideoPlayer videoId={videoId} videoHash={videoHash} title={title ?? "Backroads Pictures film"} poster={poster} autoPlay />
       </motion.div>
       <button
         onClick={onClose}
@@ -606,7 +602,7 @@ function DeckZoomGallery() {
 /* ================================================================== */
 
 export default function CapabilitiesDeck() {
-  const [activeVideo, setActiveVideo] = useState<{ videoId: string; videoHash?: string } | null>(null);
+  const [activeVideo, setActiveVideo] = useState<{ videoId: string; videoHash?: string; title?: string; poster?: string } | null>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: pageRef });
   const progressWidth = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
@@ -633,6 +629,8 @@ export default function CapabilitiesDeck() {
           <VideoModal
             videoId={activeVideo.videoId}
             videoHash={activeVideo.videoHash}
+            title={activeVideo.title}
+            poster={activeVideo.poster}
             onClose={() => setActiveVideo(null)}
           />
         )}
@@ -974,7 +972,7 @@ export default function CapabilitiesDeck() {
                     key={video.title}
                     video={video}
                     onPlay={(v) => {
-                      if (v.videoId) setActiveVideo({ videoId: v.videoId, videoHash: v.videoHash });
+                      if (v.videoId) setActiveVideo({ videoId: v.videoId, videoHash: v.videoHash, title: v.title, poster: v.thumbnail });
                     }}
                   />
                 ))}

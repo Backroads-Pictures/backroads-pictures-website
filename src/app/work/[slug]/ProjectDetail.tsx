@@ -2,19 +2,13 @@
 
 import Link from "next/link";
 import type { Project } from "@/types";
+import VideoPlayer from "@/components/video/VideoPlayer";
 
 interface ProjectDetailProps {
   project: Project;
 }
 
 export default function ProjectDetail({ project }: ProjectDetailProps) {
-  const embedUrl =
-    project.videoProvider === "youtube"
-      ? `https://www.youtube.com/embed/${project.videoId}?rel=0&modestbranding=1`
-      : project.videoHash
-        ? `https://player.vimeo.com/video/${project.videoId}?h=${project.videoHash}&title=0&byline=0&portrait=0`
-        : `https://player.vimeo.com/video/${project.videoId}?title=0&byline=0&portrait=0`;
-
   return (
     <main className="min-h-screen px-6 py-12 md:px-10">
       <div className="mx-auto max-w-[1200px]">
@@ -36,15 +30,14 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
         </Link>
 
         {/* Video embed */}
-        <div className="relative aspect-video rounded-lg overflow-hidden shadow-lg mb-8">
-          <iframe
-            src={embedUrl}
-            className="absolute inset-0 w-full h-full"
-            allow="autoplay; fullscreen; picture-in-picture"
-            allowFullScreen
-            title={project.title}
-          />
-        </div>
+        <VideoPlayer
+          provider={project.videoProvider === "youtube" ? "youtube" : "vimeo"}
+          videoId={project.videoId ?? ""}
+          videoHash={project.videoHash}
+          title={project.title}
+          poster={project.thumbnailUrl}
+          className="mb-8 shadow-lg"
+        />
 
         {/* Project info */}
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">

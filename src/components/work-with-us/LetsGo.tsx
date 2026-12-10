@@ -16,7 +16,7 @@ export function LetsGo() {
         </h2>
         <a
           href={`mailto:${EMAIL}`}
-          className="group mt-12 inline-flex items-center gap-3 rounded-full bg-brand-green px-8 py-4 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-cream transition-colors duration-300 hover:bg-[#606c38]"
+          className="group mt-12 inline-flex items-center gap-3 rounded-full bg-brand-green px-8 py-4 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-bg transition-colors duration-300 hover:bg-[#606c38]"
         >
           Start a project
           <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">

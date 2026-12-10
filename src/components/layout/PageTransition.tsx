@@ -48,7 +48,10 @@ const DECK = hex("#1a2410"); // --color-brand-deck-bg
 const GREEN = hex("#3d5229"); // --color-brand-green-light
 
 /** Color at the top of each page — the hill's core becomes this color. */
+const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+
 function pageColor(path: string): RGB {
+  if (isDark()) return BLACK;
   if (path === "/" || path === "/work" || path.startsWith("/work/") || path === "/work-with-us") return BLACK;
   if (path === "/capabilities" || path.startsWith("/decks")) return DECK;
   return CREAM;
@@ -189,7 +192,7 @@ export default function PageTransitionProvider({ children }: { children: React.R
 
       const from = sampleBottomColor();
       const to = pageColor(url.pathname);
-      const colors = ramp(from, GREEN, to, BANDS);
+      const colors = ramp(from, isDark() ? hex("#1a1a1a") : GREEN, to, BANDS);
       const solid = `rgb(${to[0]},${to[1]},${to[2]})`;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

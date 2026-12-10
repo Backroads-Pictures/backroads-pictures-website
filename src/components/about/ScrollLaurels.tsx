@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export default function ScrollLaurels({ children }: { children: React.ReactNode }) {
   return (
-    <section className="bg-[#ede5d5] overflow-hidden">
+    <section className="bg-brand-bg overflow-hidden">
       <motion.div
         initial={{ y: 80, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}

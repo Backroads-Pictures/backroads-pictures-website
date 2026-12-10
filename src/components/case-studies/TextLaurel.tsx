@@ -39,7 +39,7 @@ export default function TextLaurel({ laurel }: { laurel: Laurel }) {
   if (laurel.image) {
     return (
       <div className="relative h-[92px] w-full" title={`${laurel.top} — ${laurel.name}${laurel.year ? ` ${laurel.year}` : ""}`}>
-        <Image src={laurel.image} alt={`${laurel.top}, ${laurel.name}${laurel.year ? ` ${laurel.year}` : ""}`} fill className="object-contain opacity-85" sizes="220px" />
+        <Image src={laurel.image} alt={`${laurel.top}, ${laurel.name}${laurel.year ? ` ${laurel.year}` : ""}`} fill className="dark-art object-contain opacity-85" sizes="220px" />
       </div>
     );
   }

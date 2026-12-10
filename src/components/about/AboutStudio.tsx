@@ -120,11 +120,11 @@ function GlacierScene({ alaska, animate }: { alaska: React.ReactNode; animate: b
           {...show(0.7)}
           className="absolute inset-x-6 bottom-14 space-y-4 md:inset-x-auto md:left-10 md:bottom-12 md:max-w-[min(34rem,44vw)] md:space-y-5"
         >
-          <p className="text-[17px] md:text-[20px] leading-[1.5] md:leading-[1.55] text-brand-green">
+          <p className="text-[17px] md:text-[20px] leading-[1.5] md:leading-[1.55] text-[#2b3a1e]">
             Backroads began on National Geographic expeditions through Alaska&apos;s fishing villages and
             retreating glaciers. Seeing a changing planet up close gave us our purpose.
           </p>
-          <p className="text-[14px] md:text-[16px] leading-[1.65] font-light text-brand-green/85">
+          <p className="text-[14px] md:text-[16px] leading-[1.65] font-light text-[#2b3a1e]/85">
             For more than a decade since, we&apos;ve followed the road to the far corners of the globe to
             bring unheard voices to the world. Our work has screened from Tribeca to festivals around the
             world, and our feature <em>Searching for Amani</em> earned a 2026 News &amp; Documentary Emmy
@@ -134,7 +134,7 @@ function GlacierScene({ alaska, animate }: { alaska: React.ReactNode; animate: b
 
         <motion.p
           {...show(0.9, 0)}
-          className="absolute right-6 bottom-5 md:right-10 md:bottom-12 text-[10px] md:text-[11px] uppercase tracking-[0.14em] text-brand-green/70"
+          className="absolute right-6 bottom-5 md:right-10 md:bottom-12 text-[10px] md:text-[11px] uppercase tracking-[0.14em] text-[#2b3a1e]/70"
         >
           Glacier landing, Alaska · Photo by Peter Goetz
         </motion.p>
@@ -328,7 +328,7 @@ export default function AboutStudio() {
                 <motion.span
                   layoutId="born-in-alaska"
                   className="inline-block"
-                  initial={{ color: "#2b3a1e" }}
+                  initial={{ color: "var(--color-brand-green)" }}
                   animate={{ color: FLOUR }}
                   transition={{ duration: 0.8, ease: EASE, color: { duration: 0.5, delay: 0.25 } }}
                 >

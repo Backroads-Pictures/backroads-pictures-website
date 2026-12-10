@@ -336,7 +336,7 @@ export default function PeopleSlider() {
               type="button"
               onClick={() => go(-1)}
               aria-label="Previous portrait"
-              className="h-11 w-11 grid place-items-center border border-brand-green/25 text-brand-green transition-colors hover:bg-brand-green hover:text-brand-cream"
+              className="h-11 w-11 grid place-items-center border border-brand-green/25 text-brand-green transition-colors hover:bg-brand-green hover:text-brand-bg"
             >
               <span aria-hidden>←</span>
             </button>
@@ -344,7 +344,7 @@ export default function PeopleSlider() {
               type="button"
               onClick={() => go(1)}
               aria-label="Next portrait"
-              className="h-11 w-11 grid place-items-center border border-brand-green/25 text-brand-green transition-colors hover:bg-brand-green hover:text-brand-cream"
+              className="h-11 w-11 grid place-items-center border border-brand-green/25 text-brand-green transition-colors hover:bg-brand-green hover:text-brand-bg"
             >
               <span aria-hidden>→</span>
             </button>

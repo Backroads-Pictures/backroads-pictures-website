@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import HeroVideo from "@/components/hero/HeroVideo";
+import VideoPlayer from "@/components/video/VideoPlayer";
 
 const VIMEO_ID = "1168603518";
 const VIMEO_HASH = "841c99f66c";
@@ -78,13 +79,13 @@ export default function WorkWithUsHero() {
             >
               Close
             </button>
-            <div className="relative aspect-video w-full max-w-6xl" onClick={(e) => e.stopPropagation()}>
-              <iframe
-                src={`https://player.vimeo.com/video/${VIMEO_ID}?h=${VIMEO_HASH}&autoplay=1&title=0&byline=0&portrait=0`}
+            <div className="relative w-full max-w-6xl" onClick={(e) => e.stopPropagation()}>
+              <VideoPlayer
+                videoId={VIMEO_ID}
+                videoHash={VIMEO_HASH}
                 title="Backroads Pictures reel"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-                className="absolute inset-0 h-full w-full"
+                poster="/images/reel-cover.jpg"
+                autoPlay
               />
             </div>
           </motion.div>

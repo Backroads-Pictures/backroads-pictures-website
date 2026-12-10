@@ -7,6 +7,8 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { useIntro } from "@/providers/IntroProvider";
 import FullscreenNav from "./FullscreenNav";
+import ThemeToggle from "./ThemeToggle";
+import { useTheme } from "@/lib/theme";
 
 export default function Header() {
   const [isOverLight, setIsOverLight] = useState(false);
@@ -16,6 +18,7 @@ export default function Header() {
   const isDeck = pathname === "/capabilities";
   /* Work section is black, so the header always uses its dark (cream) style there */
   const isCinematic = pathname === "/work" || pathname.startsWith("/work/");
+  const dark = useTheme() === "dark";
 
   /* ── scroll-based theme detection ──
      Dark style while the home hero video, or any section marked
@@ -68,7 +71,8 @@ export default function Header() {
   /* Hide on capabilities page — it has its own DeckNav */
   if (isDeck) return null;
 
-  const showDark = isOverLight && !isMenuOpen && !isCinematic;
+  /* Dark view is dark everywhere, so the header keeps its light-on-dark style */
+  const showDark = isOverLight && !isMenuOpen && !isCinematic && !dark;
   const textColor = showDark ? "text-brand-green" : "text-brand-cream";
   const logoSrc = showDark
     ? "/images/logo-green.png"
@@ -138,6 +142,11 @@ export default function Header() {
                 </motion.span>
               </div>
             </button>
+          </div>
+
+          {/* Light / dark view — top right */}
+          <div className="absolute right-6 md:right-10 z-50">
+            <ThemeToggle tone={showDark ? "green" : "cream"} />
           </div>
         </div>
       </motion.header>

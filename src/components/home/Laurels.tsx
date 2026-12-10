@@ -53,7 +53,7 @@ export default function Laurels() {
               title={l.alt}
               width={l.width}
               height={l.height}
-              className="h-full w-auto opacity-80"
+              className="dark-art h-full w-auto opacity-80"
               sizes="(max-width: 768px) 160px, 260px"
             />
           </li>

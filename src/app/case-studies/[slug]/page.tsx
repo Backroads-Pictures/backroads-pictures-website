@@ -102,7 +102,7 @@ export default async function CaseStudyPage({ params }: Props) {
                         width={logo.width}
                         height={logo.height}
                         priority
-                        className="w-auto h-[calc(var(--logo-h)*0.55)] sm:h-[calc(var(--logo-h)*0.75)] md:h-[var(--logo-h)]"
+                        className="dark-art w-auto h-[calc(var(--logo-h)*0.55)] sm:h-[calc(var(--logo-h)*0.75)] md:h-[var(--logo-h)]"
                         style={{ "--logo-h": `${logo.displayHeight}px` } as CSSProperties}
                       />
                     </span>

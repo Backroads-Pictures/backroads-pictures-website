@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import type { Project, Deck } from "@/types";
+import VideoPlayer from "@/components/video/VideoPlayer";
 
 interface DeckPageProps {
   deck: Deck;
@@ -139,13 +140,6 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
 
   const heroImage = deck.images[0] || project.thumbnailUrl;
 
-  const embedUrl =
-    project.videoProvider === "youtube"
-      ? `https://www.youtube.com/embed/${project.videoId}?rel=0&modestbranding=1`
-      : project.videoHash
-        ? `https://player.vimeo.com/video/${project.videoId}?h=${project.videoHash}&title=0&byline=0&portrait=0`
-        : `https://player.vimeo.com/video/${project.videoId}?title=0&byline=0&portrait=0`;
-
   return (
     <div className="min-h-screen bg-brand-deck-bg text-brand-cream font-[family-name:var(--font-garamond)]">
       {/* Back link */}
@@ -243,15 +237,14 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
         className="px-6 md:px-10 py-16 md:py-24"
       >
         <div className="mx-auto max-w-5xl">
-          <div className="relative aspect-video rounded-xl overflow-hidden shadow-2xl ring-1 ring-brand-cream/10">
-            <iframe
-              src={embedUrl}
-              className="absolute inset-0 w-full h-full"
-              allow="autoplay; fullscreen; picture-in-picture"
-              allowFullScreen
-              title={project.title}
-            />
-          </div>
+          <VideoPlayer
+            provider={project.videoProvider === "youtube" ? "youtube" : "vimeo"}
+            videoId={project.videoId ?? ""}
+            videoHash={project.videoHash}
+            title={project.title}
+            poster={project.thumbnailUrl}
+            className="shadow-2xl ring-1 ring-brand-cream/10"
+          />
         </div>
       </motion.section>
 
