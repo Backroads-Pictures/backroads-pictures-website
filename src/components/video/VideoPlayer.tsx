@@ -210,7 +210,6 @@ export default function VideoPlayer({
   const [touch, setTouch] = useState<boolean | null>(null);
   const [load, setLoad] = useState(autoPlay);
   const [ready, setReady] = useState(false);
-  const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [ended, setEnded] = useState(false);
   const [waiting, setWaiting] = useState(autoPlay);
@@ -224,6 +223,11 @@ export default function VideoPlayer({
   const [full, setFull] = useState(false);
   const [active, setActive] = useState(true);
   const wantPlay = useRef(autoPlay);
+  /* Asked to play, but frames aren't moving yet: the still stays up, blurred */
+  const [wantsPlay, setWantsPlay] = useState(autoPlay);
+  /* Frames are moving: the blur pulls into focus on the film */
+  const [rolling, setRolling] = useState(false);
+  const rollingRef = useRef(false);
 
   /* Phones and tablets keep Vimeo's own controls */
   useEffect(() => {
@@ -252,6 +256,7 @@ export default function VideoPlayer({
   const play = useCallback(async () => {
     const p = playerRef.current;
     wantPlay.current = true;
+    setWantsPlay(true);
     if (!p) {
       setLoad(true);
       setWaiting(true);
@@ -267,6 +272,8 @@ export default function VideoPlayer({
         setNeedsSound(true);
         await p.play();
       } catch {
+        wantPlay.current = false;
+        setWantsPlay(false);
         setWaiting(false);
       }
     }
@@ -285,18 +292,32 @@ export default function VideoPlayer({
 
       player.on("play", () => {
         setPlaying(true);
-        setStarted(true);
         setEnded(false);
       });
       player.on("playing", () => setWaiting(false));
-      player.on("pause", () => setPlaying(false));
+      player.on("pause", () => {
+        setPlaying(false);
+        if (!rollingRef.current) {
+          wantPlay.current = false;
+          setWantsPlay(false);
+        }
+      });
       player.on("ended", () => {
         setPlaying(false);
         setEnded(true);
+        wantPlay.current = false;
+        setWantsPlay(false);
+        rollingRef.current = false;
+        setRolling(false);
       });
       player.on("timeupdate", (d: { seconds: number; duration: number }) => {
         setTime(d.seconds);
         if (d.duration) setDuration(d.duration);
+        /* First frames on screen: let them settle a beat, then focus */
+        if (!rollingRef.current && wantPlay.current && d.seconds > 0.1) {
+          rollingRef.current = true;
+          setTimeout(() => setRolling(true), 120);
+        }
       });
       player.on("progress", (d: { percent: number }) => setBuffered(d.percent));
       player.on("bufferstart", () => setWaiting(true));
@@ -449,8 +470,12 @@ export default function VideoPlayer({
   }
 
   const progress = scrub ?? (duration ? time / duration : 0);
-  const showBig = !started || ended;
-  const showBar = started && (!playing || active || scrub !== null);
+  const showBig = ended || (!wantsPlay && !rolling);
+  const showBar = rolling && (!playing || active || scrub !== null);
+  const veiled = wantsPlay && !rolling; // starting up: blurred still
+  const buffering = rolling && playing && waiting; // stalled mid-film: blur the frame
+  const soft = !rolling || buffering;
+  const blurEase = "cubic-bezier(0.22,1,0.36,1)";
   const level = muted ? 0 : volume;
 
   return (
@@ -460,7 +485,7 @@ export default function VideoPlayer({
       role="region"
       aria-label={`Video player: ${title}`}
       className={`${frame} outline-none focus-visible:ring-2 focus-visible:ring-[#ebe4d9]/60 ${
-        started && playing && !active ? "cursor-none" : ""
+        rolling && playing && !active ? "cursor-none" : ""
       }`}
       onPointerMove={wake}
       onPointerLeave={() => playing && setActive(false)}
@@ -476,13 +501,25 @@ export default function VideoPlayer({
           allowFullScreen
           tabIndex={-1}
           className="pointer-events-none absolute inset-0 h-full w-full border-0"
+          style={{
+            filter: soft ? "blur(22px)" : "blur(0px)",
+            transform: soft ? "scale(1.08)" : "scale(1)",
+            transition: `filter 1.1s ${blurEase}, transform 1.4s ${blurEase}`,
+          }}
         />
       )}
 
-      {/* Poster until the film starts */}
+      {/* The still: sharp before play, blurred while the film loads, then it
+          dissolves as the film pulls into focus underneath */}
       {poster && (
         <div
-          className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${started && !ended ? "opacity-0" : "opacity-100"}`}
+          className="pointer-events-none absolute inset-0"
+          style={{
+            opacity: rolling && !ended ? 0 : 1,
+            filter: veiled ? "blur(22px) brightness(0.8)" : "blur(0px) brightness(1)",
+            transform: veiled ? "scale(1.08)" : "scale(1)",
+            transition: `opacity 0.9s ${blurEase}, filter 0.8s ${blurEase}, transform 1.4s ${blurEase}`,
+          }}
         >
           <Image src={poster} alt="" fill quality={90} sizes="(max-width: 1024px) 100vw, 80vw" className="object-cover" />
           <div className="absolute inset-0 bg-black/20" />
@@ -516,7 +553,7 @@ export default function VideoPlayer({
         }}
         aria-label={ended ? "Play again" : "Play video"}
         className={`absolute left-1/2 top-1/2 z-[3] flex h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#ebe4d9] text-black shadow-[0_10px_40px_rgba(0,0,0,0.35)] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-110 md:h-[84px] md:w-[84px] ${
-          showBig && !(waiting && wantPlay.current && !ended) ? "scale-100 opacity-100" : "pointer-events-none scale-75 opacity-0"
+          showBig ? "scale-100 opacity-100" : "pointer-events-none scale-75 opacity-0"
         }`}
       >
         {ended ? <ReplayIcon className="h-7 w-7" /> : <PlayIcon className="ml-1 h-7 w-7" />}
@@ -525,7 +562,7 @@ export default function VideoPlayer({
       {/* Loading ring */}
       <div
         className={`pointer-events-none absolute left-1/2 top-1/2 z-[3] h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#ebe4d9]/25 border-t-[#ebe4d9] transition-opacity duration-300 motion-safe:animate-spin ${
-          waiting && wantPlay.current && !ended ? "opacity-100" : "opacity-0"
+          veiled || buffering ? "opacity-100 delay-300" : "opacity-0"
         }`}
       />
 
