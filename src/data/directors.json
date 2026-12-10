@@ -15,20 +15,24 @@
     "slug": "nicole-gormley",
     "name": "Nicole Gormley",
     "title": "Director",
-    "bio": "",
+    "bio": "Nicole Gormley is an Emmy-nominated documentary filmmaker, photographer and ocean advocate whose films ask us to look again at our relationship with the natural world. After studying marine biology at UCLA, she spent years producing in more than fifty countries for Netflix, National Geographic and Discovery, from the Emmy-nominated series Ugly Delicious to dozens of international expeditions.\n\nHer directorial debut, Lessons From Jeju, made with Patagonia Films, won the 2020 Woods Hole Film Festival jury awards for Best Documentary Short and Best Cinematography. Daughter of the Sea premiered at Mountainfilm, won a Jackson Wild Media Award and helped establish five marine protected areas in Korea, while Monster in Our Closet (DOC NYC) supported new sustainable-fashion legislation.\n\nIn 2024 her first feature, Searching for Amani, earned her the Albert Maysles Award for Best New Documentary Director at the Tribeca Festival. The film was distributed by PBS World and Al Jazeera.",
     "headshotUrl": "/images/directors/nicole-gormley.jpg",
     "projectSlugs": [],
-    "socialLinks": {}
+    "socialLinks": {
+      "website": "https://www.nicolegormley.com"
+    }
   },
   {
     "id": "austin-hopkins",
     "slug": "austin-hopkins",
     "name": "Austin Hopkins",
     "title": "Director",
-    "bio": "",
+    "bio": "Austin Hopkins is an award-winning director and cinematographer with more than a decade behind the camera in action sports, documentary and commercial work. His films have reached audiences through HBO, Amazon and Netflix, on the festival circuit and at live events.\n\nHe got his start by loading everything he owned into a Subaru and driving west to Wyoming, where he joined Teton Gravity Research in 2013. Over seven years there he worked across production and post, directing and shooting ski, snowboard, bike and climbing segments for films and brands. In 2020 he set out on his own, and today he moves easily between small run-and-gun crews and large commercial productions.\n\nHis camerawork on HBO's Edge of the Earth earned a Sports Emmy nomination, and his films have screened at Mountainfilm and won awards at iF3 and 5Point. He lives in Boulder, Colorado.",
     "headshotUrl": "/images/directors/austin-hopkins.jpg",
     "projectSlugs": [],
-    "socialLinks": {}
+    "socialLinks": {
+      "website": "https://www.austinhopkins.com"
+    }
   },
   {
     "id": "carlos-betancourt",
@@ -45,11 +49,13 @@
     "slug": "joey-pusateri",
     "name": "Joey Pusateri",
     "title": "Director",
-    "bio": "",
+    "bio": "Joey Pusateri is a filmmaker and photographer based in Golden, Colorado, working across sports, outdoor brands, lifestyle, health and wellness, and food and beverage. He grew up in Pittsburgh playing baseball before turning his love of the game into a career behind the camera.\n\nHe spent five years freelancing in Chicago, making work for the NFL, MLBPA, PGA, Under Armour, Nike, Jordan and Hulu. He is known for fast-turn social content at events like the NFL Draft, the PGA Tour, Lollapalooza and Austin City Limits, and for long-form documentary storytelling, including an extended series for Under Armour.\n\nJoey also teaches: his YouTube channel holds more than a thousand videos on filmmaking and freelancing for the next generation of creators.",
     "headshotUrl": "/images/directors/joey-pusateri.jpeg",
     "objectPosition": "50% 25%",
     "projectSlugs": [],
-    "socialLinks": {}
+    "socialLinks": {
+      "website": "https://www.joeypusateri.com"
+    }
   },
   {
     "id": "eric-mwangi",
@@ -77,10 +83,12 @@
     "slug": "jana-cruder",
     "name": "Jana Cruder",
     "title": "Director",
-    "bio": "",
+    "bio": "Jana Cruder is a director and photographer who works across film, stills and experiential installation, starting from the idea and choosing the medium to fit it. Over more than a decade in entertainment, media, hospitality and lifestyle branding, she has taken campaigns from concept to delivery for agencies, start-ups and global brands, and she is as comfortable with celebrity talent as with high-stakes agency shoots and public art.\n\nHer art practice, from the Natural Plasticity installations to HERSTORY, taught her how artful visuals can move people to act and earn attention on their own, and she brings that to her commercial clients. Her work has helped launch brands including Bucketfeet, Aloha, Soko, The Wild Collective and VAI Resort, for clients that range from Apple and Adidas to TIME and Billboard.\n\nRaised in rural Pennsylvania in a third-generation construction and farming family, she studied at Rochester Institute of Technology. She is based in New York and works in Los Angeles.",
     "headshotUrl": "/images/directors/jana-cruder.jpg",
     "projectSlugs": [],
-    "socialLinks": {}
+    "socialLinks": {
+      "website": "https://janacruder.com"
+    }
   },
   {
     "id": "mick-kelleher",
@@ -107,19 +115,23 @@
     "slug": "shawn-hanna",
     "name": "Shawn Hanna",
     "title": "Director",
-    "bio": "",
+    "bio": "Shawn Hanna is a Canadian-born filmmaker, photographer and writer who works between Los Angeles and New York. His road into filmmaking was an unusual one. It began in the jungles of Costa Rica, filming wild primates as a research assistant, and carried on across Europe, where he worked as a travel photographer and writer.\n\nYears on the road led him to documentary and commercial work, and at 30 he moved to New York to direct and shoot. Nearly seven years in the city pushed his ambitions further, toward screenwriting, directing and producing. Today he draws on two decades of experience to shape stories in many forms, with influences that run from history and film theory to the natural world, adventure and art.",
     "headshotUrl": "/images/directors/shawn-hanna.jpeg",
     "projectSlugs": [],
-    "socialLinks": {}
+    "socialLinks": {
+      "website": "https://www.shawnhanna.com"
+    }
   },
   {
     "id": "emmanuelle-pickett",
     "slug": "emmanuelle-pickett",
     "name": "Emmanuelle Pickett",
     "title": "Director",
-    "bio": "",
+    "bio": "Emmanuelle Pickett is a writer and director who studied film at Yale. In 2011 her footage was chosen from more than 80,000 submissions for Life in a Day, the feature documentary from Kevin Macdonald and Ridley Scott. Her films, commercials and analog photography have since appeared in Vogue, Rolling Stone, MTV, Vice, Pitchfork and Nowness.\n\nShe trained as a directing mentee of Dan Attias (True Detective, Homeland, The Wire) and worked in the writers' room and on set with showrunner Melissa Rosenberg, deepening her focus on complex female characters. She has developed an original hour-long drama series with Sony Pictures, and her feature debut, All Souls, starring Academy Award winner Mikey Madison and G-Eazy, was released by Lionsgate.",
     "headshotUrl": "/images/directors/emmanuelle-pickett.jpg",
     "projectSlugs": [],
-    "socialLinks": {}
+    "socialLinks": {
+      "website": "https://www.emmanuellepickett.com"
+    }
   }
 ]

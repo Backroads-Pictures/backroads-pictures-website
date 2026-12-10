@@ -110,6 +110,20 @@ export default function DirectorSlide({ director }: DirectorSlideProps) {
                   {paragraph}
                 </p>
               ))}
+              {director.socialLinks?.website && (
+                <a
+                  href={director.socialLinks.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="group mt-6 inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-green hover:text-[#606c38] transition-colors duration-300"
+                >
+                  {director.socialLinks.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                  <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    &#8599;
+                  </span>
+                </a>
+              )}
             </div>
           </motion.div>
         )}
