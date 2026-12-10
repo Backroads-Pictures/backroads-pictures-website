@@ -309,7 +309,12 @@ export default function PeopleSlider() {
               fill
               draggable={false}
               quality={90}
-              sizes="(min-width: 1024px) 60vw, (min-width: 640px) 70vw, 92vw"
+              // Sized for the card at its largest (featured): portraits are narrower than landscapes
+              sizes={
+                person.ratio < 1
+                  ? "(min-width: 1024px) 40vw, (min-width: 640px) 55vw, 92vw"
+                  : "(min-width: 1024px) 60vw, (min-width: 640px) 70vw, 92vw"
+              }
               className="object-cover pointer-events-none"
               priority={i < 2}
             />

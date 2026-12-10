@@ -117,6 +117,7 @@ export default function CustomCursor() {
     let current: Mode = "default";
     let block: Element | null = null; // copy block the large cursor is holding on
     let exitTimer: ReturnType<typeof setTimeout> | null = null;
+    let onDarkNow = false;
 
     const apply = (next: Mode) => {
       if (next === "text" || next === current) {
@@ -143,7 +144,11 @@ export default function CustomCursor() {
       raf = null;
       const stack = document.elementsFromPoint(px, py);
       const top = stack[0] ?? null;
-      setOnDark(isDarkBehind(top));
+      const dark = isDarkBehind(top);
+      if (dark !== onDarkNow) {
+        onDarkNow = dark;
+        setOnDark(dark);
+      }
       if (!top) return apply("default");
 
       const interactive = top.closest(INTERACTIVE);
@@ -165,21 +170,38 @@ export default function CustomCursor() {
     const schedule = () => {
       if (raf === null) raf = requestAnimationFrame(inspect);
     };
+    // Hit-testing forces a style and layout pass, so don't do it on every
+    // scroll frame: check once the page has come to rest under the pointer.
+    let scrollTimer: ReturnType<typeof setTimeout> | null = null;
+    const onScroll = () => {
+      if (scrollTimer) clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        scrollTimer = null;
+        schedule();
+      }, 90);
+    };
 
+    let shown = false;
     const onMove = (e: MouseEvent) => {
       px = e.clientX;
       py = e.clientY;
       x.set(px);
       y.set(py);
-      setVisible(true);
+      if (!shown) {
+        shown = true;
+        setVisible(true);
+      }
       schedule();
     };
     const onDown = () => setClicking(true);
     const onUp = () => setClicking(false);
-    const onLeave = () => setVisible(false);
+    const onLeave = () => {
+      shown = false;
+      setVisible(false);
+    };
 
     window.addEventListener("mousemove", onMove, { passive: true });
-    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("mousedown", onDown);
     window.addEventListener("mouseup", onUp);
     document.documentElement.addEventListener("mouseleave", onLeave);
@@ -191,7 +213,8 @@ export default function CustomCursor() {
 
     return () => {
       window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("scroll", onScroll);
+      if (scrollTimer) clearTimeout(scrollTimer);
       window.removeEventListener("mousedown", onDown);
       window.removeEventListener("mouseup", onUp);
       document.documentElement.removeEventListener("mouseleave", onLeave);

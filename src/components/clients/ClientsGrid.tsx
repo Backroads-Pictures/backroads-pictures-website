@@ -50,7 +50,7 @@ export default function ClientsGrid({ clients }: ClientsGridProps) {
                 src={client.logoUrl}
                 alt={client.name}
                 fill
-                unoptimized
+                quality={90}
                 className="object-contain grayscale brightness-0 opacity-40 group-hover:grayscale-0 group-hover:brightness-100 group-hover:opacity-90 transition-all duration-500 group-hover:scale-105"
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
               />

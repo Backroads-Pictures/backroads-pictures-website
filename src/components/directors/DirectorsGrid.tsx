@@ -64,7 +64,7 @@ export default function DirectorsGrid({ directors }: DirectorsGridProps) {
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   style={{ objectPosition: director.objectPosition || "50% 0%" }}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  unoptimized
+                  quality={90}
                 />
 
                 {/* Gradient overlay on hover */}

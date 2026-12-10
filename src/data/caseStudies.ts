@@ -216,7 +216,7 @@ export const caseStudies: CaseStudyData[] = [
     extraFilms: [
       {
         title: "West Papua",
-        thumbnail: "/images/capabilities/work/ci-west-papua.jpg",
+        thumbnail: "/images/capabilities/work-hd/ci-west-papua.jpg",
         videoId: "855903959",
         videoHash: "07c0950587",
       },

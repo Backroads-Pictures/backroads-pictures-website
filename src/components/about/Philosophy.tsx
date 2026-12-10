@@ -105,7 +105,7 @@ export default function Philosophy() {
           >
             <div className="relative aspect-[3/2] overflow-hidden bg-brand-card">
               <Image
-                src="/images/bts/bts-17.jpg"
+                src="/images/bts-hd/bts-17.jpg"
                 alt="A Backroads filmmaker shows camera footage to a group of schoolchildren in Kenya"
                 fill
                 className="object-cover"

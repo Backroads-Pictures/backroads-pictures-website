@@ -76,11 +76,11 @@ function GlacierScene({ alaska, animate }: { alaska: React.ReactNode; animate: b
             fill
             priority
             quality={90}
-            sizes="(min-width: 768px) 1px, 100vw"
+            sizes="(min-width: 768px) 1px, 140vw"
             className="object-cover object-[70%_50%] md:hidden"
           />
           <Image
-            src="/images/about/glacier-landing-peter-goetz.jpg"
+            src="/images/about/glacier-landing-peter-goetz-hd.jpg"
             alt="A ski plane landed on a glacier in Alaska, with three people standing beside it"
             fill
             priority
@@ -172,13 +172,32 @@ export default function AboutStudio() {
     let inView = false;
     let sp = scrollYProgress.get();
     let listY: number | null = null;
+    let settled = false;
+    // Word centres don't move (only transforms change), so measure them once
+    // rather than forcing a layout pass every frame.
+    let centres: number[] = [];
+    const measure = () => {
+      centres = wordRefs.current.map((el) => (el ? el.offsetTop + el.offsetHeight / 2 : 0));
+      settled = false;
+    };
+    measure();
+    document.fonts?.ready.then(measure); // the display face can shift lines once it loads
+    window.addEventListener("resize", measure);
     const io = new IntersectionObserver(([e]) => (inView = e.isIntersecting));
     if (sectionRef.current) io.observe(sectionRef.current);
+
+    // Last values written to each word, so unchanged words aren't touched again
+    const lastO: number[] = [];
+    const lastB: number[] = [];
+    const lastY: number[] = [];
 
     const tick = () => {
       raf = requestAnimationFrame(tick);
       if (!inView) return;
-      sp += (scrollYProgress.get() - sp) * 0.14;
+      const goal = scrollYProgress.get();
+      // At rest: nothing to redraw
+      if (Math.abs(goal - sp) < 0.00002 && listY !== null && settled) return;
+      sp += (goal - sp) * 0.14;
       const t = clamp01(sp / STREAM_END) * LAST; // reading position, in words
       const clear = clamp01((sp - STREAM_END) / (CLEAR_END - STREAM_END));
 
@@ -206,27 +225,38 @@ export default function AboutStudio() {
           b = Math.max(b, 10 * clear);
           y = Math.min(y, -26 * clear);
         }
-        el.style.opacity = o.toFixed(3);
-        el.style.filter = b > 0.05 ? `blur(${b.toFixed(2)}px)` : "none";
-        el.style.transform = y !== 0 ? `translateY(${y.toFixed(1)}px)` : "none";
+        // Round so tiny changes don't cause repaints, and skip words that haven't moved
+        o = Math.round(o * 100) / 100;
+        b = o === 0 ? 0 : Math.round(b * 4) / 4; // an invisible word needs no blur
+        y = Math.round(y);
+        if (o === lastO[i] && b === lastB[i] && y === lastY[i]) return;
+        if (o !== lastO[i]) {
+          el.style.opacity = String(o);
+          el.style.visibility = o === 0 ? "hidden" : "visible";
+        }
+        if (b !== lastB[i]) el.style.filter = b > 0 ? `blur(${b}px)` : "none";
+        if (y !== lastY[i]) el.style.transform = y !== 0 ? `translateY(${y}px)` : "none";
+        lastO[i] = o;
+        lastB[i] = b;
+        lastY[i] = y;
       });
 
       // Glide the line being read onto the band
       const i0 = Math.floor(t);
       const i1 = Math.min(LAST, i0 + 1);
-      const e0 = wordRefs.current[i0];
-      const e1 = wordRefs.current[i1];
-      if (e0 && e1 && listRef.current) {
-        const c0 = e0.offsetTop + e0.offsetHeight / 2;
-        const c1 = e1.offsetTop + e1.offsetHeight / 2;
+      if (listRef.current && centres.length) {
+        const c0 = centres[i0];
+        const c1 = centres[i1];
         const target = -(c0 + (c1 - c0) * (t - i0));
         listY = listY === null ? target : listY + (target - listY) * 0.1;
+        settled = Math.abs(target - listY) < 0.3;
         listRef.current.style.transform = `translateY(${listY.toFixed(1)}px)`;
       }
     };
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("resize", measure);
       io.disconnect();
     };
   }, [reduce, titled, scrollYProgress]);

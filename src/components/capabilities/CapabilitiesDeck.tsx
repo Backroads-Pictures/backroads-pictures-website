@@ -293,7 +293,7 @@ function ClientHorizontalZone({
                   alt={frame.label || study.client}
                   fill
                   className="object-cover"
-                  sizes="20vw"
+                  sizes="40vw"
                 />
               </div>
             ))}
@@ -401,7 +401,7 @@ function VideoCard({
         className={`object-cover transition-all duration-500 ease-out ${
           hovered ? "scale-105" : "scale-100"
         } ${showVideo ? "opacity-0" : "opacity-100"}`}
-        sizes="25vw"
+        sizes="(max-width: 768px) 90vw, 30vw"
       />
 
       {/* Vimeo hover preview — preloaded & hidden until ready */}
@@ -468,28 +468,28 @@ function VideoCard({
 
 const GALLERY_PICS: { src: string; scaleValue: number; style: React.CSSProperties }[] = [
   // Center — CTA background (zooms to fill screen)
-  { src: "/images/capabilities/cta-bg.jpg", scaleValue: 4, style: { width: "25vw", height: "25vh" } },
+  { src: "/images/capabilities/cta-bg-hd.jpg", scaleValue: 4, style: { width: "25vw", height: "25vh" } },
   // Inner ring (scale 5)
-  { src: "/images/bts/bts-9.jpg", scaleValue: 5, style: { top: "-30vh", left: "5vw", width: "22vw", height: "16vh" } },
-  { src: "/images/bts/bts-7.jpg", scaleValue: 5, style: { top: "-12vh", left: "-25vw", width: "14vw", height: "28vh" } },
-  { src: "/images/bts/bts-4.jpg", scaleValue: 5, style: { top: "2vh", left: "25vw", width: "18vw", height: "14vh" } },
-  { src: "/images/bts/bts-17.jpg", scaleValue: 5, style: { top: "25vh", left: "3vw", width: "18vw", height: "14vh" } },
-  { src: "/images/bts/bts-3.jpg", scaleValue: 5, style: { top: "8vh", left: "-28vw", width: "18vw", height: "14vh" } },
-  { src: "/images/bts/bts-15.jpg", scaleValue: 5, style: { top: "22vh", left: "22vw", width: "16vw", height: "12vh" } },
+  { src: "/images/bts-hd/bts-9.jpg", scaleValue: 5, style: { top: "-30vh", left: "5vw", width: "22vw", height: "16vh" } },
+  { src: "/images/bts-hd/bts-7.jpg", scaleValue: 5, style: { top: "-12vh", left: "-25vw", width: "14vw", height: "28vh" } },
+  { src: "/images/bts-hd/bts-4.jpg", scaleValue: 5, style: { top: "2vh", left: "25vw", width: "18vw", height: "14vh" } },
+  { src: "/images/bts-hd/bts-17.jpg", scaleValue: 5, style: { top: "25vh", left: "3vw", width: "18vw", height: "14vh" } },
+  { src: "/images/bts-hd/bts-3.jpg", scaleValue: 5, style: { top: "8vh", left: "-28vw", width: "18vw", height: "14vh" } },
+  { src: "/images/bts-hd/bts-15.jpg", scaleValue: 5, style: { top: "22vh", left: "22vw", width: "16vw", height: "12vh" } },
   // Middle ring (scale 7)
-  { src: "/images/bts/bts-5.jpg", scaleValue: 7, style: { top: "-32vh", left: "-18vw", width: "16vw", height: "12vh" } },
-  { src: "/images/bts/bts-10.jpg", scaleValue: 7, style: { top: "-25vh", left: "25vw", width: "12vw", height: "22vh" } },
-  { src: "/images/bts/bts-12.jpg", scaleValue: 7, style: { top: "10vh", left: "30vw", width: "16vw", height: "12vh" } },
-  { src: "/images/bts/bts-13.jpg", scaleValue: 7, style: { top: "30vh", left: "-5vw", width: "16vw", height: "12vh" } },
-  { src: "/images/bts/bts-11.jpg", scaleValue: 7, style: { top: "-5vh", left: "-32vw", width: "13vw", height: "18vh" } },
-  { src: "/images/bts/bts-6.jpg", scaleValue: 7, style: { top: "28vh", left: "-22vw", width: "18vw", height: "14vh" } },
+  { src: "/images/bts-hd/bts-5.jpg", scaleValue: 7, style: { top: "-32vh", left: "-18vw", width: "16vw", height: "12vh" } },
+  { src: "/images/bts-hd/bts-10.jpg", scaleValue: 7, style: { top: "-25vh", left: "25vw", width: "12vw", height: "22vh" } },
+  { src: "/images/bts-hd/bts-12.jpg", scaleValue: 7, style: { top: "10vh", left: "30vw", width: "16vw", height: "12vh" } },
+  { src: "/images/bts-hd/bts-13.jpg", scaleValue: 7, style: { top: "30vh", left: "-5vw", width: "16vw", height: "12vh" } },
+  { src: "/images/bts-hd/bts-11.jpg", scaleValue: 7, style: { top: "-5vh", left: "-32vw", width: "13vw", height: "18vh" } },
+  { src: "/images/bts-hd/bts-6.jpg", scaleValue: 7, style: { top: "28vh", left: "-22vw", width: "18vw", height: "14vh" } },
   // Outer ring (scale 10)
-  { src: "/images/bts/bts-8.jpg", scaleValue: 10, style: { top: "-33vh", left: "-30vw", width: "10vw", height: "18vh" } },
-  { src: "/images/bts/bts-1.jpg", scaleValue: 10, style: { top: "-35vh", left: "20vw", width: "14vw", height: "10vh" } },
-  { src: "/images/bts/bts-14.jpg", scaleValue: 10, style: { top: "30vh", left: "28vw", width: "12vw", height: "16vh" } },
-  { src: "/images/bts/bts-18.jpg", scaleValue: 10, style: { top: "32vh", left: "-28vw", width: "14vw", height: "10vh" } },
-  { src: "/images/bts/bts-16.jpg", scaleValue: 10, style: { top: "15vh", left: "-35vw", width: "10vw", height: "14vh" } },
-  { src: "/images/bts/bts-2.jpg", scaleValue: 10, style: { top: "-15vh", left: "35vw", width: "14vw", height: "10vh" } },
+  { src: "/images/bts-hd/bts-8.jpg", scaleValue: 10, style: { top: "-33vh", left: "-30vw", width: "10vw", height: "18vh" } },
+  { src: "/images/bts-hd/bts-1.jpg", scaleValue: 10, style: { top: "-35vh", left: "20vw", width: "14vw", height: "10vh" } },
+  { src: "/images/bts-hd/bts-14.jpg", scaleValue: 10, style: { top: "30vh", left: "28vw", width: "12vw", height: "16vh" } },
+  { src: "/images/bts-hd/bts-18.jpg", scaleValue: 10, style: { top: "32vh", left: "-28vw", width: "14vw", height: "10vh" } },
+  { src: "/images/bts-hd/bts-16.jpg", scaleValue: 10, style: { top: "15vh", left: "-35vw", width: "10vw", height: "14vh" } },
+  { src: "/images/bts-hd/bts-2.jpg", scaleValue: 10, style: { top: "-15vh", left: "35vw", width: "14vw", height: "10vh" } },
 ];
 
 function DeckZoomGallery() {
@@ -547,8 +547,8 @@ function DeckZoomGallery() {
                 fill
                 alt="Behind the scenes"
                 className="object-cover scale-[1.02]"
-                sizes={index === 0 ? "100vw" : "25vw"}
-                unoptimized={index === 0}
+                sizes={index === 0 ? "100vw" : pic.src.includes("cta-bg") ? "(max-width: 767px) 200vw, 100vw" : "25vw"}
+                quality={index === 0 || pic.src.includes("cta-bg") ? 90 : undefined}
               />
             </div>
           </motion.div>
@@ -646,9 +646,11 @@ export default function CapabilitiesDeck() {
         <Slide>
           <div className="absolute inset-0">
             <Image
-              src="/images/capabilities/hero.jpg"
+              src="/images/capabilities/hero-hd.jpg"
               alt="Backroads Pictures"
               fill
+              sizes="(max-width: 767px) 300vw, 100vw"
+              quality={90}
               className="object-cover"
               priority
             />
@@ -706,7 +708,7 @@ export default function CapabilitiesDeck() {
                   width={200}
                   height={80}
                   className="h-full w-auto object-contain opacity-70"
-                  unoptimized
+                  quality={90}
                 />
               </div>
             ))}
@@ -761,9 +763,11 @@ export default function CapabilitiesDeck() {
         <Slide>
           <div className="absolute inset-0">
             <Image
-              src="/images/capabilities/global-reach.jpg"
+              src="/images/capabilities/global-reach-hd.jpg"
               alt="Global reach"
               fill
+              sizes="(max-width: 767px) 300vw, 100vw"
+              quality={90}
               className="object-cover"
             />
             <div className="absolute inset-0 bg-brand-deck-bg/70" />
@@ -806,7 +810,7 @@ export default function CapabilitiesDeck() {
                         alt={member.name}
                         fill
                         className="object-cover"
-                        sizes="96px"
+                        sizes="192px"
                       />
                     </div>
                     <h3 className="text-sm font-semibold text-brand-cream font-[family-name:var(--font-anzeigen)]">
@@ -868,11 +872,11 @@ export default function CapabilitiesDeck() {
               <div className="grid grid-cols-2 gap-6 max-w-4xl mx-auto">
                 <div className="relative aspect-video rounded-xl overflow-hidden">
                   <Image
-                    src="/images/capabilities/work/documentaries.jpg"
+                    src="/images/capabilities/work-hd/documentaries.jpg"
                     alt="Documentaries"
                     fill
                     className="object-cover"
-                    sizes="40vw"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   <p className="absolute bottom-5 left-5 text-xl md:text-2xl font-bold font-[family-name:var(--font-anzeigen)] uppercase tracking-wide text-brand-cream">
@@ -881,11 +885,11 @@ export default function CapabilitiesDeck() {
                 </div>
                 <div className="relative aspect-video rounded-xl overflow-hidden">
                   <Image
-                    src="/images/capabilities/work/brand-films.jpg"
+                    src="/images/capabilities/work-hd/brand-films.jpg"
                     alt="Brand Films"
                     fill
                     className="object-cover"
-                    sizes="40vw"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   <p className="absolute bottom-5 left-5 text-xl md:text-2xl font-bold font-[family-name:var(--font-anzeigen)] uppercase tracking-wide text-brand-cream">
@@ -935,7 +939,7 @@ export default function CapabilitiesDeck() {
                     alt={study.title}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="40vw"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                   />
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-300" />
                   {study.videoId && <PlayOverlay size="sm" />}
@@ -1013,7 +1017,7 @@ export default function CapabilitiesDeck() {
                     alt={study.title}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="40vw"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                   />
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-300" />
                   {study.videoId && <PlayOverlay size="sm" />}
@@ -1048,7 +1052,7 @@ export default function CapabilitiesDeck() {
                   alt={item.title}
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  sizes="26vw"
+                  sizes="(max-width: 768px) 90vw, 32vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                 <div className="absolute bottom-3 left-3 right-3">

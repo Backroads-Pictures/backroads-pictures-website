@@ -25,7 +25,9 @@ export default function AboutHero() {
           fill
           priority
           className="object-cover object-[30%_center] md:object-center"
-          sizes="100vw"
+          // Phones crop this landscape photo into a 4:5 frame, so they need ~1.9x the screen width
+          sizes="(max-width: 767px) 190vw, 100vw"
+          quality={90}
         />
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent md:hidden" />

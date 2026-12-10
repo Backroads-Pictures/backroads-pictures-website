@@ -23,7 +23,10 @@ export default function Header() {
   useEffect(() => {
     if (isDeck) return;
 
-    const handleScroll = () => {
+    let raf = 0;
+    let last: boolean | null = null;
+    const check = () => {
+      raf = 0;
       const probe = 40; // middle of the 80px header
       const hero = document.querySelector("[data-hero]");
       const overHero = hero ? hero.getBoundingClientRect().bottom > 80 : false;
@@ -31,12 +34,22 @@ export default function Header() {
         const r = el.getBoundingClientRect();
         return r.top <= probe && r.bottom >= probe;
       });
-      setIsOverLight(!(overHero || overDark));
+      const next = !(overHero || overDark);
+      if (next !== last) {
+        last = next;
+        setIsOverLight(next);
+      }
+    };
+    const handleScroll = () => {
+      if (!raf) raf = requestAnimationFrame(check);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    check();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      cancelAnimationFrame(raf);
+    };
   }, [isDeck, pathname]);
 
   /* ── lock body scroll when nav is open ── */

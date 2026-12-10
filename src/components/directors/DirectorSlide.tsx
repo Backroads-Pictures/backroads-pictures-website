@@ -59,7 +59,7 @@ export default function DirectorSlide({ director }: DirectorSlideProps) {
               className="object-cover"
               style={{ objectPosition: director.objectPosition || "50% 0%" }}
               sizes="180px"
-              unoptimized
+              quality={90}
             />
           </div>
         </motion.div>

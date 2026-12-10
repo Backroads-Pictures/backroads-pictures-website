@@ -74,12 +74,12 @@ export default function TeamGrid({ members, variant }: TeamGridProps) {
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   sizes={
                     variant === "row"
-                      ? "(max-width: 640px) 50vw, (max-width: 768px) 33vw, 20vw"
+                      ? "(max-width: 640px) 100vw, (max-width: 768px) 66vw, 40vw"
                       : variant === "founder"
-                        ? "(max-width: 640px) 100vw, 50vw"
-                        : "(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
+                        ? "(max-width: 640px) 200vw, 50vw"
+                        : "(max-width: 640px) 100vw, (max-width: 768px) 66vw, 50vw"
                   }
-                  unoptimized
+                  quality={90}
                 />
               ) : (
                 /* Placeholder until a photo is in */

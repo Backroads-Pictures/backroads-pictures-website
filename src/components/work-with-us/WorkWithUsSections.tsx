@@ -62,7 +62,7 @@ export function Statement() {
       heading="Films people lean into, not scroll past"
       lede="Documentary craft for brands, broadcasters and the causes that move them."
       cta={<CtaLink href="/about">About the studio</CtaLink>}
-      media={<Picture src="/images/bts/bts-hero.jpg" alt="Backroads crew on location" />}
+      media={<Picture src="/images/bts-hd/bts-hero.jpg" alt="Backroads crew on location" />}
     />
   );
 }
@@ -108,7 +108,7 @@ export function HowWeWork() {
       heading="Cinematic craft at any scale"
       lede="From a one-day shoot to a feature filmed across continents, every project begins with time on the ground."
       cta={<CtaLink href="#start">Start a project</CtaLink>}
-      media={<Picture src="/images/bts/bts-4.jpg" alt="Backroads crew filming on a red dirt road" />}
+      media={<Picture src="/images/bts-hd/bts-4.jpg" alt="Backroads crew filming on a red dirt road" />}
     />
   );
 }
@@ -137,7 +137,7 @@ export function Engagement({ clients }: { clients: Client[] }) {
                 src={cl.logoUrl}
                 alt={i < clients.length ? cl.name : ""}
                 fill
-                unoptimized
+                quality={90}
                 className="object-contain opacity-40 brightness-0 grayscale"
                 sizes="128px"
               />

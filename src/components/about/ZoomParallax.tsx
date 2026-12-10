@@ -7,7 +7,8 @@ import { motion, useScroll, useTransform, type MotionValue } from "framer-motion
 interface PictureConfig {
   src: string;
   scaleValue: number;
-  style: React.CSSProperties;
+  /* Offsets of the picture's box from the centre of the screen, and its size */
+  style: { top: string; left: string; width: string; height: string };
 }
 
 /*
@@ -17,38 +18,38 @@ interface PictureConfig {
  * small picture up (as the ring does) would blur it. Bars are fine where the
  * screen and picture shapes differ.
  */
-const CENTER = { src: "/images/bts/bts-hero.jpg", ratio: 1200 / 684 };
+const CENTER = { src: "/images/bts-hd/bts-hero.jpg", ratio: 2048 / 1168 };
 
 const pictures: PictureConfig[] = [
   // ── Inner ring (scale 5) — closest to center ──
   // Top — Peru B&W courtyard
   {
-    src: "/images/bts/bts-9.jpg",
+    src: "/images/bts-hd/bts-9.jpg",
     scaleValue: 5,
     style: { top: "-30vh", left: "5vw", width: "22vw", height: "16vh" },
   },
   // Top-left — glacier crew (portrait)
   {
-    src: "/images/bts/bts-7.jpg",
+    src: "/images/bts-hd/bts-7.jpg",
     scaleValue: 5,
     style: { top: "-12vh", left: "-25vw", width: "14vw", height: "28vh" },
   },
   // Right — Africa red dirt road
   {
-    src: "/images/bts/bts-4.jpg",
+    src: "/images/bts-hd/bts-4.jpg",
     scaleValue: 5,
     style: { top: "2vh", left: "25vw", width: "18vw", height: "14vh" },
   },
   // (Kenya school kids with camera now sits beside Our Philosophy)
   // Left — desert camera setup
   {
-    src: "/images/bts/bts-3.jpg",
+    src: "/images/bts-hd/bts-3.jpg",
     scaleValue: 5,
     style: { top: "8vh", left: "-28vw", width: "18vw", height: "14vh" },
   },
   // Bottom-right — campfire mountains
   {
-    src: "/images/bts/bts-15.jpg",
+    src: "/images/bts-hd/bts-15.jpg",
     scaleValue: 5,
     style: { top: "22vh", left: "22vw", width: "16vw", height: "12vh" },
   },
@@ -56,37 +57,37 @@ const pictures: PictureConfig[] = [
   // ── Middle ring (scale 7) ──
   // Far top-left — mountain dog
   {
-    src: "/images/bts/bts-5.jpg",
+    src: "/images/bts-hd/bts-5.jpg",
     scaleValue: 7,
     style: { top: "-32vh", left: "-18vw", width: "16vw", height: "12vh" },
   },
   // Far top-right — Alaska snow cameraman (portrait)
   {
-    src: "/images/bts/bts-10.jpg",
+    src: "/images/bts-hd/bts-10.jpg",
     scaleValue: 7,
     style: { top: "-25vh", left: "25vw", width: "12vw", height: "22vh" },
   },
   // Far right — boat on river
   {
-    src: "/images/bts/bts-12.jpg",
+    src: "/images/bts-hd/bts-12.jpg",
     scaleValue: 7,
     style: { top: "10vh", left: "30vw", width: "16vw", height: "12vh" },
   },
   // Far bottom — night street crew
   {
-    src: "/images/bts/bts-13.jpg",
+    src: "/images/bts-hd/bts-13.jpg",
     scaleValue: 7,
     style: { top: "30vh", left: "-5vw", width: "16vw", height: "12vh" },
   },
   // Far left — divers collage
   {
-    src: "/images/bts/bts-11.jpg",
+    src: "/images/bts-hd/bts-11.jpg",
     scaleValue: 7,
     style: { top: "-5vh", left: "-32vw", width: "13vw", height: "18vh" },
   },
   // Far bottom-left — B&W ruins
   {
-    src: "/images/bts/bts-6.jpg",
+    src: "/images/bts-hd/bts-6.jpg",
     scaleValue: 7,
     style: { top: "28vh", left: "-22vw", width: "18vw", height: "14vh" },
   },
@@ -94,37 +95,37 @@ const pictures: PictureConfig[] = [
   // ── Outer ring (scale 10) — zoom fastest ──
   // Corner top-left — beach camera crew (portrait)
   {
-    src: "/images/bts/bts-8.jpg",
+    src: "/images/bts-hd/bts-8.jpg",
     scaleValue: 10,
     style: { top: "-33vh", left: "-30vw", width: "10vw", height: "18vh" },
   },
   // Corner top-right — crew group photo
   {
-    src: "/images/bts/bts-1.jpg",
+    src: "/images/bts-hd/bts-1.jpg",
     scaleValue: 10,
     style: { top: "-35vh", left: "20vw", width: "14vw", height: "10vh" },
   },
   // Corner bottom-right — sound person + group collage
   {
-    src: "/images/bts/bts-14.jpg",
+    src: "/images/bts-hd/bts-14.jpg",
     scaleValue: 10,
     style: { top: "30vh", left: "28vw", width: "12vw", height: "16vh" },
   },
   // Corner bottom-left — Kenya dancing with kids
   {
-    src: "/images/bts/bts-18.jpg",
+    src: "/images/bts-hd/bts-18.jpg",
     scaleValue: 10,
     style: { top: "32vh", left: "-28vw", width: "14vw", height: "10vh" },
   },
   // Far left — jungle boat cameraman
   {
-    src: "/images/bts/bts-16.jpg",
+    src: "/images/bts-hd/bts-16.jpg",
     scaleValue: 10,
     style: { top: "15vh", left: "-35vw", width: "10vw", height: "14vh" },
   },
   // Far right — bts-2
   {
-    src: "/images/bts/bts-2.jpg",
+    src: "/images/bts-hd/bts-2.jpg",
     scaleValue: 10,
     style: { top: "-15vh", left: "35vw", width: "14vw", height: "10vh" },
   },
@@ -182,44 +183,53 @@ export default function ZoomParallax() {
               alt="Backroads crew filming on a mountain ridge"
               className="object-contain"
               sizes="100vw"
-              unoptimized
+              quality={90}
               priority
             />
           </motion.div>
         </motion.div>
 
-        {pictures.map((pic, index) => (
-          <motion.div
-            key={index}
-            style={{
-              scale: scaleMap[pic.scaleValue],
-              zIndex: hoveredIndex === index ? 50 : index + 1,
-              willChange: "transform",
-            }}
-            className="absolute inset-0 flex items-center justify-center pointer-events-none"
-          >
-            <div
-              className="relative overflow-hidden rounded-md transition-transform duration-300 ease-out cursor-pointer pointer-events-auto"
+        {/* Each picture is its own small layer (not a full-screen one), zoomed
+            about the centre of the screen so the ring flies outward as before. */}
+        {pictures.map((pic, index) => {
+          const { top, left, width, height } = pic.style;
+          return (
+            <motion.div
+              key={index}
               style={{
-                ...pic.style,
-                backfaceVisibility: "hidden",
-                outline: "1px solid transparent",
-                transform: hoveredIndex === index ? "scale(1.15)" : "scale(1)",
-                boxShadow: hoveredIndex === index ? "0 8px 30px rgba(0,0,0,0.25)" : "none",
+                scale: scaleMap[pic.scaleValue],
+                zIndex: hoveredIndex === index ? 50 : index + 1,
+                willChange: "transform",
+                position: "absolute",
+                width,
+                height,
+                left: `calc(50% - ${width} / 2 + ${left})`,
+                top: `calc(50% - ${height} / 2 + ${top})`,
+                transformOrigin: `calc(${width} / 2 - ${left}) calc(${height} / 2 - ${top})`,
               }}
-              onMouseEnter={() => setHoveredIndex(index)}
-              onMouseLeave={() => setHoveredIndex(null)}
             >
-              <Image
-                src={pic.src}
-                fill
-                alt="Behind the scenes"
-                className="object-cover scale-[1.02]"
-                sizes="(max-width: 768px) 60vw, 40vw"
-              />
-            </div>
-          </motion.div>
-        ))}
+              <div
+                className="relative h-full w-full overflow-hidden rounded-md transition-transform duration-300 ease-out cursor-pointer"
+                style={{
+                  backfaceVisibility: "hidden",
+                  outline: "1px solid transparent",
+                  transform: hoveredIndex === index ? "scale(1.15)" : "scale(1)",
+                  boxShadow: hoveredIndex === index ? "0 8px 30px rgba(0,0,0,0.25)" : "none",
+                }}
+                onMouseEnter={() => setHoveredIndex(index)}
+                onMouseLeave={() => setHoveredIndex(null)}
+              >
+                <Image
+                  src={pic.src}
+                  fill
+                  alt="Behind the scenes"
+                  className="object-cover scale-[1.02]"
+                  sizes="(max-width: 768px) 60vw, 40vw"
+                />
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
     </section>
   );

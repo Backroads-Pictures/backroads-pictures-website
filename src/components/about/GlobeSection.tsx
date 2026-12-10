@@ -363,15 +363,20 @@ export default function GlobeSection() {
   const lastTimeRef = useRef(0);
   const [labelsVisible, setLabelsVisible] = useState(false);
 
+  const inViewRef = useRef(false);
+  const kickRef = useRef<() => void>(() => {});
+
   const handleScroll = useCallback(() => {
-    if (!sectionRef.current) return;
+    if (!sectionRef.current || !inViewRef.current) return;
     const rect = sectionRef.current.getBoundingClientRect();
     const vh = window.innerHeight;
     const range = rect.height - vh;
     if (range <= 0) return;
     const p = Math.max(0, Math.min(1, -rect.top / range));
+    if (p === progressRef.current) return;
     progressRef.current = p;
     setLabelsVisible(p > 0.7);
+    kickRef.current();
   }, []);
 
   useEffect(() => {
@@ -387,23 +392,52 @@ export default function GlobeSection() {
       canvasRef.current!.width = w * Math.min(window.devicePixelRatio, 2);
       canvasRef.current!.height = h * Math.min(window.devicePixelRatio, 2);
       globe.resize(w, h);
+      globe.update(progressRef.current, 0);
     };
     onResize();
     window.addEventListener("resize", onResize);
 
-    lastTimeRef.current = performance.now();
+    // Draw only while the section is on screen. While the globe is spinning it
+    // needs every frame; before it forms, only when the scroll position moves.
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let lastDrawn = -1;
     const loop = (now: number) => {
+      rafRef.current = 0;
+      if (!inViewRef.current) return;
       const delta = Math.min((now - lastTimeRef.current) / 1000, 0.1);
       lastTimeRef.current = now;
-      globe.update(progressRef.current, delta);
+      const p = progressRef.current;
+      const spinning = !reduced && easeInOutQuart(p) > 0.4; // the spin threshold in update()
+      if (spinning || p !== lastDrawn) {
+        globe.update(p, reduced ? 0 : delta);
+        lastDrawn = p;
+      }
+      if (spinning) rafRef.current = requestAnimationFrame(loop);
+    };
+    const kick = () => {
+      if (rafRef.current || !inViewRef.current) return;
+      lastTimeRef.current = performance.now();
       rafRef.current = requestAnimationFrame(loop);
     };
-    rafRef.current = requestAnimationFrame(loop);
+    kickRef.current = kick;
+
+    const io = new IntersectionObserver(
+      ([e]) => {
+        inViewRef.current = e.isIntersecting;
+        if (e.isIntersecting) {
+          handleScroll();
+          lastDrawn = -1;
+          kick();
+        }
+      },
+      { rootMargin: "200px 0px" },
+    );
+    io.observe(sectionRef.current!);
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
 
     return () => {
+      io.disconnect();
       cancelAnimationFrame(rafRef.current);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", handleScroll);
