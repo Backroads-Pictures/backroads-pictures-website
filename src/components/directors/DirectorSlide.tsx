@@ -19,11 +19,12 @@ const slideVariants = {
 
 interface DirectorSlideProps {
   director: Director;
+  isExpanded: boolean;
+  onToggle: (row: HTMLElement) => void;
 }
 
-export default function DirectorSlide({ director }: DirectorSlideProps) {
+export default function DirectorSlide({ director, isExpanded, onToggle }: DirectorSlideProps) {
   const [isHovered, setIsHovered] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
 
   const nameParts = director.name.split(" ");
   const firstName = nameParts[0];
@@ -39,7 +40,7 @@ export default function DirectorSlide({ director }: DirectorSlideProps) {
         }`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        onClick={hasBio ? () => setIsExpanded(!isExpanded) : undefined}
+        onClick={hasBio ? (e) => onToggle(e.currentTarget) : undefined}
       >
         <span className="text-[clamp(2rem,5.5vw,5rem)] font-semibold leading-none tracking-[-0.035em] text-brand-green">
           {firstName}
