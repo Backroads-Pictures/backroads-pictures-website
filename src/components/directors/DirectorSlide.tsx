@@ -38,6 +38,7 @@ export default function DirectorSlide({ director, isExpanded, onToggle }: Direct
     <div className="border-b border-brand-green/10">
       {/* ── name row ── */}
       <div
+        data-director-row={director.id}
         className={`flex items-center justify-center gap-3 md:gap-5 py-3 md:py-5 ${
           hasBio ? "cursor-pointer" : ""
         }`}
