@@ -56,11 +56,11 @@ const basisMono = localFont({
 export const metadata: Metadata = {
   title: "Backroads Pictures | Production Company & Creative Studio",
   description:
-    "Backroads Pictures is a full-service production company and creative studio crafting compelling visual narratives for brands, agencies, and networks.",
+    "Backroads Pictures is an Emmy-nominated and Webby Award-winning creative studio bringing the craft of independent cinema to global brands, entertainment platforms and mission-driven organizations.",
   openGraph: {
     title: "Backroads Pictures",
     description:
-      "A full-service production company and creative studio crafting compelling visual narratives.",
+      "An Emmy-nominated and Webby Award-winning creative studio bringing the craft of independent cinema to global brands, entertainment platforms and mission-driven organizations.",
     siteName: "Backroads Pictures",
     type: "website",
   },
