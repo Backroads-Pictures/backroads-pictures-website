@@ -18,11 +18,12 @@ export default function Home() {
 
         <div className="relative z-10 text-center max-w-5xl mx-auto">
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-brand-cream leading-[1.1] whitespace-nowrap font-[family-name:var(--font-garamond)]">
-            We tell stories that move.
+            Stories that move the world.
           </h1>
-          <p className="mt-6 text-lg md:text-xl text-brand-cream/80 mx-auto leading-relaxed text-center whitespace-nowrap font-[family-name:var(--font-anzeigen)]">
-            A full-service production company and creative studio crafting
-            compelling visual narratives.
+          <p className="mt-6 max-w-3xl px-6 text-lg md:text-xl text-brand-cream/80 mx-auto leading-relaxed text-center font-[family-name:var(--font-anzeigen)]">
+            An Emmy-nominated and Webby Award-winning creative studio bringing
+            the craft of independent cinema to global brands, entertainment
+            platforms and mission-driven organizations.
           </p>
         </div>
 
