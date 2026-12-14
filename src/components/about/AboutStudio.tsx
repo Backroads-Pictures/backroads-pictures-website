@@ -307,7 +307,7 @@ export default function AboutStudio() {
                             wordRefs.current[i] = el;
                           }}
                           className="inline-block whitespace-nowrap"
-                          style={{ opacity: 0.5 }}
+                          style={{ opacity: 0, visibility: "hidden" }} /* always far ahead until the stream reaches it */
                         >
                           {word}
                         </span>
