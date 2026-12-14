@@ -148,6 +148,7 @@ export default function AboutStudio() {
   const sectionRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const alaskaRef = useRef<HTMLSpanElement>(null); // Alaska's flying wrapper
   const [titled, setTitled] = useState(false);
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
@@ -174,10 +175,15 @@ export default function AboutStudio() {
     let listY: number | null = null;
     let settled = false;
     // Word centres don't move (only transforms change), so measure them once
-    // rather than forcing a layout pass every frame.
+    // rather than forcing a layout pass every frame. Alaska is measured by its
+    // wrapper: while it flies back from the title the wrapper carries a transform,
+    // which would make the inner word's offsetTop read 0.
     let centres: number[] = [];
     const measure = () => {
-      centres = wordRefs.current.map((el) => (el ? el.offsetTop + el.offsetHeight / 2 : 0));
+      centres = wordRefs.current.map((w, i) => {
+        const el = i === LAST ? alaskaRef.current ?? w : w;
+        return el ? el.offsetTop + el.offsetHeight / 2 : 0;
+      });
       settled = false;
     };
     measure();
@@ -292,15 +298,19 @@ export default function AboutStudio() {
                 {WORDS.map((word, i) => (
                   <span key={word}>
                     {i === LAST ? (
-                      <motion.span
-                        ref={(el) => {
-                          wordRefs.current[i] = el;
-                        }}
-                        layoutId="born-in-alaska"
-                        className={`${WORD_CLASS} inline-block whitespace-nowrap`}
-                        style={{ opacity: 0.5 }}
-                      >
-                        {word}
+                      /* The outer span flies to and from the title (Framer owns its
+                         styles); the inner one fades with the stream (the tick owns it),
+                         so the two never overwrite each other */
+                      <motion.span ref={alaskaRef} layoutId="born-in-alaska" className={`${WORD_CLASS} inline-block`}>
+                        <span
+                          ref={(el) => {
+                            wordRefs.current[i] = el;
+                          }}
+                          className="inline-block whitespace-nowrap"
+                          style={{ opacity: 0.5 }}
+                        >
+                          {word}
+                        </span>
                       </motion.span>
                     ) : (
                       <span
