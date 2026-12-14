@@ -2,6 +2,8 @@ import Link from "next/link";
 import { getFeaturedProjects } from "@/lib/projects";
 import ProjectGrid from "@/components/portfolio/ProjectGrid";
 import HeroVideo from "@/components/hero/HeroVideo";
+import Laurels from "@/components/home/Laurels";
+import ScrollLaurels from "@/components/about/ScrollLaurels";
 
 export default function Home() {
   const featuredProjects = getFeaturedProjects().slice(0, 6);
@@ -28,6 +30,11 @@ export default function Home() {
         </div>
 
       </section>
+
+      {/* Award Laurels (same section as the About page) */}
+      <ScrollLaurels>
+        <Laurels variant="green" />
+      </ScrollLaurels>
 
       {/* Featured Work */}
       <section className="min-h-screen px-6 pt-8 pb-20 md:px-10">
