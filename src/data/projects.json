@@ -198,7 +198,7 @@
     "order": 8,
     "sectionOrder": {
       "featured": 8,
-      "branded": 44,
+      "branded": 43,
       "tv-film": 21
     }
   },
@@ -350,7 +350,7 @@
     "order": 13,
     "sectionOrder": {
       "featured": 13,
-      "branded": 43
+      "branded": 42
     },
     "thumbCrop": {
       "scale": 1.4451,
@@ -735,7 +735,6 @@
     "category": "documentary",
     "section": "tv-film",
     "tags": [
-      "branded",
       "tv-film"
     ],
     "featured": false,
@@ -750,7 +749,6 @@
     "credits": [],
     "order": 27,
     "sectionOrder": {
-      "branded": 42,
       "tv-film": 3
     }
   },
@@ -954,7 +952,7 @@
     "credits": [],
     "order": 34,
     "sectionOrder": {
-      "branded": 45,
+      "branded": 44,
       "tv-film": 12
     }
   },
