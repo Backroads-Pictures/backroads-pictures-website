@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 const laurels = [
+  { src: "/images/laurels/emmy-2026.png", greenSrc: "/images/laurels/green/emmy26_green.png", alt: "Emmy Awards Nominee 2026" },
   { src: "/images/laurels/tribeca-2024.png", greenSrc: "/images/laurels/green/tribecaaward24_green.png", alt: "Tribeca Festival 2024" },
   { src: "/images/laurels/webby-award-2025.png", greenSrc: "/images/laurels/green/webby25_flour.png", alt: "Webby Award Winner 2025" },
   { src: "/images/laurels/raindance-2024.png", greenSrc: "/images/laurels/green/raindance24_green.png", alt: "Raindance Film Festival 2024" },
