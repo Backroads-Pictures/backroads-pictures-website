@@ -3,12 +3,13 @@ import { getFeaturedProjects } from "@/lib/projects";
 import ProjectGrid from "@/components/portfolio/ProjectGrid";
 import HeroVideo from "@/components/hero/HeroVideo";
 import { pageMetadata } from "@/lib/seo";
+import HomeLaurels from "@/components/home/HomeLaurels";
 
 export const metadata = pageMetadata({
   title: "Backroads Pictures | Award-Winning Documentary & Branded Film Studio",
   absoluteTitle: true,
   description:
-    "An award-winning independent studio making documentaries, series and branded films about people, place and the planet. Emmy-nominated. Webby-winning.",
+    "An Emmy-nominated and Webby Award-winning creative studio bringing the craft of independent cinema to global brands, entertainment platforms and mission-driven organizations.",
   path: "/",
 });
 
@@ -27,15 +28,19 @@ export default function Home() {
 
         <div className="relative z-10 text-center max-w-5xl mx-auto px-6">
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold tracking-[-0.035em] text-brand-cream leading-[1.1] whitespace-nowrap">
-            We tell stories that move.
+            Stories that move the world.
           </h1>
-          <p className="mt-6 text-lg md:text-xl text-brand-cream/80 mx-auto leading-relaxed text-center text-balance md:whitespace-nowrap font-[family-name:var(--font-anzeigen)]">
-            A full-service production company and creative studio crafting
-            compelling visual narratives.
+          <p className="mt-6 max-w-3xl text-lg md:text-xl text-brand-cream/80 mx-auto leading-relaxed text-center text-balance font-[family-name:var(--font-anzeigen)]">
+            An Emmy-nominated and Webby Award-winning creative studio bringing
+            the craft of independent cinema to global brands, entertainment
+            platforms and mission-driven organizations.
           </p>
         </div>
 
       </section>
+
+      {/* Award laurels: one clean row */}
+      <HomeLaurels />
 
       {/* Featured Work */}
       <section className="min-h-svh px-6 pt-8 pb-20 md:px-10">
@@ -50,6 +55,17 @@ export default function Home() {
             >
               View All
             </Link>
+          </div>
+
+          <div className="-mt-4 mb-12 max-w-3xl">
+            <p className="text-[12px] uppercase tracking-[0.14em] text-brand-text-muted mb-4">
+              Selected work
+            </p>
+            <p className="text-lg md:text-xl leading-relaxed text-brand-green">
+              From award-winning independent documentaries to global branded
+              entertainment campaigns, our work explores the people, cultures,
+              ideas and innovations shaping our world.
+            </p>
           </div>
 
           <ProjectGrid projects={featuredProjects} />

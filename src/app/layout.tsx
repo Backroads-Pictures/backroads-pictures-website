@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     template: "%s | Backroads Pictures",
   },
   description:
-    "An award-winning independent studio making documentaries, series and branded films about people, place and the planet. Emmy-nominated. Webby-winning.",
+    "An Emmy-nominated and Webby Award-winning creative studio bringing the craft of independent cinema to global brands, entertainment platforms and mission-driven organizations.",
   applicationName: SITE_NAME,
   // Canonical URL and og:url are set per page (pageMetadata), so no page inherits "/"
   openGraph: {
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     title: "Backroads Pictures | Award-Winning Documentary & Branded Film Studio",
     description:
-      "An award-winning independent studio making documentaries, series and branded films about people, place and the planet.",
+      "An Emmy-nominated and Webby Award-winning creative studio bringing the craft of independent cinema to global brands, entertainment platforms and mission-driven organizations.",
     images: [{ url: "/images/reel-cover.jpg", width: 2048, height: 1368, alt: "Backroads Pictures" }],
   },
   twitter: { card: "summary_large_image" },
