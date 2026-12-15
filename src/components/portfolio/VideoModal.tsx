@@ -106,6 +106,11 @@ export default function VideoModal({
             <h2 className="text-lg font-semibold text-brand-cream">
               {project.title}
             </h2>
+            {project.description && (
+              <p className="mt-2 mx-auto max-w-2xl px-6 text-sm md:text-base leading-relaxed text-brand-cream/70">
+                {project.description}
+              </p>
+            )}
           </motion.div>
         </motion.div>
       )}
