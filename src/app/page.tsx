@@ -57,17 +57,6 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="-mt-4 mb-12 max-w-3xl">
-            <p className="text-[12px] uppercase tracking-[0.14em] text-brand-text-muted mb-4">
-              Selected work
-            </p>
-            <p className="text-lg md:text-xl leading-relaxed text-brand-green">
-              From award-winning independent documentaries to global branded
-              entertainment campaigns, our work explores the people, cultures,
-              ideas and innovations shaping our world.
-            </p>
-          </div>
-
           <ProjectGrid projects={featuredProjects} />
         </div>
       </section>
