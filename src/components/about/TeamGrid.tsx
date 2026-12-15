@@ -1,9 +1,11 @@
 "use client";
 
+import { useCallback, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import type { TeamMember } from "@/types";
 import { LinkedInIcon } from "@/components/ui/SocialIcons";
+import TeamBio from "./TeamBio";
 
 interface TeamGridProps {
   members: TeamMember[];
@@ -37,6 +39,8 @@ const initials = (name: string) =>
     .toUpperCase();
 
 export default function TeamGrid({ members, variant }: TeamGridProps) {
+  const [open, setOpen] = useState<TeamMember | null>(null);
+  const close = useCallback(() => setOpen(null), []);
   // The row is centred: fixed-width cards (a fifth of the row on desktop) that wrap
   const layout =
     variant === "row"
@@ -50,6 +54,7 @@ export default function TeamGrid({ members, variant }: TeamGridProps) {
       : "";
 
   return (
+    <>
     <motion.div
       variants={containerVariants}
       initial="hidden"
@@ -59,14 +64,18 @@ export default function TeamGrid({ members, variant }: TeamGridProps) {
       className={layout}
     >
       {members.map((member) => {
+        const hasBio = !!member.bio;
         return (
           <motion.div
             key={member.id}
             variants={itemVariants}
             className={`group ${itemWidth}`}
           >
-            {/* Photo */}
-            <div className="relative overflow-hidden bg-brand-card mb-3 aspect-[3/4]">
+            {/* Photo (opens the bio, if there is one) */}
+            <div
+              className={`relative overflow-hidden bg-brand-card mb-3 aspect-[3/4] ${hasBio ? "cursor-pointer" : ""}`}
+              onClick={hasBio ? () => setOpen(member) : undefined}
+            >
               {member.photoUrl ? (
                 <Image
                   src={member.photoUrl}
@@ -105,6 +114,16 @@ export default function TeamGrid({ members, variant }: TeamGridProps) {
                 <p className="mt-1 text-[11px] uppercase tracking-[0.08em] font-light text-brand-text-muted">
                   {member.role}
                 </p>
+                {hasBio && (
+                  <button
+                    type="button"
+                    onClick={() => setOpen(member)}
+                    aria-haspopup="dialog"
+                    className="tap-target mt-2 text-[11px] uppercase tracking-[0.12em] text-brand-green/70 underline decoration-brand-green/30 underline-offset-4 transition-colors duration-300 hover:text-brand-green hover:decoration-brand-green"
+                  >
+                    Read bio
+                  </button>
+                )}
               </div>
               {member.linkedin && (
                 <a
@@ -122,5 +141,7 @@ export default function TeamGrid({ members, variant }: TeamGridProps) {
         );
       })}
     </motion.div>
+    <TeamBio member={open} onClose={close} />
+    </>
   );
 }

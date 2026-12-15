@@ -1,0 +1,123 @@
+"use client";
+
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
+import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
+import type { TeamMember } from "@/types";
+import { LinkedInIcon } from "@/components/ui/SocialIcons";
+
+const noop = () => () => {};
+
+/*
+ * A team member's bio, in a pop-up over the About page: photo, name, role,
+ * bio, LinkedIn. Fades in like the film pop-ups. Escape, the close button or a
+ * click outside closes it, and focus goes back to whatever opened it.
+ */
+export default function TeamBio({ member, onClose }: { member: TeamMember | null; onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  // false on the server and during hydration, true once the page is live
+  const mounted = useSyncExternalStore(noop, () => true, () => false);
+
+  useEffect(() => {
+    if (!member) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    document.body.classList.add("overflow-hidden");
+    closeRef.current?.focus({ preventScroll: true });
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.classList.remove("overflow-hidden");
+      opener?.focus?.({ preventScroll: true });
+    };
+  }, [member, onClose]);
+
+  // Rendered on <body>, so no animated or transformed section on the page can trap it
+  if (!mounted) return null;
+  return createPortal(
+    <AnimatePresence>
+      {member && (
+        <motion.div
+          key={member.id}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-10 short:p-3"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={`bio-${member.id}`}
+          onClick={onClose}
+        >
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
+
+          <motion.div
+            initial={{ y: 16, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 8, opacity: 0 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            /* Phones: one scrolling column. Larger screens: a fixed-height panel,
+               photo filling its column, only the text scrolls. */
+            className="relative z-10 w-full max-w-4xl max-h-[calc(100svh-1.5rem)] overflow-y-auto overscroll-contain rounded-sm bg-brand-bg text-brand-text md:grid md:h-[min(620px,calc(100svh-5rem))] md:max-h-none md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:grid-rows-[minmax(0,1fr)] md:overflow-hidden short:h-[calc(100svh-1.5rem)]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              ref={closeRef}
+              onClick={onClose}
+              aria-label="Close bio"
+              className="tap-target absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-brand-bg/80 text-brand-green backdrop-blur-md transition-colors duration-200 hover:bg-brand-card md:right-4 md:top-4"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden>
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+
+            {/* Photo: a band across the top on phones, a column on larger screens */}
+            {member.photoUrl && (
+              <div className="relative aspect-[4/3] w-full bg-brand-card md:aspect-auto md:h-full">
+                <Image
+                  src={member.photoUrl}
+                  alt={member.name}
+                  fill
+                  className="object-cover object-[50%_25%]"
+                  sizes="(max-width: 768px) 100vw, 360px"
+                  quality={90}
+                />
+              </div>
+            )}
+
+            <div className="px-6 py-7 md:min-h-0 md:overflow-y-auto md:overscroll-contain md:px-10 md:py-12 short:py-6">
+              <h2
+                id={`bio-${member.id}`}
+                className="text-[clamp(1.75rem,4vw,2.5rem)] uppercase leading-[0.95] text-brand-green font-[family-name:var(--font-anzeigen)]"
+              >
+                {member.name}
+              </h2>
+              <p className="mt-3 mb-6 text-xs uppercase tracking-[0.2em] text-brand-text-muted font-[family-name:var(--font-anzeigen)]">
+                {member.role}
+              </p>
+              {member.bio?.split("\n\n").map((paragraph, i) => (
+                <p key={i} className="mb-3 text-base leading-relaxed text-brand-text-muted last:mb-0">
+                  {paragraph}
+                </p>
+              ))}
+              {member.linkedin && (
+                <a
+                  href={member.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tap-target mt-7 inline-flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-brand-green/70 transition-colors duration-300 hover:text-brand-green font-[family-name:var(--font-anzeigen)]"
+                >
+                  <LinkedInIcon className="h-4 w-4" />
+                  LinkedIn
+                </a>
+              )}
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body
+  );
+}
