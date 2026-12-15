@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { getAllProjects, getProjectBySlug } from "@/lib/projects";
 import type { Metadata } from "next";
 import ProjectDetail from "./ProjectDetail";
+import FeatureFilmPage from "./FeatureFilmPage";
+import { getFeature } from "@/data/features";
 import JsonLd from "@/components/seo/JsonLd";
 import { absoluteUrl, orgRef, pageMetadata } from "@/lib/seo";
 
@@ -54,6 +56,7 @@ export default async function ProjectPage({ params }: Props) {
         ? `https://www.youtube.com/embed/${project.videoId}`
         : undefined;
   const director = project.director && project.director !== "Backroads Pictures" ? project.director : undefined;
+  const feature = project.featurePage ? getFeature(project.slug) : undefined;
 
   return (
     <>
@@ -76,7 +79,7 @@ export default async function ProjectPage({ params }: Props) {
           ...(embedUrl ? { associatedMedia: { "@type": "MediaObject", embedUrl } } : {}),
         }}
       />
-      <ProjectDetail project={project} />
+      {feature ? <FeatureFilmPage project={project} feature={feature} /> : <ProjectDetail project={project} />}
     </>
   );
 }

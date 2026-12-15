@@ -74,12 +74,14 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
   }, []);
 
   const handleClick = useCallback(() => {
-    if (hasDeck) {
+    if (project.featurePage) {
+      navigate(`/work/${project.slug}`);
+    } else if (hasDeck) {
       navigate(`/decks/${project.slug}`);
     } else {
       setIsModalOpen(true);
     }
-  }, [hasDeck, project.slug, navigate]);
+  }, [hasDeck, project.slug, project.featurePage, navigate]);
 
   /* Show video only when hovering AND iframe has finished loading */
   const showVideo = isHovering && iframeReady;
@@ -186,7 +188,7 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
       </div>
 
       {/* Video Modal (only for non-deck projects) */}
-      {!hasDeck && (
+      {!hasDeck && !project.featurePage && (
         <VideoModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}

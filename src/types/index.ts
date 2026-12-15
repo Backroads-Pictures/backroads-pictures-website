@@ -22,6 +22,8 @@ export interface Project {
   order: number;
   /** Position within each Work tab it appears in (falls back to `order`) */
   sectionOrder?: Partial<Record<WorkSection, number>>;
+  /** Opens its own stand-alone film page (see src/data/features.ts) instead of the player pop-up */
+  featurePage?: boolean;
 }
 
 export interface Credit {

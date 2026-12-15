@@ -1553,18 +1553,19 @@
       "originals"
     ],
     "featured": false,
-    "thumbnailUrl": "https://i.vimeocdn.com/video/2235247150-263d7eb39fd5cb789f792a175638a680b6cf69bb16a1ea6740b3c5599cdd74be-d_1280?region=us",
+    "thumbnailUrl": "/images/work/searching-for-amani/poster-wide.jpg",
     "hoverVideoUrl": "",
     "videoUrl": "https://player.vimeo.com/video/1253683473?h=45a5822c4f",
     "videoProvider": "vimeo",
     "videoId": "1253683473",
     "videoHash": "45a5822c4f",
     "year": 2024,
-    "description": "In Kenya, a young aspiring journalist goes looking for answers after his father is killed on the country's largest conservancy, in the middle of a climate resource war. The film premiered at the 2024 Tribeca Festival, where directors Debra Aroko and Nicole Gormley won the Albert Maysles Award for Best New Documentary Director.",
+    "description": "A 13-year-old aspiring journalist investigates his father’s mysterious murder within the boundaries of one of Kenya’s largest wildlife conservancies. As a ravaging drought encroaches, his quest to find the killer shifts, and an activist is born as the collateral damage of a warming world is revealed.",
     "credits": [],
     "order": 59,
     "sectionOrder": {
       "originals": 0
-    }
+    },
+    "featurePage": true
   }
 ]
