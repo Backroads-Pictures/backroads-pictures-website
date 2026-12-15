@@ -1,5 +1,6 @@
 import { getFounders, getTeamMembers } from "@/lib/team";
 import AboutHero from "@/components/about/AboutHero";
+import AboutIntro from "@/components/about/AboutIntro";
 import Laurels from "@/components/home/Laurels";
 import ScrollLaurels from "@/components/about/ScrollLaurels";
 import GlobeWrapper from "@/components/about/GlobeWrapper";
@@ -31,6 +32,9 @@ export default function AboutPage() {
     <main className="min-h-svh">
       {/* Hero — tagline + mission */}
       <AboutHero />
+
+      {/* Who we are — studio introduction */}
+      <AboutIntro />
 
       {/* Award Laurels — slide up on scroll */}
       <ScrollLaurels>
