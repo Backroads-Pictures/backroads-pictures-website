@@ -20,6 +20,8 @@ export interface Project {
   description?: string;
   credits?: Credit[];
   order: number;
+  /** Position within each Work tab it appears in (falls back to `order`) */
+  sectionOrder?: Partial<Record<WorkSection, number>>;
 }
 
 export interface Credit {

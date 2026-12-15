@@ -10,7 +10,10 @@ export function getFeaturedProjects(): Project[] {
 }
 
 export function getProjectsBySection(section: WorkSection): Project[] {
-  return getAllProjects().filter((p) => p.tags.includes(section));
+  const pos = (p: Project) => p.sectionOrder?.[section] ?? 1000 + p.order;
+  return getAllProjects()
+    .filter((p) => p.tags.includes(section))
+    .sort((a, b) => pos(a) - pos(b));
 }
 
 export function getProjectBySlug(slug: string): Project | undefined {
