@@ -228,6 +228,15 @@ export default function VideoPlayer({
   /* Frames are moving: the blur pulls into focus on the film */
   const [rolling, setRolling] = useState(false);
   const rollingRef = useRef(false);
+  /* The film never started (privacy settings, a blocked connection): say so
+     and offer Vimeo instead of spinning forever */
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (rolling) setFailed(false);
+    if (!wantsPlay || rolling) return;
+    const t = setTimeout(() => !rollingRef.current && setFailed(true), 12000);
+    return () => clearTimeout(t);
+  }, [wantsPlay, rolling]);
 
   /* Phones and tablets keep Vimeo's own controls */
   useEffect(() => {
@@ -323,6 +332,9 @@ export default function VideoPlayer({
       player.on("bufferstart", () => setWaiting(true));
       player.on("bufferend", () => setWaiting(false));
       player.on("volumechange", (d: { volume: number }) => setVolume(d.volume));
+      player.on("error", () => {
+        if (!rollingRef.current) setFailed(true);
+      });
 
       player
         .ready()
@@ -332,7 +344,10 @@ export default function VideoPlayer({
           setDuration(await player.getDuration());
           if (wantPlay.current) await play();
         })
-        .catch(() => setWaiting(false));
+        .catch(() => {
+          setWaiting(false);
+          setFailed(true);
+        });
     });
 
     return () => {
@@ -572,9 +587,24 @@ export default function VideoPlayer({
       {/* Loading ring */}
       <div
         className={`pointer-events-none absolute left-1/2 top-1/2 z-[3] h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#ebe4d9]/25 border-t-[#ebe4d9] transition-opacity duration-300 motion-safe:animate-spin ${
-          veiled || buffering ? "opacity-100 delay-300" : "opacity-0"
+          (veiled || buffering) && !failed ? "opacity-100 delay-300" : "opacity-0"
         }`}
       />
+
+      {failed && !rolling && (
+        <div className="absolute inset-0 z-[5] flex flex-col items-center justify-center gap-4 bg-black/40 px-6 text-center">
+          <p className="text-sm text-[#ebe4d9] md:text-base">This film won&rsquo;t play here right now.</p>
+          <a
+            href={videoHash ? `https://vimeo.com/${videoId}/${videoHash}` : `https://vimeo.com/${videoId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="tap-target rounded-full bg-[#ebe4d9] px-5 py-2.5 text-[11px] uppercase tracking-[0.14em] text-black font-[family-name:var(--font-mono)] transition-transform hover:scale-105"
+          >
+            Watch on Vimeo &#8599;
+          </a>
+        </div>
+      )}
 
       {/* Sound was blocked: one tap to turn it on */}
       {needsSound && playing && (
