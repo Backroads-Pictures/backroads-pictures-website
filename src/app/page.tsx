@@ -3,8 +3,7 @@ import { getFeaturedProjects } from "@/lib/projects";
 import ProjectGrid from "@/components/portfolio/ProjectGrid";
 import HeroVideo from "@/components/hero/HeroVideo";
 import { pageMetadata } from "@/lib/seo";
-import Laurels from "@/components/home/Laurels";
-import ScrollLaurels from "@/components/about/ScrollLaurels";
+import HomeLaurels from "@/components/home/HomeLaurels";
 
 export const metadata = pageMetadata({
   title: "Backroads Pictures | Award-Winning Documentary & Branded Film Studio",
@@ -40,10 +39,8 @@ export default function Home() {
 
       </section>
 
-      {/* Award Laurels (same section as the About page) */}
-      <ScrollLaurels>
-        <Laurels />
-      </ScrollLaurels>
+      {/* Award laurels: one clean row */}
+      <HomeLaurels />
 
       {/* Featured Work */}
       <section className="min-h-svh px-6 pt-8 pb-20 md:px-10">
