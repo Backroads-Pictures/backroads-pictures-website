@@ -269,7 +269,7 @@
       "originals"
     ],
     "featured": false,
-    "thumbnailUrl": "https://i.vimeocdn.com/video/1910382690-f72f50da20a4a0546b4e1375905dade95a4753f471d24b6ae12be9a7dd95210a-d_1280?region=us",
+    "thumbnailUrl": "/images/work/moving-mountains-cover.jpg",
     "hoverVideoUrl": "",
     "videoUrl": "https://player.vimeo.com/video/994352805?h=a06b2abd31",
     "videoProvider": "vimeo",
@@ -1539,6 +1539,32 @@
     "order": 58,
     "sectionOrder": {
       "branded": 37
+    }
+  },
+  {
+    "id": "o001",
+    "slug": "searching-for-amani",
+    "title": "Searching for Amani",
+    "client": "Backroads Original",
+    "director": "Debra Aroko & Nicole Gormley",
+    "category": "documentary",
+    "section": "originals",
+    "tags": [
+      "originals"
+    ],
+    "featured": false,
+    "thumbnailUrl": "https://i.vimeocdn.com/video/2235247150-263d7eb39fd5cb789f792a175638a680b6cf69bb16a1ea6740b3c5599cdd74be-d_1280?region=us",
+    "hoverVideoUrl": "",
+    "videoUrl": "https://player.vimeo.com/video/1253683473?h=45a5822c4f",
+    "videoProvider": "vimeo",
+    "videoId": "1253683473",
+    "videoHash": "45a5822c4f",
+    "year": 2024,
+    "description": "In Kenya, a young aspiring journalist goes looking for answers after his father is killed on the country's largest conservancy, in the middle of a climate resource war. The film premiered at the 2024 Tribeca Festival, where directors Debra Aroko and Nicole Gormley won the Albert Maysles Award for Best New Documentary Director.",
+    "credits": [],
+    "order": 59,
+    "sectionOrder": {
+      "originals": 0
     }
   }
 ]

@@ -67,7 +67,9 @@ export default async function ProjectPage({ params }: Props) {
           description: project.description || undefined,
           genre: project.category === "documentary" ? "Documentary" : undefined,
           dateCreated: project.year ? String(project.year) : undefined,
-          image: project.thumbnailUrl || undefined,
+          image: project.thumbnailUrl
+            ? project.thumbnailUrl.startsWith("/") ? absoluteUrl(project.thumbnailUrl) : project.thumbnailUrl
+            : undefined,
           productionCompany: orgRef,
           creator: orgRef,
           ...(director ? { director: { "@type": "Person", name: director } } : {}),
