@@ -33,7 +33,7 @@ function visibility(i: number) {
 
 export default function HomeLaurels() {
   return (
-    <section className="bg-[#ede5d5] overflow-hidden">
+    <section className="bg-brand-bg overflow-hidden">
       <motion.div
         initial={{ y: 80, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
@@ -54,7 +54,7 @@ export default function HomeLaurels() {
                 alt={l.alt}
                 title={l.alt}
                 fill
-                className="object-contain opacity-80"
+                className="dark-art object-contain opacity-80"
                 sizes={l.wide ? "160px" : "96px"}
               />
             </li>
