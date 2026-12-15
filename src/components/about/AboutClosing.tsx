@@ -1,4 +1,5 @@
 import { CtaLink, Heading, Reveal } from "@/components/work-with-us/parts";
+import Elsewhere from "./Elsewhere";
 
 export default function AboutClosing() {
   return (
@@ -9,14 +10,11 @@ export default function AboutClosing() {
             <Heading>We believe storytelling has the power to change the world</Heading>
           </div>
           <div className="md:col-span-4 md:col-start-9 flex flex-col items-start justify-end gap-5">
-            <a
-              href="mailto:info@backroadspictures.com"
-              className="tap-target text-lg md:text-[20px] font-light text-brand-green underline decoration-brand-green/30 decoration-1 underline-offset-[6px] transition-colors duration-300 hover:decoration-brand-green"
-            >
-              info@backroadspictures.com
-            </a>
             <CtaLink href="/work-with-us">Work with us</CtaLink>
           </div>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <Elsewhere className="mt-14 border-t border-brand-green/15 pt-10 md:mt-20" />
         </Reveal>
       </div>
     </section>

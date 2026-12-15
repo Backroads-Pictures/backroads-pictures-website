@@ -62,6 +62,7 @@ export interface TeamMember {
   role: string;
   photoUrl: string;
   bio?: string;
+  linkedin?: string;
 }
 
 export interface NavLink {

@@ -5,7 +5,8 @@
       "name": "Peter Goetz",
       "role": "Director | Creative Director",
       "photoUrl": "/images/team/peter-goetz.png",
-      "bio": ""
+      "bio": "",
+      "linkedin": "https://www.linkedin.com/in/petergoetz/"
     }
   ],
   "team": [
@@ -13,13 +14,15 @@
       "id": "alison-schweickert",
       "name": "Alison Schweickert",
       "role": "Head of Operations & Marketing",
-      "photoUrl": "/images/team/alison-schweickert.png"
+      "photoUrl": "/images/team/alison-schweickert.png",
+      "linkedin": "https://www.linkedin.com/in/alisonschweickert/"
     },
     {
       "id": "lukas-olesinski",
       "name": "Lukas Olesinski",
       "role": "Creative Producer | Photographer",
-      "photoUrl": "/images/team/lukas-olesinski-framed.jpg"
+      "photoUrl": "/images/team/lukas-olesinski-framed.jpg",
+      "linkedin": "https://www.linkedin.com/in/lukasolesinski/"
     },
     {
       "id": "alejandra-melian",

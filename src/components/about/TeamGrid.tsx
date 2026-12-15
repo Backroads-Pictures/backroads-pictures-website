@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import type { TeamMember } from "@/types";
+import { LinkedInIcon } from "@/components/ui/SocialIcons";
 
 interface TeamGridProps {
   members: TeamMember[];
@@ -96,12 +97,27 @@ export default function TeamGrid({ members, variant }: TeamGridProps) {
             </div>
 
             {/* Info */}
-            <h3 className="mt-1 text-[13px] uppercase tracking-[0.08em] font-medium text-brand-green">
-              {member.name}
-            </h3>
-            <p className="mt-1 text-[11px] uppercase tracking-[0.08em] font-light text-brand-text-muted">
-              {member.role}
-            </p>
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h3 className="mt-1 text-[13px] uppercase tracking-[0.08em] font-medium text-brand-green">
+                  {member.name}
+                </h3>
+                <p className="mt-1 text-[11px] uppercase tracking-[0.08em] font-light text-brand-text-muted">
+                  {member.role}
+                </p>
+              </div>
+              {member.linkedin && (
+                <a
+                  href={member.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${member.name} on LinkedIn`}
+                  className="tap-target mt-0.5 shrink-0 text-brand-green/55 transition-colors duration-300 hover:text-brand-green"
+                >
+                  <LinkedInIcon className="h-[18px] w-[18px]" />
+                </a>
+              )}
+            </div>
           </motion.div>
         );
       })}
