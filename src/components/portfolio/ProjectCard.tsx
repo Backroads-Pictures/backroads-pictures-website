@@ -88,9 +88,23 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
       player = new Player(iframeRef.current);
       playerRef.current = player;
       let buffered = false;
+      /* Films often open on black or a slow fade: start the preview a little
+         way in, where there's picture (15% in, never more than 45s) */
+      let startAt = -1;
+      player.on("loaded", () => {
+        player
+          ?.getDuration()
+          .then((d) => {
+            startAt = d > 8 ? Math.min(d * 0.15, 45) : 0;
+            return startAt > 0 ? player?.setCurrentTime(startAt) : undefined;
+          })
+          .catch(() => {
+            startAt = 0;
+          });
+      });
 
       player.on("timeupdate", (d: { seconds: number }) => {
-        if (d.seconds <= 0) return;
+        if (d.seconds <= 0 || startAt < 0 || d.seconds < startAt - 0.5) return;
         if (!buffered) {
           buffered = true;
           setPrimed(true);
