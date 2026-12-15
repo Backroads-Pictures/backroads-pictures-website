@@ -1,5 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import "@fontsource-variable/inter/opsz.css";
+import "@fontsource-variable/inter/opsz-italic.css";
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE_NAME, SITE_URL, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
 import IntroProvider from "@/providers/IntroProvider";
 import IntroAnimation from "@/components/intro/IntroAnimation";
@@ -8,6 +12,8 @@ import Footer from "@/components/layout/Footer";
 import ContentWrapper from "@/components/layout/ContentWrapper";
 import FooterWrapper from "@/components/layout/FooterWrapper";
 import CustomCursor from "@/components/ui/CustomCursor";
+import PageTransitionProvider from "@/components/layout/PageTransition";
+import { themeScript } from "@/lib/theme";
 
 const garamond = localFont({
   src: [
@@ -53,17 +59,35 @@ const basisMono = localFont({
   display: "swap",
 });
 
+/* Phones: full-bleed edge to edge (safe areas handled in CSS) */
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
-  title: "Backroads Pictures | Production Company & Creative Studio",
+  metadataBase: new URL(SITE_URL),
+  // Pages set their own title; this template adds the brand unless a page opts out
+  title: {
+    default: "Backroads Pictures | Award-Winning Documentary & Branded Film Studio",
+    template: "%s | Backroads Pictures",
+  },
   description:
-    "Backroads Pictures is an Emmy-nominated and Webby Award-winning creative studio bringing the craft of independent cinema to global brands, entertainment platforms and mission-driven organizations.",
+    "An Emmy-nominated and Webby Award-winning creative studio bringing the craft of independent cinema to global brands, entertainment platforms and mission-driven organizations.",
+  applicationName: SITE_NAME,
+  // Canonical URL and og:url are set per page (pageMetadata), so no page inherits "/"
   openGraph: {
-    title: "Backroads Pictures",
+    siteName: SITE_NAME,
+    type: "website",
+    locale: "en_US",
+    title: "Backroads Pictures | Award-Winning Documentary & Branded Film Studio",
     description:
       "An Emmy-nominated and Webby Award-winning creative studio bringing the craft of independent cinema to global brands, entertainment platforms and mission-driven organizations.",
-    siteName: "Backroads Pictures",
-    type: "website",
+    images: [{ url: "/images/reel-cover.jpg", width: 2048, height: 1368, alt: "Backroads Pictures" }],
   },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-video-preview": -1 },
 };
 
 export default function RootLayout({
@@ -72,18 +96,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
         className={`${garamond.variable} ${anzeigen.variable} ${basisMono.variable} antialiased`}
       >
+        <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
         <IntroProvider>
-          <CustomCursor />
-          <IntroAnimation />
-          <Header />
-          <ContentWrapper>{children}</ContentWrapper>
-          <FooterWrapper>
-            <Footer />
-          </FooterWrapper>
+          <PageTransitionProvider>
+            <CustomCursor />
+            <IntroAnimation />
+            <Header />
+            <ContentWrapper>{children}</ContentWrapper>
+            <FooterWrapper>
+              <Footer />
+            </FooterWrapper>
+          </PageTransitionProvider>
         </IntroProvider>
       </body>
     </html>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import type { Project, Deck } from "@/types";
+import VideoPlayer from "@/components/video/VideoPlayer";
 
 interface DeckPageProps {
   deck: Deck;
@@ -139,20 +140,13 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
 
   const heroImage = deck.images[0] || project.thumbnailUrl;
 
-  const embedUrl =
-    project.videoProvider === "youtube"
-      ? `https://www.youtube.com/embed/${project.videoId}?rel=0&modestbranding=1`
-      : project.videoHash
-        ? `https://player.vimeo.com/video/${project.videoId}?h=${project.videoHash}&title=0&byline=0&portrait=0`
-        : `https://player.vimeo.com/video/${project.videoId}?title=0&byline=0&portrait=0`;
-
   return (
-    <div className="min-h-screen bg-brand-deck-bg text-brand-cream font-[family-name:var(--font-garamond)]">
+    <div className="min-h-svh bg-brand-deck-bg text-brand-cream font-[family-name:var(--font-garamond)]">
       {/* Back link */}
-      <div className="fixed top-0 left-0 right-0 z-50 px-6 py-5 md:px-10">
+      <div className="fixed top-0 left-0 right-0 z-50 px-safe py-5 bg-gradient-to-b from-brand-deck-bg via-brand-deck-bg/80 to-transparent md:bg-none">
         <Link
           href="/work"
-          className="inline-flex items-center gap-2 text-sm uppercase tracking-[0.15em] text-brand-cream/60 hover:text-brand-sand transition-colors duration-300 font-[family-name:var(--font-anzeigen)]"
+          className="tap-target inline-flex items-center gap-2 text-sm uppercase tracking-[0.15em] text-brand-cream/60 hover:text-brand-sand transition-colors duration-300 font-[family-name:var(--font-anzeigen)]"
         >
           <svg
             viewBox="0 0 24 24"
@@ -168,7 +162,7 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
       </div>
 
       {/* Hero Section */}
-      <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section ref={heroRef} className="relative h-svh flex items-center justify-center overflow-hidden">
         {/* Background image with parallax */}
         <motion.div
           style={{ scale: heroScale }}
@@ -179,8 +173,9 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
             alt={project.title}
             fill
             className="object-cover"
+            sizes="(max-width: 767px) 300vw, 100vw"
+            quality={90}
             priority
-            unoptimized
           />
           <div className="absolute inset-0 bg-gradient-to-b from-brand-deck-bg/60 via-brand-deck-bg/30 to-brand-deck-bg" />
         </motion.div>
@@ -242,15 +237,14 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
         className="px-6 md:px-10 py-16 md:py-24"
       >
         <div className="mx-auto max-w-5xl">
-          <div className="relative aspect-video rounded-xl overflow-hidden shadow-2xl ring-1 ring-brand-cream/10">
-            <iframe
-              src={embedUrl}
-              className="absolute inset-0 w-full h-full"
-              allow="autoplay; fullscreen; picture-in-picture"
-              allowFullScreen
-              title={project.title}
-            />
-          </div>
+          <VideoPlayer
+            provider={project.videoProvider === "youtube" ? "youtube" : "vimeo"}
+            videoId={project.videoId ?? ""}
+            videoHash={project.videoHash}
+            title={project.title}
+            poster={project.thumbnailUrl}
+            className="shadow-2xl ring-1 ring-brand-cream/10"
+          />
         </div>
       </motion.section>
 
@@ -300,7 +294,7 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 50vw, 25vw"
-                  unoptimized
+                  quality={90}
                 />
               </div>
             ))}
@@ -367,8 +361,8 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
                         alt={member.name}
                         fill
                         className="object-cover"
-                        sizes="80px"
-                        unoptimized
+                        sizes="160px"
+                        quality={90}
                       />
                     </div>
                   ) : (
@@ -448,10 +442,10 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
               ))}
             </div>
             <Link
-              href="/contact"
+              href="/work-with-us#start"
               className="inline-flex items-center gap-2 rounded-full bg-brand-sand px-8 py-3 text-sm font-semibold uppercase tracking-[0.15em] text-brand-green transition-all duration-300 hover:bg-brand-cream hover:scale-105 font-[family-name:var(--font-anzeigen)]"
             >
-              Contact Us
+              Start a Project
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -471,7 +465,7 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
         <div className="mx-auto max-w-5xl flex flex-col md:flex-row items-center justify-between gap-6">
           <Link
             href="/work"
-            className="text-sm uppercase tracking-[0.15em] text-brand-cream/40 hover:text-brand-sand transition-colors duration-300 font-[family-name:var(--font-anzeigen)]"
+            className="tap-target text-sm uppercase tracking-[0.15em] text-brand-cream/40 hover:text-brand-sand transition-colors duration-300 font-[family-name:var(--font-anzeigen)]"
           >
             &larr; Back to Work
           </Link>

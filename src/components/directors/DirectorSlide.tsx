@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Director } from "@/types";
+import { useIsTouch } from "@/lib/device";
 
 const slideVariants = {
   initial: { width: 0 },
@@ -19,11 +20,14 @@ const slideVariants = {
 
 interface DirectorSlideProps {
   director: Director;
+  isExpanded: boolean;
+  onToggle: (row: HTMLElement) => void;
 }
 
-export default function DirectorSlide({ director }: DirectorSlideProps) {
+export default function DirectorSlide({ director, isExpanded, onToggle }: DirectorSlideProps) {
   const [isHovered, setIsHovered] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
+  /* Phones can't hover to reveal the headshot, so it opens with the bio */
+  const touch = useIsTouch();
 
   const nameParts = director.name.split(" ");
   const firstName = nameParts[0];
@@ -34,14 +38,15 @@ export default function DirectorSlide({ director }: DirectorSlideProps) {
     <div className="border-b border-brand-green/10">
       {/* ── name row ── */}
       <div
+        data-director-row={director.id}
         className={`flex items-center justify-center gap-3 md:gap-5 py-3 md:py-5 ${
           hasBio ? "cursor-pointer" : ""
         }`}
-        onMouseEnter={() => setIsHovered(true)}
+        onMouseEnter={() => !touch && setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        onClick={hasBio ? () => setIsExpanded(!isExpanded) : undefined}
+        onClick={hasBio ? (e) => onToggle(e.currentTarget) : undefined}
       >
-        <span className="text-[clamp(2rem,5.5vw,5rem)] font-bold leading-none tracking-tight text-brand-green font-[family-name:var(--font-garamond)]">
+        <span className="text-[clamp(2rem,5.5vw,5rem)] font-semibold leading-none tracking-[-0.035em] text-brand-green">
           {firstName}
         </span>
 
@@ -59,12 +64,12 @@ export default function DirectorSlide({ director }: DirectorSlideProps) {
               className="object-cover"
               style={{ objectPosition: director.objectPosition || "50% 0%" }}
               sizes="180px"
-              unoptimized
+              quality={90}
             />
           </div>
         </motion.div>
 
-        <span className="text-[clamp(2rem,5.5vw,5rem)] font-bold leading-none tracking-tight text-brand-green font-[family-name:var(--font-garamond)]">
+        <span className="text-[clamp(2rem,5.5vw,5rem)] font-semibold leading-none tracking-[-0.035em] text-brand-green">
           {lastName}
         </span>
       </div>
@@ -99,17 +104,44 @@ export default function DirectorSlide({ director }: DirectorSlideProps) {
             className="overflow-hidden"
           >
             <div className="max-w-2xl mx-auto pb-8 pt-2 px-4 text-center">
+              {touch && (
+                <div className="relative mx-auto mb-5 aspect-[4/5] w-40 overflow-hidden rounded-sm">
+                  <Image
+                    src={director.headshotUrl}
+                    alt={director.name}
+                    fill
+                    className="object-cover"
+                    style={{ objectPosition: director.objectPosition || "50% 0%" }}
+                    sizes="160px"
+                    quality={90}
+                  />
+                </div>
+              )}
               <p className="text-xs uppercase tracking-[0.2em] text-brand-text-muted font-[family-name:var(--font-anzeigen)] mb-4">
                 {director.title}
               </p>
               {director.bio.split("\n\n").map((paragraph, i) => (
                 <p
                   key={i}
-                  className="text-base text-brand-text-muted leading-relaxed font-[family-name:var(--font-garamond)] mb-3 last:mb-0"
+                  className="text-base text-brand-text-muted leading-relaxed mb-3 last:mb-0"
                 >
                   {paragraph}
                 </p>
               ))}
+              {director.socialLinks?.website && (
+                <a
+                  href={director.socialLinks.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="group mt-6 inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-green hover:text-[#606c38] transition-colors duration-300"
+                >
+                  {director.socialLinks.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                  <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    &#8599;
+                  </span>
+                </a>
+              )}
             </div>
           </motion.div>
         )}

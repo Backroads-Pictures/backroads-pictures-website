@@ -24,7 +24,7 @@ const subtitleVariants = {
 export default function DirectorsHero() {
   return (
     <section className="bg-brand-bg">
-      <div className="mx-auto max-w-[1600px] px-6 md:px-10 pt-24 md:pt-28 pb-10 md:pb-14">
+      <div className="mx-auto max-w-[1600px] px-6 md:px-10 pt-10 md:pt-14 pb-6 md:pb-8">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div className="overflow-hidden">
             <motion.h1

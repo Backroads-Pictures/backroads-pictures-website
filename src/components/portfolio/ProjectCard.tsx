@@ -2,9 +2,10 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { usePageTransition } from "@/components/layout/PageTransition";
 import type { Project } from "@/types";
 import VideoModal from "./VideoModal";
+import { useIsTouch } from "@/lib/device";
 
 /* Slugs whose Vimeo thumbnails have baked-in letterbox / pillarbox bars.
    We apply an extra zoom so `object-cover` crops the black borders out. */
@@ -19,15 +20,20 @@ const CROP_BORDER_SLUGS = new Set([
 interface ProjectCardProps {
   project: Project;
   hasDeck?: boolean;
+  /** Small tile: no title overlay, smaller play button, no rounded corners */
+  compact?: boolean;
 }
 
-export default function ProjectCard({ project, hasDeck }: ProjectCardProps) {
+export default function ProjectCard({ project, hasDeck, compact = false }: ProjectCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
+  /* Phones can't hover, so the title and shade stay on */
+  const touch = useIsTouch();
+  const showInfo = isHovering || touch;
   const [preloaded, setPreloaded] = useState(false);
   const [iframeReady, setIframeReady] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
-  const router = useRouter();
+  const { navigate } = usePageTransition();
 
   const canPreview =
     !!project.videoId &&
@@ -69,11 +75,11 @@ export default function ProjectCard({ project, hasDeck }: ProjectCardProps) {
 
   const handleClick = useCallback(() => {
     if (hasDeck) {
-      router.push(`/decks/${project.slug}`);
+      navigate(`/decks/${project.slug}`);
     } else {
       setIsModalOpen(true);
     }
-  }, [hasDeck, project.slug, router]);
+  }, [hasDeck, project.slug, navigate]);
 
   /* Show video only when hovering AND iframe has finished loading */
   const showVideo = isHovering && iframeReady;
@@ -116,7 +122,7 @@ export default function ProjectCard({ project, hasDeck }: ProjectCardProps) {
       {/* Hover overlay */}
       <div
         className={`absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent transition-opacity duration-300 ease-out ${
-          isHovering ? "opacity-100" : "opacity-0"
+          showInfo ? "opacity-100" : "opacity-0"
         }`}
       />
 
@@ -126,7 +132,7 @@ export default function ProjectCard({ project, hasDeck }: ProjectCardProps) {
           isHovering ? "opacity-100" : "opacity-0"
         }`}
       >
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-bg/90 backdrop-blur-sm">
+        <div className={`flex items-center justify-center rounded-full bg-brand-bg/90 backdrop-blur-sm ${compact ? "h-9 w-9" : "h-14 w-14"}`}>
           {hasDeck ? (
             <svg
               viewBox="0 0 24 24"
@@ -150,27 +156,19 @@ export default function ProjectCard({ project, hasDeck }: ProjectCardProps) {
       </div>
 
       {/* Project info */}
-      <div
-        className={`absolute bottom-0 left-0 right-0 p-5 transition-all duration-300 ease-out ${
-          isHovering
-            ? "translate-y-0 opacity-100"
-            : "translate-y-2 opacity-0"
-        }`}
-      >
-        {project.client && (
-          <p className="text-xs uppercase tracking-[0.15em] text-brand-cream/70 mb-1">
-            {project.client}
-          </p>
-        )}
-        <h3 className="text-lg font-semibold text-brand-cream">
-          {project.title}
-        </h3>
-        {project.director && (
-          <p className="text-xs text-brand-cream/60 mt-1">
-            Dir. {project.director}
-          </p>
-        )}
-      </div>
+      {!compact && (
+        <div
+          className={`absolute bottom-0 left-0 right-0 p-5 transition-all duration-300 ease-out ${
+            showInfo ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+          }`}
+        >
+          {project.client && (
+            <p className="text-xs uppercase tracking-[0.15em] text-brand-cream/70 mb-1">{project.client}</p>
+          )}
+          <h3 className="text-lg font-semibold text-brand-cream">{project.title}</h3>
+          {project.director && <p className="text-xs text-brand-cream/60 mt-1">Dir. {project.director}</p>}
+        </div>
+      )}
     </>
   );
 
@@ -178,7 +176,8 @@ export default function ProjectCard({ project, hasDeck }: ProjectCardProps) {
     <>
       <div
         ref={cardRef}
-        className="group relative aspect-video overflow-hidden rounded-lg bg-brand-card cursor-pointer"
+        data-project-card
+        className={`group relative aspect-video overflow-hidden bg-brand-card cursor-pointer ${compact ? "rounded-sm" : "rounded-lg"}`}
         onClick={handleClick}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}

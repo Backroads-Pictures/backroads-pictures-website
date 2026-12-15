@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getDeckBySlug, getDeckSlugs } from "@/lib/decks";
 import { getProjectBySlug } from "@/lib/projects";
 import DeckPage from "@/components/decks/DeckPage";
+import { pageMetadata } from "@/lib/seo";
 
 interface DeckRouteProps {
   params: Promise<{ slug: string }>;
@@ -18,10 +19,12 @@ export async function generateMetadata({ params }: DeckRouteProps) {
 
   if (!deck || !project) return { title: "Not Found" };
 
-  return {
-    title: `${project.title} | Backroads Pictures`,
-    description: deck.synopsis.slice(0, 160),
-  };
+  return pageMetadata({
+    title: project.title,
+    description: deck.synopsis,
+    path: `/decks/${slug}`,
+    image: project.thumbnailUrl ? { url: project.thumbnailUrl, alt: project.title } : undefined,
+  });
 }
 
 export default async function DeckRoute({ params }: DeckRouteProps) {

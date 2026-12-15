@@ -15,6 +15,8 @@ import {
   PORTFOLIO_IMAGES,
 } from "@/data/capabilities";
 import type { CaseStudy, ProjectVideo } from "@/data/capabilities";
+import VideoPlayer from "@/components/video/VideoPlayer";
+import { useIsTouch } from "@/lib/device";
 
 /* ------------------------------------------------------------------ */
 /*  Animation helpers                                                  */
@@ -31,7 +33,7 @@ const NAV_LINKS = [
   { label: "About", href: "/about" },
   { label: "Clients", href: "/clients" },
   { label: "Directors", href: "/directors" },
-  { label: "Contact", href: "/contact" },
+  { label: "Work With Us", href: "/work-with-us" },
 ];
 
 const menuContainerVariants = {
@@ -87,7 +89,7 @@ function DeckNav() {
             : "bg-transparent"
         }`}
       >
-        <div className="relative mx-auto flex h-20 max-w-[1600px] items-center justify-center px-6 md:px-10">
+        <div className="relative mx-auto flex h-20 max-w-[1600px] items-center justify-center px-safe">
           <Link href="/" className="relative z-50">
             <Image
               src="/images/logo-cream.png"
@@ -101,7 +103,7 @@ function DeckNav() {
           <div ref={menuRef} className="absolute left-6 md:left-10 z-50">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="flex items-center gap-2"
+              className="tap-target flex items-center gap-2"
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             >
               <span className="text-sm uppercase tracking-[0.15em] font-medium transition-colors duration-500 font-[family-name:var(--font-anzeigen)] text-brand-cream hover:text-brand-cream/80">
@@ -140,7 +142,7 @@ function DeckNav() {
                   <Link
                     href={link.href}
                     onClick={() => setIsMenuOpen(false)}
-                    className="block text-sm uppercase tracking-[0.15em] font-medium py-1.5 transition-all duration-200 ease-out hover:translate-x-1 font-[family-name:var(--font-anzeigen)] text-brand-cream hover:text-brand-cream/80"
+                    className="block text-sm uppercase tracking-[0.15em] font-medium py-2.5 md:py-1.5 transition-all duration-200 ease-out hover:translate-x-1 font-[family-name:var(--font-anzeigen)] text-brand-cream hover:text-brand-cream/80"
                   >
                     {link.label}
                   </Link>
@@ -191,22 +193,22 @@ const LAURELS = [
 function VideoModal({
   videoId,
   videoHash,
+  title,
+  poster,
   onClose,
 }: {
   videoId: string;
   videoHash?: string;
+  title?: string;
+  poster?: string;
   onClose: () => void;
 }) {
-  const src = videoHash
-    ? `https://player.vimeo.com/video/${videoId}?h=${videoHash}&autoplay=1&title=0&byline=0&portrait=0`
-    : `https://player.vimeo.com/video/${videoId}?autoplay=1&title=0&byline=0&portrait=0`;
-
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95"
       onClick={onClose}
     >
       <motion.div
@@ -214,15 +216,10 @@ function VideoModal({
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.9, opacity: 0 }}
         transition={{ duration: 0.3, ease }}
-        className="relative w-[90vw] max-w-5xl aspect-video"
+        className="relative w-[92vw] max-w-6xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <iframe
-          src={src}
-          className="absolute inset-0 w-full h-full rounded-lg"
-          allow="autoplay; fullscreen; picture-in-picture"
-          allowFullScreen
-        />
+        <VideoPlayer videoId={videoId} videoHash={videoHash} title={title ?? "Backroads Pictures film"} poster={poster} autoPlay />
       </motion.div>
       <button
         onClick={onClose}
@@ -244,7 +241,7 @@ function PlayOverlay({ size = "lg" }: { size?: "sm" | "lg" }) {
   const dim = size === "lg" ? "w-14 h-14" : "w-10 h-10";
   const icon = size === "lg" ? "h-6 w-6" : "h-4 w-4";
   return (
-    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300">
       <div className={`${dim} rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/30`}>
         <svg viewBox="0 0 24 24" fill="white" className={`${icon} ml-0.5`}>
           <path d="M8 5v14l11-7z" />
@@ -277,12 +274,12 @@ function ClientHorizontalZone({
   return (
     <HorizontalStrip slideCount={2}>
       {/* Slide 1 — Framegrab contact sheet */}
-      <Slide className="flex flex-col items-center justify-center px-8 lg:px-12">
-        <h2 className="absolute top-28 left-8 lg:left-12 z-10 text-4xl md:text-5xl lg:text-6xl font-bold text-brand-cream font-[family-name:var(--font-anzeigen)] uppercase tracking-tight drop-shadow-lg">
+      <Slide className="flex flex-col items-center justify-center px-6 py-24 md:py-0 md:px-8 lg:px-12">
+        <h2 className="relative mb-6 self-start md:mb-0 md:absolute md:top-28 md:left-8 lg:left-12 z-10 text-4xl md:text-5xl lg:text-6xl font-bold text-brand-cream font-[family-name:var(--font-anzeigen)] uppercase tracking-tight drop-shadow-lg">
           {study.client}
         </h2>
         <div className="w-full max-w-[1400px]">
-          <div className="grid grid-cols-5 grid-rows-4 gap-1.5">
+          <div className="grid grid-cols-4 gap-1 md:grid-cols-5 md:grid-rows-4 md:gap-1.5">
             {frames.slice(0, 20).map((frame) => (
               <div
                 key={frame.src}
@@ -293,7 +290,7 @@ function ClientHorizontalZone({
                   alt={frame.label || study.client}
                   fill
                   className="object-cover"
-                  sizes="20vw"
+                  sizes="40vw"
                 />
               </div>
             ))}
@@ -302,9 +299,9 @@ function ClientHorizontalZone({
       </Slide>
 
       {/* Slide 2 — Videos + description side by side */}
-      <Slide className="flex items-center px-10 lg:px-16">
-        <div className="flex items-center gap-10 lg:gap-14 w-full max-w-[1400px] mx-auto">
-          <div className="flex-[1.2]">
+      <Slide className="flex items-center px-6 py-20 md:py-0 md:px-10 lg:px-16">
+        <div className="flex flex-col md:flex-row md:items-center gap-8 md:gap-10 lg:gap-14 w-full max-w-[1400px] mx-auto">
+          <div className="w-full md:flex-[1.2]">
             <div
               className={`grid gap-3 ${
                 videos.length <= 2 ? "grid-cols-1" : "grid-cols-2"
@@ -319,7 +316,7 @@ function ClientHorizontalZone({
               ))}
             </div>
           </div>
-          <div className="flex-1 flex flex-col justify-center">
+          <div className="order-first md:order-none md:flex-1 flex flex-col justify-center">
             <SectionLabel>Featured Work &mdash; {category}</SectionLabel>
             <p className="text-[11px] uppercase tracking-[0.2em] text-brand-sand/60 mb-2 font-[family-name:var(--font-anzeigen)]">
               {study.client}
@@ -382,6 +379,9 @@ function VideoCard({
   }, [canPreview]);
 
   const showVideo = hovered && iframeReady;
+  /* Phones can't hover: keep the play button and title showing */
+  const touch = useIsTouch();
+  const chrome = hovered || touch;
 
   return (
     <div
@@ -401,7 +401,7 @@ function VideoCard({
         className={`object-cover transition-all duration-500 ease-out ${
           hovered ? "scale-105" : "scale-100"
         } ${showVideo ? "opacity-0" : "opacity-100"}`}
-        sizes="25vw"
+        sizes="(max-width: 768px) 90vw, 30vw"
       />
 
       {/* Vimeo hover preview — preloaded & hidden until ready */}
@@ -425,7 +425,7 @@ function VideoCard({
       {/* Hover overlay */}
       <div
         className={`absolute inset-0 z-10 bg-gradient-to-t from-black/70 via-black/20 to-transparent transition-opacity duration-300 ease-out ${
-          hovered ? "opacity-100" : "opacity-0"
+          chrome ? "opacity-100" : "opacity-0"
         }`}
       />
 
@@ -433,7 +433,7 @@ function VideoCard({
       {hasVideo && (
         <div
           className={`absolute inset-0 z-20 flex items-center justify-center transition-opacity duration-300 ${
-            hovered ? "opacity-100" : "opacity-0"
+            chrome ? "opacity-100" : "opacity-0"
           }`}
         >
           <div className="w-12 h-12 rounded-full bg-brand-bg/90 backdrop-blur-sm flex items-center justify-center">
@@ -451,7 +451,7 @@ function VideoCard({
       {/* Title label */}
       <div
         className={`absolute bottom-0 left-0 right-0 z-20 px-4 pb-3 pt-8 transition-all duration-300 ease-out ${
-          hovered ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+          chrome ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
         }`}
       >
         <p className="text-sm font-semibold text-brand-cream font-[family-name:var(--font-anzeigen)]">
@@ -468,28 +468,28 @@ function VideoCard({
 
 const GALLERY_PICS: { src: string; scaleValue: number; style: React.CSSProperties }[] = [
   // Center — CTA background (zooms to fill screen)
-  { src: "/images/capabilities/cta-bg.jpg", scaleValue: 4, style: { width: "25vw", height: "25vh" } },
+  { src: "/images/capabilities/cta-bg-hd.jpg", scaleValue: 4, style: { width: "25vw", height: "25vh" } },
   // Inner ring (scale 5)
-  { src: "/images/bts/bts-9.jpg", scaleValue: 5, style: { top: "-30vh", left: "5vw", width: "22vw", height: "16vh" } },
-  { src: "/images/bts/bts-7.jpg", scaleValue: 5, style: { top: "-12vh", left: "-25vw", width: "14vw", height: "28vh" } },
-  { src: "/images/bts/bts-4.jpg", scaleValue: 5, style: { top: "2vh", left: "25vw", width: "18vw", height: "14vh" } },
-  { src: "/images/bts/bts-17.jpg", scaleValue: 5, style: { top: "25vh", left: "3vw", width: "18vw", height: "14vh" } },
-  { src: "/images/bts/bts-3.jpg", scaleValue: 5, style: { top: "8vh", left: "-28vw", width: "18vw", height: "14vh" } },
-  { src: "/images/bts/bts-15.jpg", scaleValue: 5, style: { top: "22vh", left: "22vw", width: "16vw", height: "12vh" } },
+  { src: "/images/bts-hd/bts-9.jpg", scaleValue: 5, style: { top: "-30vh", left: "5vw", width: "22vw", height: "16vh" } },
+  { src: "/images/bts-hd/bts-7.jpg", scaleValue: 5, style: { top: "-12vh", left: "-25vw", width: "14vw", height: "28vh" } },
+  { src: "/images/bts-hd/bts-4.jpg", scaleValue: 5, style: { top: "2vh", left: "25vw", width: "18vw", height: "14vh" } },
+  { src: "/images/bts-hd/bts-17.jpg", scaleValue: 5, style: { top: "25vh", left: "3vw", width: "18vw", height: "14vh" } },
+  { src: "/images/bts-hd/bts-3.jpg", scaleValue: 5, style: { top: "8vh", left: "-28vw", width: "18vw", height: "14vh" } },
+  { src: "/images/bts-hd/bts-15.jpg", scaleValue: 5, style: { top: "22vh", left: "22vw", width: "16vw", height: "12vh" } },
   // Middle ring (scale 7)
-  { src: "/images/bts/bts-5.jpg", scaleValue: 7, style: { top: "-32vh", left: "-18vw", width: "16vw", height: "12vh" } },
-  { src: "/images/bts/bts-10.jpg", scaleValue: 7, style: { top: "-25vh", left: "25vw", width: "12vw", height: "22vh" } },
-  { src: "/images/bts/bts-12.jpg", scaleValue: 7, style: { top: "10vh", left: "30vw", width: "16vw", height: "12vh" } },
-  { src: "/images/bts/bts-13.jpg", scaleValue: 7, style: { top: "30vh", left: "-5vw", width: "16vw", height: "12vh" } },
-  { src: "/images/bts/bts-11.jpg", scaleValue: 7, style: { top: "-5vh", left: "-32vw", width: "13vw", height: "18vh" } },
-  { src: "/images/bts/bts-6.jpg", scaleValue: 7, style: { top: "28vh", left: "-22vw", width: "18vw", height: "14vh" } },
+  { src: "/images/bts-hd/bts-5.jpg", scaleValue: 7, style: { top: "-32vh", left: "-18vw", width: "16vw", height: "12vh" } },
+  { src: "/images/bts-hd/bts-10.jpg", scaleValue: 7, style: { top: "-25vh", left: "25vw", width: "12vw", height: "22vh" } },
+  { src: "/images/bts-hd/bts-12.jpg", scaleValue: 7, style: { top: "10vh", left: "30vw", width: "16vw", height: "12vh" } },
+  { src: "/images/bts-hd/bts-13.jpg", scaleValue: 7, style: { top: "30vh", left: "-5vw", width: "16vw", height: "12vh" } },
+  { src: "/images/bts-hd/bts-11.jpg", scaleValue: 7, style: { top: "-5vh", left: "-32vw", width: "13vw", height: "18vh" } },
+  { src: "/images/bts-hd/bts-6.jpg", scaleValue: 7, style: { top: "28vh", left: "-22vw", width: "18vw", height: "14vh" } },
   // Outer ring (scale 10)
-  { src: "/images/bts/bts-8.jpg", scaleValue: 10, style: { top: "-33vh", left: "-30vw", width: "10vw", height: "18vh" } },
-  { src: "/images/bts/bts-1.jpg", scaleValue: 10, style: { top: "-35vh", left: "20vw", width: "14vw", height: "10vh" } },
-  { src: "/images/bts/bts-14.jpg", scaleValue: 10, style: { top: "30vh", left: "28vw", width: "12vw", height: "16vh" } },
-  { src: "/images/bts/bts-18.jpg", scaleValue: 10, style: { top: "32vh", left: "-28vw", width: "14vw", height: "10vh" } },
-  { src: "/images/bts/bts-16.jpg", scaleValue: 10, style: { top: "15vh", left: "-35vw", width: "10vw", height: "14vh" } },
-  { src: "/images/bts/bts-2.jpg", scaleValue: 10, style: { top: "-15vh", left: "35vw", width: "14vw", height: "10vh" } },
+  { src: "/images/bts-hd/bts-8.jpg", scaleValue: 10, style: { top: "-33vh", left: "-30vw", width: "10vw", height: "18vh" } },
+  { src: "/images/bts-hd/bts-1.jpg", scaleValue: 10, style: { top: "-35vh", left: "20vw", width: "14vw", height: "10vh" } },
+  { src: "/images/bts-hd/bts-14.jpg", scaleValue: 10, style: { top: "30vh", left: "28vw", width: "12vw", height: "16vh" } },
+  { src: "/images/bts-hd/bts-18.jpg", scaleValue: 10, style: { top: "32vh", left: "-28vw", width: "14vw", height: "10vh" } },
+  { src: "/images/bts-hd/bts-16.jpg", scaleValue: 10, style: { top: "15vh", left: "-35vw", width: "10vw", height: "14vh" } },
+  { src: "/images/bts-hd/bts-2.jpg", scaleValue: 10, style: { top: "-15vh", left: "35vw", width: "14vw", height: "10vh" } },
 ];
 
 function DeckZoomGallery() {
@@ -518,7 +518,7 @@ function DeckZoomGallery() {
   const ctaTextY = useTransform(scrollYProgress, [0.75, 0.95], [40, 0]);
   return (
     <section ref={container} className="relative h-[400vh]">
-      <div className="sticky top-0 h-screen overflow-hidden bg-brand-deck-bg flex items-center justify-center">
+      <div className="sticky top-0 h-svh overflow-hidden bg-brand-deck-bg flex items-center justify-center">
         {/* Gallery images */}
         {GALLERY_PICS.map((pic, index) => (
           <motion.div
@@ -547,8 +547,8 @@ function DeckZoomGallery() {
                 fill
                 alt="Behind the scenes"
                 className="object-cover scale-[1.02]"
-                sizes={index === 0 ? "100vw" : "25vw"}
-                unoptimized={index === 0}
+                sizes={index === 0 ? "100vw" : pic.src.includes("cta-bg") ? "(max-width: 767px) 200vw, 100vw" : "25vw"}
+                quality={index === 0 || pic.src.includes("cta-bg") ? 90 : undefined}
               />
             </div>
           </motion.div>
@@ -580,14 +580,14 @@ function DeckZoomGallery() {
         {/* Footer */}
         <motion.div
           style={{ opacity: ctaTextOpacity }}
-          className="absolute bottom-0 left-0 right-0 border-t border-brand-cream/[0.08] px-6 md:px-10 py-6 z-50"
+          className="absolute bottom-0 left-0 right-0 border-t border-brand-cream/[0.08] px-safe pt-6 pb-safe md:pb-6 z-50"
         >
           <div className="max-w-5xl mx-auto flex items-center justify-between">
             <a
               href="https://backroadspictures.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm uppercase tracking-[0.15em] text-brand-cream/40 hover:text-brand-sand transition-colors duration-300 font-[family-name:var(--font-anzeigen)]"
+              className="tap-target text-sm uppercase tracking-[0.15em] text-brand-cream/40 hover:text-brand-sand transition-colors duration-300 font-[family-name:var(--font-anzeigen)]"
             >
               backroadspictures.com
             </a>
@@ -606,7 +606,7 @@ function DeckZoomGallery() {
 /* ================================================================== */
 
 export default function CapabilitiesDeck() {
-  const [activeVideo, setActiveVideo] = useState<{ videoId: string; videoHash?: string } | null>(null);
+  const [activeVideo, setActiveVideo] = useState<{ videoId: string; videoHash?: string; title?: string; poster?: string } | null>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: pageRef });
   const progressWidth = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
@@ -633,6 +633,8 @@ export default function CapabilitiesDeck() {
           <VideoModal
             videoId={activeVideo.videoId}
             videoHash={activeVideo.videoHash}
+            title={activeVideo.title}
+            poster={activeVideo.poster}
             onClose={() => setActiveVideo(null)}
           />
         )}
@@ -646,20 +648,22 @@ export default function CapabilitiesDeck() {
         <Slide>
           <div className="absolute inset-0">
             <Image
-              src="/images/capabilities/hero.jpg"
+              src="/images/capabilities/hero-hd.jpg"
               alt="Backroads Pictures"
               fill
+              sizes="(max-width: 767px) 300vw, 100vw"
+              quality={90}
               className="object-cover"
               priority
             />
             <div className="absolute inset-0 bg-gradient-to-b from-brand-deck-bg/50 via-brand-deck-bg/20 to-brand-deck-bg" />
           </div>
-          <div className="relative z-10 flex flex-col items-center justify-center h-full px-6 text-center">
+          <div className="relative z-10 flex flex-col items-center justify-center min-h-svh md:min-h-0 md:h-full px-6 text-center">
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.3, ease }}
-              className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 font-[family-name:var(--font-anzeigen)] uppercase"
+              className="text-[clamp(2.25rem,11vw,3rem)] md:text-7xl lg:text-8xl font-bold leading-none tracking-tight mb-6 font-[family-name:var(--font-anzeigen)] uppercase"
             >
               Backroads Pictures
             </motion.h1>
@@ -667,7 +671,7 @@ export default function CapabilitiesDeck() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.7, ease }}
-              className="text-lg md:text-xl tracking-[0.25em] uppercase text-brand-sand font-[family-name:var(--font-anzeigen)]"
+              className="text-sm sm:text-lg md:text-xl tracking-[0.2em] md:tracking-[0.25em] uppercase text-brand-sand font-[family-name:var(--font-anzeigen)]"
             >
               Explore &nbsp;|&nbsp; Connect &nbsp;|&nbsp; Protect
             </motion.p>
@@ -689,8 +693,8 @@ export default function CapabilitiesDeck() {
         </Slide>
 
         {/* Slide 2 — Mission + Laurels */}
-        <Slide className="flex flex-col items-center justify-center px-10 lg:px-16">
-          <div className="max-w-4xl text-center mb-16">
+        <Slide className="flex flex-col items-center justify-center px-6 py-24 md:py-0 md:px-10 lg:px-16">
+          <div className="max-w-4xl text-center mb-12 md:mb-16">
             <p className="text-2xl md:text-3xl lg:text-4xl leading-relaxed text-brand-cream/90">
               We&rsquo;re a leading storytelling studio built on adventure and
               innovation, creating films that move people and drive real-world
@@ -706,7 +710,7 @@ export default function CapabilitiesDeck() {
                   width={200}
                   height={80}
                   className="h-full w-auto object-contain opacity-70"
-                  unoptimized
+                  quality={90}
                 />
               </div>
             ))}
@@ -714,8 +718,8 @@ export default function CapabilitiesDeck() {
         </Slide>
 
         {/* Slide 3 — Philosophy + Portfolio */}
-        <Slide className="flex items-center px-10 lg:px-16">
-          <div className="flex gap-12 lg:gap-16 w-full max-w-[1400px] mx-auto">
+        <Slide className="flex items-center px-6 py-24 md:py-0 md:px-10 lg:px-16">
+          <div className="flex flex-col md:flex-row gap-10 md:gap-12 lg:gap-16 w-full max-w-[1400px] mx-auto">
             <div className="flex-1 flex flex-col justify-center">
               <SectionLabel>Backroads Philosophy</SectionLabel>
               <p className="text-lg md:text-xl leading-relaxed text-brand-cream/80 mb-5">
@@ -741,7 +745,7 @@ export default function CapabilitiesDeck() {
                 Collaboration keeps us human, feeds our craft, gives us purpose.
               </p>
             </div>
-            <div className="flex-1 grid grid-cols-4 gap-1 self-center">
+            <div className="md:flex-1 grid grid-cols-4 gap-1 self-center w-full">
               {PORTFOLIO_IMAGES.map((src, i) => (
                 <div key={src} className="relative aspect-[3/4] overflow-hidden rounded-sm">
                   <Image
@@ -749,7 +753,7 @@ export default function CapabilitiesDeck() {
                     alt={`Portfolio ${i + 1}`}
                     fill
                     className="object-cover"
-                    sizes="12vw"
+                    sizes="(max-width: 767px) 25vw, 12vw"
                   />
                 </div>
               ))}
@@ -761,26 +765,28 @@ export default function CapabilitiesDeck() {
         <Slide>
           <div className="absolute inset-0">
             <Image
-              src="/images/capabilities/global-reach.jpg"
+              src="/images/capabilities/global-reach-hd.jpg"
               alt="Global reach"
               fill
+              sizes="(max-width: 767px) 300vw, 100vw"
+              quality={90}
               className="object-cover"
             />
             <div className="absolute inset-0 bg-brand-deck-bg/70" />
           </div>
-          <div className="relative z-10 flex flex-col items-center justify-center h-full px-6 text-center">
+          <div className="relative z-10 flex flex-col items-center justify-center min-h-svh md:min-h-0 md:h-full px-6 text-center">
             <p className="text-base md:text-lg text-brand-cream/60 mb-10 max-w-2xl">
               We have produced projects at scale from the Amazon to the
               Himalaya, across
             </p>
-            <div className="flex flex-wrap justify-center gap-10 md:gap-20">
+            <div className="flex flex-wrap justify-center gap-x-8 gap-y-6 md:gap-20">
               {[
                 { num: "7", label: "Continents" },
                 { num: "150+", label: "Countries" },
                 { num: "75+", label: "Languages" },
               ].map((stat) => (
                 <div key={stat.label} className="text-center">
-                  <p className="text-6xl md:text-8xl font-bold text-brand-cream font-[family-name:var(--font-anzeigen)]">
+                  <p className="text-5xl md:text-8xl font-bold text-brand-cream font-[family-name:var(--font-anzeigen)]">
                     {stat.num}
                   </p>
                   <p className="text-sm uppercase tracking-[0.2em] text-brand-sand mt-2 font-[family-name:var(--font-anzeigen)]">
@@ -793,11 +799,11 @@ export default function CapabilitiesDeck() {
         </Slide>
 
         {/* Slide 5 — Team + Clients & Services */}
-        <Slide className="flex flex-col justify-center px-10 lg:px-16">
+        <Slide className="flex flex-col justify-center px-6 py-24 md:py-0 md:px-10 lg:px-16">
           <div className="max-w-[1200px] mx-auto w-full">
             <div className="mb-14">
               <SectionLabel>Meet the Creative Team</SectionLabel>
-              <div className="flex justify-center gap-8 md:gap-10">
+              <div className="flex flex-wrap justify-center gap-x-6 gap-y-8 md:gap-10">
                 {TEAM.map((member) => (
                   <div key={member.name} className="text-center">
                     <div className="relative w-20 h-20 md:w-24 md:h-24 mx-auto rounded-full overflow-hidden ring-2 ring-brand-sand/20 mb-3">
@@ -806,13 +812,13 @@ export default function CapabilitiesDeck() {
                         alt={member.name}
                         fill
                         className="object-cover"
-                        sizes="96px"
+                        sizes="192px"
                       />
                     </div>
                     <h3 className="text-sm font-semibold text-brand-cream font-[family-name:var(--font-anzeigen)]">
                       {member.name}
                     </h3>
-                    <p className="text-[10px] uppercase tracking-[0.15em] text-brand-sand/70 mt-0.5 font-[family-name:var(--font-anzeigen)]">
+                    <p className="text-[11px] uppercase tracking-[0.15em] text-brand-sand/70 mt-0.5 font-[family-name:var(--font-anzeigen)]">
                       {member.role}
                     </p>
                   </div>
@@ -824,7 +830,7 @@ export default function CapabilitiesDeck() {
               trusted creative partner crafting human-first films that earn views
               and leave their mark.
             </p>
-            <div className="grid grid-cols-2 gap-16 md:gap-24">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24">
               <div>
                 <SectionLabel>Clients</SectionLabel>
                 <div className="flex flex-wrap gap-2">
@@ -858,21 +864,21 @@ export default function CapabilitiesDeck() {
 
         {/* Slide 6 — What We Do */}
         <Slide>
-          <div className="flex flex-col items-center justify-center h-full px-10 lg:px-16">
+          <div className="flex flex-col items-center justify-center min-h-svh md:min-h-0 md:h-full px-6 py-24 md:py-0 md:px-10 lg:px-16">
             <div className="max-w-5xl text-center">
               <SectionLabel>What We&rsquo;re Best At</SectionLabel>
               <p className="text-2xl md:text-3xl lg:text-4xl text-brand-cream/90 mb-12 max-w-3xl mx-auto leading-relaxed">
                 We tell stories that remind people who they are, and what they
                 stand for.
               </p>
-              <div className="grid grid-cols-2 gap-6 max-w-4xl mx-auto">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 max-w-4xl mx-auto">
                 <div className="relative aspect-video rounded-xl overflow-hidden">
                   <Image
-                    src="/images/capabilities/work/documentaries.jpg"
+                    src="/images/capabilities/work-hd/documentaries.jpg"
                     alt="Documentaries"
                     fill
                     className="object-cover"
-                    sizes="40vw"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   <p className="absolute bottom-5 left-5 text-xl md:text-2xl font-bold font-[family-name:var(--font-anzeigen)] uppercase tracking-wide text-brand-cream">
@@ -881,11 +887,11 @@ export default function CapabilitiesDeck() {
                 </div>
                 <div className="relative aspect-video rounded-xl overflow-hidden">
                   <Image
-                    src="/images/capabilities/work/brand-films.jpg"
+                    src="/images/capabilities/work-hd/brand-films.jpg"
                     alt="Brand Films"
                     fill
                     className="object-cover"
-                    sizes="40vw"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   <p className="absolute bottom-5 left-5 text-xl md:text-2xl font-bold font-[family-name:var(--font-anzeigen)] uppercase tracking-wide text-brand-cream">
@@ -915,10 +921,10 @@ export default function CapabilitiesDeck() {
       {/* ============================================================ */}
 
       {/* PAKA + BLURB (brand films) */}
-      <section className="h-screen flex items-center px-10 lg:px-16 bg-brand-deck-bg">
+      <section className="min-h-svh md:h-svh flex items-center px-6 py-20 md:py-0 md:px-10 lg:px-16 bg-brand-deck-bg">
         <div className="max-w-[1400px] mx-auto w-full">
           <SectionLabel>Featured Work &mdash; Brand Films</SectionLabel>
-          <div className="flex gap-10">
+          <div className="flex flex-col md:flex-row gap-12 md:gap-10">
             {brandFilms.slice(5, 7).map((study) => (
               <div key={study.slug} className="flex-1 min-w-0">
                 <div
@@ -935,12 +941,12 @@ export default function CapabilitiesDeck() {
                     alt={study.title}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="40vw"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                   />
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-300" />
                   {study.videoId && <PlayOverlay size="sm" />}
                 </div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-brand-sand/60 mb-1 font-[family-name:var(--font-anzeigen)]">
+                <p className="text-[11px] uppercase tracking-[0.2em] text-brand-sand/60 mb-1 font-[family-name:var(--font-anzeigen)]">
                   {study.client}
                 </p>
                 <h3 className="text-lg md:text-xl font-bold text-brand-cream mb-3 font-[family-name:var(--font-anzeigen)]">
@@ -957,9 +963,9 @@ export default function CapabilitiesDeck() {
 
       {/* Searching for Amani (feature doc) */}
       {featureDocs[0] && (
-        <section className="min-h-screen flex items-center px-10 lg:px-16 py-16 bg-brand-deck-bg">
-          <div className="flex items-center gap-10 lg:gap-14 w-full max-w-[1400px] mx-auto">
-            <div className="flex-[1.2]">
+        <section className="min-h-svh flex items-center px-6 py-20 md:py-16 md:px-10 lg:px-16 bg-brand-deck-bg">
+          <div className="flex flex-col md:flex-row md:items-center gap-8 md:gap-10 lg:gap-14 w-full max-w-[1400px] mx-auto">
+            <div className="w-full md:flex-[1.2]">
               <div
                 className={`grid gap-3 ${
                   (featureDocs[0].videos ?? []).length <= 2 ? "grid-cols-1" : "grid-cols-2"
@@ -970,13 +976,13 @@ export default function CapabilitiesDeck() {
                     key={video.title}
                     video={video}
                     onPlay={(v) => {
-                      if (v.videoId) setActiveVideo({ videoId: v.videoId, videoHash: v.videoHash });
+                      if (v.videoId) setActiveVideo({ videoId: v.videoId, videoHash: v.videoHash, title: v.title, poster: v.thumbnail });
                     }}
                   />
                 ))}
               </div>
             </div>
-            <div className="flex-1 flex flex-col justify-center">
+            <div className="order-first md:order-none md:flex-1 flex flex-col justify-center">
               <SectionLabel>Featured Work &mdash; Feature Documentaries</SectionLabel>
               <p className="text-[11px] uppercase tracking-[0.2em] text-brand-sand/60 mb-2 font-[family-name:var(--font-anzeigen)]">
                 {featureDocs[0].client}
@@ -993,10 +999,10 @@ export default function CapabilitiesDeck() {
       )}
 
       {/* CRUSOE AI + CANVA/WATERSHED (corporate) */}
-      <section className="h-screen flex items-center px-10 lg:px-16 bg-brand-deck-bg">
+      <section className="min-h-svh md:h-svh flex items-center px-6 py-20 md:py-0 md:px-10 lg:px-16 bg-brand-deck-bg">
         <div className="max-w-[1400px] mx-auto w-full">
           <SectionLabel>Featured Work &mdash; Corporate Films</SectionLabel>
-          <div className="flex gap-10">
+          <div className="flex flex-col md:flex-row gap-12 md:gap-10">
             {corporateFilms.slice(0, 2).map((study) => (
               <div key={study.slug} className="flex-1 min-w-0">
                 <div
@@ -1013,12 +1019,12 @@ export default function CapabilitiesDeck() {
                     alt={study.title}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="40vw"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                   />
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-300" />
                   {study.videoId && <PlayOverlay size="sm" />}
                 </div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-brand-sand/60 mb-1 font-[family-name:var(--font-anzeigen)]">
+                <p className="text-[11px] uppercase tracking-[0.2em] text-brand-sand/60 mb-1 font-[family-name:var(--font-anzeigen)]">
                   {study.client}
                 </p>
                 <h3 className="text-lg md:text-xl font-bold text-brand-cream mb-3 font-[family-name:var(--font-anzeigen)]">
@@ -1034,10 +1040,10 @@ export default function CapabilitiesDeck() {
       </section>
 
       {/* Film & TV */}
-      <section className="h-screen flex flex-col justify-center px-10 lg:px-16 bg-brand-deck-bg">
+      <section className="min-h-svh md:h-svh flex flex-col justify-center px-6 py-20 md:py-0 md:px-10 lg:px-16 bg-brand-deck-bg">
         <div className="max-w-[1300px] mx-auto w-full">
           <SectionLabel>Film &amp; TV</SectionLabel>
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             {FILM_TV.map((item) => (
               <div
                 key={item.title}
@@ -1048,14 +1054,14 @@ export default function CapabilitiesDeck() {
                   alt={item.title}
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  sizes="26vw"
+                  sizes="(max-width: 768px) 90vw, 32vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                 <div className="absolute bottom-3 left-3 right-3">
                   <h3 className="text-sm font-semibold text-brand-cream font-[family-name:var(--font-anzeigen)]">
                     {item.title}
                   </h3>
-                  <p className="text-[10px] text-brand-cream/50 mt-0.5">
+                  <p className="text-[11px] text-brand-cream/50 mt-0.5">
                     {item.subtitle}
                   </p>
                 </div>
@@ -1066,7 +1072,7 @@ export default function CapabilitiesDeck() {
       </section>
 
       {/* Recognitions */}
-      <section className="h-screen flex flex-col items-center justify-center px-10 lg:px-16 bg-brand-deck-bg">
+      <section className="min-h-svh md:h-svh flex flex-col items-center justify-center px-6 py-20 md:py-0 md:px-10 lg:px-16 bg-brand-deck-bg">
           <div className="max-w-3xl w-full">
             <SectionLabel>Recognitions</SectionLabel>
             <div className="space-y-8">

@@ -3,108 +3,47 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-const words = ["Explore", "Connect", "Protect"];
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-const wordContainerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.2, delayChildren: 0.2 },
-  },
-};
-
-const wordVariants = {
-  hidden: { opacity: 0, y: 100, skewY: 4 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    skewY: 0,
-    transition: { duration: 1, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
-
-const missionContainerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.15, delayChildren: 1.0 },
-  },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 1, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
-
+/*
+ * Opening photo with the title set in the open sky at its top left.
+ * Desktop shows the whole frame (3:2) so the sky stays where the words sit;
+ * phones crop to a taller frame and put the words over a shade at the bottom.
+ */
 export default function AboutHero() {
   return (
-    <section className="relative bg-brand-bg">
-      <div className="mx-auto max-w-[1600px] w-full px-6 md:px-10 pt-24 md:pt-28 pb-6 md:pb-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          <div>
-            <motion.div
-              variants={wordContainerVariants}
-              initial="hidden"
-              animate="visible"
-              className="mb-8 md:mb-10"
-            >
-              {words.map((word, i) => (
-                <motion.div key={word} variants={wordVariants} className="overflow-hidden">
-                  <h1 className="text-[clamp(3.5rem,10vw,8rem)] font-bold leading-[0.9] tracking-tight text-brand-green font-[family-name:var(--font-anzeigen)] uppercase">
-                    {word}
-                    {i < words.length - 1 && (
-                      <span className="text-[#dda15e] ml-1 md:ml-3 inline-block align-middle text-[0.5em] leading-none">
-                        /
-                      </span>
-                    )}
-                  </h1>
-                </motion.div>
-              ))}
-            </motion.div>
+    <section className="relative overflow-hidden bg-brand-card aspect-[4/5] md:aspect-[3/2]">
+      <motion.div
+        initial={{ opacity: 0, scale: 1.04 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.4, ease: EASE }}
+        className="absolute inset-0"
+      >
+        <Image
+          src="/images/about-hero.jpg"
+          alt="Community filmmaking on location"
+          fill
+          priority
+          className="object-cover object-[30%_center] md:object-center"
+          // Phones crop this landscape photo into a 4:5 frame, so they need ~1.9x the screen width
+          sizes="(max-width: 767px) 190vw, 100vw"
+          quality={90}
+        />
+      </motion.div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent md:hidden" />
 
-            <motion.div
-              variants={missionContainerVariants}
-              initial="hidden"
-              animate="visible"
-              className="max-w-xl"
-            >
-              <motion.p
-                variants={fadeUp}
-                className="text-xl md:text-2xl lg:text-3xl text-brand-text leading-relaxed font-[family-name:var(--font-garamond)]"
-              >
-                Backroads is an award-winning, global production studio. We give a
-                voice to stories that aim to connect, empower and impact.
-              </motion.p>
-              <motion.p
-                variants={fadeUp}
-                className="mt-6 text-base md:text-lg text-brand-text-muted leading-relaxed font-[family-name:var(--font-garamond)]"
-              >
-                Seeking narratives that focus on community and our planet, we
-                believe that storytelling has the capacity to change the world.
-              </motion.p>
-            </motion.div>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 60 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.9, ease: [0.16, 1, 0.3, 1] as const }}
-            className="relative aspect-[4/5] lg:aspect-[4/5] rounded-lg overflow-hidden"
-          >
-            <Image
-              src="/images/about-hero.jpg"
-              alt="Community filmmaking on location"
-              fill
-              className="object-cover"
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              unoptimized
-            />
-          </motion.div>
-        </div>
-      </div>
+      <motion.h1
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.1, delay: 0.3, ease: EASE }}
+        className="absolute left-6 bottom-8 md:bottom-auto md:left-10 md:top-[3.5vw] text-[clamp(3rem,14vw,5rem)] md:text-[4.6vw] leading-[0.84] uppercase text-brand-cream md:text-brand-green font-[family-name:var(--font-anzeigen)]"
+      >
+        Explore,{" "}
+        <br />
+        connect,{" "}
+        <br />
+        protect
+      </motion.h1>
     </section>
   );
 }

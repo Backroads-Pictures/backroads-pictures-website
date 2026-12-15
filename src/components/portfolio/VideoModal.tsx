@@ -3,6 +3,7 @@
 import { useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Project } from "@/types";
+import VideoPlayer from "@/components/video/VideoPlayer";
 
 interface VideoModalProps {
   isOpen: boolean;
@@ -33,13 +34,6 @@ export default function VideoModal({
     };
   }, [isOpen, handleKeyDown]);
 
-  const embedUrl =
-    project.videoProvider === "youtube"
-      ? `https://www.youtube.com/embed/${project.videoId}?autoplay=1&rel=0&modestbranding=1`
-      : project.videoHash
-        ? `https://player.vimeo.com/video/${project.videoId}?h=${project.videoHash}&autoplay=1&title=0&byline=0&portrait=0`
-        : `https://player.vimeo.com/video/${project.videoId}?autoplay=1&title=0&byline=0&portrait=0`;
-
   return (
     <AnimatePresence>
       {isOpen && (
@@ -52,7 +46,7 @@ export default function VideoModal({
           onClick={onClose}
         >
           {/* Backdrop */}
-          <div className="absolute inset-0 bg-brand-dark/90 backdrop-blur-sm" />
+          <div className="absolute inset-0 bg-black/95" />
 
           {/* Close button */}
           <button
@@ -77,15 +71,17 @@ export default function VideoModal({
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-5xl aspect-video rounded-lg overflow-hidden shadow-2xl"
+            className="relative z-10 w-full max-w-6xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <iframe
-              src={embedUrl}
-              className="absolute inset-0 w-full h-full"
-              allow="autoplay; fullscreen; picture-in-picture"
-              allowFullScreen
+            <VideoPlayer
+              provider={project.videoProvider === "youtube" ? "youtube" : "vimeo"}
+              videoId={project.videoId ?? ""}
+              videoHash={project.videoHash}
               title={project.title}
+              poster={project.thumbnailUrl}
+              autoPlay
+              className="shadow-2xl"
             />
           </motion.div>
 

@@ -3,18 +3,24 @@ import AboutHero from "@/components/about/AboutHero";
 import Laurels from "@/components/home/Laurels";
 import ScrollLaurels from "@/components/about/ScrollLaurels";
 import GlobeWrapper from "@/components/about/GlobeWrapper";
-import ReelPlayer from "@/components/about/ReelPlayer";
 import Philosophy from "@/components/about/Philosophy";
-import WhatWeDo from "@/components/about/WhatWeDo";
+import PeopleSlider from "@/components/about/PeopleSlider";
 import ZoomParallax from "@/components/about/ZoomParallax";
+import Capabilities from "@/components/about/Capabilities";
 import AboutStudio from "@/components/about/AboutStudio";
 import TeamGrid from "@/components/about/TeamGrid";
+import Recognitions from "@/components/about/Recognitions";
+import AboutClosing from "@/components/about/AboutClosing";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "About | Backroads Pictures",
+export const metadata = pageMetadata({
+  title: "About Backroads Pictures | Independent Documentary Studio",
+  absoluteTitle: true,
   description:
-    "Backroads Pictures is an award-winning, global production studio giving voice to stories that connect, empower, and impact.",
-};
+    "Founded in 2016 by Peter Goetz and Kevin Hoban, Backroads Pictures makes character-driven documentary and branded films with filmmakers worldwide.",
+  path: "/about",
+  image: { url: "/images/about-hero.jpg", width: 2048, height: 1366, alt: "Backroads Pictures filming on location" },
+});
 
 export default function AboutPage() {
   const founders = getFounders();
@@ -22,51 +28,46 @@ export default function AboutPage() {
   const allMembers = [...founders, ...team];
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-svh">
       {/* Hero — tagline + mission */}
       <AboutHero />
 
       {/* Award Laurels — slide up on scroll */}
       <ScrollLaurels>
-        <Laurels variant="green" />
+        <Laurels />
       </ScrollLaurels>
+
+      {/* Our Story — every country we've worked in, ending on Alaska */}
+      <AboutStudio />
 
       {/* Globe — scroll-driven 3D animation */}
       <GlobeWrapper />
 
-      {/* Company Reel */}
-      <section className="px-6 py-24 md:px-10 lg:py-32 bg-brand-bg">
-        <div className="mx-auto max-w-[1600px]">
-          <h2 className="text-[11px] uppercase tracking-[0.3em] text-brand-text-muted mb-14 text-center font-[family-name:var(--font-anzeigen)]">
-            Our Reel
-          </h2>
-          <div className="max-w-5xl mx-auto">
-            <ReelPlayer />
-          </div>
-        </div>
-      </section>
-
       {/* Our Philosophy — scroll gradient text */}
       <Philosophy />
 
-      {/* What We Do (with mask effect) */}
-      <WhatWeDo />
+      {/* The people — portraits in a looping scale slider */}
+      <PeopleSlider />
 
-      {/* BTS Zoom Parallax */}
+      {/* Behind the scenes — zoom parallax */}
       <ZoomParallax />
 
-      {/* About the Studio (with mask effect) */}
-      <AboutStudio />
+      {/* Capabilities — numbered 01–06 */}
+      <Capabilities />
 
       {/* Team */}
       <section className="px-6 pb-24 md:px-10 lg:pb-32 bg-brand-bg">
         <div className="mx-auto max-w-[1600px]">
-          <h2 className="text-[11px] uppercase tracking-[0.3em] text-brand-text-muted mb-14 font-[family-name:var(--font-anzeigen)]">
-            The Team
-          </h2>
+          <h2 className="text-center text-[12px] uppercase tracking-[0.14em] text-brand-text-muted mb-10">Our team</h2>
           <TeamGrid members={allMembers} variant="row" />
         </div>
       </section>
+
+      {/* Recognitions — press and awards, with sources */}
+      <Recognitions />
+
+      {/* Closing line + Work with us */}
+      <AboutClosing />
     </main>
   );
 }

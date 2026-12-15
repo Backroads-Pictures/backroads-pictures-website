@@ -64,7 +64,7 @@ export default function DirectorsGrid({ directors }: DirectorsGridProps) {
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   style={{ objectPosition: director.objectPosition || "50% 0%" }}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  unoptimized
+                  quality={90}
                 />
 
                 {/* Gradient overlay on hover */}
@@ -73,7 +73,7 @@ export default function DirectorsGrid({ directors }: DirectorsGridProps) {
                 {/* "Read Bio" indicator for directors with bios */}
                 {hasBio && (
                   <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-white/80 font-[family-name:var(--font-anzeigen)]">
+                    <span className="text-[11px] uppercase tracking-[0.2em] text-white/80 font-[family-name:var(--font-anzeigen)]">
                       {isExpanded ? "Close" : "Read Bio"}
                     </span>
                   </div>
@@ -83,7 +83,7 @@ export default function DirectorsGrid({ directors }: DirectorsGridProps) {
 
             {/* Info below card */}
             <div className="mt-4">
-              <h3 className="text-base lg:text-lg font-semibold text-brand-green font-[family-name:var(--font-garamond)]">
+              <h3 className="text-base lg:text-lg font-semibold text-brand-green">
                 {director.name}
               </h3>
               <p className="text-xs text-brand-text-muted font-[family-name:var(--font-anzeigen)] mt-1 tracking-wide uppercase">
@@ -118,7 +118,7 @@ export default function DirectorsGrid({ directors }: DirectorsGridProps) {
                     {director.bio.split("\n\n").map((paragraph, i) => (
                       <p
                         key={i}
-                        className="text-base text-brand-text-muted leading-relaxed font-[family-name:var(--font-garamond)] mb-3 last:mb-0"
+                        className="text-base text-brand-text-muted leading-relaxed mb-3 last:mb-0"
                       >
                         {paragraph}
                       </p>

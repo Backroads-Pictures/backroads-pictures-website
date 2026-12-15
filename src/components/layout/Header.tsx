@@ -7,6 +7,8 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { useIntro } from "@/providers/IntroProvider";
 import FullscreenNav from "./FullscreenNav";
+import ThemeToggle from "./ThemeToggle";
+import { useTheme } from "@/lib/theme";
 
 export default function Header() {
   const [isOverLight, setIsOverLight] = useState(false);
@@ -14,25 +16,44 @@ export default function Header() {
   const { hasPlayed, introResolved } = useIntro();
   const pathname = usePathname();
   const isDeck = pathname === "/capabilities";
+  /* Work section is black, so the header always uses its dark (cream) style there */
+  const isCinematic = pathname === "/work" || pathname.startsWith("/work/");
+  const dark = useTheme() === "dark";
 
-  /* ── scroll-based theme detection ── */
+  /* ── scroll-based theme detection ──
+     Dark style while the home hero video, or any section marked
+     data-header-dark, sits under the header; light style everywhere else. */
   useEffect(() => {
     if (isDeck) return;
-    const heroSection = document.querySelector("[data-hero]");
-    if (!heroSection) {
-      const frame = requestAnimationFrame(() => setIsOverLight(true));
-      return () => cancelAnimationFrame(frame);
-    }
 
+    let raf = 0;
+    let last: boolean | null = null;
+    const check = () => {
+      raf = 0;
+      const probe = 40; // middle of the 80px header
+      const hero = document.querySelector("[data-hero]");
+      const overHero = hero ? hero.getBoundingClientRect().bottom > 80 : false;
+      const overDark = Array.from(document.querySelectorAll("[data-header-dark]")).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= probe && r.bottom >= probe;
+      });
+      const next = !(overHero || overDark);
+      if (next !== last) {
+        last = next;
+        setIsOverLight(next);
+      }
+    };
     const handleScroll = () => {
-      const heroBottom = heroSection.getBoundingClientRect().bottom;
-      setIsOverLight(heroBottom <= 80);
+      if (!raf) raf = requestAnimationFrame(check);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [isDeck]);
+    check();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [isDeck, pathname]);
 
   /* ── lock body scroll when nav is open ── */
   useEffect(() => {
@@ -50,7 +71,8 @@ export default function Header() {
   /* Hide on capabilities page — it has its own DeckNav */
   if (isDeck) return null;
 
-  const showDark = isOverLight && !isMenuOpen;
+  /* Dark view is dark everywhere, so the header keeps its light-on-dark style */
+  const showDark = isOverLight && !isMenuOpen && !isCinematic && !dark;
   const textColor = showDark ? "text-brand-green" : "text-brand-cream";
   const logoSrc = showDark
     ? "/images/logo-green.png"
@@ -63,12 +85,15 @@ export default function Header() {
         animate={{ opacity: introResolved && hasPlayed ? 1 : 0 }}
         transition={{ duration: 0.5 }}
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-          showDark
-            ? "bg-brand-bg/80 backdrop-blur-md shadow-sm"
-            : "bg-transparent"
+          isMenuOpen
+            ? "bg-transparent"
+            : showDark
+              ? "bg-brand-bg/80 backdrop-blur-md shadow-sm"
+              : /* over the hero video: dark frosted bar so the cream logo and menu stay readable */
+                "bg-brand-dark-deep/25 backdrop-blur-md border-b border-brand-cream/10"
         }`}
       >
-        <div className="relative mx-auto flex h-20 max-w-[1600px] items-center justify-center px-6 md:px-10">
+        <div className="relative mx-auto flex h-20 max-w-[1600px] items-center justify-center px-safe">
           {/* Logo — centered */}
           <Link
             href="/"
@@ -88,10 +113,10 @@ export default function Header() {
           </Link>
 
           {/* Menu / Close button — top left */}
-          <div className="absolute left-6 md:left-10 z-50">
+          <div className="absolute left-[max(1.5rem,env(safe-area-inset-left))] md:left-[max(2.5rem,env(safe-area-inset-left))] z-50">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="flex items-center gap-2"
+              className="tap-target flex items-center gap-2"
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             >
               <div className="relative h-[18px] overflow-hidden">
@@ -117,6 +142,11 @@ export default function Header() {
                 </motion.span>
               </div>
             </button>
+          </div>
+
+          {/* Light / dark view — top right */}
+          <div className="absolute right-[max(1.5rem,env(safe-area-inset-right))] md:right-[max(2.5rem,env(safe-area-inset-right))] z-50">
+            <ThemeToggle tone={showDark ? "green" : "cream"} />
           </div>
         </div>
       </motion.header>

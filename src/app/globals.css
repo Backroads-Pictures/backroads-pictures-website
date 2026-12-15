@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* dark: utilities follow the site's own light/dark switch, not the OS */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   --color-brand-bg: #ede5d5;
   --color-brand-bg-alt: #e5dccb;
@@ -17,7 +20,8 @@
   --color-brand-accent: #c8ff00;
   --color-brand-deck-bg: #1a2410;
 
-  --font-sans: var(--font-garamond);
+  --font-sans: "Inter Variable", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-garamond);
   --font-display: var(--font-anzeigen);
   --font-mono: var(--font-mono);
 
@@ -33,12 +37,28 @@
 
   html {
     scroll-behavior: smooth;
+    /* Phones: keep our type sizes on rotate, no grey flash on tap */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* No double-tap-to-zoom delay on anything you can press */
+  a,
+  button,
+  [role="button"],
+  [role="switch"],
+  [role="slider"],
+  summary,
+  label {
+    touch-action: manipulation;
   }
 
   body {
     background: var(--color-brand-bg);
     color: var(--color-brand-text);
-    font-family: var(--font-sans), system-ui, sans-serif;
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -98,4 +118,92 @@
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+/* Work section — cinematic black.
+   The `cinematic` class is set by src/app/work/layout.tsx. These rules sit
+   outside any @layer so they win over Tailwind utility classes. */
+html.cinematic body {
+  background: #000;
+}
+
+html.cinematic [data-site-footer] {
+  background: #000;
+  border-color: rgb(227 217 200 / 0.1);
+}
+
+html.cinematic [data-site-footer] a:hover {
+  color: var(--color-brand-cream);
+}
+
+html.cinematic [data-project-card] {
+  background: #141414;
+}
+
+/* Work With Us — client logo marquee (list is doubled, so -50% loops seamlessly) */
+@keyframes logo-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ── Dark view ───────────────────────────────────────────
+   Set by the header switch (<html data-theme="dark">). Swaps the palette
+   tokens so every bg-brand-* / text-brand-* utility follows: black page,
+   flour type, flour cursor. Outside any layer so it wins over @theme. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-brand-bg: #000000;
+  --color-brand-bg-alt: #0a0a0a;
+  --color-brand-card: #141414;
+  --color-brand-cream: #ebe4d9;
+  --color-brand-green: #ebe4d9;
+  --color-brand-green-raw: #0a0a0a;
+  --color-brand-green-light: #1a1a1a;
+  --color-brand-text: #ebe4d9;
+  --color-brand-text-muted: #a39d93;
+  --color-brand-deck-bg: #000000;
+}
+
+/* Dark artwork (logos, laurels) turns flour on black */
+[data-theme="dark"] .dark-art {
+  filter: brightness(0) invert(92%) sepia(7%) saturate(320%) hue-rotate(345deg);
+}
+
+/* Theme cross-fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ── Phone foundations ──────────────────────────────────── */
+
+/* Grows a small control's hit area to at least 44×44 (Apple's minimum)
+   without changing how it looks */
+@utility tap-target {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Side padding that also clears the notch in landscape */
+@utility px-safe {
+  padding-left: max(1.5rem, env(safe-area-inset-left));
+  padding-right: max(1.5rem, env(safe-area-inset-right));
+  @media (width >= 48rem) {
+    padding-left: max(2.5rem, env(safe-area-inset-left));
+    padding-right: max(2.5rem, env(safe-area-inset-right));
+  }
+}
+
+/* Room for the home indicator under the last thing on the page */
+@utility pb-safe {
+  padding-bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 0.75rem));
 }
