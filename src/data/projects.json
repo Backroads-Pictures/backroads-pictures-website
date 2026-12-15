@@ -18,7 +18,7 @@
     "videoId": "1138979616",
     "videoHash": "fce91bec93",
     "year": 2025,
-    "description": "",
+    "description": "A cinematic exploration of Andean heritage, cultural identity and traditional craftsmanship.",
     "credits": [],
     "order": 1
   },
@@ -42,7 +42,7 @@
     "videoId": "800663420",
     "videoHash": "e539bdb112",
     "year": 2023,
-    "description": "",
+    "description": "An intimate documentary exploring cultural identity and our connection to the ocean.",
     "credits": [],
     "order": 2
   },
@@ -50,7 +50,7 @@
     "id": "f003",
     "slug": "passport-sessions-la",
     "title": "The Passport Sessions: LA",
-    "client": "Spotify & Delta",
+    "client": "Spotify & Delta Air Lines",
     "director": "",
     "category": "branded",
     "section": "featured",
@@ -66,9 +66,33 @@
     "videoId": "942814533",
     "videoHash": "e4cdd4c7f8",
     "year": 2024,
-    "description": "",
+    "description": "A Webby Award-winning music and travel series celebrating cultural exchange through creative collaboration.",
     "credits": [],
     "order": 3
+  },
+  {
+    "id": "f016",
+    "slug": "searching-for-amani",
+    "title": "Searching for Amani",
+    "client": "PBS & Al Jazeera",
+    "director": "Debra Aroko & Nicole Gormley",
+    "category": "documentary",
+    "section": "featured",
+    "tags": [
+      "featured",
+      "tv-film"
+    ],
+    "featured": true,
+    "thumbnailUrl": "/images/capabilities/work/searching-for-amani.jpg",
+    "hoverVideoUrl": "",
+    "videoUrl": "https://player.vimeo.com/video/1166438627?h=21ea69d34a",
+    "videoProvider": "vimeo",
+    "videoId": "1166438627",
+    "videoHash": "21ea69d34a",
+    "year": 2024,
+    "description": "A Tribeca award-winning documentary following a young Kenyan journalist as he searches for answers after his father's murder amid a climate resource war.",
+    "credits": [],
+    "order": 4
   },
   {
     "id": "f004",
@@ -91,9 +115,9 @@
     "videoId": "946008623",
     "videoHash": "68b1664311",
     "year": 2024,
-    "description": "",
+    "description": "A Mountainfilm world premiere following Lakota youth and the intergenerational traditions of Indigenous horse relay racing.",
     "credits": [],
-    "order": 4
+    "order": 5
   },
   {
     "id": "f005",
@@ -114,9 +138,9 @@
     "videoId": "490033517",
     "videoHash": "",
     "year": 2020,
-    "description": "",
+    "description": "A sensory exploration of tea, mindfulness and the rituals that connect us.",
     "credits": [],
-    "order": 5
+    "order": 6
   },
   {
     "id": "f006",
@@ -137,9 +161,9 @@
     "videoId": "1067408366",
     "videoHash": "",
     "year": 2025,
-    "description": "",
+    "description": "Human stories from the forefront of energy, technology and infrastructure innovation.",
     "credits": [],
-    "order": 6
+    "order": 7
   },
   {
     "id": "f007",
@@ -163,7 +187,7 @@
     "year": 2024,
     "description": "",
     "credits": [],
-    "order": 7
+    "order": 8
   },
   {
     "id": "f008",
@@ -186,7 +210,7 @@
     "year": 2024,
     "description": "",
     "credits": [],
-    "order": 8
+    "order": 9
   },
   {
     "id": "f009",
@@ -210,7 +234,7 @@
     "year": 2023,
     "description": "",
     "credits": [],
-    "order": 9
+    "order": 10
   },
   {
     "id": "f010",
@@ -240,7 +264,7 @@
         "name": "Jessa Williams"
       }
     ],
-    "order": 10
+    "order": 11
   },
   {
     "id": "f011",
@@ -263,7 +287,7 @@
     "year": 2021,
     "description": "",
     "credits": [],
-    "order": 11
+    "order": 12
   },
   {
     "id": "f012",
@@ -286,7 +310,7 @@
     "year": 2023,
     "description": "",
     "credits": [],
-    "order": 12
+    "order": 13
   },
   {
     "id": "f013",
@@ -309,7 +333,7 @@
     "year": 2019,
     "description": "",
     "credits": [],
-    "order": 13
+    "order": 14
   },
   {
     "id": "f014",
@@ -333,7 +357,7 @@
     "year": 2024,
     "description": "",
     "credits": [],
-    "order": 14
+    "order": 15
   },
   {
     "id": "f015",
@@ -357,7 +381,7 @@
     "year": 2023,
     "description": "",
     "credits": [],
-    "order": 15
+    "order": 16
   },
   {
     "id": "b001",
@@ -380,7 +404,7 @@
     "year": 2024,
     "description": "",
     "credits": [],
-    "order": 16
+    "order": 17
   },
   {
     "id": "b002",
@@ -404,7 +428,7 @@
     "year": 2020,
     "description": "",
     "credits": [],
-    "order": 17
+    "order": 18
   },
   {
     "id": "b003",
@@ -427,7 +451,7 @@
     "year": 2023,
     "description": "",
     "credits": [],
-    "order": 18
+    "order": 19
   },
   {
     "id": "b004",
@@ -450,7 +474,7 @@
     "year": 2021,
     "description": "",
     "credits": [],
-    "order": 19
+    "order": 20
   },
   {
     "id": "b005",
@@ -473,7 +497,7 @@
     "year": 2022,
     "description": "",
     "credits": [],
-    "order": 20
+    "order": 21
   },
   {
     "id": "b006",
@@ -496,7 +520,7 @@
     "year": 2023,
     "description": "",
     "credits": [],
-    "order": 21
+    "order": 22
   },
   {
     "id": "b007",
@@ -519,7 +543,7 @@
     "year": 2024,
     "description": "",
     "credits": [],
-    "order": 22
+    "order": 23
   },
   {
     "id": "b008",
@@ -542,7 +566,7 @@
     "year": 2021,
     "description": "",
     "credits": [],
-    "order": 23
+    "order": 24
   },
   {
     "id": "b009",
@@ -565,7 +589,7 @@
     "year": 2019,
     "description": "",
     "credits": [],
-    "order": 24
+    "order": 25
   },
   {
     "id": "b010",
@@ -589,7 +613,7 @@
     "year": 2023,
     "description": "",
     "credits": [],
-    "order": 25
+    "order": 26
   },
   {
     "id": "t001",
@@ -612,7 +636,7 @@
     "year": 2020,
     "description": "",
     "credits": [],
-    "order": 26
+    "order": 27
   },
   {
     "id": "t002",
@@ -635,7 +659,7 @@
     "year": 2023,
     "description": "",
     "credits": [],
-    "order": 27
+    "order": 28
   },
   {
     "id": "t003",
@@ -658,7 +682,7 @@
     "year": 2019,
     "description": "",
     "credits": [],
-    "order": 28
+    "order": 29
   },
   {
     "id": "t004",
@@ -681,7 +705,7 @@
     "year": 2024,
     "description": "",
     "credits": [],
-    "order": 29
+    "order": 30
   },
   {
     "id": "t005",
@@ -704,7 +728,7 @@
     "year": 2024,
     "description": "",
     "credits": [],
-    "order": 30
+    "order": 31
   },
   {
     "id": "t006",
@@ -727,7 +751,7 @@
     "year": 2024,
     "description": "",
     "credits": [],
-    "order": 31
+    "order": 32
   },
   {
     "id": "t007",
@@ -750,7 +774,7 @@
     "year": 2024,
     "description": "",
     "credits": [],
-    "order": 32
+    "order": 33
   },
   {
     "id": "t008",
@@ -773,7 +797,7 @@
     "year": 2024,
     "description": "",
     "credits": [],
-    "order": 33
+    "order": 34
   },
   {
     "id": "t009",
@@ -797,7 +821,7 @@
     "year": 2022,
     "description": "",
     "credits": [],
-    "order": 34
+    "order": 35
   },
   {
     "id": "t010",
@@ -820,7 +844,7 @@
     "year": 2022,
     "description": "",
     "credits": [],
-    "order": 35
+    "order": 36
   },
   {
     "id": "t011",
@@ -843,7 +867,7 @@
     "year": 2018,
     "description": "",
     "credits": [],
-    "order": 36
+    "order": 37
   },
   {
     "id": "t012",
@@ -866,7 +890,7 @@
     "year": 2024,
     "description": "",
     "credits": [],
-    "order": 37
+    "order": 38
   },
   {
     "id": "t013",
@@ -890,7 +914,7 @@
     "year": 2020,
     "description": "",
     "credits": [],
-    "order": 38
+    "order": 39
   },
   {
     "id": "t014",
@@ -913,6 +937,6 @@
     "year": 2023,
     "description": "",
     "credits": [],
-    "order": 39
+    "order": 40
   }
 ]
