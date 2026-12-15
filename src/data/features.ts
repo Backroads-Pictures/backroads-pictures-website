@@ -26,9 +26,6 @@ export interface FeatureFilm {
   meaning: { word: string; language: string; translation: string; text: string };
   synopsisLabel: string;
   synopsis: string;
-  keyArt: FeatureImage;
-  /** Shown instead of the wide key art on phones */
-  keyArtTall?: FeatureImage;
   stillsLabel: string;
   stillsCredit?: string;
   /** Photo rows: one image runs full width, two or more share a row at matched heights */
@@ -80,18 +77,6 @@ export const features: FeatureFilm[] = [
     synopsisLabel: "Short synopsis",
     synopsis:
       "Searching for Amani, a character-driven coming-of-age story set to the backdrop of a climate crisis, follows thirteen-year-old aspiring journalist, Simon Ali, as he uncovers the mystery surrounding his father’s murder. Simon’s father was killed in 2019, while working as a nature guide in Laikipia’s largest wildlife conservancy. Over the course of three years, Simon searches for the answers his family seeks. As a devastating drought rages through Sub-Saharan Africa, conflict erupts and the collateral damage of a warming world is revealed as he begins to fully understand the forces that led to his father’s death.",
-    keyArt: {
-      src: "/images/work/searching-for-amani/poster-wide.jpg",
-      width: 2046,
-      height: 930,
-      alt: "Searching for Amani poster: Emmy nominated, Outstanding Social Issue Documentary. Simon’s profile filled with scenes from Laikipia",
-    },
-    keyArtTall: {
-      src: "/images/work/searching-for-amani/poster.jpg",
-      width: 1080,
-      height: 1350,
-      alt: "Searching for Amani poster: Emmy nominated, Outstanding Social Issue Documentary",
-    },
     stillsLabel: "From the field",
     stillsCredit: "Photographs by Nicole Gormley",
     stills: [

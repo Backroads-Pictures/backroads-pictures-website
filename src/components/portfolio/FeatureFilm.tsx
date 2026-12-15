@@ -48,8 +48,8 @@ export default function FeatureFilm({
 
       {/* Title, with the Emmy nomination beside it */}
       <div className={`${wrap} mt-16 md:mt-24`}>
-        <header className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:items-end">
-          <div>
+        <header className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+          <div className="min-w-0">
             <p className={label}>{feature.eyebrow}</p>
             <Title className="mt-5 text-[clamp(3.25rem,8vw,8.5rem)] uppercase leading-[0.86] text-brand-cream [word-spacing:-0.06em] font-[family-name:var(--font-anzeigen)]">
               {feature.titleLines.map((line, i) => (
@@ -65,7 +65,7 @@ export default function FeatureFilm({
             alt={feature.topLaurel.alt}
             width={feature.topLaurel.width}
             height={feature.topLaurel.height}
-            className="h-auto w-full max-w-[420px] lg:mb-3"
+            className="h-auto w-full max-w-[400px] shrink-0 lg:w-[32%]"
             style={FLOUR}
           />
         </header>
@@ -96,32 +96,6 @@ export default function FeatureFilm({
         </Reveal>
         <Reveal delay={0.1}>
           <p className={`mt-10 max-w-2xl md:ml-auto md:mt-14 ${serif}`}>{feature.meaning.text}</p>
-        </Reveal>
-      </section>
-
-      {/* Poster: wide on larger screens, the full poster on phones */}
-      <section className="mx-auto mt-28 max-w-[1600px] px-6 md:mt-44 md:px-10">
-        <Reveal>
-          <Image
-            src={feature.keyArt.src}
-            alt={feature.keyArt.alt}
-            width={feature.keyArt.width}
-            height={feature.keyArt.height}
-            sizes="(max-width: 1600px) 100vw, 1600px"
-            quality={90}
-            className={`h-auto w-full rounded-[2px] ${feature.keyArtTall ? "hidden md:block" : ""}`}
-          />
-          {feature.keyArtTall && (
-            <Image
-              src={feature.keyArtTall.src}
-              alt={feature.keyArtTall.alt}
-              width={feature.keyArtTall.width}
-              height={feature.keyArtTall.height}
-              sizes="100vw"
-              quality={90}
-              className="h-auto w-full rounded-[2px] md:hidden"
-            />
-          )}
         </Reveal>
       </section>
 
