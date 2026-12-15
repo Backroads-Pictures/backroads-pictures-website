@@ -15,7 +15,7 @@ export const TEAM = [
   },
   {
     name: "Alison Schweickert",
-    role: "Head of Operations",
+    role: "Head of Operations | Sr. Producer",
     photo: "/images/capabilities/team/alison-schweickert.jpg",
   },
   {
