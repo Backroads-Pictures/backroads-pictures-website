@@ -80,6 +80,8 @@ export const features: FeatureFilm[] = [
     laurels: [
       laurel("03-tribeca-maysles-award-2024.png", 317, "Tribeca Festival 2024, Albert Maysles Award for Best New Documentary Director"),
       laurel("04-raindance-best-doc-2024.png", 298, "Raindance Film Festival 2024, Winner Best Documentary Feature"),
+      laurel("07-kendal-best-environment-2024.png", 309, "Kendal Mountain Festival 2024, Winner Best Environment Film"),
+      laurel("25-dokumentale-documentary-award-2024.png", 343, "Dokumentale 2024 Documentary Award"),
       laurel("06-jackson-wild-finalist-2024.png", 262, "Jackson Wild Finalist 2024"),
       laurel("13-tribeca-selection-2024.png", 338, "Tribeca Festival 2024 Official Selection"),
     ],

@@ -96,7 +96,7 @@ export default function FeatureFilm({
       {/* Festival run */}
       {feature.laurels.length > 0 && !inlineLaurels && (
       <section className={`${wrap} mt-20 md:mt-24`} aria-label="Awards and festivals">
-        <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-8 md:justify-between">
+        <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-8 md:gap-x-10 xl:justify-between">
           {feature.laurels.map((l) => (
             <li key={l.src}>
               <Image src={l.src} alt={l.alt} width={l.width} height={l.height} className="h-16 w-auto md:h-20" style={FLOUR} />
