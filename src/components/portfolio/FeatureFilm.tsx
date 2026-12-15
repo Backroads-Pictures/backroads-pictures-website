@@ -65,7 +65,11 @@ export default function FeatureFilm({
             alt={feature.topLaurel.alt}
             width={feature.topLaurel.width}
             height={feature.topLaurel.height}
-            className="h-auto w-full max-w-[400px] shrink-0 lg:w-[32%]"
+            className={
+              feature.topLaurel.width / feature.topLaurel.height > 3
+                ? "h-auto w-full max-w-[400px] shrink-0 lg:w-[32%]" /* a wide badge, like the Emmy */
+                : "h-24 w-auto shrink-0 self-start md:h-28 lg:h-32" /* a round laurel */
+            }
             style={FLOUR}
           />
         </header>
@@ -74,6 +78,7 @@ export default function FeatureFilm({
       </div>
 
       {/* Festival run */}
+      {feature.laurels.length > 0 && (
       <section className={`${wrap} mt-20 md:mt-24`} aria-label="Awards and festivals">
         <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-8 md:justify-between">
           {feature.laurels.map((l) => (
@@ -83,14 +88,17 @@ export default function FeatureFilm({
           ))}
         </ul>
       </section>
+      )}
 
-      {/* The word the film is named for */}
+      {/* The word or phrase at the heart of the film */}
       <section className={`${wrap} mt-28 md:mt-44`}>
         <Reveal>
-          <p className={label}>
-            {feature.meaning.language} · {feature.meaning.translation}
-          </p>
-          <p className="mt-4 text-[clamp(5.5rem,22vw,22rem)] uppercase leading-[0.78] text-brand-cream font-[family-name:var(--font-anzeigen)]">
+          <p className={label}>{feature.meaning.label}</p>
+          <p
+            className="mt-4 uppercase leading-[0.78] text-brand-cream font-[family-name:var(--font-anzeigen)]"
+            /* Short words run huge; longer phrases scale down to stay on one line */
+            style={{ fontSize: `clamp(3.5rem, ${Math.min(22, 115 / feature.meaning.word.length)}vw, 22rem)` }}
+          >
             {feature.meaning.word}
           </p>
         </Reveal>
@@ -103,7 +111,7 @@ export default function FeatureFilm({
       <section className={`${wrap} mt-20 grid gap-6 md:mt-28 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-16`}>
         <p className={label}>{feature.synopsisLabel}</p>
         <Reveal>
-          <p className="text-lg font-light leading-[1.7] text-brand-cream/80 md:text-[21px]">{feature.synopsis}</p>
+          <p className="whitespace-pre-line text-lg font-light leading-[1.7] text-brand-cream/80 md:text-[21px]">{feature.synopsis}</p>
         </Reveal>
       </section>
 

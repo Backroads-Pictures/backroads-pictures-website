@@ -90,7 +90,7 @@
     "slug": "dancing-warrior",
     "title": "Dancing Warrior",
     "client": "Backroads Original",
-    "director": "",
+    "director": "Peter Goetz & Rachel McDonald",
     "category": "documentary",
     "section": "featured",
     "tags": [
@@ -113,7 +113,8 @@
       "featured": 5,
       "tv-film": 17,
       "originals": 1
-    }
+    },
+    "featurePage": true
   },
   {
     "id": "f005",

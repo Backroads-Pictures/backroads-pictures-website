@@ -21,9 +21,10 @@ export interface FeatureFilm {
   trailerLabel: string;
   /** The headline laurel next to the title */
   topLaurel: FeatureImage;
-  /** The rest of the festival run */
+  /** The rest of the festival run (the row hides when empty) */
   laurels: FeatureImage[];
-  meaning: { word: string; language: string; translation: string; text: string };
+  /** One word or phrase set very large, with a line above and a paragraph under it */
+  meaning: { label: string; word: string; text: string };
   synopsisLabel: string;
   synopsis: string;
   stillsLabel: string;
@@ -42,6 +43,13 @@ const laurel = (file: string, width: number, alt: string): FeatureImage => ({
 
 const still = (name: string, width: number, height: number, alt: string): FeatureImage => ({
   src: `/images/work/searching-for-amani/${name}.jpg`,
+  width,
+  height,
+  alt,
+});
+
+const dwFrame = (n: number, alt: string, width = 3072, height = 1620): FeatureImage => ({
+  src: `/images/decks/dancing-warrior/frames/frame-0${n}.jpg`,
   width,
   height,
   alt,
@@ -69,9 +77,8 @@ export const features: FeatureFilm[] = [
       laurel("13-tribeca-selection-2024.png", 338, "Tribeca Festival 2024 Official Selection"),
     ],
     meaning: {
+      label: "Swahili · Peace",
       word: "Amani",
-      language: "Swahili",
-      translation: "Peace",
       text: "Amani in Swahili translates to Peace. It was the last word Simon’s father said before he was shot. It is Simon’s greatest wish for the region.",
     },
     synopsisLabel: "Short synopsis",
@@ -101,6 +108,49 @@ export const features: FeatureFilm[] = [
       { role: "Produced by", name: "Backroads Pictures" },
       { role: "World premiere", name: "Tribeca Festival 2024" },
       { role: "Broadcast", name: "PBS WORLD (Doc World)\nAl Jazeera Witness" },
+    ],
+  },
+  {
+    slug: "dancing-warrior",
+    titleLines: ["Dancing Warrior"],
+    eyebrow: "A Backroads Original · Short documentary",
+    logline:
+      "A Mountainfilm world premiere following Lakota youth and the intergenerational traditions of Indigenous horse relay racing.",
+    trailerPoster: "/images/decks/dancing-warrior/hero.jpg",
+    trailerLabel: "Official trailer",
+    topLaurel: laurel("10-mountainfilm-2024.png", 254, "Mountainfilm 2024 Official Selection"),
+    laurels: [],
+    meaning: {
+      label: "Pine Ridge Indian Reservation · South Dakota",
+      word: "Indian Relay",
+      text: "A bareback, multi-horse relay with roots in warrior culture. On Pine Ridge it has become a source of identity and hope for Native youth, and for the Dancing Warrior team it is about something bigger than sport: mentorship, cultural preservation, and a reason to believe in the future.",
+    },
+    synopsisLabel: "Synopsis",
+    synopsis:
+      "On windswept hills surrounded by the bluffs of the Lakota Badlands sits the Pine Ridge Indian Reservation. For the native youth, living here can be a struggle – the teen suicide rate is among the highest in the country.\n\nBut many have found hope and purpose in the traditional sport of horse racing known as ‘Indian Relay.’ We follow one teen racing team, named Dancing Warrior, who come together to compete and support each other as they face the challenges of life on the reservation.\n\nWitness the coming-of-age story of Lakota teens, as they find strength in tradition and passion in competition.",
+    stillsLabel: "Stills from the film",
+    stills: [
+      [dwFrame(9, "Riders change horses mid-race in a cloud of dust")],
+      [
+        dwFrame(1, "An elder and a teenage girl lean together beside a pickup at the track"),
+        dwFrame(2, "Young riders on horseback on the open prairie", 2048, 1080),
+      ],
+      [dwFrame(6, "A rider and horse in silhouette against the sunset on a grassy ridge")],
+      [
+        dwFrame(5, "Close-up of a young rider’s face in evening light"),
+        dwFrame(7, "A young rider rests her face against her horse"),
+      ],
+      [
+        dwFrame(3, "A grey horse in golden light, more horses behind it"),
+        dwFrame(4, "Hands on a lead rope against the setting sun"),
+      ],
+      [dwFrame(8, "Three riders sit on a truck tailgate under a dusk sky")],
+    ],
+    credits: [
+      { role: "Directed by", name: "Peter Goetz & Rachel McDonald" },
+      { role: "Cinematography", name: "Amado Parame Stachenfeld" },
+      { role: "Produced by", name: "Backroads Pictures" },
+      { role: "World premiere", name: "Mountainfilm 2024" },
     ],
   },
 ];
