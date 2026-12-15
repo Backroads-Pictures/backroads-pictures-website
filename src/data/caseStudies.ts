@@ -162,7 +162,7 @@ export const caseStudies: CaseStudyData[] = [
     brief:
       "Spotify was building a songwriter series to carry music across borders, and Delta wanted it on board. Together they asked us to develop, write and produce a social-first series for their in-flight partnership, one that would work as well on a seatback screen as in a social feed.",
     approach:
-      "Each episode brings four of Spotify's artists to one of Delta's global hubs for a long weekend: two days in the studio writing, producing and performing an original track, and a day out in the city that shapes it. We made the series with Tooth & Melody, in Colombia and then Los Angeles.",
+      "Each episode brings four of Spotify's artists together in one city for a long weekend: two days in the studio writing, producing and performing an original track, and a day out in the city that shapes it. The first episode was shot in Colombia; the second, made with Tooth & Melody, in Los Angeles.",
     results:
       "The Passport Sessions won the 2025 Webby Award for Best Social Content Series in Arts & Culture, and the series drew 1.1 million views on Instagram.",
     deliverablesLabel: "Per episode",
@@ -328,7 +328,7 @@ export const caseStudies: CaseStudyData[] = [
     deliverablesLabel: "Per film",
     deliverables: [
       "A two-to-three-minute film in 16:9, with burned-in English subtitles and a clean version with caption files",
-      "A 30-second square cut for social",
+      "Short cutdowns for social",
       "Ten high-resolution stills of the people, places and wildlife",
     ],
     image: "/images/case-studies/verra-guatemala.jpg",
