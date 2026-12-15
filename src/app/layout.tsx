@@ -107,6 +107,11 @@ export default function RootLayout({
         {/* Phone browser-bar tint; the script below and BrowserChrome keep it matching the page */}
         <meta name="theme-color" content="#ede5d5" suppressHydrationWarning />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Films play from Vimeo: open those connections before the first hover or click */}
+        <link rel="preconnect" href="https://player.vimeo.com" />
+        <link rel="preconnect" href="https://i.vimeocdn.com" />
+        <link rel="preconnect" href="https://f.vimeocdn.com" />
+        <link rel="dns-prefetch" href="https://vod-adaptive-ak.vimeocdn.com" />
       </head>
       <body
         className={`${garamond.variable} ${anzeigen.variable} ${basisMono.variable} antialiased`}

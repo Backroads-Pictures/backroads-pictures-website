@@ -2,12 +2,14 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import Image from "next/image";
+import type VimeoPlayer from "@vimeo/player";
 import { usePageTransition } from "@/components/layout/PageTransition";
 import type { Project } from "@/types";
 import VideoModal from "./VideoModal";
 import FeatureModal from "./FeatureModal";
 import { getFeature } from "@/data/features";
 import { useIsTouch } from "@/lib/device";
+import { requestPreviewSlot } from "@/lib/previewQueue";
 
 interface ProjectCardProps {
   project: Project;
@@ -22,47 +24,104 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
   /* Phones can't hover, so the title and shade stay on */
   const touch = useIsTouch();
   const showInfo = isHovering || touch;
-  const [preloaded, setPreloaded] = useState(false);
-  const [iframeReady, setIframeReady] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
   const { navigate } = usePageTransition();
 
-  const canPreview =
-    !!project.videoId &&
-    project.videoProvider === "vimeo" &&
-    typeof window !== "undefined" &&
-    window.matchMedia("(pointer: fine)").matches; // desktop only
+  /* ── Hover preview ──────────────────────────────────────
+     Each card loads its Vimeo player when it nears the screen (taking turns
+     with the other cards), plays just long enough to buffer its opening
+     frames, then pauses. Hovering resumes from frames that are already
+     there, so it starts at once, and only the hovered card ever plays. The
+     thumbnail hands over only once frames are actually moving. */
+  const [canPreview, setCanPreview] = useState(false);
+  const [loadIframe, setLoadIframe] = useState(false);
+  const [previewQuality, setPreviewQuality] = useState("540p");
+  const [primed, setPrimed] = useState(false); // opening frames buffered
+  const [moving, setMoving] = useState(false); // frames on screen after a hover
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const playerRef = useRef<VimeoPlayer | null>(null);
+  const hoverRef = useRef(false);
+  const slotRef = useRef<{ release: () => void; hurry: () => void } | null>(null);
 
-  const previewUrl = canPreview
-    ? `https://player.vimeo.com/video/${project.videoId}?${
-        project.videoHash ? `h=${project.videoHash}&` : ""
-      }background=1&autoplay=1&loop=1&muted=1&quality=auto`
-    : "";
+  /* Desktop with a mouse only (decided after mount, so the server HTML matches) */
+  useEffect(() => {
+    setCanPreview(
+      !!project.videoId && project.videoProvider === "vimeo" && window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    );
+  }, [project.videoId, project.videoProvider]);
 
-  /* ── Preload iframe when the card scrolls into view ── */
+  const previewUrl = `https://player.vimeo.com/video/${project.videoId}?${
+    project.videoHash ? `h=${project.videoHash}&` : ""
+  }background=1&autoplay=1&loop=1&muted=1&autopause=0&dnt=1&quality=${previewQuality}`;
+
+  /* Queue the player when the card comes near the screen */
   useEffect(() => {
     if (!canPreview || !cardRef.current) return;
-
+    const card = cardRef.current;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setPreloaded(true);
-          observer.disconnect();
-        }
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        // Enough pixels for the card on this screen, no more: starts faster and never shifts mid-play
+        const px = card.getBoundingClientRect().width * (window.devicePixelRatio || 1);
+        setPreviewQuality(px > 1100 ? "720p" : px > 640 ? "540p" : "360p");
+        slotRef.current = requestPreviewSlot(() => setLoadIframe(true));
+        if (hoverRef.current) slotRef.current.hurry();
       },
-      { rootMargin: "200px" } // start loading 200px before visible
+      { rootMargin: "400px 0px" }
     );
-
-    observer.observe(cardRef.current);
-    return () => observer.disconnect();
+    observer.observe(card);
+    return () => {
+      observer.disconnect();
+      slotRef.current?.release();
+    };
   }, [canPreview]);
+
+  /* Wire the player: buffer, pause, then play only while hovered */
+  useEffect(() => {
+    if (!loadIframe || !iframeRef.current) return;
+    let cancelled = false;
+    let player: VimeoPlayer | null = null;
+
+    import("@vimeo/player").then(({ default: Player }) => {
+      if (cancelled || !iframeRef.current) return;
+      player = new Player(iframeRef.current);
+      playerRef.current = player;
+      let buffered = false;
+
+      player.on("timeupdate", (d: { seconds: number }) => {
+        if (d.seconds <= 0) return;
+        if (!buffered) {
+          buffered = true;
+          setPrimed(true);
+          slotRef.current?.release();
+          if (!hoverRef.current) player?.pause().catch(() => {});
+        }
+        if (hoverRef.current) setMoving(true);
+      });
+      player.on("pause", () => setMoving(false));
+      player.on("error", () => slotRef.current?.release());
+    });
+
+    return () => {
+      cancelled = true;
+      player?.destroy().catch(() => {});
+      playerRef.current = null;
+    };
+  }, [loadIframe]);
 
   const handleMouseEnter = useCallback(() => {
     setIsHovering(true);
+    hoverRef.current = true;
+    slotRef.current?.hurry(); // not loaded yet: this one goes first
+    playerRef.current?.play().catch(() => {});
   }, []);
 
   const handleMouseLeave = useCallback(() => {
     setIsHovering(false);
+    hoverRef.current = false;
+    setMoving(false);
+    playerRef.current?.pause().catch(() => {});
   }, []);
 
   const handleClick = useCallback(() => {
@@ -74,8 +133,8 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
   }, [hasDeck, project.slug, project.featurePage, navigate]);
   const feature = project.featurePage ? getFeature(project.slug) : undefined;
 
-  /* Show video only when hovering AND iframe has finished loading */
-  const showVideo = isHovering && iframeReady;
+  /* The video takes over only while hovered and its frames are moving */
+  const showVideo = isHovering && moving;
 
   /* Thumbnails with black bars baked in are zoomed just past them (measured
      per image in projects.json). The hover preview and the player keep the
@@ -90,26 +149,28 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
         src={project.thumbnailUrl}
         alt={project.title}
         fill
-        className={`object-cover transition-all duration-500 ease-out ${showVideo ? "opacity-0" : "opacity-100"}`}
-        style={{ transform: thumbTransform }}
+        className={`object-cover transition-[transform,opacity] ease-out ${showVideo ? "opacity-0" : "opacity-100"}`}
+        style={{ transform: thumbTransform, transitionDuration: "500ms, 250ms" }}
         sizes="(max-width: 768px) 100vw, 33vw"
         unoptimized
       />
 
-      {/* Vimeo hover preview – preloaded & hidden until hover */}
-      {preloaded && (
+      {/* Vimeo hover preview – buffered and paused until hover */}
+      {loadIframe && (
         <div
-          className={`absolute inset-0 transition-opacity duration-300 ease-out ${
+          className={`absolute inset-0 transition-opacity duration-250 ease-out ${
             showVideo ? "opacity-100" : "opacity-0"
           }`}
+          aria-hidden
         >
           <iframe
+            ref={iframeRef}
             src={previewUrl}
             className="absolute inset-0 w-full h-full pointer-events-none"
             style={{ border: "none" }}
-            allow="autoplay; fullscreen"
+            allow="autoplay; fullscreen; picture-in-picture"
+            tabIndex={-1}
             title={`${project.title} preview`}
-            onLoad={() => setIframeReady(true)}
           />
         </div>
       )}
@@ -172,6 +233,7 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
       <div
         ref={cardRef}
         data-project-card
+        data-preview={showVideo ? "playing" : primed ? "ready" : loadIframe ? "loading" : "idle"}
         className={`group relative aspect-video overflow-hidden bg-brand-card cursor-pointer ${compact ? "rounded-sm" : "rounded-lg"}`}
         onClick={handleClick}
         onMouseEnter={handleMouseEnter}
