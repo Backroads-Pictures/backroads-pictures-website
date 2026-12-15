@@ -30,6 +30,7 @@ export interface FeatureFilm {
   /** Shown instead of the wide key art on phones */
   keyArtTall?: FeatureImage;
   stillsLabel: string;
+  stillsCredit?: string;
   /** Photo rows: one image runs full width, two or more share a row at matched heights */
   stills: FeatureImage[][];
   credits: { role: string; name: string }[];
@@ -92,6 +93,7 @@ export const features: FeatureFilm[] = [
       alt: "Searching for Amani poster: Emmy nominated, Outstanding Social Issue Documentary",
     },
     stillsLabel: "From the field",
+    stillsCredit: "Photographs by Nicole Gormley",
     stills: [
       [still("zebra-wildfire", 1942, 1295, "A zebra stands in the bush as a wildfire burns along the ridge behind it")],
       [

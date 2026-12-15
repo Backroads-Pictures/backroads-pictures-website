@@ -129,7 +129,10 @@ export default function FeatureFilmPage({ project, feature }: { project: Project
       {/* Photos: rows at matched heights (each image's share of the row is its aspect ratio) */}
       {feature.stills.length > 0 && (
         <section className="mx-auto mt-28 max-w-[1600px] px-6 md:mt-40 md:px-10" aria-label={feature.stillsLabel}>
-          <p className={`${label} mb-6`}>{feature.stillsLabel}</p>
+          <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <p className={label}>{feature.stillsLabel}</p>
+            {feature.stillsCredit && <p className="text-sm text-brand-cream/55">{feature.stillsCredit}</p>}
+          </div>
           <div className="flex flex-col gap-3">
             {feature.stills.map((row) => (
               <div key={row[0].src} className="flex flex-col gap-3 md:flex-row">
