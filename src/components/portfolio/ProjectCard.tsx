@@ -147,8 +147,10 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
   }, [hasDeck, project.slug, project.featurePage, navigate]);
   const feature = project.featurePage ? getFeature(project.slug) : undefined;
 
-  /* The video takes over only while hovered and its frames are moving */
-  const showVideo = isHovering && moving;
+  /* A buffered preview is already sitting on a real frame (past any black
+     opening), so it can take over the instant the card is hovered while
+     playback picks up underneath. One still loading waits for moving frames. */
+  const showVideo = isHovering && (primed || moving);
 
   /* Thumbnails with black bars baked in are zoomed just past them (measured
      per image in projects.json). The hover preview and the player keep the
