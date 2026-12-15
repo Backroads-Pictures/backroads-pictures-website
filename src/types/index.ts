@@ -24,6 +24,9 @@ export interface Project {
   sectionOrder?: Partial<Record<WorkSection, number>>;
   /** Opens its own stand-alone film page (see src/data/features.ts) instead of the player pop-up */
   featurePage?: boolean;
+  /** Zoom (and nudge, in % of the card) that crops black bars baked into the
+      thumbnail image. Measured per thumbnail; the still image only. */
+  thumbCrop?: { scale: number; x: number; y: number };
 }
 
 export interface Credit {

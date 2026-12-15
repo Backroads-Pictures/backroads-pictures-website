@@ -9,16 +9,6 @@ import FeatureModal from "./FeatureModal";
 import { getFeature } from "@/data/features";
 import { useIsTouch } from "@/lib/device";
 
-/* Slugs whose Vimeo thumbnails have baked-in letterbox / pillarbox bars.
-   We apply an extra zoom so `object-cover` crops the black borders out. */
-const CROP_BORDER_SLUGS = new Set([
-  "lessons-from-jeju",        // b002 – black letterbox
-  "torn-apart",               // t003 – dark framing
-  "chasing-the-bono",         // t004 – black bars
-  "flamenco-experience-granada", // f013 – dark bars
-  "life-afloat",              // f015 – dark bars
-]);
-
 interface ProjectCardProps {
   project: Project;
   hasDeck?: boolean;
@@ -86,7 +76,12 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
 
   /* Show video only when hovering AND iframe has finished loading */
   const showVideo = isHovering && iframeReady;
-  const needsCrop = CROP_BORDER_SLUGS.has(project.slug);
+
+  /* Thumbnails with black bars baked in are zoomed just past them (measured
+     per image in projects.json). The hover preview and the player keep the
+     film's real framing. */
+  const crop = project.thumbCrop ?? { scale: 1, x: 0, y: 0 };
+  const thumbTransform = `translate(${crop.x}%, ${crop.y}%) scale(${crop.scale * (isHovering ? 1.05 : 1)})`;
 
   const cardContent = (
     <>
@@ -95,11 +90,8 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
         src={project.thumbnailUrl}
         alt={project.title}
         fill
-        className={`object-cover transition-all duration-500 ease-out ${
-          needsCrop
-            ? isHovering ? "scale-[1.2]" : "scale-110"
-            : isHovering ? "scale-105" : "scale-100"
-        } ${showVideo ? "opacity-0" : "opacity-100"}`}
+        className={`object-cover transition-all duration-500 ease-out ${showVideo ? "opacity-0" : "opacity-100"}`}
+        style={{ transform: thumbTransform }}
         sizes="(max-width: 768px) 100vw, 33vw"
         unoptimized
       />

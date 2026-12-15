@@ -254,6 +254,11 @@
     "sectionOrder": {
       "featured": 10,
       "branded": 15
+    },
+    "thumbCrop": {
+      "scale": 1.2821,
+      "x": 0.0,
+      "y": 0.0
     }
   },
   {
@@ -335,10 +340,10 @@
     "featured": false,
     "thumbnailUrl": "https://i.vimeocdn.com/video/1712435600-10f3c8ba5364458963175a10cfa5955b28fde4f01d30d651117e641aaf1e576b-d_1280?region=us",
     "hoverVideoUrl": "",
-    "videoUrl": "https://player.vimeo.com/video/964695095",
+    "videoUrl": "https://player.vimeo.com/video/855902929?h=5deabdde3a",
     "videoProvider": "vimeo",
-    "videoId": "964695095",
-    "videoHash": "",
+    "videoId": "855902929",
+    "videoHash": "5deabdde3a",
     "year": 2023,
     "description": "",
     "credits": [],
@@ -346,6 +351,11 @@
     "sectionOrder": {
       "featured": 13,
       "branded": 43
+    },
+    "thumbCrop": {
+      "scale": 1.4451,
+      "x": 0.0,
+      "y": 0.0
     }
   },
   {
@@ -374,6 +384,11 @@
     "sectionOrder": {
       "featured": 14,
       "branded": 30
+    },
+    "thumbCrop": {
+      "scale": 1.1574,
+      "x": 0.0,
+      "y": 4.17
     }
   },
   {
@@ -430,6 +445,11 @@
     "sectionOrder": {
       "featured": 16,
       "tv-film": 15
+    },
+    "thumbCrop": {
+      "scale": 1.0684,
+      "x": 0.0,
+      "y": 0.0
     }
   },
   {
@@ -588,13 +608,18 @@
     "order": 22,
     "sectionOrder": {
       "branded": 13
+    },
+    "thumbCrop": {
+      "scale": 1.3369,
+      "x": 0.0,
+      "y": 0.0
     }
   },
   {
     "id": "b007",
     "slug": "passport-sessions-colombia",
     "title": "The Passport Sessions: Colombia",
-    "client": "Spotify & Delta",
+    "client": "Spotify & Delta Air Lines",
     "director": "",
     "category": "branded",
     "section": "branded",
@@ -602,13 +627,13 @@
       "branded"
     ],
     "featured": false,
-    "thumbnailUrl": "https://i.vimeocdn.com/video/1877314226-4d0a8a8682609d06663815e90fe74dcfd502eded3baea4f1a7f135f51148b045-d_1280?region=us",
+    "thumbnailUrl": "/images/work/passport-sessions-colombia.jpg",
     "hoverVideoUrl": "",
-    "videoUrl": "https://player.vimeo.com/video/964727660",
+    "videoUrl": "https://player.vimeo.com/video/871618232?h=289490e819",
     "videoProvider": "vimeo",
-    "videoId": "964727660",
-    "videoHash": "",
-    "year": 2024,
+    "videoId": "871618232",
+    "videoHash": "289490e819",
+    "year": 2023,
     "description": "",
     "credits": [],
     "order": 23,
@@ -694,6 +719,11 @@
     "sectionOrder": {
       "branded": 19,
       "originals": 3
+    },
+    "thumbCrop": {
+      "scale": 1.0741,
+      "x": 0.0,
+      "y": 0.27
     }
   },
   {
@@ -748,6 +778,11 @@
     "order": 28,
     "sectionOrder": {
       "tv-film": 4
+    },
+    "thumbCrop": {
+      "scale": 1.0684,
+      "x": 0.0,
+      "y": 0.0
     }
   },
   {
@@ -774,6 +809,11 @@
     "order": 29,
     "sectionOrder": {
       "tv-film": 6
+    },
+    "thumbCrop": {
+      "scale": 1.0384,
+      "x": 0.0,
+      "y": 1.92
     }
   },
   {
@@ -800,6 +840,11 @@
     "order": 30,
     "sectionOrder": {
       "tv-film": 7
+    },
+    "thumbCrop": {
+      "scale": 1.0823,
+      "x": 0.0,
+      "y": 4.11
     }
   },
   {
@@ -852,6 +897,11 @@
     "order": 32,
     "sectionOrder": {
       "tv-film": 10
+    },
+    "thumbCrop": {
+      "scale": 1.4104,
+      "x": 0.0,
+      "y": -0.35
     }
   },
   {
@@ -974,7 +1024,7 @@
       "tv-film"
     ],
     "featured": false,
-    "thumbnailUrl": "https://img.youtube.com/vi/uppdzVXcS9M/maxresdefault.jpg",
+    "thumbnailUrl": "https://img.youtube.com/vi/uppdzVXcS9M/sddefault.jpg",
     "hoverVideoUrl": "",
     "videoUrl": "https://www.youtube.com/embed/uppdzVXcS9M",
     "videoProvider": "youtube",
@@ -986,6 +1036,11 @@
     "order": 37,
     "sectionOrder": {
       "tv-film": 16
+    },
+    "thumbCrop": {
+      "scale": 1.0838,
+      "x": 0.0,
+      "y": 0.0
     }
   },
   {
@@ -1054,7 +1109,7 @@
       "tv-film"
     ],
     "featured": false,
-    "thumbnailUrl": "https://img.youtube.com/vi/eryP10tAFGQ/maxresdefault.jpg",
+    "thumbnailUrl": "https://img.youtube.com/vi/eryP10tAFGQ/sddefault.jpg",
     "hoverVideoUrl": "",
     "videoUrl": "https://www.youtube.com/embed/eryP10tAFGQ",
     "videoProvider": "youtube",
@@ -1066,6 +1121,11 @@
     "order": 40,
     "sectionOrder": {
       "tv-film": 22
+    },
+    "thumbCrop": {
+      "scale": 1.0108,
+      "x": 0.0,
+      "y": 0.0
     }
   },
   {
@@ -1092,7 +1152,12 @@
     "sectionOrder": {
       "branded": 21
     },
-    "videoHash": "b753a93a8a"
+    "videoHash": "b753a93a8a",
+    "thumbCrop": {
+      "scale": 1.0823,
+      "x": 0.0,
+      "y": 4.11
+    }
   },
   {
     "id": "b101",
@@ -1117,6 +1182,11 @@
     "order": 42,
     "sectionOrder": {
       "branded": 22
+    },
+    "thumbCrop": {
+      "scale": 1.0537,
+      "x": 0.0,
+      "y": 2.69
     }
   },
   {
@@ -1317,6 +1387,11 @@
     "order": 50,
     "sectionOrder": {
       "branded": 31
+    },
+    "thumbCrop": {
+      "scale": 1.368,
+      "x": 0.0,
+      "y": 0.34
     }
   },
   {
