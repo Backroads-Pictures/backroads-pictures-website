@@ -289,7 +289,8 @@
       "featured": 11,
       "tv-film": 9,
       "originals": 2
-    }
+    },
+    "featurePage": true
   },
   {
     "id": "f011",

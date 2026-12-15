@@ -29,6 +29,8 @@ export default function FeatureFilm({
   width?: string;
 }) {
   const wrap = `mx-auto ${width} px-6 md:px-10`;
+  const roundTop = feature.topLaurel.width / feature.topLaurel.height <= 3;
+  const inlineLaurels = roundTop && feature.laurels.length > 0 && feature.laurels.length <= 2;
 
   return (
     <>
@@ -60,25 +62,39 @@ export default function FeatureFilm({
               ))}
             </Title>
           </div>
-          <Image
-            src={feature.topLaurel.src}
-            alt={feature.topLaurel.alt}
-            width={feature.topLaurel.width}
-            height={feature.topLaurel.height}
-            className={
-              feature.topLaurel.width / feature.topLaurel.height > 3
-                ? "h-auto w-full max-w-[400px] shrink-0 lg:w-[32%]" /* a wide badge, like the Emmy */
-                : "h-24 w-auto shrink-0 self-start md:h-28 lg:h-32" /* a round laurel */
-            }
-            style={FLOUR}
-          />
+          {feature.topLaurel.width / feature.topLaurel.height > 3 ? (
+            /* A wide badge, like the Emmy */
+            <Image
+              src={feature.topLaurel.src}
+              alt={feature.topLaurel.alt}
+              width={feature.topLaurel.width}
+              height={feature.topLaurel.height}
+              className="h-auto w-full max-w-[400px] shrink-0 lg:w-[32%]"
+              style={FLOUR}
+            />
+          ) : (
+            /* Round laurels: one or two more sit beside it rather than on a row of their own */
+            <div className="flex shrink-0 flex-wrap items-center gap-6 self-start md:gap-8">
+              {[feature.topLaurel, ...(inlineLaurels ? feature.laurels : [])].map((l) => (
+                <Image
+                  key={l.src}
+                  src={l.src}
+                  alt={l.alt}
+                  width={l.width}
+                  height={l.height}
+                  className="h-20 w-auto md:h-28 lg:h-32"
+                  style={FLOUR}
+                />
+              ))}
+            </div>
+          )}
         </header>
 
         <p className={`mt-10 max-w-3xl ${serif}`}>{feature.logline}</p>
       </div>
 
       {/* Festival run */}
-      {feature.laurels.length > 0 && (
+      {feature.laurels.length > 0 && !inlineLaurels && (
       <section className={`${wrap} mt-20 md:mt-24`} aria-label="Awards and festivals">
         <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-8 md:justify-between">
           {feature.laurels.map((l) => (

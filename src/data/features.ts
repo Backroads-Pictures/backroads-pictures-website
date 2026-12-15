@@ -48,6 +48,13 @@ const still = (name: string, width: number, height: number, alt: string): Featur
   alt,
 });
 
+const mmStill = (name: string, height: number, alt: string, width = 2400): FeatureImage => ({
+  src: `/images/work/moving-mountains/${name}.jpg`,
+  width,
+  height,
+  alt,
+});
+
 const dwFrame = (n: number, alt: string, width = 3072, height = 1620): FeatureImage => ({
   src: `/images/decks/dancing-warrior/frames/frame-0${n}.jpg`,
   width,
@@ -151,6 +158,52 @@ export const features: FeatureFilm[] = [
       { role: "Cinematography", name: "Amado Parame Stachenfeld" },
       { role: "Produced by", name: "Backroads Pictures" },
       { role: "World premiere", name: "Mountainfilm 2024" },
+    ],
+  },
+  {
+    slug: "moving-mountains",
+    titleLines: ["Moving Mountains"],
+    eyebrow: "A Backroads Original · Short documentary",
+    logline:
+      "An intimate exploration of one young man’s journey from Oklahoma to Hawaii, finding healing through big wave surfing.",
+    trailerPoster: "/images/work/moving-mountains/shoreline-trees.jpg",
+    trailerLabel: "Official trailer",
+    topLaurel: laurel("09-5point-hayden-kennedy-2024.png", 320, "5Point Adventure Film Festival 2024, Hayden Kennedy Award"),
+    laurels: [laurel("20-micheaux-2025.png", 334, "Micheaux Film Festival 2025 Official Selection")],
+    meaning: {
+      label: "From Oklahoma to the North Shore",
+      word: "Anchor",
+      text: "Tre’lan’s story challenges the narrative of who belongs in outdoor spaces and extreme sports. His journey from Oklahoma to Hawaii’s big wave lineups is a testament to the healing power of nature, and a reminder that transformation is possible even when the odds are stacked against you.",
+    },
+    synopsisLabel: "Short synopsis",
+    synopsis:
+      "A young, Black man from Tulsa, Oklahoma, Tre’lan seeks a new life and travels to a remote island of Hawaii, where he finds peace, for the first time, through connection to nature, and finds meaning, through a newfound love of the ocean and big wave surfing. What seems a pointless pursuit to most, now serves as his anchor in all of life’s challenges.",
+    stillsLabel: "Stills from the film",
+    stills: [
+      [mmStill("wave-ride", 1348, "Tre’lan drops down the face of a breaking wave")],
+      [
+        mmStill("smile-in-the-water", 1351, "Tre’lan smiles as he sits on his board in the water"),
+        mmStill("eyes-closed", 1080, "Close-up of Tre’lan with his eyes closed", 1920),
+      ],
+      [mmStill("na-pali-cliffs", 1347, "Green, fluted sea cliffs drop to the ocean")],
+      [
+        mmStill("aerial-paddle", 1298, "From above, a surfer paddles a red board across deep blue water"),
+        mmStill("spray", 1299, "Tre’lan rides inside a wave through the spray"),
+      ],
+      [
+        mmStill("under-the-wave", 1298, "Underwater, a surfer ducks his board beneath a breaking wave"),
+        mmStill("paddling-out", 1349, "A surfer paddles out below a green headland"),
+      ],
+      [
+        mmStill("dusk-friends", 1345, "Friends sit together on the shore at dusk"),
+        mmStill("collage", 1299, "A collage of Tre’lan among flowers, planets and portraits"),
+      ],
+    ],
+    credits: [
+      { role: "Directed by", name: "Jessa Williams" },
+      { role: "Produced by", name: "Jessa Williams & Peter Goetz" },
+      { role: "Featuring", name: "Tre’lan Michael" },
+      { role: "Award", name: "Hayden Kennedy Award\n5Point Adventure Film Festival 2024" },
     ],
   },
 ];
