@@ -5,6 +5,8 @@ import Image from "next/image";
 import { usePageTransition } from "@/components/layout/PageTransition";
 import type { Project } from "@/types";
 import VideoModal from "./VideoModal";
+import FeatureModal from "./FeatureModal";
+import { getFeature } from "@/data/features";
 import { useIsTouch } from "@/lib/device";
 
 /* Slugs whose Vimeo thumbnails have baked-in letterbox / pillarbox bars.
@@ -74,14 +76,13 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
   }, []);
 
   const handleClick = useCallback(() => {
-    if (project.featurePage) {
-      navigate(`/work/${project.slug}`);
-    } else if (hasDeck) {
+    if (hasDeck && !project.featurePage) {
       navigate(`/decks/${project.slug}`);
     } else {
       setIsModalOpen(true);
     }
   }, [hasDeck, project.slug, project.featurePage, navigate]);
+  const feature = project.featurePage ? getFeature(project.slug) : undefined;
 
   /* Show video only when hovering AND iframe has finished loading */
   const showVideo = isHovering && iframeReady;
@@ -187,8 +188,13 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
         {cardContent}
       </div>
 
+      {/* Big films open their whole story in the pop-up */}
+      {feature && (
+        <FeatureModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} project={project} feature={feature} />
+      )}
+
       {/* Video Modal (only for non-deck projects) */}
-      {!hasDeck && !project.featurePage && (
+      {!hasDeck && !feature && (
         <VideoModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
