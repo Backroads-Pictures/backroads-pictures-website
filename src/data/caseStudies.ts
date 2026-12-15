@@ -1,10 +1,18 @@
 /*
- * Case studies for Work With Us and /case-studies/[slug].
+ * Case studies for Work With Us, /case-studies and /case-studies/[slug].
  *
- * Metrics come from the "Backroads Pictures Case Studies" sheet (team Drive);
- * testimonials from the linked case-study docs; story text from the
- * capabilities deck (src/data/capabilities.ts). Keep numbers in sync with the
- * sheet when it changes.
+ * Sources (team Drive), so the facts stay checkable:
+ *   - Metrics: the "Backroads Pictures Case Studies" sheet. Keep numbers in sync.
+ *   - Testimonials: the RAL and Verra case-study docs.
+ *   - Brief / approach / results: the capabilities deck (src/data/capabilities.ts),
+ *     Spotify's Passport Sessions SOW, Verra's Impact Campaign brief and our
+ *     Verra proposal, the RAL case-study doc and the films' credit lists.
+ *   - Deliverables: the Spotify SOW + deck, the Verra film specs, the CI credit
+ *     lists, and the films' Vimeo runtimes.
+ *   - Credits: the films' credit lists (CI: Colombia, Oaxaca, Portugal and
+ *     Cambodia lists; Spotify: Passport Sessions Episode 2 credits). Patagonia and
+ *     Rivers Are Life only list what the site data / RAL testimonial confirm;
+ *     Verra has no credit list yet, so it shows none.
  */
 
 export interface Metric {
@@ -49,14 +57,34 @@ export interface PartnerLogo {
   displayHeight: number;
 }
 
+export interface CreditLine {
+  role: string;
+  names: string;
+}
+
+export interface Credits {
+  /** Says which films the credits cover, when it isn't all of them */
+  note?: string;
+  lines: CreditLine[];
+}
+
 export interface CaseStudyData {
   slug: string;
   partner: string;
   title: string;
-  /** One line for the card */
+  /** One line for the cards */
   summary: string;
-  /** Case-study page story, one string per paragraph */
-  story: string[];
+  /** What the partner asked for */
+  brief: string;
+  /** How we made it */
+  approach: string;
+  /** What it achieved */
+  results: string;
+  /** What we delivered, one item per line */
+  deliverables: string[];
+  /** Heading over the deliverables, e.g. "Per episode" (defaults to "Deliverables") */
+  deliverablesLabel?: string;
+  credits?: Credits;
   /** Card + hero image: a project slug (uses its thumbnail) or an image path */
   imageProject?: string;
   image?: string;
@@ -83,10 +111,21 @@ export const caseStudies: CaseStudyData[] = [
     title: "Daughter of the Sea",
     summary:
       "A film series for Patagonia's Marine Protected Areas campaign, led by the story of a woman who returns to Mara Island to dive with the haenyeo.",
-    story: [
-      "Patagonia commissioned a series of character-driven films about the power of nature. At its heart is Daughter of the Sea: a woman leaves corporate Seoul and returns to Mara Island to dive with the haenyeo, as her mother and grandmother did.",
-      "Built to move audiences, the series helped generate hundreds of thousands of petition signatures that influenced government policy, contributing to the official expansion of marine protected areas in South Korea.",
+    brief:
+      "Patagonia asked for character-driven films about the power of nature, made to move people to act. At the heart of it was a campaign for marine protected areas in South Korea, home to the haenyeo, the island women who dive these waters.",
+    approach:
+      "We told it through one woman's homecoming. In Daughter of the Sea, directed by Nicole Gormley, she leaves corporate Seoul and returns to Mara Island to dive with the haenyeo, as her mother and grandmother did. Around it sit three more films: Lessons from Jeju, Hot Pink Dolphins and Jalpi.",
+    results:
+      "The series helped gather hundreds of thousands of petition signatures, contributing to the official expansion of marine protected areas in South Korea. Across YouTube, Instagram and TikTok the films drew more than 2 million engagements. Daughter of the Sea won at Jackson Wild and was selected for Mountainfilm, and Lessons from Jeju earned Director's Choice at Woods Hole.",
+    deliverables: [
+      "Daughter of the Sea, an 18-minute documentary",
+      "Lessons from Jeju, a 13-minute documentary",
+      "Hot Pink Dolphins and Jalpi, two short films",
+      "Released across YouTube, Instagram and TikTok",
     ],
+    credits: {
+      lines: [{ role: "Director", names: "Nicole Gormley (Daughter of the Sea, Lessons from Jeju)" }],
+    },
     imageProject: "daughter-of-the-sea",
     imageAlt: "Daughter of the Sea — a haenyeo diver underwater",
     metrics: [
@@ -120,10 +159,37 @@ export const caseStudies: CaseStudyData[] = [
     ],
     title: "The Passport Sessions",
     summary: "A Webby Award-winning music and travel series made with Spotify and Delta.",
-    story: [
-      "Delta and Spotify asked us to develop, write and produce a social-first series for their in-flight partnership. In each episode, four of Spotify's artists meet in one of Delta's global hubs and spend a long weekend writing, producing and performing an original track.",
-      "Every episode shipped as a full package for Delta's in-flight entertainment and social channels: a 15-minute documentary, a 60-second trailer and a suite of 60-, 30- and 15-second Reels for Instagram and TikTok.",
+    brief:
+      "Spotify was building a songwriter series to carry music across borders, and Delta wanted it on board. Together they asked us to develop, write and produce a social-first series for their in-flight partnership, one that would work as well on a seatback screen as in a social feed.",
+    approach:
+      "Each episode brings four of Spotify's artists to one of Delta's global hubs for a long weekend: two days in the studio writing, producing and performing an original track, and a day out in the city that shapes it. We made the series with Tooth & Melody, in Colombia and then Los Angeles.",
+    results:
+      "The Passport Sessions won the 2025 Webby Award for Best Social Content Series in Arts & Culture, and the series drew 1.1 million views on Instagram.",
+    deliverablesLabel: "Per episode",
+    deliverables: [
+      "A 15-minute documentary for Delta's in-flight entertainment and Spotify's channels",
+      "A 60-second trailer",
+      "Three 60-second, three 30-second and three 15-second Reels for Instagram and TikTok",
+      "Two episodes so far: Colombia and Los Angeles",
     ],
+    credits: {
+      note: "The Passport Sessions: Los Angeles",
+      lines: [
+        { role: "Directors", names: "Peter Goetz, Mick Kelleher" },
+        { role: "Writer", names: "Peter Goetz" },
+        {
+          role: "Executive producers",
+          names: "Isabelle Homola, Joe Esstman, Enrique Marquez Paris, Mick Kelleher, Peter Goetz, Kevin Hoban",
+        },
+        {
+          role: "Producers",
+          names: "Allen Chen, Sam Silberberg, Laura Marin Rodriguez, Jacqueline Ankner, Ali Zeren, Alison Schweickert, Quendi Lara Cook",
+        },
+        { role: "Director of photography", names: "Leco Moura" },
+        { role: "Editor", names: "Fernando Cardoso" },
+        { role: "Colorist", names: "Jensen Vinca" },
+      ],
+    },
     imageProject: "passport-sessions-la",
     imageAlt: "The Passport Sessions — an artist recording in the studio",
     metrics: [
@@ -148,10 +214,24 @@ export const caseStudies: CaseStudyData[] = [
     title: "Rivers Are Life",
     summary:
       "Eight short documentaries about the people whose lives are bound to rivers, from the Nile to Baltimore.",
-    story: [
-      "Our collaboration with Rivers Are Life spans eight films, from domestic short documentaries to an international multi-part series, each following people whose lives and livelihoods are bound to a river.",
-      "The films have travelled widely on the festival circuit, from Wild & Scenic and Lookout Wild to the Dana Point and Golden State film festivals, and Life Afloat took home a Gold Telly.",
+    brief:
+      "Rivers Are Life, a documentary series from BeAlive Studios, follows people whose lives and livelihoods are bound to a river. Its team asked us to find those people and tell their stories, from domestic short documentaries to an international multi-part series.",
+    approach:
+      "We've worked river by river: the Nile, the floating villages of Cambodia, Baltimore, Memphis and the tidal bore of Indonesia's Bono. Peter Goetz directs in the field and Kevin Hoban produces. For Amazon Unveiled: From Source to Sea, we followed the Amazon from the glaciers of the Andes that feed it to Manaus and Macapá.",
+    results:
+      "The films have drawn 2.2 million views on YouTube and travelled widely on the festival circuit. Life Afloat won a Gold Telly and Best Cinematography at the Golden State Film Festival, Mr. Trash Wheel was named Best Environmental Short Documentary at Dana Point, and the films screened at Wild & Scenic, Lookout Wild and the Colorado Environmental Film Festival.",
+    deliverables: [
+      "Short documentaries for the series, each with its own trailer",
+      "Amazon Unveiled: From Source to Sea, a multi-part series",
+      "Broadcast-ready delivery, from music cue sheets to caption and footage logs",
     ],
+    credits: {
+      lines: [
+        { role: "Field director", names: "Peter Goetz" },
+        { role: "Producer", names: "Kevin Hoban" },
+        { role: "Executive producer, Rivers Are Life", names: "Clif Briley" },
+      ],
+    },
     imageProject: "gifts-of-the-nile",
     imageAlt: "Gifts of the Nile — a Rivers Are Life film",
     metrics: [
@@ -185,6 +265,7 @@ export const caseStudies: CaseStudyData[] = [
       "study-aboard",
       "future-forward",
       "river-of-angels",
+      "amazon-unveiled",
     ],
   },
   {
@@ -196,11 +277,28 @@ export const caseStudies: CaseStudyData[] = [
     ],
     title: "Priceless Planet Coalition",
     summary:
-      "Restoration stories for the Priceless Planet Coalition, from Colombia and Mexico to Cambodia, the Philippines and West Papua.",
-    story: [
-      "When Conservation International and Mastercard joined forces for the Priceless Planet Coalition, with a goal of planting 100 million trees across 18 projects on six continents, we travelled across landscapes and cultures to make short documentaries and social-first cutdowns about the people behind the mission.",
-      "Much of this work happens with Indigenous communities, in places where access is earned, not granted. We approach every story with care, honoring ancestral knowledge and showing how it meets the restoration science of today.",
+      "Restoration stories for the Priceless Planet Coalition, from Colombia and Mexico to Portugal, Cambodia and the Philippines.",
+    brief:
+      "Conservation International and Mastercard formed the Priceless Planet Coalition with a goal of planting 100 million trees across 18 projects on six continents. They asked us to show the people behind the mission, and the effort to bring ancestral knowledge and today's restoration science together.",
+    approach:
+      "Much of this work happens with Indigenous communities, in places where access is earned, not granted. We began in Colombia with the Arhuaco people, then travelled to Oaxaca, Portugal, Cambodia and the Philippines, building trust before the cameras came out and treating every story with care.",
+    results:
+      "Five films from four continents, each putting faces to the Coalition's restoration work, with social-first cutdowns that have drawn 36,000 views on Instagram.",
+    deliverables: [
+      "Five short documentaries: Colombia, Oaxaca (Mexico), Portugal, Cambodia and the Philippines",
+      "Social-first cutdowns of each film",
+      "Made in partnership with the Priceless Planet Coalition, Conservation International and the World Resources Institute",
     ],
+    credits: {
+      note: "From the Colombia, Oaxaca, Portugal and Cambodia films",
+      lines: [
+        { role: "Director", names: "Peter Goetz" },
+        { role: "Producers", names: "Peter Goetz, Kevin Hoban" },
+        { role: "Directors of photography", names: "Campbell Brewer, Leco Moura, Yuri Sardenburg" },
+        { role: "Editor", names: "Carlos Rafael Betancourt" },
+        { role: "Music", names: "Duina Del Mar, Gregory Johnson" },
+      ],
+    },
     imageProject: "priceless-planet-colombia",
     imageAlt: "Priceless Planet Coalition — Colombia",
     metrics: [
@@ -212,14 +310,7 @@ export const caseStudies: CaseStudyData[] = [
       "priceless-planet-mexico",
       "priceless-planet-philippines",
       "priceless-planet-cambodia",
-    ],
-    extraFilms: [
-      {
-        title: "West Papua",
-        thumbnail: "/images/capabilities/work-hd/ci-west-papua.jpg",
-        videoId: "855903959",
-        videoHash: "07c0950587",
-      },
+      "priceless-planet-portugal",
     ],
   },
   {
@@ -228,9 +319,17 @@ export const caseStudies: CaseStudyData[] = [
     title: "Impact Campaign Films",
     summary:
       "Films for Verra's impact campaigns, meeting the people behind certified climate and community projects.",
-    story: [
-      "Verra sets the world's leading standards for climate action and sustainable development. We make the films for its impact campaigns, travelling to certified projects to find the most compelling characters and moments, and shaping each story with clarity and heart.",
-      "Much of the work is with communities telling their own stories on camera, so we treat every interview with respect. It matters to Verra, and to us, that the people on screen feel seen and honored.",
+    brief:
+      "Verra sets the world's leading standards for climate action and sustainable development. For its Impact Campaign it wanted to show, on the ground, what those standards change, for the climate, for nature and for people. In Verra's own words: “There is a story behind every credit.”",
+    approach:
+      "We travel to certified projects to find the people at their heart: project developers, scientists and the communities who live with the results. Each film starts with discovery calls, casting and a creative plan, then interviews and vérité in the field, from Kenya and Senegal to Guatemala's Caribbean coast and Pakistan. Much of it is people telling their own stories on camera, so we treat every interview with respect.",
+    results:
+      "Six films so far, and a partnership Verra renewed into 2025. Its team tells us partners and participants keep noticing how thoughtfully the interviews are handled, and that the people on screen feel seen and honored.",
+    deliverablesLabel: "Per film",
+    deliverables: [
+      "A two-to-three-minute film in 16:9, with burned-in English subtitles and a clean version with caption files",
+      "A 30-second square cut for social",
+      "Ten high-resolution stills of the people, places and wildlife",
     ],
     image: "/images/case-studies/verra-guatemala.jpg",
     imageAlt: "A Verra impact film in Caribbean Guatemala",

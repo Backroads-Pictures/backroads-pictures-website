@@ -5,16 +5,18 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import type { CSSProperties } from "react";
 import { caseStudies } from "@/data/caseStudies";
-import { getResolvedCaseStudy } from "@/lib/caseStudies";
+import { getAllCaseStudies, getResolvedCaseStudy, type ResolvedCaseStudy } from "@/lib/caseStudies";
 import { getAllProjects } from "@/lib/projects";
 import ProjectCard from "@/components/portfolio/ProjectCard";
 import TextLaurel from "@/components/case-studies/TextLaurel";
 
 /*
- * Case study — minimal one-pager:
+ * Case study — compact one-pager, then the detail:
  *   top left   four videos (2 × 2), brand name underneath
  *   right      viewership numbers and laurels
- *   full width the story, then the testimonial
+ *   then       the brief, our approach, results (three columns)
+ *   then       deliverables, credits, the rest of the series
+ *   then       testimonial, and previous / all / next
  */
 
 interface Props {
@@ -63,6 +65,13 @@ export default async function CaseStudyPage({ params }: Props) {
     : "";
   const filmCount = cs.metrics.find((m) => m.label === "Films");
   const views = cs.metrics.filter((m) => /views/i.test(m.label));
+  const detailCols = 1 + (cs.credits ? 1 : 0) + (moreFilms.length > 0 ? 1 : 0);
+
+  // Previous / next, looping round the list
+  const all = getAllCaseStudies();
+  const at = all.findIndex((c) => c.slug === cs.slug);
+  const prev = all[(at - 1 + all.length) % all.length];
+  const next = all[(at + 1) % all.length];
 
   return (
     <main className="min-h-svh bg-brand-bg px-6 md:px-10 pt-6 pb-16">
@@ -155,17 +164,62 @@ export default async function CaseStudyPage({ params }: Props) {
           </aside>
         </div>
 
-        {/* Story — stacked paragraphs across the page, under the videos and the laurels */}
-        <section className="mt-10 border-t border-brand-green/15 pt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_22rem] gap-8 lg:gap-12 text-brand-text">
-          <div className={`space-y-5 text-[17px] md:text-[19px] leading-relaxed ${moreFilms.length === 0 ? "lg:col-span-2" : ""}`}>
-            {cs.story.map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
-            ))}
+        {/* The story in three parts: what they asked for, how we made it, what it did */}
+        <section className="mt-10 border-t border-brand-green/15 pt-6 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 text-brand-text">
+          {(
+            [
+              ["The brief", cs.brief],
+              ["Our approach", cs.approach],
+              ["Results", cs.results],
+            ] as const
+          ).map(([heading, text]) => (
+            <div key={heading}>
+              <h2 className={label}>{heading}</h2>
+              <p className="mt-3 text-[17px] md:text-[18px] leading-relaxed">{text}</p>
+            </div>
+          ))}
+        </section>
+
+        {/* What we made and who made it, beside the rest of the series */}
+        <section
+          className={`mt-12 border-t border-brand-green/15 pt-6 grid grid-cols-1 gap-10 lg:gap-12 text-brand-text ${
+            detailCols === 3
+              ? "md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_22rem]"
+              : detailCols === 2
+                ? "md:grid-cols-2"
+                : ""
+          }`}
+        >
+          <div>
+            <h2 className={label}>{cs.deliverablesLabel ?? "Deliverables"}</h2>
+            <ul className="mt-3 divide-y divide-brand-green/10 border-y border-brand-green/10 text-[15px] leading-snug">
+              {cs.deliverables.map((d) => (
+                <li key={d} className="py-3">
+                  {d}
+                </li>
+              ))}
+            </ul>
           </div>
+
+          {cs.credits && (
+            <div>
+              <h2 className={label}>Credits</h2>
+              {cs.credits.note && <p className={`mt-3 text-[16px] italic ${muted} ${serif}`}>{cs.credits.note}</p>}
+              <dl className="mt-3 divide-y divide-brand-green/10 border-y border-brand-green/10 text-[15px] leading-snug">
+                {cs.credits.lines.map((c) => (
+                  <div key={c.role} className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-4 py-3">
+                    <dt className={`text-[13px] ${muted}`}>{c.role}</dt>
+                    <dd>{c.names}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+
           {moreFilms.length > 0 && (
-            <div className={`text-[14px] ${muted}`}>
-              <p className="mb-1">Also in the series</p>
-              <ul className="text-brand-text">
+            <div className={`text-[14px] ${muted} ${detailCols === 3 ? "md:col-span-2 lg:col-span-1" : ""}`}>
+              <h2 className={label}>Also in the series</h2>
+              <ul className="mt-3 text-brand-text">
                 {moreFilms.map((f) => (
                   <li key={f.id}>
                     <span className={muted}>-- </span>
@@ -207,7 +261,51 @@ export default async function CaseStudyPage({ params }: Props) {
             </figure>
           </section>
         )}
+
+        {/* Move between case studies */}
+        <nav aria-label="More case studies" className="mt-16 border-t border-brand-green/15 pt-8">
+          <div className="grid grid-cols-2 gap-6 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-center">
+            <NeighbourLink study={prev} direction="previous" />
+            <Link
+              href="/case-studies"
+              className="tap-target order-last col-span-2 justify-self-center text-[12px] uppercase tracking-[0.14em] font-medium text-brand-green hover:text-[#606c38] transition-colors duration-300 md:order-none md:col-span-1"
+            >
+              All case studies
+            </Link>
+            <NeighbourLink study={next} direction="next" />
+          </div>
+        </nav>
       </div>
     </main>
+  );
+}
+
+/* A neighbouring case study: its picture, partner and title */
+function NeighbourLink({ study, direction }: { study: ResolvedCaseStudy; direction: "previous" | "next" }) {
+  const isNext = direction === "next";
+  return (
+    <Link
+      href={`/case-studies/${study.slug}`}
+      className={`group flex items-center gap-4 ${isNext ? "flex-row-reverse text-right" : ""}`}
+    >
+      <span className="relative hidden aspect-video w-28 shrink-0 overflow-hidden bg-brand-card sm:block lg:w-36">
+        <Image
+          src={study.imageSrc}
+          alt=""
+          fill
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+          sizes="144px"
+        />
+      </span>
+      <span className="min-w-0">
+        <span className={`block ${label}`}>
+          {isNext ? "Next" : "Previous"} <span aria-hidden>{isNext ? "→" : "←"}</span>
+        </span>
+        <span className="mt-1 block text-[15px] md:text-[17px] font-medium leading-snug text-brand-green group-hover:underline underline-offset-4">
+          {study.partner}
+        </span>
+        <span className={`block text-[14px] ${muted}`}>{study.title}</span>
+      </span>
+    </Link>
   );
 }

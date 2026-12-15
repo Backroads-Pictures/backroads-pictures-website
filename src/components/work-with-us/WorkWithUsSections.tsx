@@ -32,7 +32,10 @@ export function CaseStudies({ caseStudies }: { caseStudies: CaseStudyCardData[] 
             <Eyebrow>Selected work</Eyebrow>
             <Heading size="md">Case studies</Heading>
           </div>
-          <CtaLink href="/work">All work</CtaLink>
+          <div className="flex flex-wrap items-center justify-end gap-x-8 gap-y-2">
+            <CtaLink href="/case-studies">All case studies</CtaLink>
+            <CtaLink href="/work">All work</CtaLink>
+          </div>
         </Reveal>
 
         {/* Three shared rows (picture, title, numbers) so captions line up */}
