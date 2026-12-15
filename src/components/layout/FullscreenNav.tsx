@@ -110,9 +110,10 @@ export default function FullscreenNav({ onClose }: FullscreenNavProps) {
       exit="exit"
       className="fixed inset-x-0 top-0 z-30 bg-brand-green-raw overflow-hidden"
     >
-      <div className="h-dvh flex flex-col px-safe pt-28 pb-safe md:pb-10">
+      {/* Scrolls only if a screen is ever too short for the list */}
+      <div className="h-dvh flex flex-col overflow-y-auto overscroll-contain px-safe pt-28 pb-safe md:pb-10 short:pt-20 short:pb-4">
         {/* ── links ── */}
-        <nav className="flex flex-col gap-1 md:gap-3 flex-1">
+        <nav className="flex flex-col gap-1 md:gap-3 short:gap-0 flex-1">
           {navItems.map((item, index) => (
             <Link key={item.href} href={item.href} onClick={onClose}>
               <motion.p
@@ -128,7 +129,7 @@ export default function FullscreenNav({ onClose }: FullscreenNavProps) {
                     ? "open"
                     : "closed"
                 }
-                className="text-[clamp(2.5rem,6vw,5.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-brand-cream cursor-pointer"
+                className="text-[clamp(2.5rem,6vw,5.5rem)] short:text-[min(2.5rem,9svh)] font-semibold leading-[1.05] tracking-[-0.035em] text-brand-cream cursor-pointer"
               >
                 {getChars(item.label, index)}
               </motion.p>

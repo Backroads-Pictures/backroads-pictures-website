@@ -3,6 +3,9 @@
 /* dark: utilities follow the site's own light/dark switch, not the OS */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* short: a phone turned on its side (little height to work with) */
+@custom-variant short (@media (orientation: landscape) and (max-height: 520px));
+
 @theme {
   --color-brand-bg: #ede5d5;
   --color-brand-bg-alt: #e5dccb;
@@ -206,4 +209,37 @@ html.cinematic [data-project-card] {
 /* Room for the home indicator under the last thing on the page */
 @utility pb-safe {
   padding-bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 0.75rem));
+}
+
+/* Top-right corner that stays clear of the notch and rounded screen corners
+   (close buttons on pop-ups) */
+@utility corner-safe {
+  top: max(1.5rem, calc(env(safe-area-inset-top) + 0.75rem));
+  right: max(1.5rem, calc(env(safe-area-inset-right) + 0.75rem));
+}
+
+/* ── Every device ───────────────────────────────────────── */
+
+/* Keyboard users (laptops, tablets with keyboards) can always see where they
+   are. Mouse and touch never show the ring. */
+:where(a, button, [role="button"], [role="switch"], [role="tab"], input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* People who've asked their device for less motion get a calm site:
+   no smooth-scroll glide, no looping marquees, near-instant transitions */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

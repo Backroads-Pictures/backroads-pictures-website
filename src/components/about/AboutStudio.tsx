@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
+import { motion, useMotionValue, useMotionValueEvent, useScroll } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/device";
 import { COUNTRIES_WORKED } from "@/data/locations";
 import { Eyebrow, Heading } from "@/components/work-with-us/parts";
 
@@ -127,7 +128,8 @@ function GlacierScene({ alaska, animate }: { alaska: React.ReactNode; animate: b
 }
 
 export default function AboutStudio() {
-  const reduce = useReducedMotion();
+  // Settled after hydration, so the server's HTML always matches the first render
+  const reduce = usePrefersReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);

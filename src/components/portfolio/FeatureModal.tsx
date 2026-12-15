@@ -56,7 +56,7 @@ export default function FeatureModal({
           {/* Close button */}
           <button
             onClick={onClose}
-            className="tap-target absolute right-6 top-6 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-brand-cream/10 text-brand-cream backdrop-blur-md transition-colors duration-200 hover:bg-brand-cream/20"
+            className="tap-target corner-safe absolute z-20 flex h-10 w-10 items-center justify-center rounded-full bg-brand-cream/10 text-brand-cream backdrop-blur-md transition-colors duration-200 hover:bg-brand-cream/20"
             aria-label="Close"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden>

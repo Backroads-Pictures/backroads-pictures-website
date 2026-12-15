@@ -15,7 +15,7 @@ export const THEME_KEY = "brp-theme";
 const EVENT = "brp-theme-change";
 
 /* Runs in <head> before the page paints, so there's no flash of the wrong view */
-export const themeScript = `try{if(localStorage.getItem("${THEME_KEY}")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}`;
+export const themeScript = `try{if(localStorage.getItem("${THEME_KEY}")==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#000000"}}catch(e){}`;
 
 export function getTheme(): Theme {
   return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";

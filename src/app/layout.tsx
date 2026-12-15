@@ -13,6 +13,8 @@ import ContentWrapper from "@/components/layout/ContentWrapper";
 import FooterWrapper from "@/components/layout/FooterWrapper";
 import CustomCursor from "@/components/ui/CustomCursor";
 import PageTransitionProvider from "@/components/layout/PageTransition";
+import BrowserChrome from "@/components/layout/BrowserChrome";
+import MotionProvider from "@/providers/MotionProvider";
 import { themeScript } from "@/lib/theme";
 
 const garamond = localFont({
@@ -76,6 +78,10 @@ export const metadata: Metadata = {
   description:
     "An Emmy-nominated and Webby Award-winning creative studio bringing the craft of independent cinema to global brands, entertainment platforms and mission-driven organizations.",
   applicationName: SITE_NAME,
+  // Home-screen label on iPhone
+  appleWebApp: { title: "Backroads" },
+  // Stop phones turning numbers and places in our copy into call/map links
+  formatDetection: { telephone: false, address: false, email: false },
   // Canonical URL and og:url are set per page (pageMetadata), so no page inherits "/"
   openGraph: {
     siteName: SITE_NAME,
@@ -98,23 +104,28 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Phone browser-bar tint; the script below and BrowserChrome keep it matching the page */}
+        <meta name="theme-color" content="#ede5d5" suppressHydrationWarning />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body
         className={`${garamond.variable} ${anzeigen.variable} ${basisMono.variable} antialiased`}
       >
         <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
-        <IntroProvider>
-          <PageTransitionProvider>
-            <CustomCursor />
-            <IntroAnimation />
-            <Header />
-            <ContentWrapper>{children}</ContentWrapper>
-            <FooterWrapper>
-              <Footer />
-            </FooterWrapper>
-          </PageTransitionProvider>
-        </IntroProvider>
+        <BrowserChrome />
+        <MotionProvider>
+          <IntroProvider>
+            <PageTransitionProvider>
+              <CustomCursor />
+              <IntroAnimation />
+              <Header />
+              <ContentWrapper>{children}</ContentWrapper>
+              <FooterWrapper>
+                <Footer />
+              </FooterWrapper>
+            </PageTransitionProvider>
+          </IntroProvider>
+        </MotionProvider>
       </body>
     </html>
   );

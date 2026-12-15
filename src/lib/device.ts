@@ -24,3 +24,20 @@ export function isTouch() {
 export function useIsTouch() {
   return useSyncExternalStore(subscribe, isTouch, () => false);
 }
+
+/*
+ * Has the visitor asked their device for less motion? Like useIsTouch this is
+ * false on the server and during hydration, then the real answer, so a page
+ * that swaps in a calmer layout never mismatches the server's HTML.
+ */
+const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeReduced(cb: () => void) {
+  const mq = window.matchMedia(REDUCED_QUERY);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+
+export function usePrefersReducedMotion() {
+  return useSyncExternalStore(subscribeReduced, () => window.matchMedia(REDUCED_QUERY).matches, () => false);
+}
