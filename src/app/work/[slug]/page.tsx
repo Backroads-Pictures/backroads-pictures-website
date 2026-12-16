@@ -39,7 +39,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: projectDescription(project.title, project.client, project.description),
     path: `/work/${project.slug}`,
     type: "video.other",
-    image: project.thumbnailUrl ? { url: project.thumbnailUrl, alt: project.title } : undefined,
   });
 }
 

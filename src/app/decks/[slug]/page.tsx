@@ -23,7 +23,6 @@ export async function generateMetadata({ params }: DeckRouteProps) {
     title: project.title,
     description: deck.synopsis,
     path: `/decks/${slug}`,
-    image: project.thumbnailUrl ? { url: project.thumbnailUrl, alt: project.title } : undefined,
   });
 }
 

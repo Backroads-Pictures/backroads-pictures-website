@@ -20,7 +20,6 @@ export const metadata = pageMetadata({
   description:
     "Founded in 2016 by Peter Goetz and Kevin Hoban, Backroads Pictures makes character-driven documentary and branded films with filmmakers worldwide.",
   path: "/about",
-  image: { url: "/images/about-hero.jpg", width: 2048, height: 1366, alt: "Backroads Pictures filming on location" },
 });
 
 export default function AboutPage() {

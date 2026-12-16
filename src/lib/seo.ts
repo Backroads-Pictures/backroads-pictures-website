@@ -26,7 +26,7 @@ const servedHost =
 export const ASSET_URL = servedHost ? `https://${servedHost}` : SITE_URL;
 const assetUrl = (url: string) => (url.startsWith("/") ? `${ASSET_URL}${url}` : url);
 
-/* The card shown when a link is shared: the logo on Mallard Green */
+/* The card shown whenever a link to any page is shared: the logo on Mallard Green */
 export const SHARE_IMAGE = { url: "/images/og-logo.jpg", width: 1200, height: 630, alt: SITE_NAME };
 
 export const absoluteUrl = (path = "/") => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
@@ -91,7 +91,6 @@ export function pageMetadata({
   absoluteTitle = false,
   description,
   path,
-  image,
   type = "website",
   noindex = false,
 }: {
@@ -99,14 +98,12 @@ export function pageMetadata({
   absoluteTitle?: boolean;
   description: string;
   path: string;
-  image?: { url: string; width?: number; height?: number; alt?: string };
   type?: "website" | "article" | "video.other";
   noindex?: boolean;
 }): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
   const desc = metaDescription(description);
-  const given = image ?? SHARE_IMAGE;
-  const img = { ...given, url: assetUrl(given.url) };
+  const img = { ...SHARE_IMAGE, url: assetUrl(SHARE_IMAGE.url) };
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description: desc,

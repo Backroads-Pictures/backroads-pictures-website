@@ -37,7 +37,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     absoluteTitle: true,
     description: cs.summary,
     path: `/case-studies/${cs.slug}`,
-    image: cs.imageSrc ? { url: cs.imageSrc, alt: cs.imageAlt } : undefined,
   });
 }
 
