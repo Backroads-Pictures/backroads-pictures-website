@@ -179,6 +179,26 @@ export default async function CaseStudyPage({ params }: Props) {
           ))}
         </section>
 
+        {/* Frames: the contact sheet from the capabilities deck */}
+        {cs.frames && cs.frames.length > 0 && (
+          <section className="mt-12 border-t border-brand-green/15 pt-6">
+            <h2 className={label}>Frames</h2>
+            <ul className="mt-4 grid grid-cols-3 gap-1 md:grid-cols-4 md:gap-1.5 lg:grid-cols-5">
+              {cs.frames.map((src) => (
+                <li key={src} className="relative aspect-video overflow-hidden rounded-sm bg-brand-card">
+                  <Image
+                    src={src}
+                    alt=""
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 767px) 33vw, (max-width: 1023px) 25vw, 20vw"
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* What we made and who made it, beside the rest of the series */}
         <section
           className={`mt-12 border-t border-brand-green/15 pt-6 grid grid-cols-1 gap-10 lg:gap-12 text-brand-text ${

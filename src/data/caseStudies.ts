@@ -85,6 +85,8 @@ export interface CaseStudyData {
   /** Heading over the deliverables, e.g. "Per episode" (defaults to "Deliverables") */
   deliverablesLabel?: string;
   credits?: Credits;
+  /** Stills shown as a contact sheet on the case-study page */
+  frames?: string[];
   /** Card + hero image: a project slug (uses its thumbnail) or an image path */
   imageProject?: string;
   image?: string;
@@ -100,6 +102,13 @@ export interface CaseStudyData {
   projectSlugs: string[];
   extraFilms?: ExtraFilm[];
 }
+
+/* The frame grabs from the capabilities deck (public/images/capabilities/framegrabs) */
+const framegrabs = (folder: string, count: number) =>
+  Array.from(
+    { length: count },
+    (_, i) => `/images/capabilities/framegrabs/${folder}/frame-${String(i + 1).padStart(2, "0")}.jpg`,
+  );
 
 export const caseStudies: CaseStudyData[] = [
   {
@@ -127,6 +136,7 @@ export const caseStudies: CaseStudyData[] = [
       lines: [{ role: "Director", names: "Nicole Gormley (Daughter of the Sea, Lessons from Jeju)" }],
     },
     imageProject: "daughter-of-the-sea",
+    frames: framegrabs("patagonia", 18),
     imageAlt: "Daughter of the Sea — a haenyeo diver underwater",
     metrics: [
       { value: "4", label: "Films" },
@@ -191,6 +201,7 @@ export const caseStudies: CaseStudyData[] = [
       ],
     },
     imageProject: "passport-sessions-la",
+    frames: framegrabs("spotify", 20),
     imageAlt: "The Passport Sessions — an artist recording in the studio",
     metrics: [
       { value: "2", label: "Films" },
@@ -300,6 +311,7 @@ export const caseStudies: CaseStudyData[] = [
       ],
     },
     imageProject: "priceless-planet-colombia",
+    frames: framegrabs("ci", 17),
     imageAlt: "Priceless Planet Coalition — Colombia",
     metrics: [
       { value: "5", label: "Films" },
