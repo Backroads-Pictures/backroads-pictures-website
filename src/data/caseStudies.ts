@@ -8,7 +8,7 @@
  *     Spotify's Passport Sessions SOW, Verra's Impact Campaign brief and our
  *     Verra proposal, the RAL case-study doc and the films' credit lists.
  *   - Deliverables: the Spotify SOW + deck, the Verra film specs, the CI credit
- *     lists, and the films' Vimeo runtimes.
+ *     lists, and the films' Vimeo / YouTube runtimes.
  *   - Credits: the films' credit lists (CI: Colombia, Oaxaca, Portugal and
  *     Cambodia lists; Spotify: Passport Sessions Episode 2 credits). Patagonia and
  *     Rivers Are Life only list what the site data / RAL testimonial confirm;
@@ -224,6 +224,7 @@ export const caseStudies: CaseStudyData[] = [
   {
     slug: "rivers-are-life",
     partner: "Rivers Are Life",
+    logos: [{ src: "/images/case-studies/logos/rivers-are-life.png", width: 378, height: 160, displayHeight: 64 }],
     title: "Rivers Are Life",
     summary:
       "Eight short documentaries about the people whose lives are bound to rivers, from the Nile to Baltimore.",
@@ -283,27 +284,27 @@ export const caseStudies: CaseStudyData[] = [
   },
   {
     slug: "conservation-international",
-    partner: "Conservation International & Mastercard",
+    partner: "Conservation International",
     logos: [
       { src: "/images/case-studies/logos/conservation-international.png", width: 749, height: 240, displayHeight: 58 },
-      { src: "/images/case-studies/logos/mastercard.png", width: 309, height: 240, displayHeight: 58 },
     ],
-    title: "Priceless Planet Coalition",
+    title: "Children of Papua & Priceless Planet",
     summary:
-      "Restoration stories for the Priceless Planet Coalition, from Colombia and Mexico to Portugal, Cambodia and the Philippines.",
+      "Children of Papua, a portrait of Indigenous forest guardians in South Sorong, and restoration stories from Colombia to Cambodia.",
     brief:
-      "Conservation International and Mastercard formed the Priceless Planet Coalition with a goal of planting 100 million trees across 18 projects on six continents. They asked us to show the people behind the mission, and the effort to bring ancestral knowledge and today's restoration science together.",
+      "Conservation International works alongside the communities who protect the world's forests. For the Priceless Planet Coalition, formed with Mastercard to plant 100 million trees across 18 projects on six continents, it asked us to show the people behind the mission, and the effort to bring ancestral knowledge and today's restoration science together. In South Sorong, Indonesia, it asked us to tell the story of the Indigenous Papuans who keep their forest standing.",
     approach:
-      "Much of this work happens with Indigenous communities, in places where access is earned, not granted. We began in Colombia with the Arhuaco people, then travelled to Oaxaca, Portugal, Cambodia and the Philippines, building trust before the cameras came out and treating every story with care.",
+      "Much of this work happens with Indigenous communities, in places where access is earned, not granted. We began in Colombia with the Arhuaco people, then travelled to Oaxaca, Portugal, Cambodia and the Philippines. In South Sorong we made Children of Papua with Studio Birthplace: three Indigenous Papuans on what it means to inherit a living forest, protect it as their ancestors did and pass it on. Everywhere, we built trust before the cameras came out and treated every story with care.",
     results:
-      "Five films from four continents, each putting faces to the Coalition's restoration work, with social-first cutdowns that have drawn 36,000 views on Instagram.",
+      "Six films from six countries, each putting faces to conservation on the ground, with 1.5 million collective views across the films and their social cutdowns.",
     deliverables: [
-      "Five short documentaries: Colombia, Oaxaca (Mexico), Portugal, Cambodia and the Philippines",
+      "Children of Papua, a four-minute documentary made with Studio Birthplace, released on YouTube and Instagram",
+      "Five Priceless Planet short documentaries: Colombia, Oaxaca (Mexico), Portugal, Cambodia and the Philippines",
       "Social-first cutdowns of each film",
-      "Made in partnership with the Priceless Planet Coalition, Conservation International and the World Resources Institute",
+      "Priceless Planet made in partnership with Mastercard, Conservation International and the World Resources Institute",
     ],
     credits: {
-      note: "From the Colombia, Oaxaca, Portugal and Cambodia films",
+      note: "From the Priceless Planet films: Colombia, Oaxaca, Portugal and Cambodia",
       lines: [
         { role: "Director", names: "Peter Goetz" },
         { role: "Producers", names: "Peter Goetz, Kevin Hoban" },
@@ -312,14 +313,16 @@ export const caseStudies: CaseStudyData[] = [
         { role: "Music", names: "Duina Del Mar, Gregory Johnson" },
       ],
     },
-    imageProject: "priceless-planet-colombia",
+    imageProject: "children-of-papua",
     frames: framegrabs("ci", first15),
-    imageAlt: "Priceless Planet Coalition — Colombia",
+    imageAlt: "Children of Papua — a canoe on a river in South Sorong",
+    // 1.5M collective views: the figure agreed in the Dec 16 website sync; swap in Alison's numbers when they land
     metrics: [
-      { value: "5", label: "Films" },
-      { value: "36K", label: "Instagram views" },
+      { value: "6", label: "Films" },
+      { value: "1.5M", label: "Collective views" },
     ],
     projectSlugs: [
+      "children-of-papua",
       "priceless-planet-colombia",
       "priceless-planet-mexico",
       "priceless-planet-philippines",
@@ -330,6 +333,7 @@ export const caseStudies: CaseStudyData[] = [
   {
     slug: "verra",
     partner: "Verra",
+    logos: [{ src: "/images/case-studies/logos/verra.png", width: 652, height: 240, displayHeight: 50 }],
     title: "Impact Campaign Films",
     summary:
       "Films for Verra's impact campaigns, meeting the people behind certified climate and community projects.",

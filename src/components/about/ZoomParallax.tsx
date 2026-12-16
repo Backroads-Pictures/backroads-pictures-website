@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 
@@ -131,7 +131,11 @@ const pictures: PictureConfig[] = [
   },
 ];
 
-export default function ZoomParallax() {
+/*
+ * `closing` (optional) settles over the centre photo once it fills the
+ * screen, so pushing into the mountain lands somewhere.
+ */
+export default function ZoomParallax({ closing }: { closing?: ReactNode } = {}) {
   const container = useRef<HTMLDivElement>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const { scrollYProgress } = useScroll({
@@ -145,6 +149,9 @@ export default function ZoomParallax() {
   const scale5 = useTransform(scrollYProgress, [0, 1], [1, 5]);
   const scale7 = useTransform(scrollYProgress, [0, 1], [1, 7]);
   const scale10 = useTransform(scrollYProgress, [0, 1], [1, 10]);
+  const labelOpacity = useTransform(scrollYProgress, [0.75, 0.95], [1, 0]);
+  const closingOpacity = useTransform(scrollYProgress, [0.82, 0.97], [0, 1]);
+  const closingY = useTransform(scrollYProgress, [0.82, 1], ["translateY(24px)", "translateY(0px)"]);
 
   const scaleMap: Record<number, MotionValue<number>> = {
     5: scale5,
@@ -157,7 +164,7 @@ export default function ZoomParallax() {
       <div className="sticky top-0 h-svh overflow-hidden bg-brand-bg flex items-center justify-center">
         {/* Label stays through the zoom and fades as the photo reaches full size */}
         <motion.h2
-          style={{ opacity: useTransform(scrollYProgress, [0.75, 0.95], [1, 0]) }}
+          style={{ opacity: labelOpacity }}
           className="absolute z-10 text-[12px] uppercase tracking-[0.14em] text-[#ede5d5]"
         >
           On Location
@@ -186,6 +193,14 @@ export default function ZoomParallax() {
               quality={90}
               priority
             />
+            {closing && (
+              <motion.div
+                style={{ opacity: closingOpacity }}
+                className="pointer-events-none absolute inset-0 flex items-center justify-center bg-gradient-to-t from-black/50 via-black/35 to-black/25 px-6 text-center"
+              >
+                <motion.div style={{ transform: closingY }}>{closing}</motion.div>
+              </motion.div>
+            )}
           </motion.div>
         </motion.div>
 

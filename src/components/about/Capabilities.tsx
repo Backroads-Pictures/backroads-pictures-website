@@ -15,7 +15,8 @@ const capabilities = [
   { title: "Originals", body: "Our own slate, from first idea to premiere" },
 ];
 
-export default function Capabilities() {
+/* `deckHref` adds a link to the full capabilities deck under the list. */
+export default function Capabilities({ deckHref }: { deckHref?: string } = {}) {
   return (
     <section className="bg-brand-bg px-6 md:px-10 py-24 lg:py-32">
       <div className="mx-auto max-w-[1600px]">
@@ -60,6 +61,18 @@ export default function Capabilities() {
             );
           })}
         </ol>
+
+        {deckHref && (
+          <Reveal className="mt-10 md:mt-12 flex justify-end">
+            <Link
+              href={deckHref}
+              className="group inline-flex items-center gap-3 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-green hover:text-[#606c38] transition-colors duration-300"
+            >
+              See the capabilities deck
+              <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+            </Link>
+          </Reveal>
+        )}
       </div>
     </section>
   );

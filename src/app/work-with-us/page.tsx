@@ -1,9 +1,11 @@
 import { getAllClients } from "@/lib/clients";
 import { getAllCaseStudies } from "@/lib/caseStudies";
-import { Statement, WhatWeDo } from "@/components/work-with-us/StudioIntro";
+import { HowWeWork } from "@/components/work-with-us/StudioIntro";
 import WorkWithUsHero from "@/components/work-with-us/WorkWithUsHero";
 import { CaseStudies, Testimonials } from "@/components/work-with-us/WorkWithUsSections";
 import { LetsGo } from "@/components/work-with-us/LetsGo";
+import ZoomParallax from "@/components/about/ZoomParallax";
+import Capabilities from "@/components/about/Capabilities";
 import Recognitions from "@/components/about/Recognitions";
 import { pageMetadata } from "@/lib/seo";
 
@@ -17,13 +19,14 @@ export const metadata = pageMetadata({
 
 export default function WorkWithUsPage() {
   const studies = getAllCaseStudies();
-  const cards = studies.map(({ slug, partner, title, summary, imageSrc, imageAlt, metrics }) => ({
+  const cards = studies.map(({ slug, partner, title, summary, imageSrc, imageAlt, logos, metrics }) => ({
     slug,
     partner,
     title,
     summary,
     imageSrc,
     imageAlt,
+    logos,
     metrics,
   }));
   const testimonials = studies
@@ -35,25 +38,32 @@ export default function WorkWithUsPage() {
       role: s.testimonial!.role,
     }));
 
-  /* Films set into the opening sentence, each linking to its case study */
-  const thumb = (slug: string, words: string, src?: string) => ({
-    words,
-    href: `/case-studies/${slug}`,
-    src: src ?? studies.find((s) => s.slug === slug)!.imageSrc,
-  });
-
   return (
     <main className="min-h-svh">
+      {/* The 2026 reel */}
       <WorkWithUsHero />
-      <Statement
-        films={thumb("spotify-delta", "brand films,", "/images/capabilities/work-hd/spotify-delta-la.jpg")}
-        series={thumb("patagonia", "docuseries")}
-        impact={thumb("conservation-international", "impact campaigns,", "/images/capabilities/work-hd/ci-west-papua.jpg")}
+
+      {/* Behind the scenes — scroll pushes into the mountain shot */}
+      <ZoomParallax
+        closing={
+          <p className="text-[clamp(1.75rem,7.5vw,6rem)] leading-[0.9] [word-spacing:-0.06em] uppercase text-brand-cream font-[family-name:var(--font-anzeigen)]">
+            Explore. Connect. Protect.
+          </p>
+        }
       />
-      <WhatWeDo clients={getAllClients()} />
+
+      {/* Everything we do, numbered, with the full deck one click away */}
+      <Capabilities deckHref="/capabilities" />
+
+      {/* In the field, in the edit — and the partners */}
+      <HowWeWork clients={getAllClients()} />
+
       <CaseStudies caseStudies={cards} />
       <Testimonials items={testimonials} />
+
+      {/* Press and awards, with sources */}
       <Recognitions />
+
       <LetsGo />
     </main>
   );

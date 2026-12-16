@@ -171,6 +171,20 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
         unoptimized
       />
 
+      {/* Partner logo on the still, so branded work reads as the brand's at a glance */}
+      {project.brandMark && (
+        <Image
+          src={project.brandMark.src}
+          alt={project.brandMark.alt}
+          width={project.brandMark.width}
+          height={project.brandMark.height}
+          unoptimized
+          className={`pointer-events-none absolute h-auto drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)] transition-opacity duration-250 ease-out ${
+            compact ? "left-2.5 top-2.5 w-[18%]" : "left-4 top-4 w-[17%] max-w-28 md:left-5 md:top-5"
+          } ${showVideo ? "opacity-0" : "opacity-100"}`}
+        />
+      )}
+
       {/* Vimeo hover preview – buffered and paused until hover */}
       {loadIframe && (
         <div

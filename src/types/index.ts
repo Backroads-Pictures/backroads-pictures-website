@@ -27,6 +27,9 @@ export interface Project {
   /** Zoom (and nudge, in % of the card) that crops black bars baked into the
       thumbnail image. Measured per thumbnail; the still image only. */
   thumbCrop?: { scale: number; x: number; y: number };
+  /** Partner logo laid over the still thumbnail (white, for dark frames).
+      Width/height are the logo file's own proportions. */
+  brandMark?: { src: string; alt: string; width: number; height: number };
 }
 
 export interface Credit {

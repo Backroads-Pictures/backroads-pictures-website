@@ -6,11 +6,8 @@ import ScrollLaurels from "@/components/about/ScrollLaurels";
 import GlobeWrapper from "@/components/about/GlobeWrapper";
 import Philosophy from "@/components/about/Philosophy";
 import PeopleSlider from "@/components/about/PeopleSlider";
-import ZoomParallax from "@/components/about/ZoomParallax";
-import Capabilities from "@/components/about/Capabilities";
 import AboutStudio from "@/components/about/AboutStudio";
 import TeamGrid from "@/components/about/TeamGrid";
-import Recognitions from "@/components/about/Recognitions";
 import AboutClosing from "@/components/about/AboutClosing";
 import { pageMetadata } from "@/lib/seo";
 
@@ -52,22 +49,14 @@ export default function AboutPage() {
       {/* The people — portraits in a looping scale slider */}
       <PeopleSlider />
 
-      {/* Behind the scenes — zoom parallax */}
-      <ZoomParallax />
-
-      {/* Capabilities — numbered 01–06 */}
-      <Capabilities />
-
-      {/* Team */}
-      <section className="px-6 pb-24 md:px-10 lg:pb-32 bg-brand-bg">
+      {/* Team — the About page ends on the faces of Backroads.
+          (Behind the scenes, capabilities and press live on Work With Us.) */}
+      <section className="px-6 pt-16 pb-24 md:px-10 lg:pt-24 lg:pb-32 bg-brand-bg">
         <div className="mx-auto max-w-[1600px]">
           <h2 className="text-center text-[12px] uppercase tracking-[0.14em] text-brand-text-muted mb-10">Our team</h2>
           <TeamGrid members={allMembers} variant="row" />
         </div>
       </section>
-
-      {/* Recognitions — press and awards, with sources */}
-      <Recognitions />
 
       {/* Closing line + Work with us */}
       <AboutClosing />

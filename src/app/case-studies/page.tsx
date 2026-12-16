@@ -12,7 +12,7 @@ import { getAllCaseStudies } from "@/lib/caseStudies";
 export const metadata = pageMetadata({
   title: "Case Studies",
   description:
-    "How we've worked with Patagonia, Spotify & Delta, Rivers Are Life, Conservation International & Mastercard and Verra: what each partner asked for, how we made it, and what the films went on to do.",
+    "How we've worked with Patagonia, Spotify & Delta, Rivers Are Life, Conservation International and Verra: what each partner asked for, how we made it, and what the films went on to do.",
   path: "/case-studies",
 });
 

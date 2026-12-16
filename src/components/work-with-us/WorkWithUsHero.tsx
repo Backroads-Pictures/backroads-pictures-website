@@ -9,7 +9,7 @@ const VIMEO_ID = "1168603518";
 const VIMEO_HASH = "841c99f66c";
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-/* The home page reel, full-bleed behind the page title. */
+/* The 2026 reel, muted and full-bleed behind the page title; "Watch the reel" plays it with sound. */
 export default function WorkWithUsHero() {
   const [open, setOpen] = useState(false);
 
@@ -26,7 +26,7 @@ export default function WorkWithUsHero() {
 
   return (
     <section data-hero className="relative -mt-20 flex h-[100svh] min-h-[min(560px,100svh)] items-end overflow-hidden bg-brand-dark-deep">
-      <HeroVideo />
+      <HeroVideo videoId={VIMEO_ID} hash={VIMEO_HASH} />
       <div className="absolute inset-0 z-[1] bg-gradient-to-t from-black/75 via-black/30 to-black/40" />
 
       <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 md:px-10 pb-10 md:pb-14">

@@ -1393,6 +1393,34 @@
     }
   },
   {
+    "id": "b123",
+    "slug": "children-of-papua",
+    "title": "Children of Papua",
+    "client": "Conservation International",
+    "director": "",
+    "category": "branded",
+    "section": "branded",
+    "tags": [
+      "featured",
+      "branded"
+    ],
+    "featured": false,
+    "thumbnailUrl": "/images/work/children-of-papua.jpg",
+    "hoverVideoUrl": "",
+    "videoUrl": "https://www.youtube.com/embed/814MnyXugxk",
+    "videoProvider": "youtube",
+    "videoId": "814MnyXugxk",
+    "videoHash": "",
+    "year": 2026,
+    "description": "Through the lives of three Indigenous Papuans, what it means to inherit a living forest, to protect it as your ancestors did, and to pass it on. Made with Studio Birthplace for Conservation International.",
+    "credits": [],
+    "order": 123,
+    "sectionOrder": {
+      "featured": 1.5,
+      "branded": 0
+    }
+  },
+  {
     "id": "b110",
     "slug": "supertasters-chocolate",
     "title": "Supertasters: Chocolate",
@@ -1660,7 +1688,7 @@
       "branded"
     ],
     "featured": false,
-    "thumbnailUrl": "https://i.vimeocdn.com/video/2123649799-d7415d4e56c79663ecce515ceb2605e52c0238006d402bb8b06175ded7cc2667-d_1280?region=us",
+    "thumbnailUrl": "/images/work/global-citizen/luene.jpg",
     "hoverVideoUrl": "",
     "videoUrl": "https://player.vimeo.com/video/1142262374?h=bfaa4207c6",
     "videoProvider": "vimeo",
@@ -1672,6 +1700,12 @@
     "order": 60,
     "sectionOrder": {
       "branded": 2
+    },
+    "brandMark": {
+      "src": "/images/brands/global-citizen.svg",
+      "alt": "Global Citizen",
+      "width": 120,
+      "height": 46
     }
   },
   {
@@ -1687,7 +1721,11 @@
     ],
     "featured": false,
     "thumbnailUrl": "https://i.vimeocdn.com/video/2091426729-394332ebd6f710bd4c74feec7e39a65797544c2ced6414b6ce713ac000eeb801-d_1280?region=us",
-    "thumbCrop": { "scale": 1.2, "x": 0, "y": 10 },
+    "thumbCrop": {
+      "scale": 1.2,
+      "x": 0,
+      "y": 10
+    },
     "hoverVideoUrl": "",
     "videoUrl": "https://player.vimeo.com/video/1143287153?h=25c662ea41",
     "videoProvider": "vimeo",
@@ -1699,6 +1737,12 @@
     "order": 61,
     "sectionOrder": {
       "branded": 3
+    },
+    "brandMark": {
+      "src": "/images/brands/global-citizen.svg",
+      "alt": "Global Citizen",
+      "width": 120,
+      "height": 46
     }
   },
   {
@@ -1725,6 +1769,12 @@
     "order": 62,
     "sectionOrder": {
       "branded": 4
+    },
+    "brandMark": {
+      "src": "/images/brands/global-citizen.svg",
+      "alt": "Global Citizen",
+      "width": 120,
+      "height": 46
     }
   },
   {

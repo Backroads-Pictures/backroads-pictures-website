@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import type VimeoPlayer from "@vimeo/player";
 
-const VIDEO_ID = "985870393";
+/* The 2024 site reel, behind the home hero */
+const DEFAULT_VIDEO_ID = "985870393";
 
 /*
- * The showreel behind the home hero.
+ * A muted showreel playing behind a hero (the home page by default).
  *
  * On a phone the player is far wider than the screen (it's cropped to cover a
  * tall screen), so Vimeo's automatic quality would pick a stream sized for
@@ -14,7 +15,14 @@ const VIDEO_ID = "985870393";
  * The reel also pauses once the hero has scrolled away, so the phone isn't
  * decoding video nobody can see while the rest of the page scrolls.
  */
-export default function HeroVideo() {
+export default function HeroVideo({
+  videoId = DEFAULT_VIDEO_ID,
+  hash,
+}: {
+  videoId?: string;
+  /** Private-link hash, for unlisted Vimeo videos */
+  hash?: string;
+} = {}) {
   const [src, setSrc] = useState<string | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -24,11 +32,11 @@ export default function HeroVideo() {
   useEffect(() => {
     const narrow = window.matchMedia("(max-width: 767px)").matches;
     setSrc(
-      `https://player.vimeo.com/video/${VIDEO_ID}?background=1&autoplay=1&loop=1&muted=1&dnt=1&quality=${
+      `https://player.vimeo.com/video/${videoId}?${hash ? `h=${hash}&` : ""}background=1&autoplay=1&loop=1&muted=1&dnt=1&quality=${
         narrow ? "720p" : "auto"
       }`
     );
-  }, []);
+  }, [videoId, hash]);
 
   /* Play only while the hero is on screen */
   useEffect(() => {
