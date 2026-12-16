@@ -288,7 +288,10 @@ export default function PeopleSlider() {
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        className="relative w-full h-[min(60svh,150vw)] md:h-[min(66svh,760px)] select-none touch-pan-y outline-none focus-visible:ring-2 focus-visible:ring-[#606c38]/60"
+        /* isolate: the portraits stack with z-index up to 200 among themselves;
+           without their own stacking context they'd also stack above the
+           fixed header and the menu while the row is on screen */
+        className="relative isolate w-full h-[min(60svh,150vw)] md:h-[min(66svh,760px)] select-none touch-pan-y outline-none focus-visible:ring-2 focus-visible:ring-[#606c38]/60"
       >
         {PEOPLE.map((person, i) => (
           <div
