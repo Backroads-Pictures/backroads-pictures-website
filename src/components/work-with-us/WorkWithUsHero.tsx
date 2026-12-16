@@ -67,10 +67,11 @@ export default function WorkWithUsHero() {
   return (
     <section
       data-hero
-      className="relative -mt-20 flex h-[100svh] min-h-[min(560px,100svh)] items-end overflow-hidden bg-brand-dark-deep"
+      className="relative -mt-20 flex h-[100svh] min-h-[min(560px,100svh)] items-end overflow-clip bg-brand-dark-deep"
     >
-      {/* The 2026 reel is 2.39:1 inside a 16:9 file */}
-      <HeroVideo videoId={VIMEO_ID} hash={VIMEO_HASH} pictureRatio={2.39} paused={open} />
+      {/* The 2026 reel is 2.39:1 inside a 16:9 file; sized as a touch wider
+          so the soft edges of its bars never peek in */}
+      <HeroVideo videoId={VIMEO_ID} hash={VIMEO_HASH} pictureRatio={2.5} paused={open} />
       <div
         className={`absolute inset-0 z-[1] bg-gradient-to-t from-black/75 via-black/30 to-black/40 transition-opacity duration-700 ease-out ${
           open ? "opacity-0" : "opacity-100"
