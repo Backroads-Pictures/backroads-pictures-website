@@ -103,10 +103,13 @@ export interface CaseStudyData {
   extraFilms?: ExtraFilm[];
 }
 
-/* Frame grabs from the capabilities deck (public/images/capabilities/framegrabs),
-   by frame number. Each page shows 15: a 5 × 3 grid (3 × 5 on a phone). */
+/* Frame grabs from the capabilities deck, by deck frame number. Each page shows
+   15: a 5 × 3 grid (3 × 5 on a phone). The copies in public/images/case-studies/
+   frames are cut to 16:9 (exactly what a tile shows), so a wide 2.39:1 grab no
+   longer gets served at a width that leaves it too short for its tile. CI's
+   softest grabs were swapped for full-resolution stills from the edit. */
 const framegrabs = (folder: string, numbers: number[]) =>
-  numbers.map((n) => `/images/capabilities/framegrabs/${folder}/frame-${String(n).padStart(2, "0")}.jpg`);
+  numbers.map((n) => `/images/case-studies/frames/${folder}/frame-${String(n).padStart(2, "0")}.jpg`);
 const first15 = Array.from({ length: 15 }, (_, i) => i + 1);
 
 export const caseStudies: CaseStudyData[] = [
