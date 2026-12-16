@@ -1687,6 +1687,7 @@
     ],
     "featured": false,
     "thumbnailUrl": "https://i.vimeocdn.com/video/2091426729-394332ebd6f710bd4c74feec7e39a65797544c2ced6414b6ce713ac000eeb801-d_1280?region=us",
+    "thumbCrop": { "scale": 1.2, "x": 0, "y": 10 },
     "hoverVideoUrl": "",
     "videoUrl": "https://player.vimeo.com/video/1143287153?h=25c662ea41",
     "videoProvider": "vimeo",
