@@ -154,9 +154,9 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
 
   /* Thumbnails with black bars baked in are zoomed just past them (measured
      per image in projects.json). The hover preview and the player keep the
-     film's real framing. */
+     film's real framing. No zoom on hover: the preview and the info do the work. */
   const crop = project.thumbCrop ?? { scale: 1, x: 0, y: 0 };
-  const thumbTransform = `translate(${crop.x}%, ${crop.y}%) scale(${crop.scale * (isHovering ? 1.05 : 1)})`;
+  const thumbTransform = `translate(${crop.x}%, ${crop.y}%) scale(${crop.scale})`;
 
   const cardContent = (
     <>
@@ -165,8 +165,8 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
         src={project.thumbnailUrl}
         alt={project.title}
         fill
-        className={`object-cover transition-[transform,opacity] ease-out ${showVideo ? "opacity-0" : "opacity-100"}`}
-        style={{ transform: thumbTransform, transitionDuration: "500ms, 250ms" }}
+        className={`object-cover transition-opacity duration-250 ease-out ${showVideo ? "opacity-0" : "opacity-100"}`}
+        style={{ transform: thumbTransform }}
         sizes="(max-width: 768px) 100vw, 33vw"
         unoptimized
       />
