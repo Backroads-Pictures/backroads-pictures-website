@@ -30,7 +30,7 @@ export default function Home() {
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold tracking-[-0.035em] text-brand-cream leading-[1.1] whitespace-nowrap">
             Stories that move the world.
           </h1>
-          <p className="mt-6 max-w-3xl text-lg md:text-xl text-brand-cream/80 mx-auto leading-relaxed text-center text-balance font-[family-name:var(--font-anzeigen)]">
+          <p className="mt-6 max-w-3xl text-lg md:text-xl text-brand-cream/80 mx-auto leading-relaxed text-center text-balance">
             An Emmy-nominated and Webby Award-winning creative studio bringing
             the craft of independent cinema to global brands, entertainment
             platforms and mission-driven organizations.
