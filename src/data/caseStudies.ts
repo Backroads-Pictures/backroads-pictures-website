@@ -103,12 +103,11 @@ export interface CaseStudyData {
   extraFilms?: ExtraFilm[];
 }
 
-/* The frame grabs from the capabilities deck (public/images/capabilities/framegrabs) */
-const framegrabs = (folder: string, count: number) =>
-  Array.from(
-    { length: count },
-    (_, i) => `/images/capabilities/framegrabs/${folder}/frame-${String(i + 1).padStart(2, "0")}.jpg`,
-  );
+/* Frame grabs from the capabilities deck (public/images/capabilities/framegrabs),
+   by frame number. Each page shows 15: a 5 × 3 grid (3 × 5 on a phone). */
+const framegrabs = (folder: string, numbers: number[]) =>
+  numbers.map((n) => `/images/capabilities/framegrabs/${folder}/frame-${String(n).padStart(2, "0")}.jpg`);
+const first15 = Array.from({ length: 15 }, (_, i) => i + 1);
 
 export const caseStudies: CaseStudyData[] = [
   {
@@ -136,7 +135,7 @@ export const caseStudies: CaseStudyData[] = [
       lines: [{ role: "Director", names: "Nicole Gormley (Daughter of the Sea, Lessons from Jeju)" }],
     },
     imageProject: "daughter-of-the-sea",
-    frames: framegrabs("patagonia", 18),
+    frames: framegrabs("patagonia", [1, 2, 3, 4, 5, 7, 8, 9, 11, 12, 14, 15, 16, 17, 18]),
     imageAlt: "Daughter of the Sea — a haenyeo diver underwater",
     metrics: [
       { value: "4", label: "Films" },
@@ -201,7 +200,7 @@ export const caseStudies: CaseStudyData[] = [
       ],
     },
     imageProject: "passport-sessions-la",
-    frames: framegrabs("spotify", 20),
+    frames: framegrabs("spotify", first15),
     imageAlt: "The Passport Sessions — an artist recording in the studio",
     metrics: [
       { value: "2", label: "Films" },
@@ -311,7 +310,7 @@ export const caseStudies: CaseStudyData[] = [
       ],
     },
     imageProject: "priceless-planet-colombia",
-    frames: framegrabs("ci", 17),
+    frames: framegrabs("ci", first15),
     imageAlt: "Priceless Planet Coalition — Colombia",
     metrics: [
       { value: "5", label: "Films" },

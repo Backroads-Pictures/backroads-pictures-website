@@ -183,7 +183,7 @@ export default async function CaseStudyPage({ params }: Props) {
         {cs.frames && cs.frames.length > 0 && (
           <section className="mt-12 border-t border-brand-green/15 pt-6">
             <h2 className={label}>Frames</h2>
-            <ul className="mt-4 grid grid-cols-3 gap-1 md:grid-cols-4 md:gap-1.5 lg:grid-cols-5">
+            <ul className="mt-4 grid grid-cols-3 gap-1 md:grid-cols-5 md:gap-1.5">
               {cs.frames.map((src) => (
                 <li key={src} className="relative aspect-video overflow-hidden rounded-sm bg-brand-card">
                   <Image
@@ -191,7 +191,7 @@ export default async function CaseStudyPage({ params }: Props) {
                     alt=""
                     fill
                     className="object-cover"
-                    sizes="(max-width: 767px) 33vw, (max-width: 1023px) 25vw, 20vw"
+                    sizes="(max-width: 767px) 33vw, 20vw"
                   />
                 </li>
               ))}
