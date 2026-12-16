@@ -73,9 +73,9 @@ export default function VideoModal({
               it, leaving room for the title underneath. A phone on its side gives
               the whole height to the film. */}
           <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.9, opacity: 0 }}
+            initial={{ transform: "scale(0.9)", opacity: 0 }}
+            animate={{ transform: "scale(1)", opacity: 1 }}
+            exit={{ transform: "scale(0.9)", opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 w-full max-w-[min(72rem,calc((100svh-15rem)*16/9))] short:max-w-[calc((100svh-1.5rem)*16/9)]"
             onClick={(e) => e.stopPropagation()}
@@ -93,8 +93,8 @@ export default function VideoModal({
 
           {/* Project info below video */}
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, transform: "translateY(10px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)" }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, delay: 0.1 }}
             className="relative z-10 mt-6 w-full max-w-3xl text-center short:hidden"

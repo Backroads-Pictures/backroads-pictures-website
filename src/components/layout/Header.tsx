@@ -13,6 +13,8 @@ import { useTheme } from "@/lib/theme";
 export default function Header() {
   const [isOverLight, setIsOverLight] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  /* Set when the menu should vanish without its exit animation (see below) */
+  const [exitInstantly, setExitInstantly] = useState(false);
   const { hasPlayed, introResolved } = useIntro();
   const pathname = usePathname();
   const isDeck = pathname === "/capabilities";
@@ -55,6 +57,25 @@ export default function Header() {
     };
   }, [isDeck, pathname]);
 
+  /* ── menu → another page ──
+     Tapping a menu link starts the page transition, which covers the screen
+     before the route changes. The menu stays still under it, and once the
+     route has changed it is removed at once, so the menu's exit and the
+     transition never animate at the same time. */
+  const [prevPath, setPrevPath] = useState(pathname);
+  if (prevPath !== pathname) {
+    setPrevPath(pathname);
+    if (isMenuOpen) {
+      setIsMenuOpen(false);
+      setExitInstantly(true);
+    }
+  }
+
+  const toggleMenu = () => {
+    setExitInstantly(false);
+    setIsMenuOpen((open) => !open);
+  };
+
   /* ── lock body scroll when nav is open ── */
   useEffect(() => {
     if (isDeck) return;
@@ -74,9 +95,6 @@ export default function Header() {
   /* Dark view is dark everywhere, so the header keeps its light-on-dark style */
   const showDark = isOverLight && !isMenuOpen && !isCinematic && !dark;
   const textColor = showDark ? "text-brand-green" : "text-brand-cream";
-  const logoSrc = showDark
-    ? "/images/logo-green.png"
-    : "/images/logo-cream.png";
 
   return (
     <>
@@ -84,7 +102,7 @@ export default function Header() {
         initial={{ opacity: 0 }}
         animate={{ opacity: introResolved && hasPlayed ? 1 : 0 }}
         transition={{ duration: 0.5 }}
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-40 transition-[background-color,border-color,box-shadow] duration-500 ${
           isMenuOpen
             ? "bg-transparent"
             : showDark
@@ -98,16 +116,30 @@ export default function Header() {
           <Link
             href="/"
             className="relative z-50"
-            onClick={() => setIsMenuOpen(false)}
+            onClick={() => {
+              /* Home is another page: the menu goes under the transition */
+              if (pathname === "/") setIsMenuOpen(false);
+            }}
           >
-            <div data-header-logo>
+            {/* Both colours are loaded up front and cross-faded, so passing the
+                hero never waits on an image download mid-scroll */}
+            <div data-header-logo className="relative">
               <Image
-                src={logoSrc}
+                src="/images/logo-cream.png"
                 alt="Backroads Pictures"
                 width={200}
                 height={166}
                 priority
-                className="h-14 w-auto transition-opacity duration-300"
+                className={`h-14 w-auto transition-opacity duration-300 ${showDark ? "opacity-0" : "opacity-100"}`}
+              />
+              <Image
+                src="/images/logo-green.png"
+                alt=""
+                aria-hidden
+                width={200}
+                height={166}
+                priority
+                className={`absolute inset-0 h-14 w-auto transition-opacity duration-300 ${showDark ? "opacity-100" : "opacity-0"}`}
               />
             </div>
           </Link>
@@ -115,13 +147,14 @@ export default function Header() {
           {/* Menu / Close button — top left */}
           <div className="absolute left-[max(1.5rem,env(safe-area-inset-left))] md:left-[max(2.5rem,env(safe-area-inset-left))] z-50">
             <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              onClick={toggleMenu}
               className="tap-target flex items-center gap-2"
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             >
               <div className="relative h-[18px] overflow-hidden">
                 <motion.span
-                  animate={{ y: isMenuOpen ? -18 : 0 }}
+                  initial={false}
+                  animate={{ transform: isMenuOpen ? "translateY(-18px)" : "translateY(0px)" }}
                   transition={{
                     duration: 0.4,
                     ease: [0.16, 1, 0.3, 1] as const,
@@ -131,7 +164,8 @@ export default function Header() {
                   Menu
                 </motion.span>
                 <motion.span
-                  animate={{ y: isMenuOpen ? -18 : 0 }}
+                  initial={false}
+                  animate={{ transform: isMenuOpen ? "translateY(-18px)" : "translateY(0px)" }}
                   transition={{
                     duration: 0.4,
                     ease: [0.16, 1, 0.3, 1] as const,
@@ -152,10 +186,8 @@ export default function Header() {
       </motion.header>
 
       {/* Fullscreen Nav Overlay */}
-      <AnimatePresence mode="wait">
-        {isMenuOpen && (
-          <FullscreenNav onClose={() => setIsMenuOpen(false)} />
-        )}
+      <AnimatePresence mode="wait" custom={exitInstantly || undefined}>
+        {isMenuOpen && <FullscreenNav onClose={() => setIsMenuOpen(false)} />}
       </AnimatePresence>
     </>
   );

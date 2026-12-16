@@ -34,12 +34,14 @@ export default function ThemeToggle({ tone }: { tone: "green" | "cream" }) {
       aria-label="Dark view"
       title={dark ? "Switch to light view" : "Switch to dark view"}
       onClick={() => setTheme(dark ? "light" : "dark")}
-      className={`tap-target flex h-7 w-[52px] items-center rounded-full p-[3px] transition-colors duration-500 ${
-        dark ? "justify-end" : "justify-start"
-      } ${green ? "bg-brand-green/12 hover:bg-brand-green/20" : "bg-brand-cream/20 hover:bg-brand-cream/30"}`}
+      className={`tap-target flex h-7 w-[52px] items-center rounded-full p-[3px] transition-colors duration-500 ${green ? "bg-brand-green/12 hover:bg-brand-green/20" : "bg-brand-cream/20 hover:bg-brand-cream/30"}`}
     >
+      {/* The handle slides by a fixed distance (52 − 2×3 padding − 22).
+          A plain move rather than a layout animation, which would measure
+          the header on every re-render (menu, scrolling past the hero). */}
       <motion.span
-        layout
+        initial={false}
+        animate={{ x: dark ? 24 : 0 }}
         transition={SPRING}
         className={`flex h-[22px] w-[22px] items-center justify-center rounded-full transition-colors duration-500 ${
           green ? "bg-brand-green text-brand-bg" : "bg-brand-cream text-black"

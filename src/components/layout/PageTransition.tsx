@@ -179,6 +179,9 @@ export default function PageTransitionProvider({ children }: { children: React.R
         return;
       }
       busy.current = true;
+      /* Fetch the next page while the hill rises, so it's ready the moment the
+         screen is covered */
+      router.prefetch(url.pathname + url.search);
 
       const W = window.innerWidth;
       const H = window.innerHeight;
@@ -229,15 +232,25 @@ export default function PageTransitionProvider({ children }: { children: React.R
       await nextFrame();
       await wait(80);
 
-      /* 3. Reveal: the color simply fades away over the new page. */
-      await animate(1, 0, {
-        duration: reduced ? 0.25 : FADE_S,
-        ease: [0.33, 0, 0.2, 1],
-        onUpdate: (v) => (canvas.style.opacity = String(v)),
+      /* 3. Reveal: the color simply fades away over the new page.
+         The screen is one solid color by now, so the blur comes off (nothing
+         visible changes) and the fade runs as a browser animation on the
+         GPU: the new page can be busy setting itself up without making the
+         fade stutter. */
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = solid;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      canvas.style.filter = "none";
+      const fade = canvas.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: (reduced ? 0.25 : FADE_S) * 1000,
+        easing: "cubic-bezier(0.33, 0, 0.2, 1)",
+        fill: "forwards",
       });
+      await fade.finished.catch(() => {});
 
       canvas.style.display = "none";
       canvas.style.pointerEvents = "none";
+      fade.cancel();
       busy.current = false;
     },
     [router]

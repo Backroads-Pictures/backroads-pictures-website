@@ -103,7 +103,7 @@ export default function ReelPlayer() {
             isHovering ? "opacity-100" : "opacity-0"
           }`}
         >
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-bg/90 backdrop-blur-sm">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-bg/90">
             <svg
               viewBox="0 0 24 24"
               fill="currentColor"
@@ -142,7 +142,7 @@ export default function ReelPlayer() {
             className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-10"
             onClick={handleCloseModal}
           >
-            <div className="absolute inset-0 bg-black/90 backdrop-blur-sm" />
+            <div className="absolute inset-0 bg-black/90" />
 
             <button
               onClick={handleCloseModal}

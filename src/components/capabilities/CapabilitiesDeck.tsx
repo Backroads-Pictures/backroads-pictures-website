@@ -242,7 +242,7 @@ function PlayOverlay({ size = "lg" }: { size?: "sm" | "lg" }) {
   const icon = size === "lg" ? "h-6 w-6" : "h-4 w-4";
   return (
     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300">
-      <div className={`${dim} rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/30`}>
+      <div className={`${dim} rounded-full bg-white/25 md:bg-white/20 md:backdrop-blur-sm flex items-center justify-center border border-white/30`}>
         <svg viewBox="0 0 24 24" fill="white" className={`${icon} ml-0.5`}>
           <path d="M8 5v14l11-7z" />
         </svg>
@@ -436,7 +436,7 @@ function VideoCard({
             chrome ? "opacity-100" : "opacity-0"
           }`}
         >
-          <div className="w-12 h-12 rounded-full bg-brand-bg/90 backdrop-blur-sm flex items-center justify-center">
+          <div className="w-12 h-12 rounded-full bg-brand-bg/90 flex items-center justify-center">
             <svg
               viewBox="0 0 24 24"
               fill="currentColor"
@@ -519,40 +519,49 @@ function DeckZoomGallery() {
   return (
     <section ref={container} className="relative h-[400vh]">
       <div className="sticky top-0 h-svh overflow-hidden bg-brand-deck-bg flex items-center justify-center">
-        {/* Gallery images */}
-        {GALLERY_PICS.map((pic, index) => (
-          <motion.div
-            key={index}
-            style={{
-              scale: scaleMap[pic.scaleValue],
-              zIndex: hoveredIndex === index ? 50 : index,
-              willChange: "transform",
-            }}
-            className="absolute inset-0 flex items-center justify-center pointer-events-none"
-          >
-            <div
-              className="relative overflow-hidden rounded-md transition-transform duration-300 ease-out cursor-pointer pointer-events-auto"
+        {/* Gallery images. Each picture is its own small layer (not a
+            full-screen one), zoomed about the centre of the screen, so a phone
+            isn't holding 19 screen-sized layers in memory while it scrolls. */}
+        {GALLERY_PICS.map((pic, index) => {
+          const { top = "0px", left = "0px", width, height } = pic.style;
+          return (
+            <motion.div
+              key={index}
               style={{
-                ...pic.style,
-                backfaceVisibility: "hidden",
-                outline: "1px solid transparent",
-                transform: hoveredIndex === index ? "scale(1.15)" : "scale(1)",
-                boxShadow: hoveredIndex === index ? "0 8px 30px rgba(0,0,0,0.25)" : "none",
+                scale: scaleMap[pic.scaleValue],
+                zIndex: hoveredIndex === index ? 50 : index,
+                willChange: "transform",
+                position: "absolute",
+                width,
+                height,
+                left: `calc(50% - ${width} / 2 + ${left})`,
+                top: `calc(50% - ${height} / 2 + ${top})`,
+                transformOrigin: `calc(${width} / 2 - ${left}) calc(${height} / 2 - ${top})`,
               }}
-              onMouseEnter={() => setHoveredIndex(index)}
-              onMouseLeave={() => setHoveredIndex(null)}
             >
-              <Image
-                src={pic.src}
-                fill
-                alt="Behind the scenes"
-                className="object-cover scale-[1.02]"
-                sizes={index === 0 ? "100vw" : pic.src.includes("cta-bg") ? "(max-width: 767px) 200vw, 100vw" : "25vw"}
-                quality={index === 0 || pic.src.includes("cta-bg") ? 90 : undefined}
-              />
-            </div>
-          </motion.div>
-        ))}
+              <div
+                className="relative h-full w-full overflow-hidden rounded-md transition-transform duration-300 ease-out cursor-pointer"
+                style={{
+                  backfaceVisibility: "hidden",
+                  outline: "1px solid transparent",
+                  transform: hoveredIndex === index ? "scale(1.15)" : "scale(1)",
+                  boxShadow: hoveredIndex === index ? "0 8px 30px rgba(0,0,0,0.25)" : "none",
+                }}
+                onMouseEnter={() => setHoveredIndex(index)}
+                onMouseLeave={() => setHoveredIndex(null)}
+              >
+                <Image
+                  src={pic.src}
+                  fill
+                  alt="Behind the scenes"
+                  className="object-cover scale-[1.02]"
+                  sizes={index === 0 ? "100vw" : pic.src.includes("cta-bg") ? "(max-width: 767px) 200vw, 100vw" : "25vw"}
+                  quality={index === 0 || pic.src.includes("cta-bg") ? 90 : undefined}
+                />
+              </div>
+            </motion.div>
+          );
+        })}
 
         {/* CTA overlay + text — fades in as center image fills screen */}
         <motion.div

@@ -170,12 +170,18 @@ export default function AboutStudio() {
         return el ? el.offsetTop + el.offsetHeight / 2 : 0;
       });
       settled = false;
+      start();
     };
-    measure();
-    document.fonts?.ready.then(measure); // the display face can shift lines once it loads
-    window.addEventListener("resize", measure);
-    const io = new IntersectionObserver(([e]) => (inView = e.isIntersecting));
-    if (sectionRef.current) io.observe(sectionRef.current);
+
+    /* The loop runs only while the section is on screen and something is
+       still moving; scrolling (or a re-measure) starts it again. An idle
+       About page then costs the phone nothing between frames. */
+    let running = false;
+    const start = () => {
+      if (running || !inView) return;
+      running = true;
+      raf = requestAnimationFrame(tick);
+    };
 
     // Last values written to each word, so unchanged words aren't touched again
     const lastO: number[] = [];
@@ -183,11 +189,17 @@ export default function AboutStudio() {
     const lastY: number[] = [];
 
     const tick = () => {
-      raf = requestAnimationFrame(tick);
-      if (!inView) return;
+      if (!inView) {
+        running = false;
+        return;
+      }
       const goal = scrollYProgress.get();
-      // At rest: nothing to redraw
-      if (Math.abs(goal - sp) < 0.00002 && listY !== null && settled) return;
+      // At rest: nothing to redraw until the next scroll
+      if (Math.abs(goal - sp) < 0.00002 && listY !== null && settled) {
+        running = false;
+        return;
+      }
+      raf = requestAnimationFrame(tick);
       sp += (goal - sp) * 0.14;
       const t = clamp01(sp / STREAM_END) * LAST; // reading position, in words
       const clear = clamp01((sp - STREAM_END) / (CLEAR_END - STREAM_END));
@@ -244,9 +256,20 @@ export default function AboutStudio() {
         listRef.current.style.transform = `translateY(${listY.toFixed(1)}px)`;
       }
     };
-    raf = requestAnimationFrame(tick);
+    // Wire up only now that tick exists
+    const stopScroll = scrollYProgress.on("change", start);
+    measure();
+    document.fonts?.ready.then(measure); // the display face can shift lines once it loads
+    window.addEventListener("resize", measure);
+    const io = new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      start();
+    });
+    if (sectionRef.current) io.observe(sectionRef.current);
+
     return () => {
       cancelAnimationFrame(raf);
+      stopScroll();
       window.removeEventListener("resize", measure);
       io.disconnect();
     };

@@ -204,7 +204,7 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
           isHovering ? "opacity-100" : "opacity-0"
         }`}
       >
-        <div className={`flex items-center justify-center rounded-full bg-brand-bg/90 backdrop-blur-sm ${compact ? "h-9 w-9" : "h-14 w-14"}`}>
+        <div className={`flex items-center justify-center rounded-full bg-brand-bg/90 ${compact ? "h-9 w-9" : "h-14 w-14"}`}>
           {hasDeck ? (
             <svg
               viewBox="0 0 24 24"

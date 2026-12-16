@@ -83,15 +83,17 @@ export default function IntroAnimation() {
         >
           <motion.div
             ref={logoRef}
-            initial={{ opacity: 0, scale: 0.8 }}
+            /* One transform string (not x/y/scale) so the browser runs the
+               move on the GPU while the page loads underneath */
+            initial={{ opacity: 0, transform: "translate(0px, 0px) scale(0.8)" }}
             animate={
               phase === "logo"
-                ? { opacity: 1, scale: 1, x: 0, y: 0 }
+                ? { opacity: 1, transform: "translate(0px, 0px) scale(1)" }
                 : {
                     opacity: 1,
-                    scale: targetRect?.scale ?? 0.3,
-                    x: targetRect?.x ?? 0,
-                    y: targetRect?.y ?? -300,
+                    transform: `translate(${targetRect?.x ?? 0}px, ${targetRect?.y ?? -300}px) scale(${
+                      targetRect?.scale ?? 0.3
+                    })`,
                   }
             }
             transition={

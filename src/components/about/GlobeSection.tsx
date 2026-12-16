@@ -383,21 +383,32 @@ export default function GlobeSection() {
   }, []);
 
   useEffect(() => {
-    if (!canvasRef.current) return;
+    const canvas = canvasRef.current;
+    const section = sectionRef.current;
+    if (!canvas || !section) return;
 
-    const globe = createGlobeScene(canvasRef.current, dark ? COLOR_OUTLINE_DARK : COLOR_OUTLINE);
-    sceneRef.current = globe;
+    /* Building the globe (WebGL setup + every coastline) is heavy, so it waits
+       until the section is about a screen away and the phone has a spare
+       moment, rather than landing in the middle of the page transition. */
+    let globe: ReturnType<typeof createGlobeScene> | null = null;
+    let disposed = false;
 
-    const container = canvasRef.current.parentElement!;
+    const container = canvas.parentElement!;
+    let size = "";
     const onResize = () => {
+      if (!globe) return;
       const w = container.clientWidth;
       const h = container.clientHeight;
-      canvasRef.current!.width = w * Math.min(window.devicePixelRatio, 2);
-      canvasRef.current!.height = h * Math.min(window.devicePixelRatio, 2);
+      /* Phones fire resize whenever the address bar slides in or out while
+         scrolling; the section's size doesn't change then, so skip the
+         (expensive) canvas reallocation */
+      if (`${w}x${h}` === size) return;
+      size = `${w}x${h}`;
+      canvas.width = w * Math.min(window.devicePixelRatio, 2);
+      canvas.height = h * Math.min(window.devicePixelRatio, 2);
       globe.resize(w, h);
       globe.update(progressRef.current, 0);
     };
-    onResize();
     window.addEventListener("resize", onResize);
 
     // Draw only while the section is on screen. While the globe is spinning it
@@ -406,7 +417,7 @@ export default function GlobeSection() {
     let lastDrawn = -1;
     const loop = (now: number) => {
       rafRef.current = 0;
-      if (!inViewRef.current) return;
+      if (!inViewRef.current || !globe) return;
       const delta = Math.min((now - lastTimeRef.current) / 1000, 0.1);
       lastTimeRef.current = now;
       const p = progressRef.current;
@@ -418,16 +429,39 @@ export default function GlobeSection() {
       if (spinning) rafRef.current = requestAnimationFrame(loop);
     };
     const kick = () => {
-      if (rafRef.current || !inViewRef.current) return;
+      if (rafRef.current || !inViewRef.current || !globe) return;
       lastTimeRef.current = performance.now();
       rafRef.current = requestAnimationFrame(loop);
     };
     kickRef.current = kick;
 
+    const build = () => {
+      if (globe || disposed) return;
+      globe = createGlobeScene(canvas, dark ? COLOR_OUTLINE_DARK : COLOR_OUTLINE);
+      sceneRef.current = globe;
+      onResize();
+      lastDrawn = -1;
+      kick();
+    };
+    const idle = (cb: () => void) => {
+      if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(cb, { timeout: 400 });
+      else setTimeout(cb, 60); // Safari has no idle callback
+    };
+    const near = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        near.disconnect();
+        idle(build);
+      },
+      { rootMargin: "100% 0px" },
+    );
+    near.observe(section);
+
     const io = new IntersectionObserver(
       ([e]) => {
         inViewRef.current = e.isIntersecting;
         if (e.isIntersecting) {
+          build(); // scrolled straight to it before the idle build ran
           handleScroll();
           lastDrawn = -1;
           kick();
@@ -435,16 +469,20 @@ export default function GlobeSection() {
       },
       { rootMargin: "200px 0px" },
     );
-    io.observe(sectionRef.current!);
+    io.observe(section);
 
     window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
+      disposed = true;
+      near.disconnect();
       io.disconnect();
       cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", handleScroll);
-      globe.dispose();
+      globe?.dispose();
+      sceneRef.current = null;
     };
   }, [handleScroll, dark]);
 

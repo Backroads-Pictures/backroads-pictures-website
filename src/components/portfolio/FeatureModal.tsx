@@ -67,9 +67,9 @@ export default function FeatureModal({
           {/* The story scrolls inside the pop-up */}
           <div className="absolute inset-0 overflow-y-auto overscroll-contain">
             <motion.div
-              initial={{ scale: 0.96, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.96, opacity: 0 }}
+              initial={{ transform: "scale(0.96)", opacity: 0 }}
+              animate={{ transform: "scale(1)", opacity: 1 }}
+              exit={{ transform: "scale(0.96)", opacity: 0 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="relative origin-top pb-24 pt-20 text-brand-cream md:pb-32 md:pt-24"
             >
