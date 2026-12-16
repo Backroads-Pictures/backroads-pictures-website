@@ -21,6 +21,8 @@ export interface VideoPlayerProps {
   title: string;
   poster?: string;
   autoPlay?: boolean;
+  /** Set from outside to pause the film (and false again to carry on) */
+  paused?: boolean;
   className?: string;
 }
 
@@ -200,6 +202,7 @@ export default function VideoPlayer({
   title,
   poster,
   autoPlay = false,
+  paused = false,
   className = "",
 }: VideoPlayerProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -358,6 +361,24 @@ export default function VideoPlayer({
     };
   }, [custom, load, play]);
 
+  /* Paused from outside (e.g. the page scrolled away): stop, and pick up
+     where it left off when released. Touch devices drive Vimeo's own
+     player through its postMessage API. */
+  const pausedBefore = useRef(paused);
+  useEffect(() => {
+    if (pausedBefore.current === paused) return;
+    pausedBefore.current = paused;
+    if (custom) {
+      if (paused) playerRef.current?.pause().catch(() => {});
+      else play();
+      return;
+    }
+    iframeRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ method: paused ? "pause" : "play" }),
+      "https://player.vimeo.com",
+    );
+  }, [paused, custom, play]);
+
   /* Fullscreen state */
   useEffect(() => {
     const onChange = () => setFull(document.fullscreenElement === rootRef.current);
@@ -482,6 +503,7 @@ export default function VideoPlayer({
         )}
         {touch !== null && (
           <iframe
+            ref={iframeRef}
             src={`${vimeoSrc(videoId, videoHash, false)}${autoPlay ? "&autoplay=1" : ""}`}
             title={title}
             allow="autoplay; fullscreen; picture-in-picture"

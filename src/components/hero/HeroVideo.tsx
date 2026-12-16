@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type VimeoPlayer from "@vimeo/player";
 
 /* The 2024 site reel, behind the home hero */
@@ -18,15 +18,21 @@ const DEFAULT_VIDEO_ID = "985870393";
 export default function HeroVideo({
   videoId = DEFAULT_VIDEO_ID,
   hash,
+  paused = false,
 }: {
   videoId?: string;
   /** Private-link hash, for unlisted Vimeo videos */
   hash?: string;
+  /** Hold the reel still (e.g. while the full player is open over it) */
+  paused?: boolean;
 } = {}) {
   const [src, setSrc] = useState<string | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const playerRef = useRef<VimeoPlayer | null>(null);
+  const visibleRef = useRef(true);
+  const pausedRef = useRef(paused);
 
   /* Quality is decided on the device (after mount) */
   useEffect(() => {
@@ -38,29 +44,36 @@ export default function HeroVideo({
     );
   }, [videoId, hash]);
 
-  /* Play only while the hero is on screen */
+  /* Play only while the hero is on screen (and not held) */
+  const sync = useCallback(() => {
+    const player = playerRef.current;
+    if (!player) return;
+    (visibleRef.current && !pausedRef.current ? player.play() : player.pause()).catch(() => {});
+  }, []);
   useEffect(() => {
     if (!src || !iframeRef.current || !wrapRef.current) return;
-    let player: VimeoPlayer | null = null;
-    let visible = true;
     let cancelled = false;
     const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (!player) return;
-      (visible ? player.play() : player.pause()).catch(() => {});
+      visibleRef.current = e.isIntersecting;
+      sync();
     });
     io.observe(wrapRef.current);
     import("@vimeo/player").then(({ default: Player }) => {
       if (cancelled || !iframeRef.current) return;
-      player = new Player(iframeRef.current);
-      if (!visible) player.pause().catch(() => {});
+      playerRef.current = new Player(iframeRef.current);
+      sync();
     });
     return () => {
       cancelled = true;
       io.disconnect();
-      player?.destroy().catch(() => {});
+      playerRef.current?.destroy().catch(() => {});
+      playerRef.current = null;
     };
-  }, [src]);
+  }, [src, sync]);
+  useEffect(() => {
+    pausedRef.current = paused;
+    sync();
+  }, [paused, sync]);
 
   return (
     <div ref={wrapRef} className="absolute inset-0 z-0">

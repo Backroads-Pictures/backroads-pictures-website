@@ -1,35 +1,87 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import HeroVideo from "@/components/hero/HeroVideo";
 import VideoPlayer from "@/components/video/VideoPlayer";
 
 const VIMEO_ID = "1168603518";
 const VIMEO_HASH = "841c99f66c";
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+/* How far the page can move before the reel steps back (px) */
+const SCROLL_SLACK = 48;
 
-/* The 2026 reel, muted and full-bleed behind the page title; "Watch the reel" plays it with sound. */
+/*
+ * The 2026 reel, muted and full-bleed behind the page title.
+ *
+ * "Watch the reel" turns the hero itself into the player: the title fades
+ * away and the reel plays with sound, filling the screen. Scrolling (or
+ * Escape, or Close) pauses it and fades the hero back as it was. The player
+ * stays mounted once opened, so watching again picks up where it paused.
+ */
 export default function WorkWithUsHero() {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
+  const start = () => {
+    setMounted(true);
+    setOpen(true);
+    /* Opened from part-way down the hero: bring the whole screen back first */
+    if (window.scrollY > 2) window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  /* Scrolling away (or Escape) closes it */
   useEffect(() => {
     if (!open) return;
+    let armed = window.scrollY <= 2;
+    let base = 0;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (!armed) {
+        /* Still gliding back to the top after opening */
+        if (y <= 2) {
+          armed = true;
+          base = y;
+        }
+        return;
+      }
+      if (Math.abs(y - base) > SCROLL_SLACK) setOpen(false);
+    };
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    /* If the glide back never lands (the visitor took over), arm anyway */
+    const arm = setTimeout(() => {
+      if (!armed) {
+        armed = true;
+        base = window.scrollY;
+      }
+    }, 1200);
+    window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("keydown", onKey);
-    document.body.classList.add("overflow-hidden");
     return () => {
+      clearTimeout(arm);
+      window.removeEventListener("scroll", onScroll);
       document.removeEventListener("keydown", onKey);
-      document.body.classList.remove("overflow-hidden");
     };
   }, [open]);
 
   return (
-    <section data-hero className="relative -mt-20 flex h-[100svh] min-h-[min(560px,100svh)] items-end overflow-hidden bg-brand-dark-deep">
-      <HeroVideo videoId={VIMEO_ID} hash={VIMEO_HASH} />
-      <div className="absolute inset-0 z-[1] bg-gradient-to-t from-black/75 via-black/30 to-black/40" />
+    <section
+      data-hero
+      className="relative -mt-20 flex h-[100svh] min-h-[min(560px,100svh)] items-end overflow-hidden bg-brand-dark-deep"
+    >
+      <HeroVideo videoId={VIMEO_ID} hash={VIMEO_HASH} paused={open} />
+      <div
+        className={`absolute inset-0 z-[1] bg-gradient-to-t from-black/75 via-black/30 to-black/40 transition-opacity duration-700 ease-out ${
+          open ? "opacity-0" : "opacity-100"
+        }`}
+      />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 md:px-10 pb-10 md:pb-14">
+      <div
+        aria-hidden={open}
+        className={`relative z-10 mx-auto w-full max-w-[1600px] px-6 md:px-10 pb-10 md:pb-14 transition-[opacity,transform] duration-700 ease-out ${
+          open ? "pointer-events-none translate-y-3 opacity-0" : "translate-y-0 opacity-100"
+        }`}
+      >
         <motion.div
           initial={{ opacity: 0, y: 60 }}
           animate={{ opacity: 1, y: 0 }}
@@ -50,7 +102,10 @@ export default function WorkWithUsHero() {
           </p>
           <button
             type="button"
-            onClick={() => setOpen(true)}
+            onClick={start}
+            tabIndex={open ? -1 : 0}
+            aria-controls="wwu-reel"
+            aria-expanded={open}
             className="tap-target group inline-flex items-center gap-3 self-start md:self-auto text-[12px] uppercase tracking-[0.14em] font-medium text-brand-cream"
           >
             Watch the reel
@@ -59,38 +114,37 @@ export default function WorkWithUsHero() {
         </motion.div>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 md:p-10"
-            onClick={() => setOpen(false)}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Backroads Pictures reel"
-          >
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              className="absolute right-6 top-6 text-[12px] uppercase tracking-[0.14em] text-brand-cream/80 hover:text-brand-cream"
-            >
-              Close
-            </button>
-            <div className="relative w-full max-w-6xl" onClick={(e) => e.stopPropagation()}>
-              <VideoPlayer
-                videoId={VIMEO_ID}
-                videoHash={VIMEO_HASH}
-                title="Backroads Pictures reel"
-                poster="/images/reel-cover.jpg"
-                autoPlay
-              />
-            </div>
-          </motion.div>
+      {/* The reel with sound, in place of the hero */}
+      <div
+        id="wwu-reel"
+        role="region"
+        aria-label="Backroads Pictures reel"
+        aria-hidden={!open}
+        className={`absolute inset-0 z-20 flex items-center justify-center bg-black px-3 pt-28 pb-3 md:px-6 md:pb-6 transition-opacity duration-700 ease-out ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      >
+        {mounted && (
+          <div className="w-full max-w-[calc((100svh-8.5rem)*16/9)]">
+            <VideoPlayer
+              videoId={VIMEO_ID}
+              videoHash={VIMEO_HASH}
+              title="Backroads Pictures reel"
+              poster="/images/reel-cover.jpg"
+              autoPlay
+              paused={!open}
+            />
+          </div>
         )}
-      </AnimatePresence>
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          tabIndex={open ? 0 : -1}
+          className="absolute right-5 top-[5.5rem] text-[12px] uppercase tracking-[0.14em] text-brand-cream/70 transition-colors hover:text-brand-cream md:right-8"
+        >
+          Close
+        </button>
+      </div>
     </section>
   );
 }
