@@ -69,7 +69,8 @@ export default function WorkWithUsHero() {
       data-hero
       className="relative -mt-20 flex h-[100svh] min-h-[min(560px,100svh)] items-end overflow-hidden bg-brand-dark-deep"
     >
-      <HeroVideo videoId={VIMEO_ID} hash={VIMEO_HASH} paused={open} />
+      {/* The 2026 reel is 2.39:1 inside a 16:9 file */}
+      <HeroVideo videoId={VIMEO_ID} hash={VIMEO_HASH} pictureRatio={2.39} paused={open} />
       <div
         className={`absolute inset-0 z-[1] bg-gradient-to-t from-black/75 via-black/30 to-black/40 transition-opacity duration-700 ease-out ${
           open ? "opacity-0" : "opacity-100"

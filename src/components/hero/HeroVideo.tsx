@@ -19,12 +19,16 @@ export default function HeroVideo({
   videoId = DEFAULT_VIDEO_ID,
   hash,
   paused = false,
+  pictureRatio = 16 / 9,
 }: {
   videoId?: string;
   /** Private-link hash, for unlisted Vimeo videos */
   hash?: string;
   /** Hold the reel still (e.g. while the full player is open over it) */
   paused?: boolean;
+  /** Shape of the picture inside the 16:9 file. A reel with bars baked in
+      (e.g. 2.39:1) is enlarged until the picture itself covers the hero. */
+  pictureRatio?: number;
 } = {}) {
   const [src, setSrc] = useState<string | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -90,9 +94,11 @@ export default function HeroVideo({
           }`}
           style={{
             border: "none",
-            /* Always cover the container regardless of viewport aspect ratio */
-            width: "max(177.78vh, 100vw)" /* 16/9 × 100vh = 177.78vh */,
-            height: "max(100vh, 56.25vw)" /* 9/16 × 100vw = 56.25vw */,
+            /* The picture always covers the container, whatever the screen's
+               shape: wide enough for the screen's width and its height (as
+               the picture's own shape), and 16:9 like the file itself */
+            width: `max(100vw, ${(pictureRatio * 100).toFixed(2)}vh)`,
+            height: `max(56.25vw, ${(pictureRatio * 56.25).toFixed(2)}vh)`,
             transform: "translate(-50%, -50%)",
           }}
           allow="autoplay; fullscreen"
