@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import "@fontsource-variable/inter/opsz.css";
 import "@fontsource-variable/inter/opsz-italic.css";
 import JsonLd from "@/components/seo/JsonLd";
-import { SITE_NAME, SITE_URL, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { ASSET_URL, SHARE_IMAGE, SITE_NAME, SITE_URL, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
 import IntroProvider from "@/providers/IntroProvider";
 import IntroAnimation from "@/components/intro/IntroAnimation";
@@ -90,9 +90,9 @@ export const metadata: Metadata = {
     title: "Backroads Pictures | Award-Winning Documentary & Branded Film Studio",
     description:
       "An Emmy-nominated and Webby Award-winning creative studio bringing the craft of independent cinema to global brands, entertainment platforms and mission-driven organizations.",
-    images: [{ url: "/images/reel-cover.jpg", width: 2048, height: 1368, alt: "Backroads Pictures" }],
+    images: [{ ...SHARE_IMAGE, url: `${ASSET_URL}${SHARE_IMAGE.url}` }],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: [`${ASSET_URL}${SHARE_IMAGE.url}`] },
   robots: { index: true, follow: true, "max-image-preview": "large", "max-video-preview": -1 },
 };
 

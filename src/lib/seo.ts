@@ -9,6 +9,26 @@ import type { Metadata } from "next";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.backroadspictures.com").replace(/\/$/, "");
 export const SITE_NAME = "Backroads Pictures";
 
+/*
+ * Where this build is actually served. Link previews (iMessage, Slack, social)
+ * fetch the share image from an absolute URL, so it has to point at a host that
+ * serves this site: the branch URL on a Vercel preview, the production domain
+ * on production. (SITE_URL is the final domain, which until launch still
+ * serves the old site, so a preview there came up with no image and the
+ * phone picked a laurel off the page instead.)
+ */
+const servedHost =
+  process.env.VERCEL_ENV === "preview"
+    ? process.env.VERCEL_BRANCH_URL
+    : process.env.VERCEL_ENV === "production" && !process.env.NEXT_PUBLIC_SITE_URL
+      ? process.env.VERCEL_PROJECT_PRODUCTION_URL
+      : undefined;
+export const ASSET_URL = servedHost ? `https://${servedHost}` : SITE_URL;
+const assetUrl = (url: string) => (url.startsWith("/") ? `${ASSET_URL}${url}` : url);
+
+/* The card shown when a link is shared: the logo on Mallard Green */
+export const SHARE_IMAGE = { url: "/images/og-logo.jpg", width: 1200, height: 630, alt: SITE_NAME };
+
 export const absoluteUrl = (path = "/") => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
 /* Trim a description to search-result length without cutting a word in half. */
@@ -61,7 +81,6 @@ export const websiteJsonLd = {
 
 export const orgRef = { "@id": ORG_ID };
 
-const DEFAULT_IMAGE = { url: "/images/reel-cover.jpg", width: 2048, height: 1368, alt: SITE_NAME };
 
 /*
  * Full metadata for a page: title, description, canonical URL, Open Graph and
@@ -86,7 +105,8 @@ export function pageMetadata({
 }): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
   const desc = metaDescription(description);
-  const img = image ?? DEFAULT_IMAGE;
+  const given = image ?? SHARE_IMAGE;
+  const img = { ...given, url: assetUrl(given.url) };
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description: desc,
