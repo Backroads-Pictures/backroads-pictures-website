@@ -5,6 +5,7 @@ import { campaigns, commitments, keyLines, places, upcoming } from "@/data/impac
 import ImpactGlobe from "@/components/impact/ImpactGlobe";
 import RevealLines from "@/components/impact/RevealText";
 import CampaignStack from "@/components/impact/CampaignStack";
+import UnderlineCenter from "@/components/fancy/UnderlineCenter";
 
 /*
  * /impact — DRAFT, hidden while we build it out: kept out of search (noindex),
@@ -261,7 +262,7 @@ export default function ImpactPage() {
             href="/work-with-us"
             className="tap-target group inline-flex shrink-0 items-center gap-3 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-green hover:text-[#606c38] transition-colors duration-300"
           >
-            Work with us
+            <UnderlineCenter>Work with us</UnderlineCenter>
             <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
               &rarr;
             </span>

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import HeroVideo from "@/components/hero/HeroVideo";
 import VideoPlayer from "@/components/video/VideoPlayer";
 import { FULLSCREEN_REEL_EVENT } from "@/components/layout/DispatchSignup";
+import UnderlineCenter from "@/components/fancy/UnderlineCenter";
 
 const VIMEO_ID = "1168603518";
 const VIMEO_HASH = "841c99f66c";
@@ -110,7 +111,7 @@ export default function WorkWithUsHero() {
             aria-expanded={open}
             className="tap-target group inline-flex items-center gap-3 self-start md:self-auto text-[12px] uppercase tracking-[0.14em] font-medium text-brand-cream"
           >
-            Watch the reel
+            <UnderlineCenter>Watch the reel</UnderlineCenter>
             <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
           </button>
         </div>

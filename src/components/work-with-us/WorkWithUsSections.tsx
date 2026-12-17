@@ -6,6 +6,7 @@ import Link from "next/link";
 import type { Metric, PartnerLogo } from "@/data/caseStudies";
 import { CtaLink, Eyebrow, Heading, Reveal } from "./parts";
 import { ctaClass, labelClass } from "./styles";
+import UnderlineCenter from "@/components/fancy/UnderlineCenter";
 
 export interface CaseStudyCardData {
   slug: string;
@@ -128,7 +129,7 @@ export function Testimonials({ items }: { items: TestimonialCardData[] }) {
                     {t.role}
                   </span>
                   <Link href={`/case-studies/${t.slug}`} className={ctaClass}>
-                    Read the case study <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+                    <UnderlineCenter>Read the case study</UnderlineCenter> <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                   </Link>
                 </figcaption>
               </figure>

@@ -3,6 +3,8 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { pageMetadata } from "@/lib/seo";
 import { getAllCaseStudies } from "@/lib/caseStudies";
+import NumberTicker from "@/components/fancy/NumberTicker";
+import UnderlineCenter from "@/components/fancy/UnderlineCenter";
 
 /*
  * /case-studies — every case study, one row each: picture, partner, title,
@@ -88,13 +90,15 @@ export default function CaseStudiesPage() {
                       {[...others, ...(films ? [films] : [])].map((m) => (
                         <div key={m.label} className="flex flex-col-reverse">
                           <dt className="mt-1.5 text-[13px] text-brand-text-muted">{m.label}</dt>
-                          <dd className="text-3xl font-semibold leading-none tracking-[-0.035em] text-brand-green">{m.value}</dd>
+                          <dd className="text-3xl font-semibold leading-none tracking-[-0.035em] text-brand-green">
+                            <NumberTicker value={m.value} />
+                          </dd>
                         </div>
                       ))}
                     </dl>
 
                     <span className="mt-6 md:mt-auto md:pt-6 inline-flex items-center gap-3 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-green group-hover:text-[#606c38] transition-colors duration-300">
-                      Read the case study
+                      <UnderlineCenter>Read the case study</UnderlineCenter>
                       <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
                         &rarr;
                       </span>

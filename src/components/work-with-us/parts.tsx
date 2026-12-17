@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ctaClass, labelClass } from "./styles";
+import UnderlineCenter from "@/components/fancy/UnderlineCenter";
 
 /*
  * Shared type for Work With Us and About.
@@ -86,7 +87,7 @@ export function Lede({ children, className = "" }: { children: React.ReactNode; 
 export function CtaLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link href={href} className={ctaClass}>
-      {children}
+      <UnderlineCenter>{children}</UnderlineCenter>
       <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
         &rarr;
       </span>

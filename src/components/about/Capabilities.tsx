@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Eyebrow, Heading, Reveal } from "@/components/work-with-us/parts";
 import { labelClass } from "@/components/work-with-us/styles";
+import UnderlineCenter from "@/components/fancy/UnderlineCenter";
 
 /* Everything we do end to end, as a numbered list. */
 const capabilities = [
@@ -68,7 +69,7 @@ export default function Capabilities({ deckHref }: { deckHref?: string } = {}) {
               href={deckHref}
               className="group inline-flex items-center gap-3 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-green hover:text-[#606c38] transition-colors duration-300"
             >
-              See the capabilities deck
+              <UnderlineCenter>See the capabilities deck</UnderlineCenter>
               <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
             </Link>
           </Reveal>

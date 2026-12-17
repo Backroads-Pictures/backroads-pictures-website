@@ -9,6 +9,7 @@ import { getAllCaseStudies, getResolvedCaseStudy, type ResolvedCaseStudy } from 
 import { getAllProjects } from "@/lib/projects";
 import ProjectCard from "@/components/portfolio/ProjectCard";
 import TextLaurel from "@/components/case-studies/TextLaurel";
+import NumberTicker from "@/components/fancy/NumberTicker";
 
 /*
  * Case study — compact one-pager, then the detail:
@@ -139,7 +140,9 @@ export default async function CaseStudyPage({ params }: Props) {
                     <span className="block text-[14px] leading-snug text-brand-text">{m.label}</span>
                     {m.note && <span className={`mt-1 block text-[12px] leading-snug ${muted}`}>{m.note}</span>}
                   </dt>
-                  <dd className="shrink-0 text-4xl font-semibold tracking-[-0.035em] leading-none text-brand-green">{m.value}</dd>
+                  <dd className="shrink-0 text-4xl font-semibold tracking-[-0.035em] leading-none text-brand-green">
+                    <NumberTicker value={m.value} />
+                  </dd>
                 </div>
               ))}
             </dl>

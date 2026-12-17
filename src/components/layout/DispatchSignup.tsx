@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
 import { EMAIL_PATTERN } from "@/lib/dispatch";
+import LetterSwap from "@/components/fancy/LetterSwap";
 
 /*
  * The Backroads Dispatch — a see-through newsletter popup that opens in the
@@ -252,7 +253,7 @@ export default function DispatchSignup() {
                 className="shrink-0 rounded-full border px-5 py-2 text-[11px] uppercase tracking-[0.16em] font-medium transition-colors duration-300 hover:bg-[#e3d9c8] hover:text-[#2b3a1e] disabled:opacity-60"
                 style={{ borderColor: `${CREAM}80` }}
               >
-                {status === "sending" ? "Joining…" : "Join"}
+                {status === "sending" ? "Joining…" : <LetterSwap label="Join" />}
               </button>
             </form>
 

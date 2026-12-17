@@ -5,6 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { campaignId, type ImpactCampaign } from "@/data/impact";
+import LetterSwap from "@/components/fancy/LetterSwap";
+import UnderlineCenter from "@/components/fancy/UnderlineCenter";
+import NumberTicker from "@/components/fancy/NumberTicker";
 
 /*
  * The campaigns as a stack of cards: each one pins near the top of the screen
@@ -98,7 +101,9 @@ function Card({
               {c.numbers.map((num) => (
                 <div key={num.label} className="flex max-w-[13rem] flex-col-reverse">
                   <dt className="mt-1 text-[12px] leading-snug opacity-85">{num.label}</dt>
-                  <dd className={`text-[2rem] leading-none uppercase ${anzeigen}`}>{num.value}</dd>
+                  <dd className={`text-[2rem] leading-none uppercase ${anzeigen}`}>
+                    <NumberTicker value={num.value} />
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -113,7 +118,7 @@ function Card({
                 style={{ backgroundColor: tone.btnBg, color: tone.btnFg }}
                 className="tap-target group inline-flex items-center gap-3 rounded-full px-4 py-2 text-[11px] uppercase tracking-[0.14em] font-medium transition-opacity duration-300 hover:opacity-85 md:px-5 md:py-2.5 md:text-[12px]"
               >
-                {c.act.label}
+                <LetterSwap label={c.act.label} />
                 <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
                   &rarr;
                 </span>
@@ -127,7 +132,7 @@ function Card({
               href={c.watch}
               className="tap-target group inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.14em] font-medium md:text-[12px]"
             >
-              {c.watch.startsWith("/case-studies") ? "Read the case study" : "Watch the film"}
+              <UnderlineCenter>{c.watch.startsWith("/case-studies") ? "Read the case study" : "Watch the film"}</UnderlineCenter>
               <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
                 &rarr;
               </span>

@@ -17,6 +17,7 @@ import {
 import type { CaseStudy, ProjectVideo } from "@/data/capabilities";
 import VideoPlayer from "@/components/video/VideoPlayer";
 import { useIsTouch } from "@/lib/device";
+import LetterSwap from "@/components/fancy/LetterSwap";
 
 /* ------------------------------------------------------------------ */
 /*  Animation helpers                                                  */
@@ -581,7 +582,7 @@ function DeckZoomGallery() {
             href="mailto:info@backroadspictures.com"
             className="inline-flex items-center gap-2 mt-6 rounded-full bg-brand-sand px-8 py-3.5 text-sm font-semibold uppercase tracking-[0.15em] text-brand-green transition-all duration-300 hover:bg-brand-cream hover:scale-105 font-[family-name:var(--font-anzeigen)]"
           >
-            Get in Touch
+            <LetterSwap label="Get in Touch" />
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>

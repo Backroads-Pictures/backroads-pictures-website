@@ -1,5 +1,6 @@
 import { InstagramIcon, LinkedInIcon, MailIcon } from "@/components/ui/SocialIcons";
 import { labelClass } from "@/components/work-with-us/styles";
+import LetterSwap from "@/components/fancy/LetterSwap";
 
 export const CONTACT_EMAIL = "contact@backroadspictures.com";
 
@@ -31,7 +32,7 @@ export default function Elsewhere({ className = "" }: { className?: string }) {
               className={`${pill} ${external ? "text-[12px] uppercase tracking-[0.14em]" : "text-[14px]"}`}
             >
               <Icon />
-              {label}
+              <LetterSwap label={label} />
               {external && (
                 <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
                   &#8599;

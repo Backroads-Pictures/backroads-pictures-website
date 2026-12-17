@@ -6,6 +6,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import type { Project, Deck } from "@/types";
 import VideoPlayer from "@/components/video/VideoPlayer";
+import LetterSwap from "@/components/fancy/LetterSwap";
 
 interface DeckPageProps {
   deck: Deck;
@@ -445,7 +446,7 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
               href="/work-with-us#start"
               className="inline-flex items-center gap-2 rounded-full bg-brand-sand px-8 py-3 text-sm font-semibold uppercase tracking-[0.15em] text-brand-green transition-all duration-300 hover:bg-brand-cream hover:scale-105 font-[family-name:var(--font-anzeigen)]"
             >
-              Start a Project
+              <LetterSwap label="Start a Project" />
               <svg
                 viewBox="0 0 24 24"
                 fill="none"

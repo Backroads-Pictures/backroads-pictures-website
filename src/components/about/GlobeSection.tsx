@@ -5,6 +5,7 @@ import { useTheme } from "@/lib/theme";
 import * as THREE from "three";
 import coastlines from "@/data/coastlines.json";
 import { SHOOTING_LOCATIONS } from "@/data/locations";
+import NumberTicker from "@/components/fancy/NumberTicker";
 
 // ─── Shooting locations (shared with the "Born in Alaska" word stream) ───
 const LOCATIONS = SHOOTING_LOCATIONS;
@@ -528,7 +529,7 @@ export default function GlobeSection() {
             ].map((stat) => (
               <div key={stat.label} className="text-center">
                 <p className="text-3xl md:text-4xl font-bold text-brand-green font-[family-name:var(--font-anzeigen)]">
-                  {stat.value}
+                  <NumberTicker value={stat.value} />
                 </p>
                 <p className="text-[11px] uppercase tracking-[0.2em] text-brand-text-muted mt-1 font-[family-name:var(--font-anzeigen)]">
                   {stat.label}
