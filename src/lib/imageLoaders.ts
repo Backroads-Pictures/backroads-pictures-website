@@ -6,7 +6,8 @@ import type { ImageLoaderProps } from "next/image";
  * Non-Vimeo sources pass through unchanged.
  */
 export function vimeoThumbLoader({ src, width }: ImageLoaderProps) {
-  return /i\.vimeocdn\.com\/video\//.test(src) ? src.replace(/-d_\d+(x\d+)?/, `-d_${width}`) : src;
+  // Past 1920px Vimeo just sends its largest still, so don't ask for more
+  return /i\.vimeocdn\.com\/video\//.test(src) ? src.replace(/-d_\d+(x\d+)?/, `-d_${Math.min(width, 1920)}`) : src;
 }
 
 export const isVimeoThumb = (src: string) => src.includes("i.vimeocdn.com/video/");

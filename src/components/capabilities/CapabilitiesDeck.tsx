@@ -97,6 +97,7 @@ function DeckNav() {
               width={200}
               height={166}
               priority
+              sizes="68px"
               className="h-14 w-auto transition-opacity duration-300 hover:opacity-80"
             />
           </Link>
