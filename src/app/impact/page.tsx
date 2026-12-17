@@ -1,0 +1,257 @@
+import Image from "next/image";
+import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
+import { campaigns, commitments } from "@/data/impact";
+
+/*
+ * /impact — DRAFT, hidden while we build it out: kept out of search (noindex),
+ * the sitemap and the menu. Reach it by its address only.
+ *
+ * Films and the campaigns they joined, each with the partner's own call to
+ * action; then how we give back and what we'll measure; then how we work.
+ */
+
+export const metadata = pageMetadata({
+  title: "Impact",
+  description:
+    "How storytelling changes our world: the campaigns our films have joined, the partners we give to, and how you can act with us.",
+  path: "/impact",
+  noindex: true,
+});
+
+const label = "text-[12px] uppercase tracking-[0.14em] text-brand-text-muted";
+const anzeigen = "font-[family-name:var(--font-anzeigen)]";
+const garamond = "font-[family-name:var(--font-garamond)]";
+
+export default function ImpactPage() {
+  return (
+    <main className="bg-brand-bg">
+      {/* Draft notice, for the team only while the page is hidden */}
+      <p className="relative z-10 bg-[#dda15e] px-6 py-2 text-center text-[11px] uppercase tracking-[0.14em] text-[#283618]">
+        Draft · hidden from search and the menu
+      </p>
+
+      {/* Hero: the sea Daughter of the Sea helped protect */}
+      <section className="relative overflow-hidden bg-brand-dark aspect-[4/5] md:aspect-[21/9]">
+        <Image
+          src="/images/case-studies/frames/patagonia/frame-12.jpg"
+          alt="Two haenyeo divers among the kelp off Jeju"
+          fill
+          priority
+          sizes="(max-width: 767px) 230vw, 100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10" />
+        <div className="absolute inset-x-0 bottom-0 px-6 pb-10 md:px-10 md:pb-14">
+          <div className="mx-auto max-w-[1600px]">
+            <p className="text-[12px] uppercase tracking-[0.14em] text-brand-cream/75">Impact</p>
+            <h1
+              className={`mt-4 max-w-5xl text-[clamp(2.75rem,8vw,7.5rem)] leading-[0.88] uppercase text-brand-cream ${anzeigen} animate-[rise_1.1s_cubic-bezier(0.16,1,0.3,1)_both] motion-reduce:animate-none`}
+            >
+              How storytelling changes our world
+            </h1>
+          </div>
+        </div>
+      </section>
+
+      {/* Intro */}
+      <section className="px-6 py-16 md:px-10 md:py-24">
+        <div className="mx-auto grid max-w-[1600px] gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
+          <p className={label}>Explore · Connect · Protect</p>
+          <div>
+            <p className={`text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.25] italic text-brand-green ${garamond}`}>
+              Every film we make begins with a place and the people who love it. With every one, we ask the same
+              question: what can this story change? Whenever we can, we act.
+            </p>
+            <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-brand-text">
+              These are the campaigns our films have joined, alongside the organizations doing the work on the ground.
+              A film opens the door. What happens next is up to all of us.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Act with us: one row per film */}
+      <section className="px-6 pb-20 md:px-10 md:pb-28" aria-labelledby="act-heading">
+        <div className="mx-auto max-w-[1600px]">
+          <div className="flex items-end justify-between gap-6">
+            <h2
+              id="act-heading"
+              className={`text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.9] uppercase text-brand-green ${anzeigen}`}
+            >
+              Act with us
+            </h2>
+            <p className={`${label} hidden md:block pb-2`}>{campaigns.length} films</p>
+          </div>
+
+          <ol className="mt-10 border-t border-brand-green/15">
+            {campaigns.map((c, i) => (
+              <li key={c.film} className="border-b border-brand-green/15">
+                <article className="grid grid-cols-1 gap-5 py-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 md:py-10">
+                  <Link href={c.watch} className="group relative block aspect-video overflow-hidden bg-brand-card">
+                    <Image
+                      src={c.image}
+                      alt={c.imageAlt}
+                      fill
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      sizes="(max-width: 768px) 100vw, 42vw"
+                    />
+                  </Link>
+
+                  <div className="flex flex-col">
+                    <p className={label}>
+                      {String(i + 1).padStart(2, "0")} · {c.issue}
+                    </p>
+                    <h3 className="mt-4 text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-brand-green">
+                      {c.film}
+                    </h3>
+                    <p className="mt-2 text-[14px] text-brand-text-muted">
+                      {c.place}
+                      {c.partner && <> · with {c.partner}</>}
+                    </p>
+                    <p className="mt-4 max-w-2xl text-[16px] md:text-[17px] leading-relaxed text-brand-text">{c.story}</p>
+                    {c.outcome && (
+                      <p className={`mt-3 max-w-2xl text-[18px] leading-snug italic text-brand-green ${garamond}`}>
+                        {c.outcome}
+                      </p>
+                    )}
+
+                    {c.numbers && (
+                      <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+                        {c.numbers.map((n) => (
+                          <div key={n.label} className="flex max-w-[16rem] flex-col-reverse">
+                            <dt className="mt-1.5 text-[13px] leading-snug text-brand-text-muted">{n.label}</dt>
+                            <dd className="text-3xl font-semibold leading-none tracking-[-0.035em] text-brand-green">
+                              {n.value}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+
+                    <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 md:mt-auto md:pt-6">
+                      {c.act ? (
+                        <a
+                          href={c.act.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="tap-target group inline-flex items-center gap-3 rounded-full bg-brand-green px-5 py-2.5 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-cream transition-colors duration-300 hover:bg-[#606c38]"
+                        >
+                          {c.act.label}
+                          <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
+                            &rarr;
+                          </span>
+                        </a>
+                      ) : (
+                        <span className="inline-flex items-center rounded-full border border-dashed border-brand-green/35 px-5 py-2.5 text-[12px] uppercase tracking-[0.14em] text-brand-text-muted">
+                          Campaign partner to come
+                        </span>
+                      )}
+                      <Link
+                        href={c.watch}
+                        className="tap-target group inline-flex items-center gap-3 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-green transition-colors duration-300 hover:text-[#606c38]"
+                      >
+                        {c.watch.startsWith("/case-studies") ? "Read the case study" : "Watch the film"}
+                        <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
+                          &rarr;
+                        </span>
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Giving back: partners, not percentages */}
+      <section className="bg-brand-green px-6 py-20 text-brand-cream md:px-10 md:py-28" aria-labelledby="give-heading">
+        <div className="mx-auto max-w-[1600px]">
+          <div className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
+            <div>
+              <p className="text-[12px] uppercase tracking-[0.14em] text-brand-cream/60">Giving back</p>
+              <h2
+                id="give-heading"
+                className={`mt-4 text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.9] uppercase ${anzeigen}`}
+              >
+                We give where we film
+              </h2>
+            </div>
+            <div className="md:pt-10">
+              <p className={`text-[clamp(1.35rem,2.2vw,1.9rem)] leading-[1.3] italic ${garamond}`}>
+                For years we gave through 1% for the Planet. Now we give straight to the people we&rsquo;ve stood beside:
+                the guardians, divers, scientists and communities in our films.
+              </p>
+              <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-brand-cream/80">
+                A share of every production goes to an organization we&rsquo;ve filmed with and seen at work. We measure
+                what our own shoots cost the planet, cut what we can, and report what we give, once a year, in plain
+                numbers.
+              </p>
+            </div>
+          </div>
+
+          <ul className="mt-14 grid gap-4 md:mt-20 md:grid-cols-3 md:gap-6">
+            {commitments.map((c) => (
+              <li key={c.label} className="flex flex-col rounded-sm bg-brand-cream/[0.06] p-6 md:p-8">
+                <p
+                  className={`text-[clamp(2.5rem,4vw,3.5rem)] leading-none ${
+                    c.value ? "text-brand-cream" : "text-brand-cream/40"
+                  } ${anzeigen} uppercase`}
+                >
+                  {c.value ?? "In progress"}
+                </p>
+                <p className="mt-4 text-[15px] font-medium">{c.label}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-brand-cream/70">{c.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* How we work */}
+      <section className="px-6 py-20 md:px-10 md:py-28" aria-labelledby="ethos-heading">
+        <div className="mx-auto max-w-[1600px]">
+          <p className={label}>How we work</p>
+          <h2
+            id="ethos-heading"
+            className={`mt-4 text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.9] uppercase text-brand-green ${anzeigen}`}
+          >
+            Never extract
+          </h2>
+          <dl className="mt-12 grid gap-10 md:grid-cols-4 md:gap-8">
+            {[
+              ["Empathy", "We start by listening. The people in our films are experts in their own lives and lands."],
+              ["Collaboration", "We show subjects the footage, take their lead and build the story with them."],
+              ["Respect", "Nature and culture don't thrive in sameness. We frame people with dignity, never as props."],
+              ["Trust", "We go back. The partnerships behind these films run for years, not a single shoot."],
+            ].map(([t, d]) => (
+              <div key={t} className="border-t border-brand-green/20 pt-5">
+                <dt className={`text-2xl uppercase text-brand-green ${anzeigen}`}>{t}</dt>
+                <dd className="mt-3 text-[16px] leading-relaxed text-brand-text">{d}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Close */}
+      <section className="border-t border-brand-green/15 px-6 py-20 md:px-10 md:py-28">
+        <div className="mx-auto flex max-w-[1600px] flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <p className={`max-w-4xl text-[clamp(2rem,4.5vw,4rem)] leading-[0.95] uppercase text-brand-green ${anzeigen}`}>
+            Have a story that could change something? Let&rsquo;s tell it together.
+          </p>
+          <Link
+            href="/work-with-us"
+            className="tap-target group inline-flex shrink-0 items-center gap-3 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-green hover:text-[#606c38] transition-colors duration-300"
+          >
+            Work with us
+            <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
+              &rarr;
+            </span>
+          </Link>
+        </div>
+      </section>
+    </main>
+  );
+}
