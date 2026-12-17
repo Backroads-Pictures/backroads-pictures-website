@@ -374,8 +374,27 @@ export default function ImpactGlobe({ places }: { places: ImpactPlace[] }) {
     const target = document.getElementById(href.slice(1));
     if (!target) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: still ? "auto" : "smooth" });
+    // Land below the fixed header (the target's scroll-margin)
+    const top = target.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
     history.replaceState(null, "", href);
+    // Open the film's row in the index once the page has arrived there (a row
+    // opening mid-way would stop the smooth scroll short)
+    const open = () => window.dispatchEvent(new CustomEvent("impact:open", { detail: href }));
+    if (still) {
+      window.scrollTo({ top });
+      open();
+      return;
+    }
+    let done = false;
+    const arrive = () => {
+      if (done) return;
+      done = true;
+      window.removeEventListener("scrollend", arrive);
+      open();
+    };
+    window.addEventListener("scrollend", arrive);
+    window.setTimeout(arrive, 1400);
+    window.scrollTo({ top, behavior: "smooth" });
   };
 
   return (

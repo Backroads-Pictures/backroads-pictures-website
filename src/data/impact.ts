@@ -33,6 +33,9 @@ export interface ImpactCampaign {
   act?: ImpactAction;
   /** Our film or case-study page */
   watch: string;
+  year: string;
+  /** Frames for the index's contact strip, in order */
+  stills: string[];
 }
 
 export const campaigns: ImpactCampaign[] = [
@@ -55,6 +58,15 @@ export const campaigns: ImpactCampaign[] = [
     ],
     act: { label: "Visit Searching for Amani", href: "https://www.searchingforamani.com/" },
     watch: "/work/searching-for-amani",
+    year: "2024",
+    stills: [
+      "/images/work/searching-for-amani/zebra-wildfire.jpg",
+      "/images/work/searching-for-amani/machete-portrait.jpg",
+      "/images/work/searching-for-amani/schoolyard.jpg",
+      "/images/work/searching-for-amani/walking-into-smoke.jpg",
+      "/images/work/searching-for-amani/headphones.jpg",
+      "/images/work/searching-for-amani/hillside-crew.jpg",
+    ],
   },
   {
     issue: "Ocean protection",
@@ -73,6 +85,15 @@ export const campaigns: ImpactCampaign[] = [
     ],
     act: { label: "Find an ocean group near you", href: "https://www.patagonia.com/actionworks/" },
     watch: "/case-studies/patagonia",
+    year: "2023",
+    stills: [
+      "/images/case-studies/frames/patagonia/frame-03.jpg",
+      "/images/case-studies/frames/patagonia/frame-12.jpg",
+      "/images/case-studies/frames/patagonia/frame-15.jpg",
+      "/images/case-studies/frames/patagonia/frame-02.jpg",
+      "/images/case-studies/frames/patagonia/frame-16.jpg",
+      "/images/case-studies/frames/patagonia/frame-07.jpg",
+    ],
   },
   {
     issue: "Indigenous forest guardianship",
@@ -87,6 +108,11 @@ export const campaigns: ImpactCampaign[] = [
       "Three Indigenous Papuans on what it means to inherit a living forest, to protect it as their ancestors did, and to pass it on. Made with Studio Birthplace.",
     act: { label: "Support Conservation International", href: "https://www.conservation.org/" },
     watch: "/work/children-of-papua",
+    year: "2026",
+    stills: [
+      "/images/work/children-of-papua-cover.jpg",
+      "/images/capabilities/work-hd/ci-west-papua.jpg",
+    ],
   },
   {
     issue: "Forest restoration",
@@ -103,6 +129,15 @@ export const campaigns: ImpactCampaign[] = [
       href: "https://www.mastercard.com/europe/en/for-the-world/planet/priceless-planet/restoration-projects.html",
     },
     watch: "/case-studies/conservation-international",
+    year: "2023",
+    stills: [
+      "/images/case-studies/frames/ci/frame-08.jpg",
+      "/images/case-studies/frames/ci/frame-05.jpg",
+      "/images/case-studies/frames/ci/frame-11.jpg",
+      "/images/case-studies/frames/ci/frame-06.jpg",
+      "/images/case-studies/frames/ci/frame-10.jpg",
+      "/images/case-studies/frames/ci/frame-13.jpg",
+    ],
   },
   {
     issue: "Climate & community",
@@ -119,6 +154,10 @@ export const campaigns: ImpactCampaign[] = [
     ],
     act: { label: "See how projects are certified", href: "https://verra.org/" },
     watch: "/case-studies/verra",
+    year: "2024–25",
+    stills: [
+      "/images/case-studies/verra-guatemala.jpg",
+    ],
   },
   {
     issue: "Clean rivers",
@@ -132,6 +171,10 @@ export const campaigns: ImpactCampaign[] = [
       "A water- and solar-powered wheel that pulls trash out of the harbor before it reaches the sea, and the city that came to love it.",
     act: { label: "Support the Trash Wheel family", href: "https://www.mrtrashwheel.com/" },
     watch: "/work/mr-trash-wheel",
+    year: "2024",
+    stills: [
+      "https://i.vimeocdn.com/video/1877296188-fefe269be4477d78c9c7d6746780ad70d16222fac6e8e0a1cea7559ec86a2758-d_1280?region=us",
+    ],
   },
   {
     issue: "Indigenous culture & youth",
@@ -143,6 +186,15 @@ export const campaigns: ImpactCampaign[] = [
       "Lakota youth and the intergenerational tradition of Indigenous horse relay racing, carried from elders to the next generation of riders.",
     // TODO: a partner for youth and cultural programs
     watch: "/work/dancing-warrior",
+    year: "2024",
+    stills: [
+      "/images/decks/dancing-warrior/frames/frame-01.jpg",
+      "/images/decks/dancing-warrior/frames/frame-02.jpg",
+      "/images/decks/dancing-warrior/frames/frame-03.jpg",
+      "/images/decks/dancing-warrior/frames/frame-04.jpg",
+      "/images/decks/dancing-warrior/frames/frame-05.jpg",
+      "/images/decks/dancing-warrior/frames/frame-06.jpg",
+    ],
   },
   {
     issue: "Mental health & the outdoors",
@@ -154,6 +206,15 @@ export const campaigns: ImpactCampaign[] = [
       "Tre'lan leaves Tulsa for a remote island in Hawaiʻi and finds, in big-wave surfing, an anchor for everything life throws at him.",
     // TODO: a partner for youth mental health and access to the outdoors
     watch: "/work/moving-mountains",
+    year: "2025",
+    stills: [
+      "/images/work/moving-mountains/wave-ride.jpg",
+      "/images/work/moving-mountains/paddling-out.jpg",
+      "/images/work/moving-mountains/shoreline-trees.jpg",
+      "/images/work/moving-mountains/smile-in-the-water.jpg",
+      "/images/work/moving-mountains/na-pali-cliffs.jpg",
+      "/images/work/moving-mountains/dusk-friends.jpg",
+    ],
   },
 ];
 

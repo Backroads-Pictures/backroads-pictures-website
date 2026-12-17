@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { campaigns, commitments, keyLines, places, upcoming } from "@/data/impact";
 import ImpactGlobe from "@/components/impact/ImpactGlobe";
 import RevealLines from "@/components/impact/RevealText";
-import CampaignStack from "@/components/impact/CampaignStack";
+import ImpactIndex from "@/components/impact/ImpactIndex";
 import UnderlineCenter from "@/components/fancy/UnderlineCenter";
 
 /*
@@ -163,22 +163,24 @@ export default function ImpactPage() {
         </div>
       </section>
 
-      {/* Act with us: a stack of cards, one per film */}
+      {/* Act with us: an index of the films, each opening onto its campaign */}
       <section className="px-6 pb-20 md:px-10 md:pb-28" aria-labelledby="act-heading">
         <div className="mx-auto max-w-[1600px]">
-          <div className="flex items-end justify-between gap-6">
+          <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] md:items-end md:gap-10">
             <h2
               id="act-heading"
-              className={`text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.9] uppercase text-brand-green ${anzeigen}`}
+              className={`text-[clamp(2.75rem,8vw,7.5rem)] leading-[0.88] uppercase text-brand-green ${anzeigen}`}
             >
               Act with us
             </h2>
-            <p className={`${label} hidden md:block pb-2`}>{campaigns.length} films</p>
+            <p className="pb-2 text-[12px] uppercase leading-relaxed tracking-[0.12em] text-brand-text">
+              <span className="bg-brand-green px-1 text-brand-bg">{campaigns.length} films</span>, each with a campaign
+              behind it, from Laikipia to Lakota lands. Open one to see how to act with the people on the ground.
+            </p>
           </div>
-
-        </div>
-        <div className="mt-2 md:mt-4">
-          <CampaignStack campaigns={campaigns} />
+          <div className="mt-12 md:mt-16">
+            <ImpactIndex campaigns={campaigns} places={places} />
+          </div>
         </div>
       </section>
 
