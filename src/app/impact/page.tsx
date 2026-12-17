@@ -32,6 +32,18 @@ export default function ImpactPage() {
         Draft · hidden from search and the menu
       </p>
 
+      {/* Banner: a crew at work beneath the Andes */}
+      <section className="relative aspect-[4/5] overflow-hidden bg-brand-card md:aspect-[2/1]">
+        <Image
+          src="/images/impact/banner-andes-crew.jpg"
+          alt="A Backroads crew films an interview in a flowering field beneath a snow-capped Andean peak"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[48%_50%] md:object-[50%_36%]"
+        />
+      </section>
+
       {/* Hero: the line, then the places our films have worked, turning slowly */}
       <section className="px-6 pt-12 md:px-10 md:pt-16" aria-labelledby="impact-heading">
         <div className="mx-auto max-w-[1600px]">
