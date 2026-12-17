@@ -39,38 +39,43 @@ export default function TeamBio({ member, onClose }: { member: TeamMember | null
   return createPortal(
     <AnimatePresence>
       {member && (
+        /* No fade on this wrapper: an ancestor mid-fade stops the blur below from
+           drawing until the fade ends, so the veil and panel fade themselves */
         <motion.div
           key={member.id}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
           className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-10 short:p-3"
           role="dialog"
           aria-modal="true"
           aria-labelledby={`bio-${member.id}`}
           onClick={onClose}
         >
-          {/* A light veil, so the page still shows round the panel rather than a dark frame */}
-          <div className="absolute inset-0 bg-black/30 backdrop-blur-md" />
+          {/* A light veil that blurs the page as it fades in */}
+          <motion.div
+            className="absolute inset-0"
+            initial={{ backgroundColor: "rgba(0,0,0,0)", backdropFilter: "blur(0px)" }}
+            animate={{ backgroundColor: "rgba(0,0,0,0.14)", backdropFilter: "blur(14px)" }}
+            exit={{ backgroundColor: "rgba(0,0,0,0)", backdropFilter: "blur(0px)" }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+          />
 
           <motion.div
             ref={panelRef}
             tabIndex={-1}
-            style={{ outline: "none" }}
+            /* No fill: the text sits on the page, blurred further behind the panel */
+            style={{ outline: "none", backdropFilter: "blur(64px) saturate(1.1) brightness(1.12)", WebkitBackdropFilter: "blur(64px) saturate(1.1) brightness(1.12)" }}
             initial={{ y: 16, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 8, opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             /* Phones: one scrolling column. Larger screens: a fixed-height panel,
                photo filling its column, only the text scrolls. */
-            className="relative z-10 w-full max-w-4xl max-h-[calc(100svh-1.5rem)] overflow-y-auto overscroll-contain rounded-sm bg-brand-bg text-brand-text shadow-[0_30px_90px_-30px_rgba(0,0,0,0.5)] md:grid md:h-[min(620px,calc(100svh-5rem))] md:max-h-none md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:grid-rows-[minmax(0,1fr)] md:overflow-hidden short:h-[calc(100svh-1.5rem)]"
+            className="relative z-10 w-full max-w-4xl max-h-[calc(100svh-1.5rem)] overflow-y-auto overscroll-contain rounded-sm text-brand-text md:grid md:h-[min(620px,calc(100svh-5rem))] md:max-h-none md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:grid-rows-[minmax(0,1fr)] md:overflow-hidden short:h-[calc(100svh-1.5rem)]"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={onClose}
               aria-label="Close bio"
-              className="tap-target absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-brand-bg/80 text-brand-green backdrop-blur-md transition-colors duration-200 hover:bg-brand-card md:right-4 md:top-4"
+              className="tap-target absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full text-brand-green transition-colors duration-200 hover:bg-brand-green/10 md:right-4 md:top-4"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden>
                 <path d="M18 6L6 18M6 6l12 12" />
@@ -79,13 +84,14 @@ export default function TeamBio({ member, onClose }: { member: TeamMember | null
 
             {/* Photo: a band across the top on phones, a column on larger screens */}
             {member.photoUrl && (
-              <div className="relative aspect-[4/3] w-full bg-brand-card md:aspect-auto md:h-full">
+              <div className="relative aspect-[4/3] w-full md:aspect-auto md:h-full">
                 <Image
                   src={member.photoUrl}
                   alt={member.name}
                   fill
                   className="object-cover object-[50%_25%]"
-                  sizes="(max-width: 768px) 100vw, 360px"
+                  // Same sizes as the team row, so the photo it already loaded shows at once
+                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 66vw, 40vw"
                   quality={90}
                 />
               </div>
@@ -98,11 +104,11 @@ export default function TeamBio({ member, onClose }: { member: TeamMember | null
               >
                 {member.name}
               </h2>
-              <p className="mt-3 mb-6 text-xs uppercase tracking-[0.2em] text-brand-text-muted font-[family-name:var(--font-anzeigen)]">
+              <p className="mt-3 mb-6 text-xs uppercase tracking-[0.2em] text-brand-text font-[family-name:var(--font-anzeigen)]">
                 {member.role}
               </p>
               {member.bio?.split("\n\n").map((paragraph, i) => (
-                <p key={i} className="mb-3 text-base leading-relaxed text-brand-text-muted last:mb-0">
+                <p key={i} className="mb-3 text-base leading-relaxed text-brand-text last:mb-0">
                   {paragraph}
                 </p>
               ))}
