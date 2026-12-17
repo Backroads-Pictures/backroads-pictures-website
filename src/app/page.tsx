@@ -27,8 +27,8 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/40 z-[1]" />
 
         <div className="relative z-10 text-center max-w-5xl mx-auto px-6">
-          <h1 className="text-3xl sm:text-4xl md:text-[min(4.5rem,calc((min(100vw,64rem)-3.5rem)/15.2))] md:whitespace-nowrap font-semibold tracking-[-0.035em] text-brand-cream leading-[1.1] text-balance">
-            How storytelling changes our world
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold tracking-[-0.035em] text-brand-cream leading-[1.1] whitespace-nowrap">
+            Stories that move the world.
           </h1>
           <p className="mt-6 max-w-3xl text-lg md:text-xl text-brand-cream/80 mx-auto leading-relaxed text-center text-balance">
             An Emmy-nominated and Webby Award-winning creative studio bringing
