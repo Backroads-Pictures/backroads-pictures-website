@@ -171,7 +171,15 @@ export const features: FeatureFilm[] = [
     trailerPoster: "/images/work/moving-mountains/shoreline-trees.jpg",
     trailerLabel: "Official trailer",
     topLaurel: laurel("09-5point-hayden-kennedy-2024.png", 320, "5Point Adventure Film Festival 2024, Hayden Kennedy Award"),
-    laurels: [laurel("20-micheaux-2025.png", 334, "Micheaux Film Festival 2025 Official Selection")],
+    laurels: [
+      laurel("22-pan-african-2026.png", 296, "Pan African Film Festival 2026 Official Selection"),
+      laurel("19-american-black-film-festival-2025.png", 429, "American Black Film Festival 2025 Official Selection"),
+      laurel("21-newport-beach-2025.png", 260, "Newport Beach Film Festival 2025 Official Selection"),
+      laurel("20-micheaux-2025.png", 334, "Micheaux Film Festival 2025 Official Selection"),
+      laurel("18-lookout-wild-2025.png", 287, "Lookout Wild Film Festival 2025 Official Selection"),
+      laurel("15-kendal-selection-2024.png", 310, "Kendal Mountain Festival 2024 Official Selection"),
+      laurel("12-uninterrupted-2024.png", 430, "Uninterrupted Film Festival 2024 Official Selection"),
+    ],
     meaning: {
       label: "From Oklahoma to the North Shore",
       word: "Anchor",
