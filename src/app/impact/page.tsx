@@ -49,27 +49,12 @@ export default function ImpactPage() {
             {places.length} places our films have worked, and counting
           </p>
         </div>
-      </section>
-
-      {/* Intro */}
-      <section className="px-6 py-16 md:px-10 md:py-24">
-        <div className="mx-auto grid max-w-[1600px] gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
-          <p className={label}>Explore · Connect · Protect</p>
-          <div>
-            <p className={`text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.25] italic text-brand-green ${garamond}`}>
-              Every film we make begins with a place and the people who love it. With every one, we ask the same
-              question: what can this story change? Whenever we can, we act.
-            </p>
-            <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-brand-text">
-              These are the campaigns our films have joined, alongside the organizations doing the work on the ground.
-              A film opens the door. What happens next is up to all of us.
-            </p>
-          </div>
-        </div>
+        {/* The page colour runs down into the night of the next film's images */}
+        <div className="-mx-6 mt-10 h-32 bg-gradient-to-b from-brand-bg to-[#070e16] md:-mx-10 md:mt-14 md:h-48" aria-hidden />
       </section>
 
       {/* Next: Light in the Lagoon, announced in January */}
-      <section className="relative bg-brand-dark text-brand-cream" aria-labelledby="upcoming-heading">
+      <section className="relative bg-[#070e16] text-brand-cream" aria-labelledby="upcoming-heading">
         <div className="relative aspect-[4/5] overflow-hidden md:aspect-[21/9]">
           <Image
             src={upcoming.image}
@@ -79,6 +64,8 @@ export default function ImpactPage() {
             className="object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+          {/* No hard top edge: the image rises out of the dark above it */}
+          <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-[#070e16] to-transparent" />
           <div className="absolute inset-x-0 bottom-0 px-6 pb-10 md:px-10 md:pb-14">
             <div className="mx-auto max-w-[1600px]">
               <span className="inline-flex rounded-full bg-[#dda15e] px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-[#283618]">
@@ -96,7 +83,7 @@ export default function ImpactPage() {
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-1 bg-brand-dark p-1">
+        <div className="grid grid-cols-2 gap-1 bg-[#070e16] p-1">
           {upcoming.stills.map((s) => (
             <div key={s.src} className="relative aspect-video overflow-hidden">
               <Image src={s.src} alt={s.alt} fill sizes="50vw" className="object-cover" />
@@ -105,7 +92,23 @@ export default function ImpactPage() {
         </div>
       </section>
 
-      <div className="h-20 md:h-28" />
+
+      {/* Intro */}
+      <section className="px-6 py-16 md:px-10 md:py-24">
+        <div className="mx-auto grid max-w-[1600px] gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
+          <p className={label}>Explore · Connect · Protect</p>
+          <div>
+            <p className={`text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.25] italic text-brand-green ${garamond}`}>
+              Every film we make begins with a place and the people who love it. With every one, we ask the same
+              question: what can this story change? Whenever we can, we act.
+            </p>
+            <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-brand-text">
+              These are the campaigns our films have joined, alongside the organizations doing the work on the ground.
+              A film opens the door. What happens next is up to all of us.
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* Act with us: one row per film */}
       <section className="px-6 pb-20 md:px-10 md:pb-28" aria-labelledby="act-heading">
