@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import type { Project } from "@/types";
 import type { FeatureFilm as Feature } from "@/data/features";
 import VideoPlayer from "@/components/video/VideoPlayer";
@@ -96,10 +97,23 @@ export default function FeatureFilm({
       {/* Festival run */}
       {feature.laurels.length > 0 && !inlineLaurels && (
       <section className={`${wrap} mt-20 md:mt-24`} aria-label="Awards and festivals">
-        <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-8 md:gap-x-10 xl:justify-between">
+        {/* One row: on phones it slides sideways; from tablet up every laurel shrinks
+            together to fit, each taking room in proportion to its width */}
+        <ul className="-mx-6 flex items-center gap-x-6 overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:gap-x-[2.5%] md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
           {feature.laurels.map((l) => (
-            <li key={l.src}>
-              <Image src={l.src} alt={l.alt} width={l.width} height={l.height} className="h-16 w-auto md:h-20" style={FLOUR} />
+            <li
+              key={l.src}
+              className="shrink-0 md:min-w-0 md:[flex:var(--ar)_1_0%]"
+              style={{ "--ar": l.width / l.height } as CSSProperties}
+            >
+              <Image
+                src={l.src}
+                alt={l.alt}
+                width={l.width}
+                height={l.height}
+                className="h-14 w-auto md:h-auto md:max-h-20 md:w-full md:object-contain"
+                style={FLOUR}
+              />
             </li>
           ))}
         </ul>
