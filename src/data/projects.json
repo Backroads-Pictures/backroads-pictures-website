@@ -226,6 +226,23 @@
     "order": 9,
     "sectionOrder": {
       "featured": 9
+    },
+    "brandMark": {
+      "logos": [
+        {
+          "src": "/images/brands/watershed.svg",
+          "alt": "Watershed",
+          "width": 131,
+          "height": 28
+        },
+        {
+          "src": "/images/brands/canva.svg",
+          "alt": "Canva",
+          "width": 80,
+          "height": 30
+        }
+      ],
+      "position": "top-center"
     }
   },
   {
@@ -1702,10 +1719,15 @@
       "branded": 2
     },
     "brandMark": {
-      "src": "/images/brands/global-citizen.svg",
-      "alt": "Global Citizen",
-      "width": 120,
-      "height": 46
+      "logos": [
+        {
+          "src": "/images/brands/global-citizen.svg",
+          "alt": "Global Citizen",
+          "width": 120,
+          "height": 46
+        }
+      ],
+      "position": "top-left"
     }
   },
   {
@@ -1739,10 +1761,15 @@
       "branded": 3
     },
     "brandMark": {
-      "src": "/images/brands/global-citizen.svg",
-      "alt": "Global Citizen",
-      "width": 120,
-      "height": 46
+      "logos": [
+        {
+          "src": "/images/brands/global-citizen.svg",
+          "alt": "Global Citizen",
+          "width": 120,
+          "height": 46
+        }
+      ],
+      "position": "top-left"
     }
   },
   {
@@ -1771,10 +1798,15 @@
       "branded": 4
     },
     "brandMark": {
-      "src": "/images/brands/global-citizen.svg",
-      "alt": "Global Citizen",
-      "width": 120,
-      "height": 46
+      "logos": [
+        {
+          "src": "/images/brands/global-citizen.svg",
+          "alt": "Global Citizen",
+          "width": 120,
+          "height": 46
+        }
+      ],
+      "position": "top-left"
     }
   },
   {
