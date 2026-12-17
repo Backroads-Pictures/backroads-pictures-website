@@ -5,6 +5,8 @@
 /*  film pages; anything still to confirm is marked TODO.              */
 /* ------------------------------------------------------------------ */
 
+import { caseStudies, type Metric } from "./caseStudies";
+
 export interface ImpactAction {
   /** What the button says, e.g. "Find an ocean group near you" */
   label: string;
@@ -216,5 +218,85 @@ export const commitments: { label: string; value?: string; detail: string }[] = 
     label: "Acres protected & restored",
     detail:
       "Land and water our giving helps protect or restore, counted by our partners and only once it's verified on the ground.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/*  Key numbers, revealed word by word under the banner.               */
+/* ------------------------------------------------------------------ */
+
+/* "5M+" → 5,000,000; "165K" → 165,000 */
+function parseCount(value: string) {
+  const m = value.replace(/,/g, "").match(/^([\d.]+)\s*([KMB])?/i);
+  if (!m) return 0;
+  const scale = { K: 1e3, M: 1e6, B: 1e9 }[(m[2] ?? "").toUpperCase() as "K" | "M" | "B"] ?? 1;
+  return parseFloat(m[1]) * scale;
+}
+
+function formatCount(n: number) {
+  if (n >= 1e6) return `${+(n / 1e6).toFixed(1)}M`;
+  if (n >= 1e3) return `${Math.round(n / 1e3)}K`;
+  return `${n}`;
+}
+
+/* A case study's views: its combined figure when it has one, otherwise the sum of
+   its per-platform figures, so nothing is counted twice */
+function viewsOf(metrics: Metric[]) {
+  const views = metrics.filter((m) => /views/i.test(m.label));
+  const combined = views.find((m) => /combined/i.test(m.label));
+  return combined ? [combined] : views;
+}
+
+/** Views across every case study, totalled from their own metrics */
+export const totalViews = (() => {
+  const counted = caseStudies.flatMap((c) => viewsOf(c.metrics));
+  const total = counted.reduce((n, m) => n + parseCount(m.value), 0);
+  return formatCount(total) + (counted.some((m) => m.value.includes("+")) ? "+" : "");
+})();
+
+const mpas =
+  caseStudies.find((c) => c.slug === "patagonia")?.metrics.find((m) => /marine protected/i.test(m.label))?.value ?? "5";
+
+/* Each line reveals as it scrolls up; `em` parts are the numbers. Keep
+   punctuation inside or outside a part, never split across one. */
+export type KeyLinePart = { text: string; em?: boolean };
+
+export const keyLines: { id: string; parts: KeyLinePart[]; pending?: boolean }[] = [
+  {
+    id: "mpas",
+    parts: [
+      { text: mpas, em: true },
+      {
+        text: " marine protected areas passed in South Korea, helped by our films for Patagonia.",
+      },
+    ],
+  },
+  {
+    // TODO: the campaign's own goal or figure once it's announced in January
+    id: "lagoon",
+    parts: [
+      { text: "150 miles", em: true },
+      {
+        text: " of Florida's Indian River Lagoon, and an impact campaign announced with Light in the Lagoon in January.",
+      },
+    ],
+  },
+  {
+    // TODO: our own giving, once we've measured it (see `commitments`)
+    id: "ours",
+    pending: true,
+    parts: [
+      { text: "Our own", em: true },
+      { text: " giving, to the partners we film with. Counted here soon." },
+    ],
+  },
+  {
+    id: "views",
+    parts: [
+      { text: totalViews, em: true },
+      {
+        text: " views of the stories in our case studies, from Jeju to Baltimore.",
+      },
+    ],
   },
 ];

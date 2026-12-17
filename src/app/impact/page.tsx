@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
-import { campaigns, commitments, places, upcoming } from "@/data/impact";
+import { campaigns, commitments, keyLines, places, upcoming } from "@/data/impact";
 import ImpactGlobe from "@/components/impact/ImpactGlobe";
+import RevealText from "@/components/impact/RevealText";
 
 /*
  * /impact — DRAFT, hidden while we build it out: kept out of search (noindex),
@@ -60,8 +61,27 @@ export default function ImpactPage() {
         </div>
       </section>
 
+      {/* Key numbers, lighting up letter by letter as they scroll into view */}
+      <section className="px-6 pt-24 md:px-10 md:pt-40" aria-labelledby="numbers-heading">
+        <div className="mx-auto grid max-w-[1600px] gap-8 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] md:gap-10">
+          <h2 id="numbers-heading" className={`${label} md:sticky md:top-28 md:self-start md:pt-3`}>
+            Our impact so far
+          </h2>
+          <div className="space-y-12 md:space-y-20">
+            {keyLines.map((line) => (
+              <RevealText
+                key={line.id}
+                parts={line.parts}
+                className="max-w-[24ch] text-[clamp(1.9rem,4vw,3.75rem)] leading-[1.08] font-medium tracking-[-0.025em] text-brand-green"
+                emClassName={`${anzeigen} uppercase tracking-normal text-[#bc6c25] text-[1.1em] leading-none`}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* The places our films have worked, turning slowly */}
-      <section className="px-6 pt-14 md:px-10 md:pt-20">
+      <section className="px-6 pt-20 md:px-10 md:pt-32">
         <div className="mx-auto max-w-[1600px]">
           <div className="mt-6 md:-mt-2">
             <ImpactGlobe places={places} />
