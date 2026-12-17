@@ -23,7 +23,9 @@
   --color-brand-accent: #c8ff00;
   --color-brand-deck-bg: #1a2410;
 
-  --font-sans: "Inter Variable", "Inter", "Helvetica Neue", Arial, sans-serif;
+  /* The site reads in ITC Garamond (brand); "sans" is kept as the token name.
+     The font variables live on <body>, so body sets the real value (below). */
+  --font-sans: Georgia, "Times New Roman", serif;
   --font-serif: var(--font-garamond);
   --font-display: var(--font-anzeigen);
   --font-mono: var(--font-mono);
@@ -58,6 +60,7 @@
   }
 
   body {
+    --font-sans: var(--font-garamond), Georgia, "Times New Roman", serif;
     background: var(--color-brand-bg);
     color: var(--color-brand-text);
     font-family: var(--font-sans);
@@ -265,4 +268,13 @@ html.cinematic [data-project-card] {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Small capitals labels (uppercase + letter-spacing) are set in Basis Grotesque
+   Mono, the brand's label face, unless they name a face of their own. Outside
+   any layer so it wins over the tracking utilities: a monospace is already
+   open, so the tracking comes down. */
+.uppercase[class*="tracking-"]:not([class*="font-[family-name"]) {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.04em;
 }
