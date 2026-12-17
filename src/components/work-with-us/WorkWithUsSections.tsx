@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { PartnerLogo } from "@/data/caseStudies";
+import type { Metric, PartnerLogo } from "@/data/caseStudies";
 import { CtaLink, Eyebrow, Heading, Reveal } from "./parts";
 import { ctaClass, labelClass } from "./styles";
 
@@ -15,15 +15,19 @@ export interface CaseStudyCardData {
   imageSrc: string;
   imageAlt: string;
   logos?: PartnerLogo[];
-  metrics: { value: string; label: string }[];
+  metrics: Metric[];
 }
 
 /* ── Case studies ──────────────────────────────────────── */
 
+/* The first featured number, then the film count */
 function metricLine(metrics: CaseStudyCardData["metrics"]) {
-  const films = metrics.find((m) => m.label === "Films");
-  const headline = metrics.find((m) => m.label !== "Films");
-  return [headline && `${headline.value} ${headline.label}`, films && `${films.value} films`].filter(Boolean).join(" · ");
+  const shown = metrics.filter((m) => m.feature);
+  const films = shown.find((m) => m.label === "Films");
+  const headline = shown.find((m) => m.label !== "Films");
+  return [headline && `${headline.value} ${headline.short ?? headline.label}`, films && `${films.value} films`]
+    .filter(Boolean)
+    .join(" · ");
 }
 
 export function CaseStudies({ caseStudies }: { caseStudies: CaseStudyCardData[] }) {

@@ -2,7 +2,9 @@
  * Case studies for Work With Us, /case-studies and /case-studies/[slug].
  *
  * Sources (team Drive), so the facts stay checkable:
- *   - Metrics: the "Backroads Pictures Case Studies" sheet. Keep numbers in sync.
+ *   - Metrics, partners and deliverables: Alison's "BRP updated website case
+ *     study pages" email (Dec 16, 2026), which supersedes the "Backroads
+ *     Pictures Case Studies" sheet. Rivers Are Life is still from the sheet.
  *   - Testimonials: the RAL and Verra case-study docs.
  *   - Brief / approach / results: the capabilities deck (src/data/capabilities.ts),
  *     Spotify's Passport Sessions SOW, Verra's Impact Campaign brief and our
@@ -18,6 +20,16 @@
 export interface Metric {
   value: string;
   label: string;
+  /** A short line under the label on the case-study page (a breakdown or source) */
+  note?: string;
+  /** Shorter label for the Work With Us cards */
+  short?: string;
+  /** Also shown on the case-studies index and the Work With Us cards
+      (the first featured one that isn't Films is the card's headline) */
+  feature?: boolean;
+  /** An award: shown on the index and cards, but the case-study page shows it
+      as a laurel instead of a number */
+  award?: boolean;
 }
 
 export interface Testimonial {
@@ -93,7 +105,10 @@ export interface CaseStudyData {
   imageAlt: string;
   /** Shown in place of the partner name on the case-study page */
   logos?: PartnerLogo[];
+  /** Everything shown under "By the numbers", in order */
   metrics: Metric[];
+  /** Who the films were made with, listed under the numbers */
+  partners?: string[];
   laurels?: Laurel[];
   testimonial?: Testimonial;
   /** The four videos at the top of the page (projects.json slugs). Defaults to the first four films. */
@@ -127,12 +142,14 @@ export const caseStudies: CaseStudyData[] = [
     approach:
       "We told it through one woman's homecoming. In Daughter of the Sea, directed by Nicole Gormley, she leaves corporate Seoul and returns to Mara Island to dive with the haenyeo, as her mother and grandmother did. Around it sit three more films: Lessons from Jeju, Hot Pink Dolphins and Jalpi.",
     results:
-      "The series helped gather hundreds of thousands of petition signatures, contributing to the official expansion of marine protected areas in South Korea. Across YouTube, Instagram and TikTok the films drew more than 2 million engagements. Daughter of the Sea won at Jackson Wild and was selected for Mountainfilm, and Lessons from Jeju earned Director's Choice at Woods Hole.",
+      "The campaign and Daughter of the Sea helped gather hundreds of thousands of petition signatures and directly contributed to five marine protected areas passed in South Korea. The four films have drawn more than 5 million views: 3.1 million on Instagram and more than 1.9 million on YouTube, across Patagonia's global and Korean channels. Along the way they earned six festival wins and honors and more than five official selections, among them the Jackson Wild Media Award for Daughter of the Sea, a Mountainfilm Official Selection, two awards at the Woods Hole Film Festival and the No Man's Land Award.",
     deliverables: [
       "Daughter of the Sea, an 18-minute documentary",
       "Lessons from Jeju, a 13-minute documentary",
-      "Hot Pink Dolphins and Jalpi, two short films",
-      "Released across YouTube, Instagram and TikTok",
+      "Hot Pink Dolphins, a 5-minute documentary, with 30- and 15-second trailers and cutdowns",
+      "Jalpi, a 7-minute documentary, with 30- and 15-second trailers and cutdowns",
+      "A campaign stills package",
+      "Released across YouTube, Instagram, Facebook, TikTok and Patagonia's website",
     ],
     credits: {
       lines: [{ role: "Director", names: "Nicole Gormley (Daughter of the Sea, Lessons from Jeju)" }],
@@ -141,9 +158,12 @@ export const caseStudies: CaseStudyData[] = [
     frames: framegrabs("patagonia", [1, 2, 3, 4, 5, 7, 8, 9, 11, 12, 14, 15, 16, 17, 18]),
     imageAlt: "Daughter of the Sea — a haenyeo diver underwater",
     metrics: [
-      { value: "4", label: "Films" },
-      { value: "3.1M", label: "Instagram views" },
-      { value: "1.05M", label: "YouTube views" },
+      { value: "5M+", label: "Combined views", note: "Instagram and YouTube", feature: true },
+      { value: "3.1M", label: "Instagram views", note: "@patagonia, @patagoniafilms, @patagoniakorea and @backroadspictures" },
+      { value: "1.9M+", label: "YouTube views", note: "@patagonia and @patagoniakorea" },
+      { value: "5", label: "Marine Protected Areas passed", short: "Marine Protected Areas", note: "In South Korea, with the campaign's help", feature: true },
+      { value: "6", label: "Festival wins and honors", note: "Plus 5+ official selections" },
+      { value: "4", label: "Films", feature: true },
     ],
     // Official laurels from the team Drive "Laurels" folder
     laurels: [
@@ -176,13 +196,12 @@ export const caseStudies: CaseStudyData[] = [
     approach:
       "Each episode brings four of Spotify's artists together in one city for a long weekend: two days in the studio writing, producing and performing an original track, and a day out in the city that shapes it. The first episode was shot in Colombia; the second, made with Tooth & Melody, in Los Angeles.",
     results:
-      "The Passport Sessions won the 2025 Webby Award for Best Social Content Series in Arts & Culture, and the series drew 1.1 million views on Instagram.",
-    deliverablesLabel: "Per episode",
+      "The Passport Sessions won the 2025 Webby Award for Social Content Series: Arts, Culture & Lifestyle. On board, the films reach more than 165,000 seatback screens across Delta's global fleet, and the series has drawn 1.1 million views on Instagram.",
     deliverables: [
-      "A 15-minute documentary for Delta's in-flight entertainment and Spotify's channels",
-      "A 60-second trailer",
-      "Three 60-second, three 30-second and three 15-second Reels for Instagram and TikTok",
-      "Two episodes so far: Colombia and Los Angeles",
+      "The Passport Sessions: Colombia, a 19-minute documentary",
+      "The Passport Sessions: Los Angeles, a 15-minute documentary",
+      "One-minute trailers",
+      "A campaign stills package",
     ],
     credits: {
       note: "The Passport Sessions: Los Angeles",
@@ -206,15 +225,17 @@ export const caseStudies: CaseStudyData[] = [
     frames: framegrabs("spotify", first15),
     imageAlt: "The Passport Sessions — an artist recording in the studio",
     metrics: [
-      { value: "2", label: "Films" },
-      { value: "1.1M", label: "Instagram views" },
-      { value: "Webby", label: "2025 Award Winner" },
+      { value: "165K+", label: "Seatback screens", note: "In-flight across Delta's global fleet", feature: true },
+      { value: "1.1M", label: "Instagram views", feature: true },
+      { value: "Webby", label: "2025 Award Winner", award: true, feature: true },
+      { value: "2", label: "Films", note: "Medellín, Colombia and Los Angeles", feature: true },
     ],
+    partners: ["Spotify", "Delta Air Lines"],
     laurels: [
       {
         top: "Winner",
         name: "Webby Awards",
-        detail: "Social Content Series",
+        detail: "Social: Arts, Culture & Lifestyle",
         year: "2025",
         image: "/images/laurels/02-webby-winner-2025.png",
       },
@@ -249,9 +270,9 @@ export const caseStudies: CaseStudyData[] = [
     imageProject: "gifts-of-the-nile",
     imageAlt: "Gifts of the Nile — a Rivers Are Life film",
     metrics: [
-      { value: "8", label: "Films" },
-      { value: "2.2M", label: "YouTube views" },
-      { value: "Gold", label: "Telly Award 2024" },
+      { value: "2.2M", label: "YouTube views", feature: true },
+      { value: "Gold", label: "Telly Award 2024", award: true, feature: true },
+      { value: "8", label: "Films", feature: true },
     ],
     // No laurel artwork for these in the Drive folder yet — drawn badges until we have it
     laurels: [
@@ -296,12 +317,11 @@ export const caseStudies: CaseStudyData[] = [
     approach:
       "Much of this work happens with Indigenous communities, in places where access is earned, not granted. We began in Colombia with the Arhuaco people, then travelled to Oaxaca, Portugal, Cambodia and the Philippines. In South Sorong we made Children of Papua with Studio Birthplace: three Indigenous Papuans on what it means to inherit a living forest, protect it as their ancestors did and pass it on. Everywhere, we built trust before the cameras came out and treated every story with care.",
     results:
-      "Six films from six countries, each putting faces to conservation on the ground, with 1.5 million collective views across the films and their social cutdowns.",
+      "Six films from six countries and more than 20 deliverables across formats, putting faces to conservation on the ground, from the Priceless Planet Coalition's 100-million-tree restoration effort to the forests of South Sorong. Together they have drawn more than a million views on social.",
     deliverables: [
-      "Children of Papua, a four-minute documentary made with Studio Birthplace, released on YouTube and Instagram",
-      "Five Priceless Planet short documentaries: Colombia, Oaxaca (Mexico), Portugal, Cambodia and the Philippines",
-      "Social-first cutdowns of each film",
-      "Priceless Planet made in partnership with Mastercard, Conservation International and the World Resources Institute",
+      "Six 3- to 8-minute documentaries: Children of Papua (made with Studio Birthplace), and Colombia, Oaxaca (Mexico), Portugal, Cambodia and the Philippines for the Priceless Planet Coalition",
+      "Six 30-second cutdowns",
+      "A campaign stills package",
     ],
     credits: {
       note: "From the Priceless Planet films: Colombia, Oaxaca, Portugal and Cambodia",
@@ -316,11 +336,13 @@ export const caseStudies: CaseStudyData[] = [
     imageProject: "children-of-papua",
     frames: framegrabs("ci", first15),
     imageAlt: "Children of Papua — a canoe on a river in South Sorong",
-    // 1.5M collective views: the figure agreed in the Dec 16 website sync; swap in Alison's numbers when they land
     metrics: [
-      { value: "6", label: "Films" },
-      { value: "1.5M", label: "Collective views" },
+      { value: "1M+", label: "Combined social views", short: "Social views", feature: true },
+      { value: "20+", label: "Deliverables", note: "Films, cutdowns and stills, across formats" },
+      { value: "100M", label: "Trees", note: "The Priceless Planet Coalition's global restoration goal" },
+      { value: "6", label: "Films", feature: true },
     ],
+    partners: ["Conservation International", "Mastercard Priceless Planet Coalition"],
     projectSlugs: [
       "children-of-papua",
       "priceless-planet-colombia",
@@ -342,16 +364,34 @@ export const caseStudies: CaseStudyData[] = [
     approach:
       "We travel to certified projects to find the people at their heart: project developers, scientists and the communities who live with the results. Each film starts with discovery calls, casting and a creative plan, then interviews and vérité in the field, from Kenya and Senegal to Guatemala's Caribbean coast and Pakistan. Much of it is people telling their own stories on camera, so we treat every interview with respect.",
     results:
-      "Six films so far, and a partnership Verra renewed into 2025. Its team tells us partners and participants keep noticing how thoughtfully the interviews are handled, and that the people on screen feel seen and honored.",
-    deliverablesLabel: "Per film",
+      "Eleven films so far, from nine flagship projects in ten countries, and a partnership Verra renewed into 2025. Together the projects on screen have reduced or avoided more than 20 million tonnes of verified CO₂e and reach more than 9 million community members and farmers. Verra's team tells us partners and participants keep noticing how thoughtfully the interviews are handled, and that the people on screen feel seen and honored.",
     deliverables: [
-      "A two-to-three-minute film in 16:9, with burned-in English subtitles and a clean version with caption files",
-      "Short cutdowns for social",
-      "Ten high-resolution stills of the people, places and wildlife",
+      "Eleven 3- to 6-minute documentaries",
+      "Eleven 30-second social cutdowns",
+      "Eleven 15-second social cutdowns",
+      "A campaign stills package",
     ],
     image: "/images/case-studies/verra-guatemala.jpg",
     imageAlt: "A Verra impact film in Caribbean Guatemala",
-    metrics: [{ value: "6", label: "Films" }],
+    // The CO₂e and community figures don't count the Brazil films yet
+    metrics: [
+      { value: "20M+", label: "Tonnes of verified CO₂e reduced or avoided", short: "tonnes CO₂e reduced", feature: true },
+      { value: "9M+", label: "Community members and farmers impacted", feature: true },
+      { value: "9", label: "Flagship projects", note: "Across 10 countries" },
+      { value: "11", label: "Films", feature: true },
+    ],
+    partners: [
+      "Verra",
+      "Agreena",
+      "DelAgua",
+      "Quadriz",
+      "FUNDAECO",
+      "TIST",
+      "Delta Blue Carbon",
+      "ACC",
+      "TTG Brazil",
+      "Manoa Florestal",
+    ],
     testimonial: {
       quote:
         "Working with Backroads is one of the highlights of my job. Collaborating with their team on our impact campaign videos is energizing and creatively fulfilling. Their partnership helps us bring meaningful stories to life with clarity and heart.\n\nThey help us stay focused on the story we're trying to tell. They're also nimble and collaborative when we need quick solutions or creative workarounds.\n\nThey balance artistry and logistics. They help us stay within budget and on schedule without compromising the integrity or beauty of the work. They are expert story-shapers, brilliant at helping to identify the most compelling characters and moments to bring each narrative to life.\n\nEvery member of their team brings respect and emotional intelligence to the process. We consistently hear from partners and participants about how thoughtfully Backroads handles interviews and sensitive situations. It matters deeply to us that people feel seen, and honored in the process and Backroads delivers on that.\n\nOrganized, communicative, thoughtful, and always up for the next challenge. I feel lucky to have Backroads as a creative partner.",

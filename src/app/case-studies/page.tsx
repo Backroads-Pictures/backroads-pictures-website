@@ -36,8 +36,10 @@ export default function CaseStudiesPage() {
 
         <ol className="mt-10 md:mt-14 border-t border-brand-green/15">
           {studies.map((cs, i) => {
-            const films = cs.metrics.find((m) => m.label === "Films");
-            const others = cs.metrics.filter((m) => m.label !== "Films");
+            // The headline numbers; the case-study page has the rest
+            const shown = cs.metrics.filter((m) => m.feature);
+            const films = shown.find((m) => m.label === "Films");
+            const others = shown.filter((m) => m.label !== "Films");
             return (
               <li key={cs.slug} className="border-b border-brand-green/15">
                 <Link

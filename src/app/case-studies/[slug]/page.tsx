@@ -13,7 +13,7 @@ import TextLaurel from "@/components/case-studies/TextLaurel";
 /*
  * Case study — compact one-pager, then the detail:
  *   top left   four videos (2 × 2), brand name underneath
- *   right      viewership numbers and laurels
+ *   right      the numbers, partners and laurels
  *   then       the brief, our approach, results (three columns)
  *   then       deliverables, credits, the rest of the series
  *   then       testimonial, and previous / all / next
@@ -62,8 +62,8 @@ export default async function CaseStudyPage({ params }: Props) {
       ? `${Math.min(...years)}`
       : `${Math.min(...years)}–${Math.max(...years)}`
     : "";
-  const filmCount = cs.metrics.find((m) => m.label === "Films");
-  const views = cs.metrics.filter((m) => /views/i.test(m.label));
+  // Awards show as laurels below, so the numbers skip them
+  const numbers = cs.metrics.filter((m) => !m.award);
   const detailCols = 1 + (cs.credits ? 1 : 0) + (moreFilms.length > 0 ? 1 : 0);
 
   // Previous / next, looping round the list
@@ -129,23 +129,27 @@ export default async function CaseStudyPage({ params }: Props) {
             </div>
           </div>
 
-          {/* Right: viewership + laurels */}
+          {/* Right: the numbers, partners and laurels */}
           <aside className="self-start">
-            <p className={label}>Viewership</p>
+            <p className={label}>By the numbers</p>
             <dl className="mt-4 border-t border-brand-green/15">
-              {views.map((m) => (
-                <div key={m.label} className="flex items-baseline justify-between gap-4 border-b border-brand-green/15 py-4">
-                  <dt className={`text-[14px] ${muted}`}>{m.label}</dt>
-                  <dd className="text-4xl font-semibold tracking-[-0.035em] leading-none text-brand-green">{m.value}</dd>
+              {numbers.map((m) => (
+                <div key={m.label} className="flex items-baseline justify-between gap-5 border-b border-brand-green/15 py-4">
+                  <dt className="min-w-0">
+                    <span className="block text-[14px] leading-snug text-brand-text">{m.label}</span>
+                    {m.note && <span className={`mt-1 block text-[12px] leading-snug ${muted}`}>{m.note}</span>}
+                  </dt>
+                  <dd className="shrink-0 text-4xl font-semibold tracking-[-0.035em] leading-none text-brand-green">{m.value}</dd>
                 </div>
               ))}
-              {filmCount && (
-                <div className="flex items-baseline justify-between gap-4 border-b border-brand-green/15 py-4">
-                  <dt className={`text-[14px] ${muted}`}>Films</dt>
-                  <dd className="text-4xl font-semibold tracking-[-0.035em] leading-none text-brand-green">{filmCount.value}</dd>
-                </div>
-              )}
             </dl>
+
+            {cs.partners && cs.partners.length > 0 && (
+              <>
+                <p className={`${label} mt-10`}>Partners</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-brand-text">{cs.partners.join(" · ")}</p>
+              </>
+            )}
 
             {cs.laurels && cs.laurels.length > 0 && (
               <>
