@@ -14,6 +14,7 @@ import FooterWrapper from "@/components/layout/FooterWrapper";
 import CustomCursor from "@/components/ui/CustomCursor";
 import PageTransitionProvider from "@/components/layout/PageTransition";
 import BrowserChrome from "@/components/layout/BrowserChrome";
+import DispatchSignup from "@/components/layout/DispatchSignup";
 import MotionProvider from "@/providers/MotionProvider";
 import { themeScript } from "@/lib/theme";
 
@@ -128,6 +129,7 @@ export default function RootLayout({
               <FooterWrapper>
                 <Footer />
               </FooterWrapper>
+              <DispatchSignup />
             </PageTransitionProvider>
           </IntroProvider>
         </MotionProvider>

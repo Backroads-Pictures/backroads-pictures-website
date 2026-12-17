@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import HeroVideo from "@/components/hero/HeroVideo";
 import VideoPlayer from "@/components/video/VideoPlayer";
+import { FULLSCREEN_REEL_EVENT } from "@/components/layout/DispatchSignup";
 
 const VIMEO_ID = "1168603518";
 const VIMEO_HASH = "841c99f66c";
@@ -29,6 +30,14 @@ export default function WorkWithUsHero() {
     /* Opened from part-way down the hero: bring the whole screen back first */
     if (window.scrollY > 2) window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  /* Let corner overlays (the newsletter signup) step aside while it plays */
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent(FULLSCREEN_REEL_EVENT, { detail: open }));
+    return () => {
+      window.dispatchEvent(new CustomEvent(FULLSCREEN_REEL_EVENT, { detail: false }));
+    };
+  }, [open]);
 
   /* Scrolling away (or Escape) closes it */
   useEffect(() => {
