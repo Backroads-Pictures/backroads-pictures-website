@@ -49,11 +49,11 @@ export default function TeamBio({ member, onClose }: { member: TeamMember | null
           aria-labelledby={`bio-${member.id}`}
           onClick={onClose}
         >
-          {/* A light veil that blurs the page as it fades in */}
+          {/* A light veil that blurs the whole page evenly as it fades in */}
           <motion.div
             className="absolute inset-0"
             initial={{ backgroundColor: "rgba(0,0,0,0)", backdropFilter: "blur(0px)" }}
-            animate={{ backgroundColor: "rgba(0,0,0,0.14)", backdropFilter: "blur(14px)" }}
+            animate={{ backgroundColor: "rgba(0,0,0,0.14)", backdropFilter: "blur(28px)" }}
             exit={{ backgroundColor: "rgba(0,0,0,0)", backdropFilter: "blur(0px)" }}
             transition={{ duration: 0.35, ease: "easeOut" }}
           />
@@ -61,8 +61,8 @@ export default function TeamBio({ member, onClose }: { member: TeamMember | null
           <motion.div
             ref={panelRef}
             tabIndex={-1}
-            /* No fill: the text sits on the page, blurred further behind the panel */
-            style={{ outline: "none", backdropFilter: "blur(64px) saturate(1.1) brightness(1.12)", WebkitBackdropFilter: "blur(64px) saturate(1.1) brightness(1.12)" }}
+            /* No fill or blur of its own: the text sits on the same blurred page as everything else */
+            style={{ outline: "none" }}
             initial={{ y: 16, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 8, opacity: 0 }}
