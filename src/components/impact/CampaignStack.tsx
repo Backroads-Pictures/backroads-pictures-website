@@ -4,7 +4,7 @@ import { useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import type { ImpactCampaign } from "@/data/impact";
+import { campaignId, type ImpactCampaign } from "@/data/impact";
 
 /*
  * The campaigns as a stack of cards: each one pins near the top of the screen
@@ -47,7 +47,7 @@ function Card({
   const tone = TONES[i % TONES.length];
 
   return (
-    <li ref={ref} className="sticky top-0 flex h-svh items-start justify-center pt-[5.5rem] md:pt-24">
+    <li ref={ref} id={campaignId(c.film)} className="sticky top-0 flex h-svh items-start justify-center pt-[5.5rem] md:pt-24">
       <motion.article
         style={{
           scale: reduce ? 1 : scale,

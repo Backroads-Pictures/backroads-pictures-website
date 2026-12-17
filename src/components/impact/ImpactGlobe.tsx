@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { useTheme } from "@/lib/theme";
 import coastlines from "@/data/coastlines.json";
 import type { ImpactPlace } from "@/data/impact";
@@ -10,13 +10,20 @@ import type { ImpactPlace } from "@/data/impact";
  * already whole, turning slowly on its own, with a small tag on each place our
  * films have worked. Only the near side shows; tags fade as they turn away.
  *
+ * Drag it to turn it (sideways only on touch, so the page still scrolls); let
+ * go and it glides back to its own pace. It slows to a stop under the mouse so
+ * the tags are easy to click: each one jumps to its film further down the page.
+ *
  * three.js is fetched only when the globe nears the screen, the loop runs only
- * while it's on screen, and with reduced motion it holds still.
+ * while it's on screen, and with reduced motion it holds still unless dragged.
  */
 
 const R = 1.5;
 const TILT = 0.32; // lean the north pole toward the viewer a touch
 const SPIN = 0.06; // radians per second: one turn in about 1¾ minutes
+const DRAG_START = 5; // px a press must travel before it counts as a drag, not a click
+const TILT_MIN = -0.35;
+const TILT_MAX = 1.0;
 const COASTLINES = coastlines as number[][];
 
 const COLORS = {
@@ -49,7 +56,8 @@ function segments(pts: [number, number][], out: number[]) {
 export default function ImpactGlobe({ places }: { places: ImpactPlace[] }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const tagRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const tagRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const draggedRef = useRef(false); // the last press turned the globe: swallow its click
   const [near, setNear] = useState(false);
   const [ready, setReady] = useState(false);
   const theme = useTheme();
@@ -218,6 +226,7 @@ export default function ImpactGlobe({ places }: { places: ImpactPlace[] }) {
           // A clash fades the tag out (CSS transition); turning away hides it outright
           tag.style.opacity = clash ? "0" : o.toFixed(2);
           tag.style.visibility = o > 0 ? "visible" : "hidden";
+          tag.style.pointerEvents = !clash && o > 0.5 ? "auto" : "none";
           label.style.left = onLeft ? "auto" : "10px";
           label.style.right = onLeft ? "10px" : "auto";
         }
@@ -230,10 +239,18 @@ export default function ImpactGlobe({ places }: { places: ImpactPlace[] }) {
       let raf = 0;
       let last = performance.now();
       let onScreen = true;
+      let vel = SPIN; // current turn speed, radians per second
+      let dragging = false;
+      let hovering = false;
       const frame = (now: number) => {
         const dt = Math.min(0.05, (now - last) / 1000);
         last = now;
-        globe.rotation.y += SPIN * dt;
+        if (!dragging) {
+          // Glide from a flick (or a stop under the mouse) back to the steady turn
+          const target = hovering ? 0 : SPIN;
+          vel = target + (vel - target) * Math.exp(-dt * 2.2);
+          globe.rotation.y += vel * dt;
+        }
         renderer.render(scene, camera);
         placeTags();
         raf = onScreen && !document.hidden ? requestAnimationFrame(frame) : 0;
@@ -247,6 +264,63 @@ export default function ImpactGlobe({ places }: { places: ImpactPlace[] }) {
         renderer.render(scene, camera);
         placeTags();
       };
+
+      /* Dragging: a press becomes a drag once it travels a few pixels; only then is
+         the pointer captured, so a plain click still reaches the tag under it */
+      let press: { id: number; x: number; y: number; t: number } | null = null;
+      const onDown = (e: PointerEvent) => {
+        if (e.button !== 0) return;
+        press = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
+        draggedRef.current = false;
+      };
+      const onMove = (e: PointerEvent) => {
+        if (!press || e.pointerId !== press.id) return;
+        const dx = e.clientX - press.x;
+        const dy = e.clientY - press.y;
+        if (!dragging) {
+          if (Math.hypot(dx, dy) < DRAG_START) return;
+          dragging = true;
+          draggedRef.current = true;
+          wrap.setPointerCapture(e.pointerId);
+          wrap.style.cursor = "grabbing";
+        }
+        const k = Math.PI / Math.max(w, 1); // dragging across the globe turns it half way
+        const now = performance.now();
+        const step = dx * k;
+        globe.rotation.y += step;
+        // Touch only turns it sideways (the page scrolls up and down)
+        if (e.pointerType === "mouse") {
+          globe.rotation.x = Math.min(TILT_MAX, Math.max(TILT_MIN, globe.rotation.x + dy * k));
+        }
+        const dtm = Math.max(1, now - press.t) / 1000;
+        vel = 0.6 * vel + 0.4 * Math.max(-4, Math.min(4, step / dtm));
+        press = { id: e.pointerId, x: e.clientX, y: e.clientY, t: now };
+        if (still) drawOnce();
+        else play();
+      };
+      const onUp = (e: PointerEvent) => {
+        if (!press || e.pointerId !== press.id) return;
+        // A drag that paused before letting go doesn't fling
+        if (performance.now() - press.t > 80) vel = 0;
+        press = null;
+        if (dragging) {
+          dragging = false;
+          wrap.style.cursor = "";
+          if (wrap.hasPointerCapture(e.pointerId)) wrap.releasePointerCapture(e.pointerId);
+        }
+      };
+      const onEnter = (e: PointerEvent) => {
+        if (e.pointerType === "mouse") hovering = true;
+      };
+      const onLeave = (e: PointerEvent) => {
+        if (e.pointerType === "mouse") hovering = false;
+      };
+      wrap.addEventListener("pointerdown", onDown);
+      wrap.addEventListener("pointermove", onMove);
+      wrap.addEventListener("pointerup", onUp);
+      wrap.addEventListener("pointercancel", onUp);
+      wrap.addEventListener("pointerenter", onEnter);
+      wrap.addEventListener("pointerleave", onLeave);
 
       resize();
       drawOnce();
@@ -269,6 +343,12 @@ export default function ImpactGlobe({ places }: { places: ImpactPlace[] }) {
 
       cleanup = () => {
         cancelAnimationFrame(raf);
+        wrap.removeEventListener("pointerdown", onDown);
+        wrap.removeEventListener("pointermove", onMove);
+        wrap.removeEventListener("pointerup", onUp);
+        wrap.removeEventListener("pointercancel", onUp);
+        wrap.removeEventListener("pointerenter", onEnter);
+        wrap.removeEventListener("pointerleave", onLeave);
         io.disconnect();
         ro.disconnect();
         document.removeEventListener("visibilitychange", onVis);
@@ -287,38 +367,75 @@ export default function ImpactGlobe({ places }: { places: ImpactPlace[] }) {
     };
   }, [near, theme, places]);
 
+  /* Jump to the place's film on this page */
+  const go = (e: ReactMouseEvent<HTMLAnchorElement>, href?: string) => {
+    if (!href?.startsWith("#")) return;
+    e.preventDefault();
+    const target = document.getElementById(href.slice(1));
+    if (!target) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: still ? "auto" : "smooth" });
+    history.replaceState(null, "", href);
+  };
+
   return (
-    <div ref={wrapRef} className="relative mx-auto aspect-square w-full max-w-[820px]">
+    <div
+      ref={wrapRef}
+      className="relative mx-auto aspect-square w-full max-w-[820px] cursor-grab touch-pan-y select-none"
+      onClickCapture={(e) => {
+        // The click that ends a drag isn't a click on a tag
+        if (draggedRef.current) {
+          e.preventDefault();
+          e.stopPropagation();
+          draggedRef.current = false;
+        }
+      }}
+    >
       <canvas
         ref={canvasRef}
         className={`absolute inset-0 h-full w-full transition-opacity duration-1000 ${ready ? "opacity-100" : "opacity-0"}`}
         aria-hidden
       />
-      {/* Tags: positioned from the globe each frame */}
+      {/* Tags: positioned from the globe each frame; each one links to its film.
+          Keyboard and screen readers use the list below instead. */}
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         {places.map((p, i) => (
-          <div
+          <a
             key={p.name}
             ref={(el) => {
               tagRefs.current[i] = el;
             }}
-            className="absolute left-0 top-0 will-change-transform transition-opacity duration-500"
-            style={{ visibility: "hidden" }}
+            href={p.href}
+            tabIndex={-1}
+            draggable={false}
+            onClick={(e) => go(e, p.href)}
+            className="group absolute left-0 top-0 cursor-pointer will-change-transform transition-opacity duration-500 hover:z-10"
+            style={{ visibility: "hidden", pointerEvents: "none" }}
           >
             <span
-              className="absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-brand-bg/85 px-2 py-0.5 text-[10px] md:text-[11px] uppercase tracking-[0.12em] text-brand-green shadow-[0_1px_4px_rgba(0,0,0,0.08)]"
+              className="absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-brand-bg/85 px-2 py-0.5 text-[10px] md:text-[11px] uppercase tracking-[0.12em] text-brand-green shadow-[0_1px_4px_rgba(0,0,0,0.08)] transition-colors duration-200 group-hover:bg-brand-green group-hover:text-brand-bg"
               style={p.side === "left" ? { right: 10 } : { left: 10 }}
             >
               {p.name}
+              <span className="hidden group-hover:inline"> · {p.film} &rarr;</span>
             </span>
-          </div>
+            {/* A target over the dot itself */}
+            <span className="absolute -left-3 -top-3 h-6 w-6 rounded-full" />
+          </a>
         ))}
       </div>
-      {/* For screen readers, and anyone without WebGL */}
-      <ul className="sr-only">
+      {/* Every place, for keyboards, screen readers and anyone without WebGL;
+          it shows itself when a link in it has focus */}
+      <ul className="sr-only focus-within:not-sr-only focus-within:absolute focus-within:inset-x-0 focus-within:bottom-0 focus-within:flex focus-within:flex-wrap focus-within:justify-center focus-within:gap-2">
         {places.map((p) => (
           <li key={p.name}>
-            {p.name}: {p.film}
+            <a
+              href={p.href}
+              onClick={(e) => go(e, p.href)}
+              className="inline-block rounded-full bg-brand-bg px-2.5 py-1 text-[11px] uppercase tracking-[0.12em] text-brand-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-green"
+            >
+              {p.name}: {p.film}
+            </a>
           </li>
         ))}
       </ul>

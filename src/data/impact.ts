@@ -198,9 +198,20 @@ export interface ImpactPlace {
   lat: number;
   lng: number;
   side?: "left" | "right";
+  /** Where a click on the place goes: its film's card on this page */
+  href?: string;
 }
 
-export const places: ImpactPlace[] = [
+/** The id of a film's card on the page, e.g. "campaign-searching-for-amani" */
+export function campaignId(film: string) {
+  return `campaign-${film
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")}`;
+}
+
+const placeList: ImpactPlace[] = [
   { name: "Laikipia, Kenya", film: "Searching for Amani", lat: 0.3, lng: 36.9 },
   { name: "Jeju, South Korea", film: "Daughter of the Sea", lat: 33.2, lng: 126.3 },
   { name: "South Sorong, Indonesia", film: "Children of Papua", lat: -1.6, lng: 131.8 },
@@ -217,6 +228,16 @@ export const places: ImpactPlace[] = [
   { name: "Lakota lands, South Dakota", film: "Dancing Warrior", lat: 43.2, lng: -102.5, side: "left" },
   { name: "Kauaʻi, Hawaiʻi", film: "Moving Mountains", lat: 22.1, lng: -159.5 },
 ];
+
+export const places: ImpactPlace[] = placeList.map((p) => ({
+  ...p,
+  href: campaigns.some((c) => c.film === p.film)
+    ? `#${campaignId(p.film)}`
+    : p.film === upcoming.film
+      ? "#upcoming"
+      : undefined,
+}));
+
 
 /* What we'll report each year (see the giving section). Values stay empty until
    we've measured them; the page shows them as "In progress". */

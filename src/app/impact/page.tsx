@@ -96,7 +96,7 @@ export default function ImpactPage() {
       </section>
 
       {/* Next: Light in the Lagoon, announced in January */}
-      <section className="relative bg-[#070e16] text-brand-cream" aria-labelledby="upcoming-heading">
+      <section id="upcoming" className="relative scroll-mt-20 bg-[#070e16] text-brand-cream" aria-labelledby="upcoming-heading">
         <div className="relative aspect-[4/5] overflow-hidden md:aspect-[21/9]">
           <Image
             src={upcoming.image}
