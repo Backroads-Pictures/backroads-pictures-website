@@ -22,6 +22,8 @@ export interface ImpactCampaign {
   partner?: string;
   image: string;
   imageAlt: string;
+  /** CSS object-position for the photo, when its subject sits off-centre */
+  imagePosition?: string;
   /** One or two lines in the film's own terms: who and where */
   story: string;
   /** What the film helped move. Leave out until it's confirmed. */
@@ -35,20 +37,23 @@ export interface ImpactCampaign {
 
 export const campaigns: ImpactCampaign[] = [
   {
-    issue: "Climate & conflict",
+    issue: "Climate & youth voices",
     place: "Laikipia, Kenya",
     film: "Searching for Amani",
     image: "/images/work/searching-for-amani/zebra-wildfire.jpg",
     imageAlt: "A zebra stands in the bush as a wildfire burns along the ridge behind it",
     story:
-      "Thirteen-year-old Simon Ali sets out to find who killed his father, a nature guide in one of Kenya's largest wildlife conservancies. As a ravaging drought closes in, his search becomes something bigger, and an activist is born from the collateral damage of a warming world.",
+      "Emmy-nominated: thirteen-year-old Simon Ali sets out to find who killed his father in one of Kenya's largest wildlife conservancies, and as drought closes in, an activist is born.",
+    // From the Amani Storytelling Network deck (Alison, Dec 2026).
+    // TODO: confirm where the pilot and rollout stand before publishing.
     outcome:
-      "Nominated for an Emmy for Outstanding Social Issue Documentary, and broadcast to audiences around the world on PBS World and Al Jazeera Witness.",
+      "Now the film goes home. The Amani Storytelling Network takes a mobile cinema to Kenyan schools and hands students phones to tell their own stories, starting where Simon's began.",
     numbers: [
-      { value: "Emmy", label: "Nominee 2026, Outstanding Social Issue Documentary" },
-      { value: "4", label: "Festival wins, from Tribeca to Kendal Mountain" },
+      { value: "Emmy", label: "Nominee, Outstanding Social Issue Documentary" },
+      { value: "10", label: "Schools across Kenya, the network's first goal" },
+      { value: "300+", label: "Young storytellers it sets out to train" },
     ],
-    // TODO: the impact partner and campaign link for Amani
+    act: { label: "Visit Searching for Amani", href: "https://www.searchingforamani.com/" },
     watch: "/work/searching-for-amani",
   },
   {
@@ -75,6 +80,8 @@ export const campaigns: ImpactCampaign[] = [
     film: "Children of Papua",
     partner: "Conservation International",
     image: "/images/work/children-of-papua-cover.jpg",
+    // The title is in the right of the frame
+    imagePosition: "right center",
     imageAlt: "Elders walking through the forest in South Sorong",
     story:
       "Three Indigenous Papuans on what it means to inherit a living forest, to protect it as their ancestors did, and to pass it on. Made with Studio Birthplace.",
@@ -171,6 +178,16 @@ export const upcoming = {
     "From rocket launches to oyster reefs: the watermen, scientists and dreamers staking their lives on Florida's Indian River Lagoon, 150 miles of one of North America's most biodiverse estuaries, and proof that when science, industry and community pull together, a dying lagoon can come back.",
   // From the film's credits; the campaign itself is announced with the film
   impact: "Impact campaign with Carrot Impact and MATR Labs",
+  // From the original IRL impact pitch (Alison, Dec 2026), its thoughtstarters
+  // rather than a final plan. TODO: check against Peter's latest deck.
+  campaign: [
+    { title: "Five counties", text: "A year-long social campaign across the lagoon, from Volusia to Martin County." },
+    { title: "15 towns", text: "A screening tour with the filmmakers, the people on screen and local conservationists." },
+    { title: "The book", text: "A coffee table book whose proceeds go to restoration, research and outreach." },
+    { title: "Manatees", text: "Funding for manatee rescue with Brevard Zoo and the Save the Manatee Foundation." },
+    { title: "Clams & oysters", text: "Shellfish seeding with the University of Florida: filtering the water, storing carbon." },
+    { title: "River Kidz", text: "Young advocates taking the lagoon to their classrooms and town halls." },
+  ],
 };
 
 /* Tags on the globe: the places our films have worked. `side` puts the tag
@@ -272,13 +289,11 @@ export const keyLines: { id: string; parts: KeyLinePart[]; pending?: boolean }[]
     ],
   },
   {
-    // TODO: the campaign's own goal or figure once it's announced in January
+    // TODO: swap for a result once the campaign is running
     id: "lagoon",
     parts: [
-      { text: "150 miles", em: true },
-      {
-        text: " of Florida's Indian River Lagoon, and an impact campaign announced with Light in the Lagoon in January.",
-      },
+      { text: "15 towns", em: true },
+      { text: " along Florida's Indian River Lagoon, on the screening tour planned with Light in the Lagoon." },
     ],
   },
   {

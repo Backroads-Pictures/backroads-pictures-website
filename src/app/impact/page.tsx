@@ -4,6 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { campaigns, commitments, keyLines, places, upcoming } from "@/data/impact";
 import ImpactGlobe from "@/components/impact/ImpactGlobe";
 import RevealText from "@/components/impact/RevealText";
+import CampaignStack from "@/components/impact/CampaignStack";
 
 /*
  * /impact — DRAFT, hidden while we build it out: kept out of search (noindex),
@@ -131,6 +132,20 @@ export default function ImpactPage() {
             </div>
           ))}
         </div>
+        {/* The campaign taking shape around the film */}
+        <div className="px-6 pb-16 pt-12 md:px-10 md:pb-24 md:pt-16">
+          <div className="mx-auto grid max-w-[1600px] gap-8 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] md:gap-10">
+            <p className="text-[12px] uppercase tracking-[0.14em] text-brand-cream/70">The campaign, taking shape</p>
+            <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+              {upcoming.campaign.map((item) => (
+                <li key={item.title} className="border-t border-brand-cream/20 pt-4">
+                  <p className={`text-[1.75rem] leading-none uppercase text-[#dda15e] ${anzeigen}`}>{item.title}</p>
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-brand-cream/85">{item.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
 
 
@@ -151,7 +166,7 @@ export default function ImpactPage() {
         </div>
       </section>
 
-      {/* Act with us: one row per film */}
+      {/* Act with us: a stack of cards, one per film */}
       <section className="px-6 pb-20 md:px-10 md:pb-28" aria-labelledby="act-heading">
         <div className="mx-auto max-w-[1600px]">
           <div className="flex items-end justify-between gap-6">
@@ -164,84 +179,9 @@ export default function ImpactPage() {
             <p className={`${label} hidden md:block pb-2`}>{campaigns.length} films</p>
           </div>
 
-          <ol className="mt-10 border-t border-brand-green/15">
-            {campaigns.map((c, i) => (
-              <li key={c.film} className="border-b border-brand-green/15">
-                <article className="grid grid-cols-1 gap-5 py-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 md:py-10">
-                  <Link href={c.watch} className="group relative block aspect-video overflow-hidden bg-brand-card">
-                    <Image
-                      src={c.image}
-                      alt={c.imageAlt}
-                      fill
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                      sizes="(max-width: 768px) 100vw, 42vw"
-                    />
-                  </Link>
-
-                  <div className="flex flex-col">
-                    <p className={label}>
-                      {String(i + 1).padStart(2, "0")} · {c.issue}
-                    </p>
-                    <h3 className="mt-4 text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-brand-green">
-                      {c.film}
-                    </h3>
-                    <p className="mt-2 text-[14px] text-brand-text-muted">
-                      {c.place}
-                      {c.partner && <> · with {c.partner}</>}
-                    </p>
-                    <p className="mt-4 max-w-2xl text-[16px] md:text-[17px] leading-relaxed text-brand-text">{c.story}</p>
-                    {c.outcome && (
-                      <p className={`mt-3 max-w-2xl text-[18px] leading-snug italic text-brand-green ${garamond}`}>
-                        {c.outcome}
-                      </p>
-                    )}
-
-                    {c.numbers && (
-                      <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
-                        {c.numbers.map((n) => (
-                          <div key={n.label} className="flex max-w-[16rem] flex-col-reverse">
-                            <dt className="mt-1.5 text-[13px] leading-snug text-brand-text-muted">{n.label}</dt>
-                            <dd className="text-3xl font-semibold leading-none tracking-[-0.035em] text-brand-green">
-                              {n.value}
-                            </dd>
-                          </div>
-                        ))}
-                      </dl>
-                    )}
-
-                    <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 md:mt-auto md:pt-6">
-                      {c.act ? (
-                        <a
-                          href={c.act.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="tap-target group inline-flex items-center gap-3 rounded-full bg-brand-green px-5 py-2.5 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-cream transition-colors duration-300 hover:bg-[#606c38]"
-                        >
-                          {c.act.label}
-                          <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
-                            &rarr;
-                          </span>
-                        </a>
-                      ) : (
-                        <span className="inline-flex items-center rounded-full border border-dashed border-brand-green/35 px-5 py-2.5 text-[12px] uppercase tracking-[0.14em] text-brand-text-muted">
-                          Campaign partner to come
-                        </span>
-                      )}
-                      <Link
-                        href={c.watch}
-                        className="tap-target group inline-flex items-center gap-3 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-green transition-colors duration-300 hover:text-[#606c38]"
-                      >
-                        {c.watch.startsWith("/case-studies") ? "Read the case study" : "Watch the film"}
-                        <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
-                          &rarr;
-                        </span>
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              </li>
-            ))}
-          </ol>
+        </div>
+        <div className="mt-2 md:mt-4">
+          <CampaignStack campaigns={campaigns} />
         </div>
       </section>
 
