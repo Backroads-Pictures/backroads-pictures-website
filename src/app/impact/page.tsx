@@ -3,7 +3,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { campaigns, commitments, keyLines, places, upcoming } from "@/data/impact";
 import ImpactGlobe from "@/components/impact/ImpactGlobe";
-import RevealText from "@/components/impact/RevealText";
+import RevealLines from "@/components/impact/RevealText";
 import CampaignStack from "@/components/impact/CampaignStack";
 
 /*
@@ -68,16 +68,12 @@ export default function ImpactPage() {
           <h2 id="numbers-heading" className={`${label} md:sticky md:top-28 md:self-start md:pt-3`}>
             Our impact so far
           </h2>
-          <div className="space-y-12 md:space-y-20">
-            {keyLines.map((line) => (
-              <RevealText
-                key={line.id}
-                parts={line.parts}
-                className="max-w-[24ch] text-[clamp(1.9rem,4vw,3.75rem)] leading-[1.08] font-medium tracking-[-0.025em] text-brand-green"
-                emClassName={`${anzeigen} uppercase tracking-normal text-[#bc6c25] text-[1.1em] leading-none`}
-              />
-            ))}
-          </div>
+          <RevealLines
+            lines={keyLines}
+            className="space-y-12 md:space-y-20"
+            lineClassName="max-w-[24ch] text-[clamp(1.9rem,4vw,3.75rem)] leading-[1.08] font-medium tracking-[-0.025em] text-brand-green"
+            emClassName={`${anzeigen} uppercase tracking-normal text-[#bc6c25] text-[1.1em] leading-none`}
+          />
         </div>
       </section>
 

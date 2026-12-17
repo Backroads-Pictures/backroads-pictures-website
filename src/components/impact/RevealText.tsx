@@ -5,13 +5,15 @@ import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } f
 import type { KeyLinePart } from "@/data/impact";
 
 /*
- * Text that lights up letter by letter as it scrolls up the screen: each
- * letter sits on a faint copy of itself and comes up to full as the line
- * travels from 90% to 25% of the viewport height.
+ * Lines that light up letter by letter as you scroll, in reading order: one
+ * scroll position drives them all, so the first line fills before the second
+ * begins, and so on down. The filling edge stays between three quarters and
+ * half way down the screen. Each letter sits on a faint copy of itself.
  * After Olivier Larose's "Text Gradient Scroll Opacity v2".
  */
 
 type Range = [number, number];
+type Line = { id: string; parts: KeyLinePart[] };
 
 function Char({ ch, progress, range }: { ch: string; progress: MotionValue<number>; range: Range }) {
   const opacity = useTransform(progress, range, [0, 1]);
@@ -45,58 +47,71 @@ function Word({
   );
 }
 
-export default function RevealText({
-  parts,
-  className,
-  emClassName,
-}: {
-  parts: KeyLinePart[];
-  className?: string;
-  emClassName?: string;
-}) {
-  const ref = useRef<HTMLParagraphElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.9", "start 0.25"] });
-
-  const words = parts.flatMap((p) =>
+const wordsOf = (parts: KeyLinePart[]) =>
+  parts.flatMap((p) =>
     p.text
       .split(" ")
       .filter(Boolean)
       .map((w) => ({ w, em: p.em })),
   );
 
-  if (reduce) {
-    return (
-      <p ref={ref} className={className}>
-        {parts.map((p, i) =>
-          p.em ? (
-            <span key={i} className={emClassName}>
-              {p.text}
-            </span>
-          ) : (
-            <Fragment key={i}>{p.text}</Fragment>
-          ),
-        )}
-      </p>
-    );
-  }
+export default function RevealLines({
+  lines,
+  className,
+  lineClassName,
+  emClassName,
+}: {
+  lines: Line[];
+  className?: string;
+  lineClassName?: string;
+  emClassName?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.75", "end 0.5"] });
+
+  const words = lines.map((l) => wordsOf(l.parts));
+  const total = words.reduce((n, w) => n + w.length, 0);
+  // Where each line's words start in the reading order
+  const starts = words.map((_, i) => words.slice(0, i).reduce((n, w) => n + w.length, 0));
 
   return (
-    <p ref={ref} className={className}>
-      <span className="sr-only">{parts.map((p) => p.text).join("")}</span>
-      <span aria-hidden>
-        {words.map(({ w, em }, i) => (
-          <Fragment key={i}>
-            <Word
-              word={w}
-              className={em ? emClassName : undefined}
-              progress={scrollYProgress}
-              range={[i / words.length, (i + 1) / words.length]}
-            />
-            {i < words.length - 1 ? " " : null}
-          </Fragment>
-        ))}
-      </span>
-    </p>
+    <div ref={ref} className={className}>
+      {lines.map((line, li) =>
+        reduce ? (
+          <p key={line.id} className={lineClassName}>
+            {line.parts.map((p, i) =>
+              p.em ? (
+                <span key={i} className={emClassName}>
+                  {p.text}
+                </span>
+              ) : (
+                <Fragment key={i}>{p.text}</Fragment>
+              ),
+            )}
+          </p>
+        ) : (
+          <p key={line.id} className={lineClassName}>
+            <span className="sr-only">{line.parts.map((p) => p.text).join("")}</span>
+            <span aria-hidden>
+              {words[li].map(({ w, em }, wi) => {
+                const k = starts[li] + wi;
+                return (
+                  <Fragment key={wi}>
+                    <Word
+                      word={w}
+                      className={em ? emClassName : undefined}
+                      progress={scrollYProgress}
+                      range={[k / total, (k + 1) / total]}
+                    />
+                    {wi < words[li].length - 1 ? " " : null}
+                  </Fragment>
+                );
+              })}
+            </span>
+          </p>
+        ),
+      )}
+    </div>
   );
 }
