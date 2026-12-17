@@ -190,7 +190,7 @@ export default function ZoomParallax({ closing }: { closing?: ReactNode } = {}) 
               alt="Backroads crew filming on a mountain ridge"
               className="object-contain"
               sizes="100vw"
-              quality={90}
+              quality={80}
               priority
             />
             {closing && (

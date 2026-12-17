@@ -64,7 +64,7 @@ export default function DirectorSlide({ director, isExpanded, onToggle }: Direct
               className="object-cover"
               style={{ objectPosition: director.objectPosition || "50% 0%" }}
               sizes="180px"
-              quality={90}
+              quality={80}
             />
           </div>
         </motion.div>
@@ -113,7 +113,7 @@ export default function DirectorSlide({ director, isExpanded, onToggle }: Direct
                     className="object-cover"
                     style={{ objectPosition: director.objectPosition || "50% 0%" }}
                     sizes="160px"
-                    quality={90}
+                    quality={80}
                   />
                 </div>
               )}

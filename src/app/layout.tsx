@@ -21,45 +21,48 @@ import { themeScript } from "@/lib/theme";
 const garamond = localFont({
   src: [
     {
-      path: "../../public/fonts/ITCGaramondStd-Bk.otf",
+      path: "../../public/fonts/ITCGaramondStd-Bk.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "../../public/fonts/ITCGaramondStd-BdCond.otf",
+      path: "../../public/fonts/ITCGaramondStd-BdCond.woff2",
       weight: "700",
       style: "normal",
     },
     {
-      path: "../../public/fonts/ITCGaramondStd-LtCond.otf",
+      path: "../../public/fonts/ITCGaramondStd-LtCond.woff2",
       weight: "300",
       style: "normal",
     },
     {
-      path: "../../public/fonts/ITCGaramondStd-LtCondIta.otf",
+      path: "../../public/fonts/ITCGaramondStd-LtCondIta.woff2",
       weight: "300",
       style: "italic",
     },
     {
-      path: "../../public/fonts/ITCGaramondStd-BkCondIta.otf",
+      path: "../../public/fonts/ITCGaramondStd-BkCondIta.woff2",
       weight: "400",
       style: "italic",
     },
   ],
   variable: "--font-garamond",
   display: "swap",
+  // Used further down the page (case studies, decks, a few accents), so it loads when needed
+  preload: false,
 });
 
 const anzeigen = localFont({
-  src: "../../public/fonts/AnzeigenGroteskPro.otf",
+  src: "../../public/fonts/AnzeigenGroteskPro.woff2",
   variable: "--font-anzeigen",
   display: "swap",
 });
 
 const basisMono = localFont({
-  src: "../../public/fonts/BasisGrotesqueProMono-Regular.otf",
+  src: "../../public/fonts/BasisGrotesqueProMono-Regular.woff2",
   variable: "--font-mono",
   display: "swap",
+  preload: false,
 });
 
 /* Phones: full-bleed edge to edge (safe areas handled in CSS) */

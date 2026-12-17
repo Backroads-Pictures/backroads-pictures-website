@@ -556,7 +556,7 @@ function DeckZoomGallery() {
                   alt="Behind the scenes"
                   className="object-cover scale-[1.02]"
                   sizes={index === 0 ? "100vw" : pic.src.includes("cta-bg") ? "(max-width: 767px) 200vw, 100vw" : "25vw"}
-                  quality={index === 0 || pic.src.includes("cta-bg") ? 90 : undefined}
+                  quality={index === 0 || pic.src.includes("cta-bg") ? 80 : undefined}
                 />
               </div>
             </motion.div>
@@ -661,7 +661,7 @@ export default function CapabilitiesDeck() {
               alt="Backroads Pictures"
               fill
               sizes="(max-width: 767px) 300vw, 100vw"
-              quality={90}
+              quality={80}
               className="object-cover"
               priority
             />
@@ -719,7 +719,7 @@ export default function CapabilitiesDeck() {
                   width={200}
                   height={80}
                   className="h-full w-auto object-contain opacity-70"
-                  quality={90}
+                  quality={80}
                 />
               </div>
             ))}
@@ -778,7 +778,7 @@ export default function CapabilitiesDeck() {
               alt="Global reach"
               fill
               sizes="(max-width: 767px) 300vw, 100vw"
-              quality={90}
+              quality={80}
               className="object-cover"
             />
             <div className="absolute inset-0 bg-brand-deck-bg/70" />

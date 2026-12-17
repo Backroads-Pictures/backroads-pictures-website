@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import Image from "next/image";
+import { isVimeoThumb, vimeoThumbLoader } from "@/lib/imageLoaders";
 import type VimeoPlayer from "@vimeo/player";
 import { usePageTransition } from "@/components/layout/PageTransition";
 import type { Project } from "@/types";
@@ -168,7 +169,9 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
         className={`object-cover transition-opacity duration-250 ease-out ${showVideo ? "opacity-0" : "opacity-100"}`}
         style={{ transform: thumbTransform }}
         sizes="(max-width: 768px) 100vw, 33vw"
-        unoptimized
+        /* Vimeo stills come straight from Vimeo at the width needed; our own
+           covers go through image optimisation (sized, modern formats) */
+        {...(isVimeoThumb(project.thumbnailUrl) ? { loader: vimeoThumbLoader } : {})}
       />
 
       {/* Partner logo on the still, so branded work reads as the brand's at a glance */}

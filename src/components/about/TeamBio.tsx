@@ -103,7 +103,7 @@ export default function TeamBio({ member, onClose }: { member: TeamMember | null
                   className="object-cover object-[50%_25%]"
                   // Same sizes as the team row, so the photo it already loaded shows at once
                   sizes="(max-width: 640px) 100vw, (max-width: 768px) 66vw, 40vw"
-                  quality={90}
+                  quality={80}
                 />
               </div>
             )}

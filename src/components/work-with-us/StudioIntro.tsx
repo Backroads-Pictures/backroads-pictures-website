@@ -80,7 +80,7 @@ export function HowWeWork({ clients }: { clients: Client[] }) {
                 src={cl.logoUrl}
                 alt={i < clients.length ? cl.name : ""}
                 fill
-                quality={90}
+                quality={80}
                 className="object-contain opacity-40 brightness-0 grayscale dark:invert-[0.92] dark:opacity-50"
                 sizes="128px"
               />

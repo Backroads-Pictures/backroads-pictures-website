@@ -498,7 +498,8 @@ export default function VideoPlayer({
             className="pointer-events-none absolute inset-0"
             style={{ filter: "blur(18px) brightness(0.85)", transform: "scale(1.08)" }}
           >
-            <Image src={poster} alt="" fill quality={70} sizes="100vw" className="object-cover" />
+            {/* Heavily blurred, so a small image is all it needs */}
+            <Image src={poster} alt="" fill quality={50} sizes="256px" className="object-cover" />
           </div>
         )}
         {touch !== null && (
@@ -568,7 +569,7 @@ export default function VideoPlayer({
             transition: `opacity 0.9s ${blurEase}, filter 0.8s ${blurEase}, transform 1.4s ${blurEase}`,
           }}
         >
-          <Image src={poster} alt="" fill quality={90} sizes="(max-width: 1024px) 100vw, 80vw" className="object-cover" />
+          <Image src={poster} alt="" fill quality={80} sizes="(max-width: 1024px) 100vw, 80vw" className="object-cover" />
           <div className="absolute inset-0 bg-black/20" />
         </div>
       )}

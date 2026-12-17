@@ -109,6 +109,7 @@ export default function IntroAnimation() {
               width={400}
               height={332}
               priority
+              sizes="(max-width: 767px) 250px, 350px"
               className="w-[250px] md:w-[350px] h-auto"
             />
           </motion.div>

@@ -311,7 +311,7 @@ export default function PeopleSlider() {
               alt={person.alt}
               fill
               draggable={false}
-              quality={90}
+              quality={80}
               // Sized for the card at its largest (featured): portraits are narrower than landscapes
               sizes={
                 person.ratio < 1

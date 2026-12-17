@@ -130,6 +130,7 @@ export default function Header() {
                 width={200}
                 height={166}
                 priority
+                sizes="68px"
                 className={`h-14 w-auto transition-opacity duration-300 ${showDark ? "opacity-0" : "opacity-100"}`}
               />
               <Image
@@ -139,6 +140,7 @@ export default function Header() {
                 width={200}
                 height={166}
                 priority
+                sizes="68px"
                 className={`absolute inset-0 h-14 w-auto transition-opacity duration-300 ${showDark ? "opacity-100" : "opacity-0"}`}
               />
             </div>

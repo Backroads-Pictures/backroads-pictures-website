@@ -1,14 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import HeroVideo from "@/components/hero/HeroVideo";
 import VideoPlayer from "@/components/video/VideoPlayer";
 import { FULLSCREEN_REEL_EVENT } from "@/components/layout/DispatchSignup";
 
 const VIMEO_ID = "1168603518";
 const VIMEO_HASH = "841c99f66c";
-const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 /* How far the page can move before the reel steps back (px) */
 const SCROLL_SLACK = 48;
 
@@ -93,20 +91,13 @@ export default function WorkWithUsHero() {
           open ? "pointer-events-none translate-y-3 opacity-0" : "translate-y-0 opacity-100"
         }`}
       >
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, ease: EASE }}
-        >
+        <div className="[--rise:60px] animate-[rise_1.1s_cubic-bezier(0.16,1,0.3,1)_both] motion-reduce:animate-none">
           <h1 className="text-[clamp(3.75rem,11vw,11.5rem)] leading-[0.84] [word-spacing:-0.06em] uppercase text-brand-cream font-[family-name:var(--font-anzeigen)]">
             Work with us
           </h1>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.35, ease: EASE }}
-          className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+        </div>
+        <div
+          className="[--rise:30px] animate-[rise_1s_cubic-bezier(0.16,1,0.3,1)_0.35s_both] motion-reduce:animate-none mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
         >
           <p className="max-w-xl text-lg md:text-[20px] font-light leading-[1.6] text-brand-cream/85">
             A creative studio for branded documentary and impact storytelling.
@@ -122,7 +113,7 @@ export default function WorkWithUsHero() {
             Watch the reel
             <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
           </button>
-        </motion.div>
+        </div>
       </div>
 
       {/* The reel with sound, in place of the hero */}

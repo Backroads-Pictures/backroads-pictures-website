@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    // AVIF where the browser takes it (smallest), WebP otherwise
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",

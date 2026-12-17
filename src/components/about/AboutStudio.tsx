@@ -76,7 +76,7 @@ function GlacierScene({ alaska, animate }: { alaska: React.ReactNode; animate: b
             alt="A ski plane landed on a glacier in Alaska, with three people standing beside it"
             fill
             priority
-            quality={90}
+            quality={80}
             sizes="(min-width: 768px) 1px, 140vw"
             className="object-cover object-[70%_50%] md:hidden"
           />
@@ -85,7 +85,7 @@ function GlacierScene({ alaska, animate }: { alaska: React.ReactNode; animate: b
             alt="A ski plane landed on a glacier in Alaska, with three people standing beside it"
             fill
             priority
-            quality={90}
+            quality={80}
             sizes="(min-width: 768px) 100vw, 1px"
             className="hidden object-cover object-[50%_72%] md:block"
           />

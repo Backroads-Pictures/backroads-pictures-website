@@ -89,7 +89,7 @@ export default function TeamGrid({ members, variant }: TeamGridProps) {
                         ? "(max-width: 640px) 200vw, 50vw"
                         : "(max-width: 640px) 100vw, (max-width: 768px) 66vw, 50vw"
                   }
-                  quality={90}
+                  quality={80}
                 />
               ) : (
                 /* Placeholder until a photo is in */

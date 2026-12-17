@@ -174,7 +174,7 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
             fill
             className="object-cover"
             sizes="(max-width: 767px) 300vw, 100vw"
-            quality={90}
+            quality={80}
             priority
           />
           <div className="absolute inset-0 bg-gradient-to-b from-brand-deck-bg/60 via-brand-deck-bg/30 to-brand-deck-bg" />
@@ -294,7 +294,7 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 50vw, 25vw"
-                  quality={90}
+                  quality={80}
                 />
               </div>
             ))}
@@ -362,7 +362,7 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
                         fill
                         className="object-cover"
                         sizes="160px"
-                        quality={90}
+                        quality={80}
                       />
                     </div>
                   ) : (
