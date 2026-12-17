@@ -105,26 +105,11 @@ export default function TeamGrid({ members, variant }: TeamGridProps) {
               )}
             </div>
 
-            {/* Info */}
+            {/* Info: the LinkedIn icon sits beside the name, so the role has the card's full width */}
             <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <h3 className="mt-1 text-[13px] uppercase tracking-[0.08em] font-medium text-brand-green">
-                  {member.name}
-                </h3>
-                <p className="mt-1 text-[11px] uppercase tracking-[0.08em] font-light text-brand-text-muted">
-                  {member.role}
-                </p>
-                {hasBio && (
-                  <button
-                    type="button"
-                    onClick={() => setOpen(member)}
-                    aria-haspopup="dialog"
-                    className="tap-target mt-2 text-[11px] uppercase tracking-[0.12em] text-brand-green/70 underline decoration-brand-green/30 underline-offset-4 transition-colors duration-300 hover:text-brand-green hover:decoration-brand-green"
-                  >
-                    Read bio
-                  </button>
-                )}
-              </div>
+              <h3 className="mt-1 min-w-0 text-[13px] uppercase tracking-[0.08em] font-medium text-brand-green">
+                {member.name}
+              </h3>
               {member.linkedin && (
                 <a
                   href={member.linkedin}
@@ -137,6 +122,19 @@ export default function TeamGrid({ members, variant }: TeamGridProps) {
                 </a>
               )}
             </div>
+            <p className="mt-1 text-[11px] uppercase tracking-[0.08em] font-light text-brand-text-muted">
+              {member.role}
+            </p>
+            {hasBio && (
+              <button
+                type="button"
+                onClick={() => setOpen(member)}
+                aria-haspopup="dialog"
+                className="tap-target mt-2 text-[11px] uppercase tracking-[0.12em] text-brand-green/70 underline decoration-brand-green/30 underline-offset-4 transition-colors duration-300 hover:text-brand-green hover:decoration-brand-green"
+              >
+                Read bio
+              </button>
+            )}
           </motion.div>
         );
       })}
