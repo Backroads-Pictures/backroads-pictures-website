@@ -16,23 +16,32 @@ import DispatchSignup from "@/components/layout/DispatchSignup";
 import MotionProvider from "@/providers/MotionProvider";
 import { themeScript } from "@/lib/theme";
 
-/* The brand faces only. ITC Garamond is the reading face for the whole site
-   (body copy, links, buttons, titles); Anzeigen Grotesk for display headlines;
-   Basis Grotesque Mono for small capitals labels. */
+/* Inter for body text (a sans reading face; the brand's sans, Anzeigen Grotesk,
+   is a headline cut). ITC Garamond for serif accents, Anzeigen Grotesk for
+   display headlines, Basis Grotesque Mono for small capitals labels. */
+const inter = localFont({
+  src: [
+    { path: "../../public/fonts/Inter-latin-wght.woff2", weight: "100 900", style: "normal" },
+    { path: "../../public/fonts/Inter-latin-wght-italic.woff2", weight: "100 900", style: "italic" },
+  ],
+  variable: "--font-inter",
+  display: "swap",
+  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
+});
+
 const garamond = localFont({
   src: [
-    // Book covers light, regular and medium text (the light cut is condensed, too
-    // narrow for paragraphs)
-    { path: "../../public/fonts/ITCGaramondStd-Bk.woff2", weight: "100 500", style: "normal" },
-    // Semibold titles in the narrow bold, which sits closer to Book's width
-    { path: "../../public/fonts/ITCGaramondStd-BdNarrow.woff2", weight: "600", style: "normal" },
-    { path: "../../public/fonts/ITCGaramondStd-BdCond.woff2", weight: "700 900", style: "normal" },
+    { path: "../../public/fonts/ITCGaramondStd-Bk.woff2", weight: "400", style: "normal" },
+    { path: "../../public/fonts/ITCGaramondStd-BdCond.woff2", weight: "700", style: "normal" },
+    { path: "../../public/fonts/ITCGaramondStd-LtCond.woff2", weight: "300", style: "normal" },
     { path: "../../public/fonts/ITCGaramondStd-LtCondIta.woff2", weight: "300", style: "italic" },
-    { path: "../../public/fonts/ITCGaramondStd-BkCondIta.woff2", weight: "400 900", style: "italic" },
+    { path: "../../public/fonts/ITCGaramondStd-BkCondIta.woff2", weight: "400", style: "italic" },
   ],
   variable: "--font-garamond",
   display: "swap",
   fallback: ["Georgia", "Times New Roman", "serif"],
+  // Used further down the page (case studies, decks, a few accents), so it loads when needed
+  preload: false,
 });
 
 const anzeigen = localFont({
@@ -101,7 +110,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://vod-adaptive-ak.vimeocdn.com" />
       </head>
       <body
-        className={`${garamond.variable} ${anzeigen.variable} ${basisMono.variable} antialiased`}
+        className={`${inter.variable} ${garamond.variable} ${anzeigen.variable} ${basisMono.variable} antialiased`}
       >
         <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
         <BrowserChrome />

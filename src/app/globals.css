@@ -23,9 +23,9 @@
   --color-brand-accent: #c8ff00;
   --color-brand-deck-bg: #1a2410;
 
-  /* The site reads in ITC Garamond (brand); "sans" is kept as the token name.
-     The font variables live on <body>, so body sets the real value (below). */
-  --font-sans: Georgia, "Times New Roman", serif;
+  /* Body text is Inter. The font variables live on <body>, so body sets the
+     real value (below). */
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
   --font-serif: var(--font-garamond);
   --font-display: var(--font-anzeigen);
   --font-mono: var(--font-mono);
@@ -60,7 +60,7 @@
   }
 
   body {
-    --font-sans: var(--font-garamond), Georgia, "Times New Roman", serif;
+    --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
     background: var(--color-brand-bg);
     color: var(--color-brand-text);
     font-family: var(--font-sans);
