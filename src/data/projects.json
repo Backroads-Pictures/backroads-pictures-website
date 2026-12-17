@@ -999,6 +999,11 @@
     "sectionOrder": {
       "tv-film": 13,
       "originals": 4
+    },
+    "thumbCrop": {
+      "scale": 1.008,
+      "x": 0.15,
+      "y": 0
     }
   },
   {
