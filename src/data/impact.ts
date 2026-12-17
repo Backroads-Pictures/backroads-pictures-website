@@ -33,6 +33,23 @@ export interface ImpactCampaign {
 
 export const campaigns: ImpactCampaign[] = [
   {
+    issue: "Climate & conflict",
+    place: "Laikipia, Kenya",
+    film: "Searching for Amani",
+    image: "/images/work/searching-for-amani/zebra-wildfire.jpg",
+    imageAlt: "A zebra stands in the bush as a wildfire burns along the ridge behind it",
+    story:
+      "Thirteen-year-old Simon Ali sets out to find who killed his father, a nature guide in one of Kenya's largest wildlife conservancies. As a ravaging drought closes in, his search becomes something bigger, and an activist is born from the collateral damage of a warming world.",
+    outcome:
+      "Nominated for an Emmy for Outstanding Social Issue Documentary, and broadcast to audiences around the world on PBS World and Al Jazeera Witness.",
+    numbers: [
+      { value: "Emmy", label: "Nominee 2026, Outstanding Social Issue Documentary" },
+      { value: "4", label: "Festival wins, from Tribeca to Kendal Mountain" },
+    ],
+    // TODO: the impact partner and campaign link for Amani
+    watch: "/work/searching-for-amani",
+  },
+  {
     issue: "Ocean protection",
     place: "Jeju & Mara Island, South Korea",
     film: "Daughter of the Sea",
@@ -108,17 +125,6 @@ export const campaigns: ImpactCampaign[] = [
     watch: "/work/mr-trash-wheel",
   },
   {
-    issue: "Drought & wildlife",
-    place: "Northern Kenya",
-    film: "Searching for Amani",
-    image: "/images/work/searching-for-amani/zebra-wildfire.jpg",
-    imageAlt: "Zebra crossing land scorched by wildfire",
-    story:
-      "A 13-year-old aspiring journalist investigates his father's death within one of Kenya's largest wildlife conservancies, as a ravaging drought tests people and wildlife alike.",
-    // TODO: the impact partner and campaign link for Amani
-    watch: "/work/searching-for-amani",
-  },
-  {
     issue: "Indigenous culture & youth",
     place: "Lakota lands, South Dakota",
     film: "Dancing Warrior",
@@ -140,6 +146,57 @@ export const campaigns: ImpactCampaign[] = [
     // TODO: a partner for youth mental health and access to the outdoors
     watch: "/work/moving-mountains",
   },
+];
+
+/* Next up: shown on its own, above the list, until it's announced */
+export const upcoming = {
+  label: "Announcing January 2027",
+  film: "Light in the Lagoon",
+  place: "Indian River Lagoon, Florida",
+  image: "/images/work/light-in-the-lagoon-bioluminescence.jpg",
+  imageAlt: "Bioluminescence glows blue in a boat's wake on the Indian River Lagoon at night",
+  stills: [
+    {
+      src: "/images/work/light-in-the-lagoon-aerial.jpg",
+      alt: "Mangrove islands and winding channels of the lagoon at dusk, from above",
+    },
+    {
+      src: "/images/work/light-in-the-lagoon-canoe.jpg",
+      alt: "A researcher in a red canoe on a misty spring at dawn",
+    },
+  ],
+  story:
+    "From rocket launches to oyster reefs: the watermen, scientists and dreamers staking their lives on Florida's Indian River Lagoon, 150 miles of one of North America's most biodiverse estuaries, and proof that when science, industry and community pull together, a dying lagoon can come back.",
+  // From the film's credits; the campaign itself is announced with the film
+  impact: "Impact campaign with Carrot Impact and MATR Labs",
+};
+
+/* Tags on the globe: the places our films have worked. `side` puts the tag
+   to the left or right of its dot so neighbours don't collide. */
+export interface ImpactPlace {
+  name: string;
+  film: string;
+  lat: number;
+  lng: number;
+  side?: "left" | "right";
+}
+
+export const places: ImpactPlace[] = [
+  { name: "Laikipia, Kenya", film: "Searching for Amani", lat: 0.3, lng: 36.9 },
+  { name: "Jeju, South Korea", film: "Daughter of the Sea", lat: 33.2, lng: 126.3 },
+  { name: "South Sorong, Indonesia", film: "Children of Papua", lat: -1.6, lng: 131.8 },
+  { name: "Sierra Nevada, Colombia", film: "Priceless Planet", lat: 10.9, lng: -73.8 },
+  { name: "Oaxaca, Mexico", film: "Priceless Planet", lat: 16.2, lng: -96.6, side: "left" },
+  { name: "Portugal", film: "Priceless Planet", lat: 39.6, lng: -8.2, side: "left" },
+  { name: "Tonle Sap, Cambodia", film: "Priceless Planet", lat: 12.9, lng: 104.1, side: "left" },
+  { name: "Palawan, Philippines", film: "Priceless Planet", lat: 9.8, lng: 118.7 },
+  { name: "Senegal", film: "Verra Impact Films", lat: 14.5, lng: -16.2, side: "left" },
+  { name: "Caribbean Guatemala", film: "Verra Impact Films", lat: 15.7, lng: -88.6 },
+  { name: "Indus Delta, Pakistan", film: "Verra Impact Films", lat: 24.2, lng: 67.6 },
+  { name: "Baltimore, Maryland", film: "Mr. Trash Wheel", lat: 39.3, lng: -76.6 },
+  { name: "Indian River Lagoon, Florida", film: "Light in the Lagoon", lat: 28.1, lng: -80.6 },
+  { name: "Lakota lands, South Dakota", film: "Dancing Warrior", lat: 43.2, lng: -102.5, side: "left" },
+  { name: "Kauaʻi, Hawaiʻi", film: "Moving Mountains", lat: 22.1, lng: -159.5 },
 ];
 
 /* What we'll report each year (see the giving section). Values stay empty until

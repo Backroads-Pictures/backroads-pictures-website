@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
-import { campaigns, commitments } from "@/data/impact";
+import { campaigns, commitments, places, upcoming } from "@/data/impact";
+import ImpactGlobe from "@/components/impact/ImpactGlobe";
 
 /*
  * /impact — DRAFT, hidden while we build it out: kept out of search (noindex),
@@ -31,26 +32,22 @@ export default function ImpactPage() {
         Draft · hidden from search and the menu
       </p>
 
-      {/* Hero: the sea Daughter of the Sea helped protect */}
-      <section className="relative overflow-hidden bg-brand-dark aspect-[4/5] md:aspect-[21/9]">
-        <Image
-          src="/images/case-studies/frames/patagonia/frame-12.jpg"
-          alt="Two haenyeo divers among the kelp off Jeju"
-          fill
-          priority
-          sizes="(max-width: 767px) 230vw, 100vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10" />
-        <div className="absolute inset-x-0 bottom-0 px-6 pb-10 md:px-10 md:pb-14">
-          <div className="mx-auto max-w-[1600px]">
-            <p className="text-[12px] uppercase tracking-[0.14em] text-brand-cream/75">Impact</p>
-            <h1
-              className={`mt-4 max-w-5xl text-[clamp(2.75rem,8vw,7.5rem)] leading-[0.88] uppercase text-brand-cream ${anzeigen} animate-[rise_1.1s_cubic-bezier(0.16,1,0.3,1)_both] motion-reduce:animate-none`}
-            >
-              How storytelling changes our world
-            </h1>
+      {/* Hero: the line, then the places our films have worked, turning slowly */}
+      <section className="px-6 pt-12 md:px-10 md:pt-16" aria-labelledby="impact-heading">
+        <div className="mx-auto max-w-[1600px]">
+          <p className={label}>Impact</p>
+          <h1
+            id="impact-heading"
+            className={`mt-4 text-[clamp(2.75rem,11vw,4.5rem)] leading-[0.9] uppercase text-brand-green md:whitespace-nowrap md:text-[min(calc((100vw-5rem)/13.9),7.2rem)] ${anzeigen} animate-[rise_1.1s_cubic-bezier(0.16,1,0.3,1)_both] motion-reduce:animate-none`}
+          >
+            How storytelling changes our world
+          </h1>
+          <div className="mt-6 md:-mt-2">
+            <ImpactGlobe places={places} />
           </div>
+          <p className={`${label} -mt-2 pb-4 text-center`}>
+            {places.length} places our films have worked, and counting
+          </p>
         </div>
       </section>
 
@@ -70,6 +67,45 @@ export default function ImpactPage() {
           </div>
         </div>
       </section>
+
+      {/* Next: Light in the Lagoon, announced in January */}
+      <section className="relative bg-brand-dark text-brand-cream" aria-labelledby="upcoming-heading">
+        <div className="relative aspect-[4/5] overflow-hidden md:aspect-[21/9]">
+          <Image
+            src={upcoming.image}
+            alt={upcoming.imageAlt}
+            fill
+            sizes="(max-width: 767px) 230vw, 100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 px-6 pb-10 md:px-10 md:pb-14">
+            <div className="mx-auto max-w-[1600px]">
+              <span className="inline-flex rounded-full bg-[#dda15e] px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-[#283618]">
+                {upcoming.label}
+              </span>
+              <h2
+                id="upcoming-heading"
+                className={`mt-5 text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.88] uppercase ${anzeigen}`}
+              >
+                {upcoming.film}
+              </h2>
+              <p className="mt-2 text-[14px] text-brand-cream/70">{upcoming.place}</p>
+              <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-brand-cream/90">{upcoming.story}</p>
+              <p className={`mt-4 text-[18px] italic text-brand-cream/80 ${garamond}`}>{upcoming.impact}</p>
+            </div>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-1 bg-brand-dark p-1">
+          {upcoming.stills.map((s) => (
+            <div key={s.src} className="relative aspect-video overflow-hidden">
+              <Image src={s.src} alt={s.alt} fill sizes="50vw" className="object-cover" />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="h-20 md:h-28" />
 
       {/* Act with us: one row per film */}
       <section className="px-6 pb-20 md:px-10 md:pb-28" aria-labelledby="act-heading">
