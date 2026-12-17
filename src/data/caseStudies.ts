@@ -165,11 +165,15 @@ export const caseStudies: CaseStudyData[] = [
       { value: "6", label: "Festival wins and honors", note: "Plus 5+ official selections" },
       { value: "4", label: "Films", feature: true },
     ],
-    // Official laurels from the team Drive "Laurels" folder
+    // Official laurels from the team Drive: the "Laurels" folder, and the
+    // International Ocean Film Festival laurel lifted from the Daughter of the
+    // Sea artwork (Daughter of the Sea > Stills). Woods Hole has no artwork
+    // in the Drive, so it's a drawn badge.
     laurels: [
       {
         top: "Winner",
         name: "Jackson Wild Awards",
+        detail: "Best People & Nature Short",
         year: "2023",
         image: "/images/laurels/05-jackson-wild-2023.png",
       },
@@ -179,6 +183,13 @@ export const caseStudies: CaseStudyData[] = [
         year: "2023",
         image: "/images/laurels/11-mountainfilm-2023.png",
       },
+      {
+        top: "Official Selection",
+        name: "International Ocean Film Festival",
+        year: "2024",
+        image: "/images/laurels/26-international-ocean-film-festival-2024.png",
+      },
+      { top: "Director's Choice", name: "Woods Hole Film Festival", detail: "Lessons from Jeju" },
     ],
     projectSlugs: ["daughter-of-the-sea", "lessons-from-jeju", "hot-pink-dolphins", "jalpi"],
   },
@@ -274,14 +285,17 @@ export const caseStudies: CaseStudyData[] = [
       { value: "Gold", label: "Telly Award 2024", award: true, feature: true },
       { value: "8", label: "Films", feature: true },
     ],
-    // No laurel artwork for these in the Drive folder yet — drawn badges until we have it
+    // From the "RAL Case Study" doc in the Drive. None of these have laurel
+    // artwork there (its Lookout Wild laurel is 2025, not 2024), so they're drawn
     laurels: [
       { top: "Gold", name: "Telly Awards", detail: "Life Afloat", year: "2024" },
       { top: "Best Cinematography", name: "Golden State Film Festival", detail: "Life Afloat", year: "2025" },
-      { top: "Best Documentary", name: "Dana Point Film Festival", detail: "Mr. Trash Wheel", year: "2024" },
-      { top: "Official Selection", name: "Wild & Scenic", year: "2024" },
-      { top: "Official Selection", name: "Lookout Wild", year: "2024" },
-      { top: "Official Selection", name: "Colorado Environmental Film Festival", year: "2024" },
+      { top: "Winner", name: "Dana Point Film Festival", detail: "Best Environmental Short, Mr. Trash Wheel", year: "2024" },
+      { top: "Honorable Mention", name: "LA Film & Documentary Awards", detail: "Cinematography, Life Afloat", year: "2025" },
+      { top: "Official Selection", name: "Wild & Scenic", detail: "Study Aboard, Chasing the Bono", year: "2024" },
+      { top: "Official Selection", name: "Lookout Wild", detail: "Study Aboard, The Conservation Kid", year: "2024" },
+      { top: "Official Selection", name: "Colorado Environmental Film Festival", detail: "Study Aboard", year: "2024" },
+      { top: "Official Selection", name: "Cambodia International Film Festival", detail: "Life Afloat" },
     ],
     testimonial: {
       quote:
