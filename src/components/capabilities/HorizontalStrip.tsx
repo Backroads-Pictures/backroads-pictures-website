@@ -20,7 +20,8 @@ export default function HorizontalStrip({ children }: HorizontalStripProps) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Slide — one screen-tall panel                                      */
+/*  Slide — one screen-tall panel. On desktop it's exactly a screen    */
+/*  tall, as the panels were designed (their content centres in it).   */
 /* ------------------------------------------------------------------ */
 
 export function Slide({
@@ -30,5 +31,7 @@ export function Slide({
   children: React.ReactNode;
   className?: string;
 }) {
-  return <div className={`relative w-full min-h-svh shrink-0 overflow-hidden ${className}`}>{children}</div>;
+  return (
+    <div className={`relative w-full min-h-svh shrink-0 overflow-hidden md:h-svh md:min-h-0 ${className}`}>{children}</div>
+  );
 }

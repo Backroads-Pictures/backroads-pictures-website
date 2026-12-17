@@ -276,10 +276,11 @@ function ClientHorizontalZone({
     <HorizontalStrip slideCount={2}>
       {/* Slide 1 — Framegrab contact sheet */}
       <Slide className="flex flex-col items-center justify-center px-6 py-24 md:py-0 md:px-8 lg:px-12">
-        <h2 className="relative mb-6 self-start md:mb-0 md:absolute md:top-28 md:left-8 lg:left-12 z-10 text-4xl md:text-5xl lg:text-6xl font-bold text-brand-cream font-[family-name:var(--font-anzeigen)] uppercase tracking-tight drop-shadow-lg">
-          {study.client}
-        </h2>
         <div className="w-full max-w-[1400px]">
+          {/* The client's name sits above its frames, clear of them */}
+          <h2 className="relative mb-5 md:mb-6 z-10 text-4xl md:text-5xl lg:text-6xl font-bold text-brand-cream font-[family-name:var(--font-anzeigen)] uppercase tracking-tight">
+            {study.client}
+          </h2>
           <div className="grid grid-cols-4 gap-1 md:grid-cols-5 md:grid-rows-4 md:gap-1.5">
             {frames.slice(0, 20).map((frame) => (
               <div
