@@ -9,6 +9,15 @@ import { LinkedInIcon } from "@/components/ui/SocialIcons";
 
 const noop = () => () => {};
 
+/** The page's background colour (cream, or black in dark mode) at the given opacity */
+function pageColour(alpha: number) {
+  let hex = getComputedStyle(document.body).getPropertyValue("--color-brand-bg").trim();
+  // The build may shorten #000000 to #000
+  if (/^#[0-9a-f]{3}$/i.test(hex)) hex = "#" + [...hex.slice(1)].map((c) => c + c).join("");
+  const n = /^#[0-9a-f]{6}$/i.test(hex) ? parseInt(hex.slice(1), 16) : 0xede5d5;
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+}
+
 /*
  * A team member's bio, in a pop-up over the About page: photo, name, role,
  * bio, LinkedIn. Fades in like the film pop-ups. Escape, the close button or a
@@ -49,12 +58,14 @@ export default function TeamBio({ member, onClose }: { member: TeamMember | null
           aria-labelledby={`bio-${member.id}`}
           onClick={onClose}
         >
-          {/* A light veil that blurs the whole page evenly as it fades in */}
+          {/* A frosted veil: the whole page blurred evenly and washed in the page's own
+              cream, so dark photos behind the bio don't show through as dark patches */}
+          {/* Colour, not opacity, fades in: Chrome holds a blur back until its layer is opaque */}
           <motion.div
             className="absolute inset-0"
-            initial={{ backgroundColor: "rgba(0,0,0,0)", backdropFilter: "blur(0px)" }}
-            animate={{ backgroundColor: "rgba(0,0,0,0.14)", backdropFilter: "blur(28px)" }}
-            exit={{ backgroundColor: "rgba(0,0,0,0)", backdropFilter: "blur(0px)" }}
+            initial={{ backgroundColor: pageColour(0), backdropFilter: "blur(0px)" }}
+            animate={{ backgroundColor: pageColour(0.6), backdropFilter: "blur(28px)" }}
+            exit={{ backgroundColor: pageColour(0), backdropFilter: "blur(0px)" }}
             transition={{ duration: 0.35, ease: "easeOut" }}
           />
 
