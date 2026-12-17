@@ -349,7 +349,7 @@ export const caseStudies: CaseStudyData[] = [
     },
     imageProject: "children-of-papua",
     frames: framegrabs("ci", first15),
-    imageAlt: "Children of Papua — a canoe on a river in South Sorong",
+    imageAlt: "Children of Papua — elders walking through the forest in South Sorong",
     metrics: [
       { value: "1M+", label: "Combined social views", short: "Social views", feature: true },
       { value: "20+", label: "Deliverables", note: "Films, cutdowns and stills, across formats" },
