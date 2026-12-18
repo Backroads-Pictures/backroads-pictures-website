@@ -21,6 +21,23 @@ function databaseUrl(): string | undefined {
   return process.env.DATABASE_URL || process.env.POSTGRES_URL || undefined;
 }
 
+/* Neon's addresses can carry options only other drivers understand (such as
+   channel_binding); postgres.js would pass them to the server, which refuses
+   them. Keep the ones it handles. */
+const KEEP_OPTIONS = new Set(["sslmode", "options", "application_name"]);
+
+function cleanUrl(raw: string): string {
+  try {
+    const url = new URL(raw);
+    for (const key of Array.from(url.searchParams.keys())) {
+      if (!KEEP_OPTIONS.has(key)) url.searchParams.delete(key);
+    }
+    return url.toString();
+  } catch {
+    return raw;
+  }
+}
+
 export function hasDatabase(): boolean {
   return Boolean(databaseUrl());
 }
@@ -30,7 +47,7 @@ export async function db(): Promise<Sql | null> {
   const url = databaseUrl();
   if (!url) return null;
   if (!store.__brpSql) {
-    store.__brpSql = postgres(url, {
+    store.__brpSql = postgres(cleanUrl(url), {
       max: 3,
       idle_timeout: 20,
       connect_timeout: 10,
