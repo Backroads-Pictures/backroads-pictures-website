@@ -175,8 +175,9 @@ export const caseStudies: CaseStudyData[] = [
     ],
     // Official laurels from the team Drive: the "Laurels" folder, and the
     // International Ocean Film Festival laurel lifted from the Daughter of the
-    // Sea artwork (Daughter of the Sea > Stills). Woods Hole 2023 laurels from
-    // Lukas; both awards were for Daughter of the Sea (festival's 2023 results).
+    // Sea artwork (Daughter of the Sea > Stills). Woods Hole laurels from
+    // Lukas: both 2023 awards were for Daughter of the Sea (festival's 2023
+    // results); the 2020 selection was Lessons from Jeju.
     laurels: [
       {
         top: "Winner",
@@ -210,6 +211,13 @@ export const caseStudies: CaseStudyData[] = [
         detail: "Best Cinematography, Short Documentary, Daughter of the Sea",
         year: "2023",
         image: "/images/laurels/28-woods-hole-directors-choice-2023.png",
+      },
+      {
+        top: "Official Selection",
+        name: "Woods Hole Film Festival",
+        detail: "Lessons from Jeju",
+        year: "2020",
+        image: "/images/laurels/30-woods-hole-selection-2020.png",
       },
     ],
     projectSlugs: ["daughter-of-the-sea", "lessons-from-jeju", "hot-pink-dolphins", "jalpi"],
