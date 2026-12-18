@@ -2,14 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import NumberTicker from "@/components/fancy/NumberTicker";
 
 /*
  * The case studies as an index, one row each: number, partner (and the work
- * under it), place, years, focus, and a strip of stills running right. Moving
- * across a row picks out the nearest still and a small tag follows the
- * pointer; the whole row opens the case study.
+ * under it), place, years, focus, a strip of stills running right, and the
+ * key numbers beneath. Moving across a row picks out the nearest still and a
+ * small tag follows the pointer. Choosing a row opens it in place: the whole
+ * case study (videos, numbers, laurels, the story, frames, credits,
+ * testimonial) drops down under it, one at a time.
  */
 
 export interface CaseStudyRow {
@@ -20,6 +23,7 @@ export interface CaseStudyRow {
   detail: string;
   years: string;
   focus: string;
+  metrics: { value: string; label: string }[];
   stills: string[];
 }
 
@@ -30,9 +34,34 @@ const MAX = 4;
 const cols =
   "lg:grid-cols-[2.5rem_minmax(0,17rem)_minmax(0,11rem)_4.5rem_minmax(0,9.5rem)_minmax(0,1fr)] xl:grid-cols-[3rem_minmax(0,20rem)_minmax(0,12rem)_5rem_minmax(0,11rem)_minmax(0,1fr)]";
 
-export default function CaseStudyIndex({ rows }: { rows: CaseStudyRow[] }) {
+export default function CaseStudyIndex({ rows, panels }: { rows: CaseStudyRow[]; panels?: ReactNode[] }) {
   const reduce = useReducedMotion();
   const [active, setActive] = useState<{ row: number; frame: number } | null>(null);
+  const [open, setOpen] = useState<number | null>(null);
+  const heads = useRef<(HTMLElement | null)[]>([]);
+
+  // Opening one closes the other; once the one above has folded away, bring
+  // the opened row's head back into view if it slid off the top
+  const toggle = (k: number) => {
+    setOpen((o) => (o === k ? null : k));
+    window.setTimeout(() => {
+      const el = heads.current[k];
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      if (top < 72) window.scrollTo({ top: window.scrollY + top - 96, behavior: reduce ? "auto" : "smooth" });
+    }, 520);
+  };
+
+  // Arriving at #case-<slug> opens that one
+  useEffect(() => {
+    const at = rows.findIndex((r) => `#case-${r.slug}` === window.location.hash);
+    if (at < 0) return;
+    const t = window.setTimeout(() => {
+      setOpen(at);
+      heads.current[at]?.scrollIntoView({ block: "start" });
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, [rows]);
   const listRef = useRef<HTMLOListElement>(null);
   const tagRef = useRef<HTMLSpanElement>(null);
   const strips = useRef<(HTMLSpanElement | null)[]>([]);
@@ -89,11 +118,19 @@ export default function CaseStudyIndex({ rows }: { rows: CaseStudyRow[] }) {
               viewport={{ once: true, margin: "0px 0px -8% 0px" }}
               transition={{ duration: 0.9, delay: Math.min(k, 4) * 0.07, ease }}
             >
-              <Link
-                href={`/case-studies/${r.slug}`}
+              <button
+                type="button"
+                id={`case-${r.slug}`}
+                ref={(el) => {
+                  heads.current[k] = el;
+                }}
+                onClick={() => toggle(k)}
                 onPointerMove={(e) => move(e, k)}
+                onPointerLeave={() => setActive(null)}
+                aria-expanded={open === k}
+                aria-controls={panels ? `case-panel-${r.slug}` : undefined}
                 data-no-cursor-grow
-                className={`group grid grid-cols-[minmax(0,1fr)] items-start gap-x-6 gap-y-4 py-7 lg:items-center ${cols}`}
+                className={`group grid w-full scroll-mt-24 grid-cols-[minmax(0,1fr)] items-start gap-x-6 gap-y-4 py-7 text-left lg:items-center ${cols}`}
               >
                 <span className="hidden text-[12px] uppercase tracking-[0.14em] text-brand-text-muted lg:block">
                   {String(k + 1).padStart(2, "0")}
@@ -103,7 +140,7 @@ export default function CaseStudyIndex({ rows }: { rows: CaseStudyRow[] }) {
                   <span className="flex items-baseline justify-between gap-4 lg:block">
                     <span
                       className={`block text-[clamp(1.85rem,2.7vw,2.75rem)] font-medium leading-[1.02] tracking-[-0.035em] transition-colors duration-300 ${
-                        on ? "text-[#606c38]" : "text-brand-green"
+                        on || open === k ? "text-[#606c38]" : "text-brand-green"
                       }`}
                     >
                       {r.partner}
@@ -151,7 +188,71 @@ export default function CaseStudyIndex({ rows }: { rows: CaseStudyRow[] }) {
                     );
                   })}
                 </span>
-              </Link>
+
+                {/* The key numbers, under the row, and the way in */}
+                <span className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 lg:col-span-5 lg:col-start-2">
+                  <span className="flex flex-wrap gap-x-9 gap-y-4">
+                    {r.metrics.map((m) => (
+                      <span key={m.label} className="flex flex-col">
+                        <span className="text-[clamp(1.6rem,2.2vw,2.25rem)] font-semibold leading-none tracking-[-0.035em] text-brand-green">
+                          <NumberTicker value={m.value} />
+                        </span>
+                        <span className="mt-1.5 max-w-[14rem] text-[13px] leading-snug text-brand-text-muted">{m.label}</span>
+                      </span>
+                    ))}
+                  </span>
+                  <span className="inline-flex items-center gap-2.5 text-[12px] font-medium uppercase tracking-[0.14em] text-brand-green">
+                    {open === k ? "Close" : "Open the case study"}
+                    <span
+                      aria-hidden
+                      className={`flex h-7 w-7 items-center justify-center rounded-full border border-brand-green/30 text-[15px] leading-none transition-transform duration-500 group-hover:border-brand-green ${
+                        open === k ? "rotate-45" : ""
+                      }`}
+                    >
+                      +
+                    </span>
+                  </span>
+                </span>
+              </button>
+
+              {/* The whole case study, dropped down under its row */}
+              <AnimatePresence initial={false}>
+                {open === k && panels?.[k] && (
+                  <motion.div
+                    key="panel"
+                    id={`case-panel-${r.slug}`}
+                    role="region"
+                    aria-labelledby={`case-${r.slug}`}
+                    className="overflow-hidden"
+                    initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                    animate={reduce ? { opacity: 1 } : { height: "auto", opacity: 1 }}
+                    exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                    transition={{ height: { duration: 0.6, ease }, opacity: { duration: 0.4 } }}
+                  >
+                    <div className="border-t border-brand-green/15 pb-14 pt-8">
+                      {panels[k]}
+                      <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-brand-green/15 pt-6">
+                        <button
+                          type="button"
+                          onClick={() => toggle(k)}
+                          className="tap-target text-[12px] uppercase tracking-[0.14em] text-brand-text-muted hover:text-brand-green"
+                        >
+                          Close &uarr;
+                        </button>
+                        <Link
+                          href={`/case-studies/${r.slug}`}
+                          className="group/l inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.14em] text-brand-green"
+                        >
+                          The case study on its own page
+                          <span aria-hidden className="transition-transform duration-300 group-hover/l:translate-x-1">
+                            &rarr;
+                          </span>
+                        </Link>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </motion.li>
           );
         })}
@@ -162,7 +263,7 @@ export default function CaseStudyIndex({ rows }: { rows: CaseStudyRow[] }) {
             active ? "opacity-100" : "opacity-0"
           }`}
         >
-          Read the case study
+          {active && open === active.row ? "Close" : "Open"}
         </span>
       </ol>
     </div>

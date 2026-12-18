@@ -4,6 +4,7 @@ import { HowWeWork } from "@/components/work-with-us/StudioIntro";
 import WorkWithUsHero from "@/components/work-with-us/WorkWithUsHero";
 import { CaseStudies, Testimonials } from "@/components/work-with-us/WorkWithUsSections";
 import { LetsGo } from "@/components/work-with-us/LetsGo";
+import CaseStudyBody from "@/components/case-studies/CaseStudyBody";
 import ZoomParallax from "@/components/about/ZoomParallax";
 import Capabilities from "@/components/about/Capabilities";
 import Recognitions from "@/components/about/Recognitions";
@@ -48,7 +49,12 @@ export default function WorkWithUsPage() {
       {/* In the field, in the edit — and the partners */}
       <HowWeWork clients={getAllClients()} />
 
-      <CaseStudies rows={getCaseStudyRows()} />
+      <CaseStudies
+        rows={getCaseStudyRows()}
+        panels={studies.map((cs) => (
+          <CaseStudyBody key={cs.slug} cs={cs} inline />
+        ))}
+      />
       <Testimonials items={testimonials} />
 
       {/* Press and awards, with sources */}

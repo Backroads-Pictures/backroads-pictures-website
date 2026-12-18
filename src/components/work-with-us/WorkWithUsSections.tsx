@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import CaseStudyIndex, { type CaseStudyRow } from "@/components/case-studies/CaseStudyIndex";
 import { CtaLink, Eyebrow, Heading, Reveal } from "./parts";
 import { ctaClass, labelClass } from "./styles";
@@ -9,7 +10,7 @@ import UnderlineCenter from "@/components/fancy/UnderlineCenter";
 /* ── Case studies ──────────────────────────────────────── */
 
 /* The case studies as an index (number, partner, place, years, focus, stills) */
-export function CaseStudies({ rows }: { rows: CaseStudyRow[] }) {
+export function CaseStudies({ rows, panels }: { rows: CaseStudyRow[]; panels?: ReactNode[] }) {
   return (
     <section className="bg-brand-bg px-6 md:px-10 py-20 md:py-28">
       <div className="mx-auto max-w-[1600px]">
@@ -23,7 +24,7 @@ export function CaseStudies({ rows }: { rows: CaseStudyRow[] }) {
             <CtaLink href="/work">All work</CtaLink>
           </div>
         </Reveal>
-        <CaseStudyIndex rows={rows} />
+        <CaseStudyIndex rows={rows} panels={panels} />
       </div>
     </section>
   );
