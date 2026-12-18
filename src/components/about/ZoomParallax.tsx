@@ -202,7 +202,10 @@ export default function ZoomParallax({ closing }: { closing?: ReactNode } = {}) 
 
   return (
     <section ref={container} className="relative h-[300vh]">
-      <div className="sticky top-0 h-svh overflow-hidden bg-brand-bg flex items-center justify-center">
+      {/* The stage is the large viewport tall (as if the phone's address bar
+          were hidden), so when the bar slides away on scroll the collage still
+          reaches the bottom of the screen instead of stopping short. */}
+      <div className="sticky top-0 h-svh supports-[height:100lvh]:h-lvh overflow-hidden bg-brand-bg flex items-center justify-center">
         {/* Label stays through the zoom and fades as the photo reaches full size */}
         <motion.h2
           style={{ opacity: labelOpacity }}
