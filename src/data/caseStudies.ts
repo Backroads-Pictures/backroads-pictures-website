@@ -233,6 +233,13 @@ export const caseStudies: CaseStudyData[] = [
         year: "2020",
         image: "/images/laurels/30-woods-hole-selection-2020.png",
       },
+      {
+        top: "Official Selection",
+        name: "Cannes Short Film Festival",
+        detail: "Lessons from Jeju",
+        year: "2020",
+        image: "/images/laurels/37-cannes-short-2020.png",
+      },
     ],
     projectSlugs: ["daughter-of-the-sea", "lessons-from-jeju", "hot-pink-dolphins", "jalpi"],
   },

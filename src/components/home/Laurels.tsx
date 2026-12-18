@@ -36,6 +36,7 @@ const laurels = [
   { src: "/images/laurels/33-international-activism-2021.png", alt: "International Activism Film Festival 2021 Official Selection — Sounding the Alarm", width: 297, height: 192 },
   { src: "/images/laurels/34-impact-docs-awards-2021.png", alt: "The Impact DOCS Awards 2021 Official Selection — Sounding the Alarm", width: 297, height: 192 },
   { src: "/images/laurels/30-woods-hole-selection-2020.png", alt: "Woods Hole Film Festival 2020 Official Selection — Lessons from Jeju", width: 297, height: 192 },
+  { src: "/images/laurels/37-cannes-short-2020.png", alt: "Cannes Short Film Festival 2020 Official Selection — Lessons from Jeju", width: 297, height: 192 },
 ];
 
 /* Wide badges (Emmy, Climate Film Fest) read heavier than round laurels at the same

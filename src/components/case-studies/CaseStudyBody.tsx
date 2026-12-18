@@ -112,8 +112,9 @@ export default function CaseStudyBody({ cs, inline = false }: { cs: ResolvedCase
             <>
               <p className={`${label} mt-10`}>Laurels</p>
               <ul className="mt-4 grid grid-cols-2 gap-x-2 gap-y-4">
-                {cs.laurels.map((l) => (
-                  <li key={`${l.top}-${l.name}`} className={cs.laurels!.length === 1 ? "col-span-2" : ""}>
+                {cs.laurels.map((l, i, all) => (
+                  // A lone laurel on the last row spans both columns so it sits centred
+                  <li key={`${l.top}-${l.name}`} className={all.length % 2 === 1 && i === all.length - 1 ? "col-span-2" : ""}>
                     <TextLaurel laurel={l} />
                   </li>
                 ))}
