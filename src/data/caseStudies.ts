@@ -175,8 +175,8 @@ export const caseStudies: CaseStudyData[] = [
     ],
     // Official laurels from the team Drive: the "Laurels" folder, and the
     // International Ocean Film Festival laurel lifted from the Daughter of the
-    // Sea artwork (Daughter of the Sea > Stills). Woods Hole has no artwork
-    // in the Drive, so it's a drawn badge.
+    // Sea artwork (Daughter of the Sea > Stills). Woods Hole 2023 laurels from
+    // Lukas; both awards were for Daughter of the Sea (festival's 2023 results).
     laurels: [
       {
         top: "Winner",
@@ -197,7 +197,20 @@ export const caseStudies: CaseStudyData[] = [
         year: "2024",
         image: "/images/laurels/26-international-ocean-film-festival-2024.png",
       },
-      { top: "Director's Choice", name: "Woods Hole Film Festival", detail: "Lessons from Jeju" },
+      {
+        top: "Jury Award",
+        name: "Woods Hole Film Festival",
+        detail: "Runner-up, Best Documentary Short, Daughter of the Sea",
+        year: "2023",
+        image: "/images/laurels/27-woods-hole-jury-award-2023.png",
+      },
+      {
+        top: "Directors' Choice",
+        name: "Woods Hole Film Festival",
+        detail: "Best Cinematography, Short Documentary, Daughter of the Sea",
+        year: "2023",
+        image: "/images/laurels/28-woods-hole-directors-choice-2023.png",
+      },
     ],
     projectSlugs: ["daughter-of-the-sea", "lessons-from-jeju", "hot-pink-dolphins", "jalpi"],
   },
@@ -299,10 +312,17 @@ export const caseStudies: CaseStudyData[] = [
       { value: "Gold", label: "Telly Award 2024", award: true, feature: true },
       { value: "8", label: "Films", feature: true },
     ],
-    // From the "RAL Case Study" doc in the Drive. None of these have laurel
-    // artwork there (its Lookout Wild laurel is 2025, not 2024), so they're drawn
+    // From the "RAL Case Study" doc in the Drive. Telly artwork from Lukas; the
+    // rest have no laurel artwork yet (Drive's Lookout Wild laurel is 2025, not
+    // 2024), so they're drawn
     laurels: [
-      { top: "Gold", name: "Telly Awards", detail: "Life Afloat", year: "2024" },
+      {
+        top: "Gold",
+        name: "Telly Awards",
+        detail: "Life Afloat",
+        year: "2024",
+        image: "/images/laurels/29-telly-gold-2024.png",
+      },
       { top: "Best Cinematography", name: "Golden State Film Festival", detail: "Life Afloat", year: "2025" },
       { top: "Winner", name: "Dana Point Film Festival", detail: "Best Environmental Short, Mr. Trash Wheel", year: "2024" },
       { top: "Honorable Mention", name: "LA Film & Documentary Awards", detail: "Cinematography, Life Afloat", year: "2025" },
