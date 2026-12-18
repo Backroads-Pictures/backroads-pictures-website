@@ -57,12 +57,6 @@ export default async function CaseStudyPage({ params }: Props) {
     : cs.films.slice(0, 4);
   const moreFilms = cs.films.filter((f) => !featured.includes(f));
 
-  const years = cs.films.map((f) => f.year).filter((y) => y > 0);
-  const yearLabel = years.length
-    ? Math.min(...years) === Math.max(...years)
-      ? `${Math.min(...years)}`
-      : `${Math.min(...years)}–${Math.max(...years)}`
-    : "";
   // Awards show as laurels below, so the numbers skip them
   const numbers = cs.metrics.filter((m) => !m.award);
   const detailCols = 1 + (cs.credits ? 1 : 0) + (moreFilms.length > 0 ? 1 : 0);
@@ -122,11 +116,6 @@ export default async function CaseStudyPage({ params }: Props) {
                   {cs.partner}
                 </h1>
               )}
-              <p className="mt-3 text-[16px] leading-snug">
-                {cs.title !== cs.partner && <span className="text-brand-green">{cs.title}</span>}
-                {cs.title !== cs.partner && yearLabel && <span className={muted}> · </span>}
-                {yearLabel && <em className={muted}>{yearLabel}</em>}
-              </p>
             </div>
           </div>
 
