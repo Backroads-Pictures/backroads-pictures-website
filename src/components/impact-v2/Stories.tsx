@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import { AnimatePresence, LayoutGroup, motion, useInView, useReducedMotion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import type { Feature } from "@/data/impact-v2";
 import NumberTicker from "@/components/fancy/NumberTicker";
 import LetterSwap from "@/components/fancy/LetterSwap";
@@ -62,9 +62,65 @@ function Strip({
         alt=""
         fill
         sizes={sizes}
-        className={`object-cover transition-[filter] duration-700 ${on ? "grayscale-0" : "grayscale"}`}
+        className={`object-cover transition-[filter] duration-200 ease-out ${on ? "grayscale-0" : "grayscale"}`}
         style={f.image.position ? { objectPosition: f.image.position } : undefined}
       />
+    </motion.div>
+  );
+}
+
+/* One strip in the index's column, brought in by the scroll: it rises from
+   below along a curve (tilted and skewed, as in Valentin Mor's loader) and
+   settles as the section arrives, each a little after the one before */
+function IncomingStrip({
+  f,
+  k,
+  n,
+  progress,
+  still,
+  on,
+  leaving,
+  onOpen,
+  onHover,
+}: {
+  f: Feature;
+  k: number;
+  n: number;
+  progress: MotionValue<number>;
+  still: boolean;
+  on: boolean;
+  leaving: number | null;
+  onOpen: () => void;
+  onHover: (on: boolean) => void;
+}) {
+  const start = k * 0.09;
+  const local = useTransform(progress, [start, start + 0.62], [0, 1], { clamp: true });
+  const y = useTransform(local, (v) => `${(1 - v) * 46}vh`);
+  const rotate = useTransform(local, [0, 1], [-14, 0]);
+  const skewX = useTransform(local, [0, 1], [12, 0]);
+  const scaleX = useTransform(local, [0, 1], [0.72, 1]);
+  const opacity = useTransform(local, [0, 0.35, 1], [0, 1, 1]);
+  const gone = leaving !== null && leaving !== k;
+  return (
+    <motion.div className="relative w-[min(100%,720px)]" style={still ? undefined : { y, rotate, skewX, scaleX, opacity }}>
+      <motion.button
+        type="button"
+        onClick={onOpen}
+        onPointerEnter={() => onHover(true)}
+        onPointerLeave={() => onHover(false)}
+        aria-label={`Open ${f.title}`}
+        className="relative block w-full outline-offset-4"
+        animate={
+          gone
+            ? { opacity: 0, x: (k < (leaving ?? 0) ? -1 : 1) * 90, scaleX: 0.86 }
+            : { opacity: 1, x: 0, scaleX: 1 }
+        }
+        transition={{ duration: 0.45, delay: gone ? Math.abs(k - (leaving ?? 0)) * 0.04 : 0, ease }}
+        whileHover={still || leaving !== null ? undefined : { scaleX: 1.04, transition: { duration: 0.25, ease } }}
+      >
+        <Strip f={f} on={on} className="h-[clamp(5.5rem,14.5svh,10rem)] w-full" sizes="(max-width: 767px) 90vw, 720px" />
+      </motion.button>
+      <span className="sr-only">{`${k + 1} of ${n}`}</span>
     </motion.div>
   );
 }
@@ -79,14 +135,29 @@ function Index({
   still: boolean;
 }) {
   const [hover, setHover] = useState<number | null>(null);
+  const [leaving, setLeaving] = useState<number | null>(null);
   const ref = useRef<HTMLDivElement>(null);
-  const seen = useInView(ref, { once: true, margin: "0px 0px -20% 0px" });
-  const show = still || seen;
+  // 0 as the section's top comes up from the bottom of the window, 1 once it
+  // has risen most of the way: the strips and the list come in across that
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.15"] });
+  const line = useTransform(scrollYProgress, [0, 0.55], [0, 1], { clamp: true });
+  const lineFade = useTransform(scrollYProgress, [0.75, 1], [1, 0], { clamp: true });
+
+  // Choosing a story: the others slide away and the list fades, then the
+  // chosen strip opens into the story
+  const choose = (k: number) => {
+    if (leaving !== null) return;
+    if (still) return onOpen(k);
+    setLeaving(k);
+    setHover(k);
+    window.setTimeout(() => onOpen(k), 430);
+  };
+  const fadeOut = leaving !== null ? { opacity: 0, y: -12 } : { opacity: 1, y: 0 };
 
   return (
     <div ref={ref} className="grid min-h-svh gap-10 px-6 py-24 md:grid-cols-[minmax(0,4fr)_minmax(0,6fr)_minmax(0,2.5fr)] md:gap-10 md:px-10 md:py-28">
       {/* The list */}
-      <div className="flex flex-col">
+      <motion.div className="flex flex-col" animate={fadeOut} transition={{ duration: 0.35, ease }}>
         <p className="text-[12px] uppercase tracking-[0.14em] text-brand-text-muted">Selected work</p>
         <h2
           id="stories-heading"
@@ -103,14 +174,14 @@ function Index({
         </p>
         <ol className="mt-4 border-t border-brand-green/15">
           {features.map((f, k) => (
-            <li key={f.id} className="border-b border-brand-green/15">
+            <ListItem key={f.id} f={f} k={k} progress={scrollYProgress} still={still}>
               <button
                 type="button"
-                onClick={() => onOpen(k)}
+                onClick={() => choose(k)}
                 onPointerEnter={() => setHover(k)}
-                onPointerLeave={() => setHover(null)}
+                onPointerLeave={() => leaving === null && setHover(null)}
                 onFocus={() => setHover(k)}
-                onBlur={() => setHover(null)}
+                onBlur={() => leaving === null && setHover(null)}
                 className="group flex w-full items-baseline gap-4 py-3.5 text-left"
               >
                 <span className="w-7 text-[11px] uppercase tracking-[0.14em] text-brand-text-muted">
@@ -119,50 +190,38 @@ function Index({
                 <span className="flex-1 text-[19px] font-medium tracking-[-0.02em] md:text-[21px]">
                   {hover === k ? <Accent f={f}>{f.title}</Accent> : <span className="text-brand-green">{f.title}</span>}
                 </span>
-                <span className="hidden text-[11px] uppercase tracking-[0.14em] text-brand-text-muted sm:inline">
-                  {f.place}
-                </span>
+                <span className="hidden text-[11px] uppercase tracking-[0.14em] text-brand-text-muted sm:inline">{f.place}</span>
               </button>
-            </li>
+            </ListItem>
           ))}
         </ol>
-      </div>
+      </motion.div>
 
-      {/* The column of strips, with the loader's line behind it */}
+      {/* The column of strips, with the loader's line drawn down behind it */}
       <div className="relative flex min-h-[60svh] flex-col items-center justify-center gap-2.5 md:gap-3">
         <motion.span
           aria-hidden
           className="absolute left-1/2 top-0 h-full w-px origin-top bg-brand-green/25"
-          initial={still ? false : { scaleY: 0, opacity: 1 }}
-          animate={show ? { scaleY: 1, opacity: 0 } : undefined}
-          transition={{ scaleY: { duration: 0.9, ease }, opacity: { duration: 0.6, delay: 1.6 } }}
+          style={still ? { opacity: 0 } : { scaleY: line, opacity: lineFade }}
         />
         {features.map((f, k) => (
-          <motion.button
+          <IncomingStrip
             key={f.id}
-            type="button"
-            onClick={() => onOpen(k)}
-            onPointerEnter={() => setHover(k)}
-            onPointerLeave={() => setHover(null)}
-            aria-label={`Open ${f.title}`}
-            className="relative block w-[min(100%,720px)] outline-offset-4"
-            initial={still ? false : { opacity: 0, y: "38vh", rotate: -16, skewX: 14, scaleX: 0.7 }}
-            animate={show ? { opacity: 1, y: 0, rotate: 0, skewX: 0, scaleX: 1 } : undefined}
-            transition={{ duration: 1.3, delay: 0.5 + k * 0.11, ease }}
-            whileHover={still ? undefined : { scaleX: 1.04 }}
-          >
-            <Strip
-              f={f}
-              on={hover === k}
-              className="h-[clamp(5.5rem,14.5svh,10rem)] w-full"
-              sizes="(max-width: 767px) 90vw, 720px"
-            />
-          </motion.button>
+            f={f}
+            k={k}
+            n={features.length}
+            progress={scrollYProgress}
+            still={still}
+            on={hover === k}
+            leaving={leaving}
+            onOpen={() => choose(k)}
+            onHover={(v) => leaving === null && setHover(v ? k : null)}
+          />
         ))}
       </div>
 
       {/* The hint */}
-      <div className="hidden flex-col justify-end md:flex">
+      <motion.div className="hidden flex-col justify-end md:flex" animate={fadeOut} transition={{ duration: 0.35, ease }}>
         <p className="text-[13px] leading-relaxed text-brand-text-muted">
           {hover !== null ? (
             <>
@@ -175,8 +234,32 @@ function Index({
             "Choose a story to open it."
           )}
         </p>
-      </div>
+      </motion.div>
     </div>
+  );
+}
+
+/* A line of the list, sliding in from the left with the scroll */
+function ListItem({
+  f,
+  k,
+  progress,
+  still,
+  children,
+}: {
+  f: Feature;
+  k: number;
+  progress: MotionValue<number>;
+  still: boolean;
+  children: React.ReactNode;
+}) {
+  const start = 0.2 + k * 0.08;
+  const x = useTransform(progress, [start, start + 0.45], [-40, 0], { clamp: true });
+  const opacity = useTransform(progress, [start, start + 0.45], [0, 1], { clamp: true });
+  return (
+    <motion.li data-story={f.id} className="border-b border-brand-green/15" style={still ? undefined : { x, opacity }}>
+      {children}
+    </motion.li>
   );
 }
 
@@ -215,12 +298,20 @@ function Detail({
   const prev = k > 0 ? k - 1 : null;
   const next = k < features.length - 1 ? k + 1 : null;
   const slide = still ? 0 : 1;
+  // Just opened from the index: the picture opens out of its strip first,
+  // then the rest comes in around it, a beat apart
+  const [fresh, setFresh] = useState(true);
+  useEffect(() => {
+    const t = window.setTimeout(() => setFresh(false), 1800);
+    return () => window.clearTimeout(t);
+  }, []);
+  const at = (n: number) => (fresh && !still ? n : 0);
 
   return (
     <div className="px-6 pb-24 pt-24 md:px-10 md:pb-32 md:pt-28">
       <div className="mx-auto max-w-[1600px]">
         {/* Back, and where we are */}
-        <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-brand-text-muted">
+        <motion.div initial={still ? false : { opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: at(0.2), ease }} className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-brand-text-muted">
           <button type="button" onClick={onClose} className="tap-target group inline-flex items-center gap-2 hover:text-brand-green">
             <span aria-hidden className="transition-transform duration-300 group-hover:-translate-x-1">
               &larr;
@@ -230,17 +321,17 @@ function Detail({
           <span>
             Story {k + 1} of {features.length}
           </span>
-        </div>
+        </motion.div>
 
         {/* Title and number, in the story's colour */}
         <div className="mt-8 flex items-start justify-between gap-6">
           <h3 id="story-title" className="min-w-0 overflow-hidden" aria-live="polite">
-            <AnimatePresence mode="wait" initial={false}>
+            <AnimatePresence mode="wait">
               <motion.span
                 key={f.id}
                 className={`block text-[clamp(2.75rem,8vw,8.5rem)] uppercase leading-[0.88] ${disp}`}
                 initial={{ y: `${105 * dir * slide}%` }}
-                animate={{ y: 0, transition: { duration: still ? 0 : 0.75, ease } }}
+                animate={{ y: 0, transition: { duration: still ? 0 : 0.75, delay: at(0.3), ease } }}
                 exit={{ y: `${-105 * dir * slide}%`, transition: { duration: still ? 0 : 0.35, ease: [0.55, 0, 1, 0.45] } }}
               >
                 <Accent f={f}>{f.title}</Accent>
@@ -248,12 +339,12 @@ function Detail({
             </AnimatePresence>
           </h3>
           <p className={`shrink-0 overflow-hidden text-[clamp(1.75rem,5vw,5.5rem)] leading-[0.88] ${disp}`}>
-            <AnimatePresence mode="wait" initial={false}>
+            <AnimatePresence mode="wait">
               <motion.span
                 key={f.id}
                 className="block"
                 initial={{ y: `${105 * dir * slide}%` }}
-                animate={{ y: 0, transition: { duration: still ? 0 : 0.75, ease } }}
+                animate={{ y: 0, transition: { duration: still ? 0 : 0.75, delay: at(0.3), ease } }}
                 exit={{ y: `${-105 * dir * slide}%`, transition: { duration: still ? 0 : 0.35, ease: [0.55, 0, 1, 0.45] } }}
               >
                 <Accent f={f}>{String(k + 1).padStart(2, "0")}</Accent>
@@ -267,9 +358,12 @@ function Detail({
           {/* The column of pictures */}
           <div className="flex flex-col items-center gap-3 md:order-2">
             {prev !== null ? (
-              <button
+              <motion.button
                 key={features[prev].id}
                 type="button"
+                initial={still ? false : { opacity: 0, y: -16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: at(0.55), ease }}
                 onClick={() => onOpen(prev)}
                 aria-label={`Previous story: ${features[prev].title}`}
                 className="group relative w-[72%]"
@@ -278,7 +372,7 @@ function Detail({
                 <span className="absolute inset-0 flex items-center justify-center text-[10px] uppercase tracking-[0.14em] text-[#ebe4d9] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   &uarr; {features[prev].title}
                 </span>
-              </button>
+              </motion.button>
             ) : (
               <span className="h-16 md:h-20" aria-hidden />
             )}
@@ -315,9 +409,12 @@ function Detail({
             )}
 
             {next !== null ? (
-              <button
+              <motion.button
                 key={features[next].id}
                 type="button"
+                initial={still ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: at(0.55), ease }}
                 onClick={() => onOpen(next)}
                 aria-label={`Next story: ${features[next].title}`}
                 className="group relative w-[72%]"
@@ -326,21 +423,21 @@ function Detail({
                 <span className="absolute inset-0 flex items-center justify-center text-[10px] uppercase tracking-[0.14em] text-[#ebe4d9] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   &darr; {features[next].title}
                 </span>
-              </button>
+              </motion.button>
             ) : (
               <span className="h-16 md:h-20" aria-hidden />
             )}
           </div>
 
           {/* Facts, the opening line, and the map */}
-          <AnimatePresence mode="wait" initial={false}>
+          <AnimatePresence mode="wait">
             <motion.div
               key={f.id}
               className="md:order-1"
               initial={still ? false : { opacity: 0, x: -40 }}
               animate={{ opacity: 1, x: 0 }}
               exit={still ? undefined : { opacity: 0, x: 20 }}
-              transition={{ duration: 0.7, ease }}
+              transition={{ duration: 0.7, delay: at(0.45), ease }}
             >
               <dl className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-y-2.5 text-[14px] leading-snug">
                 <dt className="text-[11px] uppercase tracking-[0.14em] text-brand-text-muted">Where</dt>
@@ -383,14 +480,14 @@ function Detail({
           </AnimatePresence>
 
           {/* Outcomes and where to go next */}
-          <AnimatePresence mode="wait" initial={false}>
+          <AnimatePresence mode="wait">
             <motion.div
               key={f.id}
               className="md:order-3"
               initial={still ? false : { opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
               exit={still ? undefined : { opacity: 0, x: -20 }}
-              transition={{ duration: 0.7, delay: still ? 0 : 0.08, ease }}
+              transition={{ duration: 0.7, delay: still ? 0 : 0.08 + at(0.5), ease }}
             >
               <p className="text-[11px] uppercase tracking-[0.14em] text-brand-text-muted">{f.highlightsLabel}</p>
               {f.figures && (
@@ -438,13 +535,13 @@ function Detail({
         </div>
 
         {/* The films */}
-        <AnimatePresence mode="wait" initial={false}>
+        <AnimatePresence mode="wait">
           <motion.div
             key={f.id}
             initial={still ? false : { opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             exit={still ? undefined : { opacity: 0 }}
-            transition={{ duration: 0.8, delay: still ? 0 : 0.1, ease }}
+            transition={{ duration: 0.8, delay: still ? 0 : 0.1 + at(0.6), ease }}
             className="mt-20 grid gap-8 border-t border-brand-green/15 pt-12 md:mt-28 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] md:gap-10 md:pt-16"
           >
             <p className="text-[11px] uppercase tracking-[0.14em] text-brand-text-muted">
@@ -476,13 +573,13 @@ function Detail({
 
         {/* Where the films were shown */}
         {f.screened && (
-          <AnimatePresence mode="wait" initial={false}>
+          <AnimatePresence mode="wait">
             <motion.div
               key={f.id}
               initial={still ? false : { opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               exit={still ? undefined : { opacity: 0 }}
-              transition={{ duration: 0.8, delay: still ? 0 : 0.12, ease }}
+              transition={{ duration: 0.8, delay: still ? 0 : 0.12 + at(0.6), ease }}
               className="mt-16 grid gap-8 border-t border-brand-green/15 pt-12 md:mt-20 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] md:gap-10 md:pt-16"
             >
               <p className="text-[11px] uppercase tracking-[0.14em] text-brand-text-muted">On the big screen</p>
@@ -510,13 +607,13 @@ function Detail({
         )}
 
         {/* The full story */}
-        <AnimatePresence mode="wait" initial={false}>
+        <AnimatePresence mode="wait">
           <motion.div
             key={f.id}
             initial={still ? false : { opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             exit={still ? undefined : { opacity: 0 }}
-            transition={{ duration: 0.8, delay: still ? 0 : 0.15, ease }}
+            transition={{ duration: 0.8, delay: still ? 0 : 0.15 + at(0.6), ease }}
             className="mt-16 grid gap-12 border-t border-brand-green/15 pt-12 md:mt-20 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] md:gap-10 md:pt-16"
           >
             <p className="text-[11px] uppercase tracking-[0.14em] text-brand-text-muted">The story</p>
@@ -533,7 +630,7 @@ function Detail({
       </div>
 
       {/* More pictures, drifting past, edge to edge */}
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence mode="wait">
         <motion.div
           key={f.id}
           className="-mx-6 mt-16 md:-mx-10 md:mt-20"
