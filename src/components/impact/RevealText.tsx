@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useRef } from "react";
+import { Fragment, useRef, useSyncExternalStore } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import type { KeyLinePart } from "@/data/impact";
 
@@ -47,6 +47,8 @@ function Word({
   );
 }
 
+const noop = () => () => {};
+
 const wordsOf = (parts: KeyLinePart[]) =>
   parts.flatMap((p) =>
     p.text
@@ -60,15 +62,22 @@ export default function RevealLines({
   className,
   lineClassName,
   emClassName,
+  progress,
 }: {
   lines: Line[];
   className?: string;
   lineClassName?: string;
   emClassName?: string;
+  /** Drive the fill from outside (e.g. a pinned section's scroll) */
+  progress?: MotionValue<number>;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.75", "end 0.5"] });
+  // Reduced motion only once hydrated, so the page matches the server's
+  const prefersStill = useReducedMotion();
+  const hydrated = useSyncExternalStore(noop, () => true, () => false);
+  const reduce = hydrated && prefersStill;
+  const own = useScroll({ target: ref, offset: ["start 0.75", "end 0.5"] });
+  const scrollYProgress = progress ?? own.scrollYProgress;
 
   const words = lines.map((l) => wordsOf(l.parts));
   const total = words.reduce((n, w) => n + w.length, 0);

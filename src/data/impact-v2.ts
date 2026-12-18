@@ -1,0 +1,445 @@
+/* ------------------------------------------------------------------ */
+/*  Impact v2 — a draft at /impact/v2 that blends the first Impact page */
+/*  (/impact, left as it is) with Peter's creative and copy brief,     */
+/*  "Impact Section and Brand Identity Reframing" (Dec 2026).          */
+/*                                                                    */
+/*  Copy is Peter's, lightly fitted to the layout. Figures are only   */
+/*  ones we can attribute. Things to clear before this goes public    */
+/*  are marked TODO.                                                  */
+/* ------------------------------------------------------------------ */
+
+import { campaignId, campaigns as v1Campaigns, places as v1Places, type ImpactCampaign, type ImpactPlace } from "./impact";
+
+export type Img = { src: string; alt: string; position?: string };
+
+/* 01 — the opening sequence: shots that linger, one after another */
+export const heroSequence: Img[] = [
+  {
+    src: "/images/work/searching-for-amani/walking-into-smoke.jpg",
+    alt: "Two figures walk across a dry Kenyan plain toward a rising column of smoke",
+    position: "50% 60%",
+  },
+  {
+    src: "/images/impact/banner-haenyeo.jpg",
+    alt: "Two haenyeo divers among the kelp off Jeju",
+    position: "50% 40%",
+  },
+  {
+    src: "/images/capabilities/framegrabs/global-citizen/frame-16.jpg",
+    alt: "A woman stands in an Amazonian river at sunset, water running from her hands",
+    position: "50% 50%",
+  },
+  {
+    src: "/images/work/light-in-the-lagoon-canoe.jpg",
+    alt: "A lone paddler in a red canoe on misty water at first light",
+    position: "50% 55%",
+  },
+  {
+    src: "/images/work/searching-for-amani/safari-truck.jpg",
+    alt: "A filmmaker and a young man clasp hands across the seats of a safari truck",
+    position: "50% 45%",
+  },
+];
+
+/* 09 — the closing shot: a small boat in an immense, flooded forest */
+export const closingImage: Img = {
+  src: "/images/capabilities/framegrabs/global-citizen/frame-12.jpg",
+  alt: "From above, a small boat crosses the flooded forest of the Amazon",
+};
+
+/* 02 — something lived in: the crew at lunch between takes in Kenya */
+export const philosophyImage: Img = {
+  src: "/images/work/searching-for-amani/lunch-break.jpg",
+  alt: "Our crew eats lunch with the people they're filming in Kenya, chickens wandering between the chairs",
+  position: "38% 50%",
+};
+
+/* 03 — the signature statement */
+export const signature = [
+  { id: "curious", parts: [{ text: "We make films because we're curious about the world." }] },
+  {
+    id: "care",
+    parts: [{ text: "We stay involved because we've come to care deeply about the people we've met along the way." }],
+  },
+];
+
+/* 04 — four features, each with room to build its own world */
+export interface Feature {
+  id: string;
+  location: string;
+  focus: string[];
+  title: string;
+  partner?: string;
+  kicker: string;
+  body: string[];
+  /** Plain highlights, or figures with labels */
+  highlightsLabel: string;
+  highlights?: string[];
+  figures?: { value: string; label: string }[];
+  /** Where the figures come from */
+  attribution?: string;
+  links: { label: string; href: string }[];
+  image: Img;
+  secondary: Img[];
+  /** Background for the feature's text: the page, or a deeper tone */
+  tone: "page" | "ocean" | "forest" | "dusk";
+  /** Shown in the draft notice */
+  note?: string;
+}
+
+export const features: Feature[] = [
+  {
+    id: "searching-for-amani",
+    location: "Kenya",
+    focus: ["Climate change", "Conflict", "Youth empowerment"],
+    title: "Searching for Amani",
+    kicker: "A young journalist's search for the truth.",
+    body: [
+      "At thirteen years old, Simon Ali sets out to investigate his father's murder inside one of Kenya's largest wildlife conservancies. As drought tightens its grip on the region, his search for answers reveals a much larger story about land, inequality and the human consequences of a warming planet.",
+      "Our Emmy-nominated feature documentary has traveled from its world premiere at the Tribeca Festival to international festivals, public television and audiences in Kenya.",
+      "Through an accompanying educational initiative, students are encouraged to follow Simon's example, investigate issues affecting their own communities and discover the power of asking difficult questions.",
+    ],
+    highlightsLabel: "Impact highlights",
+    highlights: [
+      "2026 Emmy nomination",
+      "Tribeca Festival world premiere",
+      "PBS WORLD broadcast",
+      "Educational curriculum and discussion guides",
+      "Community and theatrical screenings in Kenya",
+    ],
+    links: [
+      { label: "Explore the film", href: "https://www.searchingforamani.com/" },
+      { label: "Educational resources", href: "https://www.searchingforamani.com/for-schools" },
+    ],
+    image: {
+      src: "/images/work/searching-for-amani/machete-portrait.jpg",
+      alt: "Simon Ali stands in the long grass of a Kenyan hillside, looking out across the land",
+      position: "50% 35%",
+    },
+    secondary: [
+      {
+        src: "/images/work/searching-for-amani/schoolyard.jpg",
+        alt: "Students in a Kenyan schoolyard crowd around one of the crew, cheering",
+      },
+      {
+        src: "/images/work/searching-for-amani/zebra-wildfire.jpg",
+        alt: "A zebra in the bush as a wildfire burns along the ridge behind it",
+      },
+    ],
+    tone: "page",
+  },
+  {
+    id: "protect-the-amazon",
+    location: "Brazil",
+    focus: ["Indigenous leadership", "Forest conservation", "Climate action"],
+    title: "Protect the Amazon",
+    partner: "Global Citizen",
+    kicker: "The people protecting the Amazon.",
+    body: [
+      "Across the Brazilian Amazon, Indigenous leaders are confronting some of the most powerful economic and political forces shaping the future of the rainforest.",
+      "In the lead-up to COP30, we traveled across the region with Global Citizen to document the lives and work of the people leading that fight, including Juma Xipaia and Luene Karipuna.",
+      "Their stories became part of Global Citizen Festival: Amazônia in Belém, bringing the experiences of frontline communities to an international audience at a critical moment for the future of the Amazon.",
+    ],
+    highlightsLabel: "Global Citizen campaign outcomes",
+    figures: [
+      { value: "$1B+", label: "in commitments secured" },
+      { value: "4.4M", label: "actions taken worldwide" },
+      { value: "31M", label: "hectares to be protected or restored" },
+      { value: "18M", label: "people expected to benefit" },
+    ],
+    attribution:
+      "Campaign-wide figures from Global Citizen's Protect the Amazon initiative, not from our films alone.",
+    links: [
+      {
+        label: "Explore the campaign",
+        href: "https://www.globalcitizen.org/en/content/global-citizen-festival-amazonia-2025-impact/",
+      },
+      {
+        label: "Meet Luene Karipuna",
+        href: "https://www.globalcitizen.org/en/video/luene-karipuna-on-protecting-her-territory/",
+      },
+    ],
+    image: {
+      src: "/images/capabilities/framegrabs/global-citizen/frame-02.jpg",
+      alt: "From above, trees cast long shadows across a sandbank on an Amazonian river",
+    },
+    secondary: [
+      { src: "/images/capabilities/work-hd/gc-juma.jpg", alt: "An Indigenous leader in the forest, her face painted red" },
+      {
+        src: "/images/capabilities/framegrabs/global-citizen/frame-07.jpg",
+        alt: "An Indigenous leader in a white feather headdress",
+      },
+    ],
+    tone: "forest",
+  },
+  {
+    id: "daughter-of-the-sea",
+    location: "Jeju Island, South Korea",
+    focus: ["Mental health", "Cultural heritage", "Ocean connection"],
+    title: "Daughter of the Sea",
+    partner: "Patagonia",
+    kicker: "Finding her way home.",
+    body: [
+      "When Jaeyoun Kim returns to Jeju Island after struggling with depression in Seoul, she follows her mother and grandmother into the cold waters of the Korean Strait.",
+      "There, among the haenyeo, a centuries-old community of women freedivers, she begins to find her way back to herself.",
+      "Created with Patagonia Films, Daughter of the Sea explores the relationship between mental health, cultural identity and our connection to the natural world. Through one woman's experience, the film opens a deeply personal conversation about belonging, healing and the importance of preserving a disappearing way of life.",
+    ],
+    highlightsLabel: "Areas of engagement",
+    highlights: [
+      "Mental health awareness",
+      "Intergenerational knowledge",
+      "Women's cultural heritage",
+      "Ocean stewardship",
+    ],
+    links: [
+      {
+        label: "Watch the film",
+        href: "https://eu.patagonia.com/ee/en/stories/culture/community/daughter-of-the-sea/video-138299.html",
+      },
+    ],
+    image: {
+      src: "/images/case-studies/frames/patagonia/frame-16.jpg",
+      alt: "A haenyeo glides along the seabed, gloved hands reaching for the rocks",
+    },
+    secondary: [
+      {
+        src: "/images/case-studies/frames/patagonia/frame-15.jpg",
+        alt: "An elder haenyeo in her diving hood, her face weathered by the sea",
+      },
+      { src: "/images/impact/banner-haenyeo.jpg", alt: "Two haenyeo among the kelp" },
+    ],
+    tone: "ocean",
+  },
+  {
+    id: "light-in-the-lagoon",
+    location: "Florida, United States",
+    focus: ["Water quality", "Ecological restoration", "Coastal livelihoods"],
+    title: "Light in the Lagoon",
+    kicker: "A quieter kind of launch.",
+    body: [
+      "Along Florida's Space Coast, beneath the flight paths of rockets bound for orbit, a quieter experiment is underway.",
+      "Oyster farmers, fishermen, marine biologists and local residents are working to restore the Indian River Lagoon, one of North America's most biologically diverse estuaries.",
+      "At the heart of the story are generations of watermen passing along a lifetime of knowledge to those who will inherit these waters.",
+      "Our accompanying impact campaign is being developed to connect coastal communities, educators and local decision-makers with the people, science and practical solutions shaping the lagoon's recovery.",
+    ],
+    highlightsLabel: "Impact initiatives in development",
+    highlights: [
+      "Community screenings across the lagoon's five counties",
+      "Youth education and engagement",
+      "Municipal and policy-focused screenings",
+      "Partnerships with local conservation organizations",
+      "Public engagement around water quality and restoration",
+    ],
+    // TODO: the project's page once it's public
+    links: [],
+    image: {
+      src: "/images/work/light-in-the-lagoon-aerial.jpg",
+      alt: "From above, the Indian River Lagoon winds through mangroves at dawn",
+    },
+    secondary: [
+      { src: "/images/work/light-in-the-lagoon-canoe.jpg", alt: "A paddler in a red canoe on misty water" },
+      {
+        src: "/images/work/light-in-the-lagoon-bioluminescence.jpg",
+        alt: "Bioluminescence glows blue in the lagoon at night under a distant storm",
+      },
+    ],
+    tone: "dusk",
+    // Peter: keep unpublished until release schedule, title treatment, festival
+    // restrictions and campaign language are cleared with Common Pictures.
+    note: "Light in the Lagoon stays unpublished until cleared with Common Pictures.",
+  },
+];
+
+/* 05 — our approach, five steps, each with its own photograph */
+export const approach: { title: string; text: string; image: Img }[] = [
+  {
+    title: "Listen first.",
+    text: "We spend time with the people closest to the story. We learn the history, understand the complexities and build relationships grounded in trust, curiosity and mutual respect.",
+    image: {
+      src: "/images/work/searching-for-amani/hillside-crew.jpg",
+      alt: "Our crew sits in the grass on a Kenyan hillside, talking with the people they're filming",
+    },
+  },
+  {
+    title: "Find the human story.",
+    text: "Behind every statistic, scientific discovery or environmental challenge are people navigating its consequences. We follow their experiences, allowing audiences to discover the larger story through their lives.",
+    image: {
+      src: "/images/case-studies/frames/patagonia/frame-15.jpg",
+      alt: "An elder haenyeo in her diving hood on Jeju",
+    },
+  },
+  {
+    title: "Bring people together.",
+    text: "We connect scientists, educators, community leaders, philanthropists, brands and nonprofit organizations around shared objectives, combining their expertise with our experience as filmmakers.",
+    image: {
+      src: "/images/capabilities/global-reach-hd.jpg",
+      alt: "Young men in Kenya gather round a camera to see the shot",
+    },
+  },
+  {
+    title: "Find the right audience.",
+    text: "From international film festivals and broadcast television to classrooms, community screenings and digital platforms, we develop distribution strategies tailored to the people each story needs to reach.",
+    image: {
+      src: "/images/bts-hd/bts-13.jpg",
+      alt: "Our crew filming at night on a busy city street",
+    },
+  },
+  {
+    title: "Create opportunities for action.",
+    text: "We work with our partners to develop educational resources, public engagement campaigns, fundraising initiatives and tangible opportunities for audiences to participate in the work. Together, we establish clear objectives and evaluate what happens along the way.",
+    image: {
+      src: "/images/work/searching-for-amani/schoolyard.jpg",
+      alt: "Students in a Kenyan schoolyard with one of our crew",
+    },
+  },
+];
+
+/* 06 — areas of focus */
+export const focusAreas: { title: string; text: string; projects: string; image: Img }[] = [
+  {
+    title: "Climate & conservation",
+    text: "Following the people protecting and restoring the ecosystems we depend on.",
+    projects: "Global Citizen · Protect the Amazon",
+    image: {
+      src: "/images/capabilities/framegrabs/global-citizen/frame-11.jpg",
+      alt: "A man scoops river water at sunset, the sun low behind him",
+    },
+  },
+  {
+    title: "Oceans & freshwater",
+    text: "Exploring the waterways that sustain communities, shape cultures and connect life across the planet.",
+    projects: "Light in the Lagoon · Rivers Are Life",
+    image: { src: "/images/work/light-in-the-lagoon-aerial.jpg", alt: "The Indian River Lagoon from above" },
+  },
+  {
+    title: "Indigenous & ancestral knowledge",
+    text: "Documenting living cultures, intergenerational wisdom and traditions of stewardship developed over centuries.",
+    projects: "Dancing Warrior · Protect the Amazon",
+    image: {
+      src: "/images/decks/dancing-warrior/frames/frame-01.jpg",
+      alt: "A Lakota elder and his granddaughter lean together",
+      position: "70% 40%",
+    },
+  },
+  {
+    title: "Science & innovation",
+    text: "Meeting the people rethinking how we produce energy, grow food, build cities and use resources.",
+    // TODO: imagery from Tesla, Artemyn, Canva or Angeleno Group
+    projects: "Tesla · Artemyn · Canva · Angeleno Group",
+    image: { src: "/images/capabilities/work-hd/crusoe-ai.jpg", alt: "Rows of solar panels under a summer sky" },
+  },
+  {
+    title: "Social justice & human rights",
+    text: "Examining the human consequences of inequality, displacement and conflict.",
+    // TODO: a still from Blood on the Wall (our file of that name holds another film's poster)
+    projects: "Blood on the Wall",
+    image: {
+      src: "/images/capabilities/filmtv-hd/torn-apart.jpg",
+      alt: "A mother holds her child close",
+      position: "18% 50%",
+    },
+  },
+  {
+    title: "Youth & future generations",
+    text: "Following young people as they challenge assumptions and begin shaping the world they will inherit.",
+    projects: "Searching for Amani",
+    image: {
+      src: "/images/work/searching-for-amani/headphones.jpg",
+      alt: "A young woman in headphones smiles at her laptop",
+      position: "50% 30%",
+    },
+  },
+];
+
+/* 07 — what we do */
+export const capabilities: { title: string; items: string[] }[] = [
+  {
+    title: "Creative development",
+    items: ["Story research and development", "Impact strategy", "Original concepts and series development", "Creative campaign development"],
+  },
+  {
+    title: "Film production",
+    items: [
+      "Feature documentaries",
+      "Short films and original series",
+      "Branded entertainment",
+      "Social-first storytelling",
+      "International production and post-production",
+    ],
+  },
+  {
+    title: "Audience engagement",
+    items: ["Educational resources", "Community screenings", "Live events and activations", "Strategic partnerships", "Public engagement campaigns"],
+  },
+  {
+    title: "Distribution & measurement",
+    items: [
+      "Festival and broadcast strategy",
+      "Digital and social distribution",
+      "Paid media and connected television",
+      "Audience research and social listening",
+      "Campaign performance and impact reporting",
+    ],
+  },
+];
+
+/* 08 — in good company. TODO: logos for National Wildlife Federation, PBS
+   WORLD and Banco do Brasil; confirm permissions and the nature of each
+   relationship (production client vs broadcast or distribution partner). */
+export const partnerLogos: { name: string; src: string; w: number; h: number; size: string }[] = [
+  // size: the logo's height, set by eye so each reads at the same weight
+  { name: "Patagonia", src: "/images/impact/logos/patagonia.png", w: 2330, h: 460, size: "h-6 md:h-7" },
+  { name: "Global Citizen", src: "/images/brands/global-citizen.svg", w: 200, h: 60, size: "h-10 md:h-12" },
+  {
+    name: "Conservation International",
+    src: "/images/impact/logos/conservation-international.png",
+    w: 1152,
+    h: 369,
+    size: "h-9 md:h-11",
+  },
+  { name: "National Geographic", src: "/images/clients/national-geographic.png", w: 1280, h: 380, size: "h-9 md:h-10" },
+  { name: "Mastercard", src: "/images/clients/mastercard.png", w: 1280, h: 995, size: "h-12 md:h-14" },
+  { name: "Rivers Are Life", src: "/images/case-studies/logos/rivers-are-life.png", w: 378, h: 160, size: "h-10 md:h-12" },
+  { name: "Canva", src: "/images/brands/canva.svg", w: 200, h: 60, size: "h-9 md:h-10" },
+];
+
+/* The archive under the features: every film with a campaign, the Amazon
+   included, and the places on the globe. Clicking a place opens its row, or
+   for the Lagoon its feature. */
+const amazon: ImpactCampaign = {
+  issue: "Indigenous leadership",
+  place: "Belém, Brazil",
+  film: "Protect the Amazon",
+  partner: "Global Citizen",
+  image: "/images/capabilities/framegrabs/global-citizen/frame-07.jpg",
+  imageAlt: "An Indigenous leader in a white feather headdress",
+  story:
+    "Before COP30 we traveled the Brazilian Amazon with Global Citizen to film the Indigenous leaders defending it, Juma Xipaia and Luene Karipuna among them. Their stories played at Global Citizen Festival: Amazônia in Belém.",
+  outcome: "Global Citizen's Protect the Amazon campaign secured more than $1 billion in commitments.",
+  act: {
+    label: "Explore the campaign",
+    href: "https://www.globalcitizen.org/en/content/global-citizen-festival-amazonia-2025-impact/",
+  },
+  watch: "/work/global-citizen-luene",
+  year: "2025",
+  stills: [
+    "/images/capabilities/framegrabs/global-citizen/frame-07.jpg",
+    "/images/capabilities/framegrabs/global-citizen/frame-12.jpg",
+    "/images/capabilities/framegrabs/global-citizen/frame-14.jpg",
+    "/images/capabilities/framegrabs/global-citizen/frame-16.jpg",
+    "/images/capabilities/framegrabs/global-citizen/frame-11.jpg",
+    "/images/capabilities/framegrabs/global-citizen/frame-02.jpg",
+  ],
+};
+
+export const archive: ImpactCampaign[] = [v1Campaigns[0], amazon, ...v1Campaigns.slice(1)];
+
+const amazonPlaces: ImpactPlace[] = [
+  { name: "Belém, Brazil", film: "Protect the Amazon", lat: -1.46, lng: -48.49, side: "left" },
+  { name: "Oiapoque, Brazil", film: "Protect the Amazon", lat: 3.84, lng: -51.83, side: "right" },
+];
+
+export const archivePlaces: ImpactPlace[] = [
+  ...v1Places.map((p) => (p.film === "Light in the Lagoon" ? { ...p, href: "#light-in-the-lagoon" } : p)),
+  ...amazonPlaces.map((p) => ({ ...p, href: `#${campaignId(p.film)}` })),
+];
