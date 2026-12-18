@@ -156,12 +156,13 @@ export const FEATURED_WORK: CaseStudyGroup[] = [
           label: "",
         })),
         videos: [
-          { title: "Colombia", thumbnail: "/images/capabilities/work-hd/ci-colombia.jpg", videoId: "1163307552" },
+          { title: "Colombia", thumbnail: "/images/capabilities/work-hd/ci-colombia.jpg", videoId: "855902929", videoHash: "5deabdde3a" },
           { title: "West Papua", thumbnail: "/images/capabilities/work-hd/ci-west-papua.jpg", videoId: "855903959", videoHash: "07c0950587" },
           { title: "Philippines", thumbnail: "/images/capabilities/work-hd/ci-philippines.jpg", videoId: "942996327", videoHash: "717e8150c2" },
-          { title: "Oaxaca", thumbnail: "/images/capabilities/work-hd/ci-oaxaca.jpg", videoId: "855902929", videoHash: "5deabdde3a" },
+          { title: "Oaxaca", thumbnail: "/images/capabilities/work-hd/ci-oaxaca.jpg", videoId: "855903959", videoHash: "07c0950587" },
         ],
-        videoId: "1163307552",
+        videoId: "855902929",
+        videoHash: "5deabdde3a",
       },
       {
         slug: "global-citizen",
@@ -176,8 +177,8 @@ export const FEATURED_WORK: CaseStudyGroup[] = [
         })),
         videos: [
           { title: "Juma", thumbnail: "/images/capabilities/work-hd/gc-juma.jpg", videoId: "1143287153", videoHash: "25c662ea41" },
-          { title: "Jean", thumbnail: "/images/capabilities/work-hd/gc-jean.jpg", videoId: "1142262374", videoHash: "bfaa4207c6" },
-          { title: "Luene", thumbnail: "/images/capabilities/work-hd/gc-luene.jpg", videoId: "1143305649", videoHash: "bb60129287" },
+          { title: "Jean", thumbnail: "/images/capabilities/work-hd/gc-jean.jpg", videoId: "1143305649", videoHash: "bb60129287" },
+          { title: "Luene", thumbnail: "/images/capabilities/work-hd/gc-luene.jpg", videoId: "1142262374", videoHash: "bfaa4207c6" },
           { title: "Açaí — Banco do Brasil", thumbnail: "/images/capabilities/work-hd/gc-acai.jpg", videoId: "1169753662", videoHash: "aebbcff6d9" },
         ],
         videoId: "1143287153",
