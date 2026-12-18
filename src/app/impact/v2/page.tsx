@@ -15,16 +15,17 @@ import {
   partnerLogos,
   philosophyImage,
   signature,
-  type Feature,
 } from "@/data/impact-v2";
 import ImpactGlobe from "@/components/impact/ImpactGlobe";
 import ImpactIndex from "@/components/impact/ImpactIndex";
-import Hero from "@/components/impact-v2/Hero";
+import Opening from "@/components/impact-v2/Opening";
+import Stories from "@/components/impact-v2/Stories";
+import RegionMap from "@/components/impact-v2/RegionMap";
+import SmoothScroll from "@/components/impact-v2/SmoothScroll";
 import Signature from "@/components/impact-v2/Signature";
 import Approach from "@/components/impact-v2/Approach";
 import FocusTiles from "@/components/impact-v2/FocusTiles";
 import Fade from "@/components/impact-v2/Fade";
-import NumberTicker from "@/components/fancy/NumberTicker";
 import LetterSwap from "@/components/fancy/LetterSwap";
 import UnderlineCenter from "@/components/fancy/UnderlineCenter";
 
@@ -63,175 +64,21 @@ export const metadata: Metadata = {
 };
 
 const label = "text-[12px] uppercase tracking-[0.14em] text-brand-text-muted";
-const garamond = "font-[family-name:var(--font-garamond)]";
-const h2 = `text-[clamp(2.4rem,5.4vw,5rem)] leading-[1.02] tracking-[-0.012em] ${garamond}`;
-
-/* Each feature's text sits on the page or on a deeper tone of its own world */
-const TONE: Record<Feature["tone"], { bg: string; fg: string; muted: string; rule: string; btn: string }> = {
-  page: {
-    bg: "bg-brand-bg",
-    fg: "text-brand-green",
-    muted: "text-brand-text-muted",
-    rule: "border-brand-green/15",
-    btn: "bg-brand-green text-brand-bg hover:bg-[#606c38]",
-  },
-  forest: {
-    bg: "bg-[#1f2a16]",
-    fg: "text-[#ebe4d9]",
-    muted: "text-[#ebe4d9]/70",
-    rule: "border-[#ebe4d9]/15",
-    btn: "bg-[#ebe4d9] text-[#1f2a16] hover:bg-[#dda15e]",
-  },
-  ocean: {
-    bg: "bg-[#0d2433]",
-    fg: "text-[#ebe4d9]",
-    muted: "text-[#ebe4d9]/70",
-    rule: "border-[#ebe4d9]/15",
-    btn: "bg-[#ebe4d9] text-[#0d2433] hover:bg-[#dda15e]",
-  },
-  dusk: {
-    bg: "bg-[#070e16]",
-    fg: "text-[#ebe4d9]",
-    muted: "text-[#ebe4d9]/70",
-    rule: "border-[#ebe4d9]/15",
-    btn: "bg-[#ebe4d9] text-[#070e16] hover:bg-[#dda15e]",
-  },
-};
-
-function FeatureStory({ f, n }: { f: Feature; n: number }) {
-  const t = TONE[f.tone];
-  return (
-    <article id={f.id} className={`scroll-mt-20 ${t.bg}`} aria-labelledby={`${f.id}-title`}>
-      {/* The world of the film, full bleed, its title laid over it */}
-      <div className="relative h-[78svh] min-h-[480px] overflow-hidden md:h-[90svh]">
-        <Image
-          src={f.image.src}
-          alt={f.image.alt}
-          fill
-          sizes="100vw"
-          className="object-cover"
-          style={f.image.position ? { objectPosition: f.image.position } : undefined}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-black/20" aria-hidden />
-        <div className="absolute inset-x-0 bottom-0 px-6 pb-10 md:px-10 md:pb-16">
-          <div className="mx-auto max-w-[1600px]">
-            <p className="text-[12px] uppercase tracking-[0.14em] text-[#ebe4d9]/90">
-              {String(n).padStart(2, "0")} · {f.location}
-            </p>
-            <h3
-              id={`${f.id}-title`}
-              className={`mt-4 text-[clamp(2.75rem,8vw,7.5rem)] leading-[0.95] tracking-[-0.015em] text-[#ebe4d9] ${garamond}`}
-            >
-              {f.title}
-            </h3>
-            {f.partner && <p className="mt-3 text-[15px] text-[#ebe4d9]/85 md:text-[17px]">With {f.partner}</p>}
-          </div>
-        </div>
-      </div>
-
-      <div className={`px-6 py-16 md:px-10 md:py-24 ${t.fg}`}>
-        <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-16">
-          {/* The facts: focus, outcomes, where to go next */}
-          <div className="md:order-1">
-            <Fade>
-              <p className={`text-[15px] leading-relaxed ${t.muted}`}>{f.focus.join(" / ")}</p>
-            </Fade>
-
-            <Fade className="mt-10" delay={0.1}>
-              <p className={`text-[12px] uppercase tracking-[0.14em] ${t.muted}`}>{f.highlightsLabel}</p>
-              {f.figures && (
-                <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-7">
-                  {f.figures.map((fig) => (
-                    <div key={fig.label} className="flex flex-col-reverse">
-                      <dt className={`mt-1.5 text-[14px] leading-snug ${t.muted}`}>{fig.label}</dt>
-                      <dd className={`text-[clamp(2.25rem,3.6vw,3.25rem)] leading-none ${garamond}`}>
-                        <NumberTicker value={fig.value} />
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-              {f.highlights && (
-                <ul className={`mt-4 border-t ${t.rule}`}>
-                  {f.highlights.map((h) => (
-                    <li key={h} className={`border-b py-3 text-[16px] leading-snug ${t.rule}`}>
-                      {h}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {f.attribution && <p className={`mt-5 text-[13px] leading-relaxed ${t.muted}`}>{f.attribution}</p>}
-            </Fade>
-
-            {f.links.length > 0 && (
-              <Fade className="mt-10 flex flex-wrap gap-3" delay={0.2}>
-                {f.links.map((l) => (
-                  <a
-                    key={l.href}
-                    href={l.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`tap-target group inline-flex items-center gap-3 rounded-full px-5 py-2.5 text-[12px] uppercase tracking-[0.14em] font-medium transition-colors duration-300 ${t.btn}`}
-                  >
-                    <LetterSwap label={l.label} />
-                    <span aria-hidden>&#8599;</span>
-                  </a>
-                ))}
-              </Fade>
-            )}
-          </div>
-
-          {/* The story */}
-          <div className="md:order-2">
-            <Fade>
-              <p className={`text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.12] italic ${garamond}`}>{f.kicker}</p>
-            </Fade>
-            <div className="mt-8 max-w-[62ch] space-y-5">
-              {f.body.map((para, k) => (
-                <Fade key={k} as="p" className="text-[17px] leading-[1.7] md:text-[18px]" delay={0.05 * k}>
-                  {para}
-                </Fade>
-              ))}
-            </div>
-            <div className="mt-12 grid grid-cols-2 gap-2 md:gap-3">
-              {f.secondary.map((s, k) => (
-                <Fade
-                  key={s.src}
-                  className={`relative overflow-hidden ${k === 0 ? "aspect-[4/5]" : "mt-12 aspect-[4/5] md:mt-24"}`}
-                  delay={0.1 * k}
-                >
-                  <Image
-                    src={s.src}
-                    alt={s.alt}
-                    fill
-                    sizes="(max-width: 767px) 50vw, 30vw"
-                    className="object-cover"
-                    style={s.position ? { objectPosition: s.position } : undefined}
-                  />
-                </Fade>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-  );
-}
+const h2 = "text-[clamp(2.4rem,5.4vw,5rem)] font-medium leading-[1.02] tracking-[-0.04em]";
 
 export default function ImpactV2Page() {
   return (
     <main className="bg-brand-bg">
-      {/* 01 — Beyond the final frame. Our work continues. (The draft notice
-          floats over it, so the opening still fills the screen.) */}
-      <div className="relative -mt-20">
-        <p className="absolute inset-x-0 top-20 z-10 bg-[#dda15e]/95 px-6 py-1.5 text-center text-[10px] uppercase tracking-[0.14em] text-[#283618] md:text-[11px]">
-          Draft v2 · hidden
-          <span className="hidden md:inline">
-            {" "}
-            from search and the menu · Light in the Lagoon unpublished until cleared with Common Pictures
-          </span>
-        </p>
-        <Hero shots={heroSequence} />
+      <SmoothScroll />
+      {/* Draft notice, for the team only */}
+      <p className="fixed right-4 top-[5.75rem] z-[60] max-w-[calc(100vw-2rem)] rounded-full bg-[#dda15e] px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] text-[#283618] shadow-sm md:text-[11px]">
+        Draft v2 · hidden
+        <span className="hidden md:inline"> · Light in the Lagoon unpublished until cleared with Common Pictures</span>
+      </p>
+
+      {/* 01 — Beyond the final frame. Our work continues. */}
+      <div className="relative">
+        <Opening shots={heroSequence} />
       </div>
 
       {/* 02 — Our philosophy: the opening of a personal essay */}
@@ -253,7 +100,7 @@ export default function ImpactV2Page() {
                 Along the way, we&rsquo;ve come to understand that some of the most consequential stories of our time
                 are deeply personal.
               </Fade>
-              <Fade as="p" className={`text-[clamp(1.4rem,2.2vw,1.85rem)] leading-[1.35] italic text-brand-green ${garamond}`}>
+              <Fade as="p" className="text-[clamp(1.35rem,2.1vw,1.75rem)] font-medium leading-[1.35] tracking-[-0.02em] text-brand-green">
                 The future of a forest is bound to the people who call it home. The health of an ocean is inseparable
                 from the livelihoods it sustains. A changing climate can be understood through the eyes of a single
                 child.
@@ -282,25 +129,8 @@ export default function ImpactV2Page() {
       {/* 03 — The signature statement */}
       <Signature lines={signature} />
 
-      {/* 04 — Stories in motion */}
-      <section aria-labelledby="work-heading">
-        <div className="px-6 pb-16 pt-24 md:px-10 md:pb-24 md:pt-36">
-          <div className="mx-auto grid max-w-[1600px] gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-16">
-            <Fade>
-              <p className={label}>Selected work</p>
-              <h2 id="work-heading" className={`mt-5 text-brand-green ${h2}`}>
-                Stories in motion.
-              </h2>
-            </Fade>
-            <Fade as="p" className="max-w-md text-[18px] leading-relaxed text-brand-text md:pb-3" delay={0.15}>
-              A collection of films and partnerships that have taken our work beyond the screen.
-            </Fade>
-          </div>
-        </div>
-        {features.map((f, k) => (
-          <FeatureStory key={f.id} f={f} n={k + 1} />
-        ))}
-      </section>
+      {/* 04 — Stories in motion: choose a story, move between them */}
+      <Stories features={features} maps={features.map((f) => <RegionMap key={f.id} region={f.region} label={f.title} />)} />
 
       {/* 04, continued — every campaign, on the globe and in the archive */}
       <section className="px-6 pb-24 pt-24 md:px-10 md:pb-32 md:pt-36" aria-labelledby="archive-heading">
@@ -320,7 +150,7 @@ export default function ImpactV2Page() {
             <ImpactGlobe places={archivePlaces} />
           </div>
           <div className="mt-10 md:mt-16">
-            <ImpactIndex campaigns={archive} places={archivePlaces} />
+            <ImpactIndex campaigns={archive} places={archivePlaces} sans />
           </div>
         </div>
       </section>
@@ -403,7 +233,7 @@ export default function ImpactV2Page() {
           </div>
           <div className="md:pt-16">
             <Fade>
-              <p className={`text-[clamp(1.5rem,2.4vw,2rem)] text-brand-green ${garamond}`}>What we do.</p>
+              <p className="text-[clamp(1.4rem,2.2vw,1.85rem)] font-medium tracking-[-0.03em] text-brand-green">What we do.</p>
             </Fade>
             <div className="mt-6 border-t border-brand-green/15">
               {capabilities.map((c) => (
@@ -451,7 +281,7 @@ export default function ImpactV2Page() {
               </h2>
             </Fade>
             <div className="md:pt-12">
-              <Fade as="p" className={`text-[clamp(1.35rem,2.2vw,1.9rem)] leading-[1.3] italic ${garamond}`}>
+              <Fade as="p" className="text-[clamp(1.3rem,2.1vw,1.75rem)] font-medium leading-[1.3] tracking-[-0.02em]">
                 For years we gave through 1% for the Planet. Now we give straight to the people we&rsquo;ve stood
                 beside: the guardians, divers, scientists and communities in our films.
               </Fade>
@@ -465,7 +295,7 @@ export default function ImpactV2Page() {
           <ul className="mt-14 grid gap-4 md:mt-20 md:grid-cols-3 md:gap-6">
             {commitments.map((c) => (
               <li key={c.label} className="flex flex-col rounded-sm bg-brand-cream/[0.06] p-6 md:p-8">
-                <p className={`text-[clamp(1.6rem,2.4vw,2.1rem)] leading-none ${c.value ? "" : "text-brand-cream/45"} ${garamond}`}>
+                <p className={`text-[clamp(1.5rem,2.2vw,1.9rem)] font-medium leading-none tracking-[-0.03em] ${c.value ? "" : "text-brand-cream/45"}`}>
                   {c.value ?? "In progress"}
                 </p>
                 <p className="mt-4 text-[15px] font-medium">{c.label}</p>
@@ -514,7 +344,7 @@ export default function ImpactV2Page() {
         <div className="absolute inset-0 flex items-end px-6 pb-16 md:px-10 md:pb-24">
           <div className="mx-auto w-full max-w-[1600px] text-[#ebe4d9]">
             <Fade>
-              <h2 id="closing-heading" className={`text-[clamp(2.4rem,5.6vw,6rem)] leading-[0.98] tracking-[-0.015em] ${garamond}`}>
+              <h2 id="closing-heading" className="text-[clamp(2.4rem,5.6vw,6rem)] font-medium leading-[0.98] tracking-[-0.045em]">
                 We go where the story takes us.
                 <br />
                 We stay for what comes next.

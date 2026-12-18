@@ -33,7 +33,7 @@ export default function Approach({ steps }: { steps: { title: string; text: stri
                     {String(k + 1).padStart(2, "0")}
                   </span>
                   <span
-                    className={`text-[clamp(1.5rem,2.6vw,2.25rem)] leading-tight transition-colors duration-500 font-[family-name:var(--font-garamond)] ${
+                    className={`text-[clamp(1.4rem,2.4vw,2.1rem)] font-medium leading-tight tracking-[-0.03em] transition-colors duration-500 ${
                       on ? "text-brand-green" : "text-brand-green/55 group-hover:text-brand-green"
                     }`}
                   >

@@ -43,7 +43,7 @@ export default function FocusTiles({
                 }`}
               />
               <span className="absolute inset-x-0 bottom-0 p-4 md:p-6">
-                <span className="block text-[clamp(1.15rem,2vw,1.75rem)] leading-tight text-[#ebe4d9] font-[family-name:var(--font-garamond)]">
+                <span className="block text-[clamp(1.1rem,1.9vw,1.6rem)] font-medium leading-tight tracking-[-0.025em] text-[#ebe4d9]">
                   {a.title}
                 </span>
                 <span

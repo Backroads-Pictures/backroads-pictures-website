@@ -39,7 +39,7 @@ export default function Signature({ lines }: { lines: { id: string; parts: KeyLi
           lines={lines}
           progress={progress}
           className="mx-auto w-full max-w-[1400px] space-y-8 md:space-y-12"
-          lineClassName="max-w-[26ch] text-[clamp(2.1rem,5.2vw,5.25rem)] leading-[1.06] tracking-[-0.012em] text-[#ebe4d9] font-[family-name:var(--font-garamond)] [&:nth-child(2)]:ml-auto [&:nth-child(2)]:text-right"
+          lineClassName="max-w-[24ch] text-[clamp(2rem,4.8vw,4.75rem)] font-medium leading-[1.04] tracking-[-0.04em] text-[#ebe4d9] [&:nth-child(2)]:ml-auto [&:nth-child(2)]:text-right"
         />
       </div>
     </section>

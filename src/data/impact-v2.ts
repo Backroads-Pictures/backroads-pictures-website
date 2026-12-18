@@ -85,6 +85,26 @@ export interface Feature {
   tone: "page" | "ocean" | "forest" | "dusk";
   /** Shown in the draft notice */
   note?: string;
+  year: string;
+  /** The project's colour in the carousel: on the light page, and on the dark */
+  accent: { light: string; dark: string };
+  /** The zoomed map of where the work is having its effect */
+  region: Region;
+}
+
+export interface Region {
+  /** Centre of the view, [longitude, latitude] */
+  center: [number, number];
+  /** Degrees of longitude across the frame */
+  span: number;
+  /** Detail of the coastlines: 10m for small places (Jeju, the lagoon), 50m for big ones */
+  detail: "10m" | "50m";
+  /** Spacing of the graticule, in degrees */
+  grid: number;
+  markers: { name: string; note?: string; lon: number; lat: number; side?: "left" | "right" }[];
+  /** A line traced on the map, e.g. the length of the lagoon */
+  trace?: [number, number][];
+  caption: string;
 }
 
 export const features: Feature[] = [
@@ -127,6 +147,16 @@ export const features: Feature[] = [
       },
     ],
     tone: "page",
+    year: "2024",
+    accent: { light: "#bc6c25", dark: "#dda15e" },
+    region: {
+      center: [37.2, 0.1],
+      span: 13,
+      detail: "50m",
+      grid: 2,
+      markers: [{ name: "Laikipia", note: "Where Simon's story unfolds", lon: 36.8, lat: 0.35, side: "right" }],
+      caption: "Laikipia County, central Kenya: the conservancy at the heart of the film, and the schools where the film comes home.",
+    },
   },
   {
     id: "protect-the-amazon",
@@ -171,6 +201,20 @@ export const features: Feature[] = [
       },
     ],
     tone: "forest",
+    year: "2025",
+    accent: { light: "#606c38", dark: "#a3b26a" },
+    region: {
+      center: [-50.6, -0.6],
+      span: 20,
+      detail: "50m",
+      grid: 4,
+      markers: [
+        { name: "Belém", note: "Global Citizen Festival: Amazônia", lon: -48.49, lat: -1.46, side: "right" },
+        { name: "Xingu River", lon: -52.2, lat: -3.2, side: "left" },
+        { name: "Oiapoque", lon: -51.83, lat: 3.84, side: "left" },
+      ],
+      caption: "The eastern Amazon, from the Xingu River to Belém, where the festival brought frontline voices to COP30.",
+    },
   },
   {
     id: "daughter-of-the-sea",
@@ -209,6 +253,19 @@ export const features: Feature[] = [
       { src: "/images/impact/banner-haenyeo.jpg", alt: "Two haenyeo among the kelp" },
     ],
     tone: "ocean",
+    year: "2023",
+    accent: { light: "#427aa1", dark: "#7fb0d4" },
+    region: {
+      center: [126.55, 33.45],
+      span: 3.4,
+      detail: "10m",
+      grid: 1,
+      markers: [
+        { name: "Jeju Island", lon: 126.53, lat: 33.38, side: "right" },
+        { name: "Marado", note: "Mara Island", lon: 126.27, lat: 33.12, side: "left" },
+      ],
+      caption: "Jeju Island and the Korea Strait, where the haenyeo have dived for centuries.",
+    },
   },
   {
     id: "light-in-the-lagoon",
@@ -244,6 +301,31 @@ export const features: Feature[] = [
       },
     ],
     tone: "dusk",
+    year: "Coming soon",
+    accent: { light: "#2f5d7e", dark: "#7fb0d4" },
+    region: {
+      center: [-80.75, 28.05],
+      span: 3.6,
+      detail: "10m",
+      grid: 1,
+      markers: [
+        { name: "Volusia", note: "The lagoon's north end", lon: -80.93, lat: 29.02, side: "left" },
+        { name: "Cape Canaveral", lon: -80.6, lat: 28.39, side: "right" },
+        { name: "Martin", note: "The lagoon's south end", lon: -80.22, lat: 27.2, side: "left" },
+      ],
+      trace: [
+        [-80.93, 29.02],
+        [-80.86, 28.78],
+        [-80.79, 28.57],
+        [-80.72, 28.36],
+        [-80.64, 28.12],
+        [-80.56, 27.9],
+        [-80.46, 27.66],
+        [-80.34, 27.45],
+        [-80.22, 27.2],
+      ],
+      caption: "Florida's Space Coast: the Indian River Lagoon, across its five counties from Volusia to Martin.",
+    },
     // Peter: keep unpublished until release schedule, title treatment, festival
     // restrictions and campaign language are cleared with Common Pictures.
     note: "Light in the Lagoon stays unpublished until cleared with Common Pictures.",
@@ -439,7 +521,15 @@ const amazonPlaces: ImpactPlace[] = [
   { name: "Oiapoque, Brazil", film: "Protect the Amazon", lat: 3.84, lng: -51.83, side: "right" },
 ];
 
-export const archivePlaces: ImpactPlace[] = [
-  ...v1Places.map((p) => (p.film === "Light in the Lagoon" ? { ...p, href: "#light-in-the-lagoon" } : p)),
-  ...amazonPlaces.map((p) => ({ ...p, href: `#${campaignId(p.film)}` })),
-];
+/* Places from the four stories open their story; the rest open their row */
+const storyHref: Record<string, string> = {
+  "Searching for Amani": "#story-searching-for-amani",
+  "Protect the Amazon": "#story-protect-the-amazon",
+  "Daughter of the Sea": "#story-daughter-of-the-sea",
+  "Light in the Lagoon": "#story-light-in-the-lagoon",
+};
+
+export const archivePlaces: ImpactPlace[] = [...v1Places, ...amazonPlaces].map((p) => ({
+  ...p,
+  href: storyHref[p.film] ?? `#${campaignId(p.film)}`,
+}));

@@ -63,13 +63,17 @@ function Row({
   open,
   onToggle,
   places,
+  sans,
 }: {
   c: ImpactCampaign;
   i: number;
   open: boolean;
   onToggle: () => void;
   places: ImpactPlace[];
+  sans?: boolean;
 }) {
+  // Titles in Garamond, or in the sans (Impact v2)
+  const face = sans ? "font-medium tracking-[-0.03em]" : garamond;
   const reduce = useReducedMotion();
   const strip = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState<number | null>(null);
@@ -108,7 +112,7 @@ function Row({
           <span className={`${mono} hidden text-brand-text-muted md:block`}>{String(i + 1).padStart(2, "0")}</span>
           <span className="flex items-baseline justify-between gap-4 md:block">
             <span
-              className={`text-[clamp(1.6rem,2.4vw,2.25rem)] leading-none text-brand-green transition-colors duration-300 group-hover:text-[#606c38] ${garamond}`}
+              className={`text-[clamp(1.6rem,2.4vw,2.25rem)] leading-none text-brand-green transition-colors duration-300 group-hover:text-[#606c38] ${face}`}
             >
               {c.film}
             </span>
@@ -177,7 +181,9 @@ function Row({
                 </p>
                 <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-brand-text md:text-[17px]">{c.story}</p>
                 {c.outcome && (
-                  <p className={`mt-3 max-w-2xl text-[19px] leading-snug italic text-brand-green ${garamond}`}>{c.outcome}</p>
+                  <p className={`mt-3 max-w-2xl text-[19px] leading-snug text-brand-green ${sans ? "font-medium tracking-[-0.02em]" : `italic ${garamond}`}`}>
+                    {c.outcome}
+                  </p>
                 )}
                 {c.numbers && (
                   <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
@@ -230,7 +236,15 @@ function Row({
   );
 }
 
-export default function ImpactIndex({ campaigns, places }: { campaigns: ImpactCampaign[]; places: ImpactPlace[] }) {
+export default function ImpactIndex({
+  campaigns,
+  places,
+  sans,
+}: {
+  campaigns: ImpactCampaign[];
+  places: ImpactPlace[];
+  sans?: boolean;
+}) {
   const [open, setOpen] = useState<string | null>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const tagRef = useRef<HTMLSpanElement>(null);
@@ -309,6 +323,7 @@ export default function ImpactIndex({ campaigns, places }: { campaigns: ImpactCa
             c={c}
             i={i}
             places={places}
+            sans={sans}
             open={open === c.film}
             onToggle={() => setOpen((o) => (o === c.film ? null : c.film))}
           />
