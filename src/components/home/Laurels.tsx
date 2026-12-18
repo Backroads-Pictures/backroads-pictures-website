@@ -12,8 +12,12 @@ const laurels = [
   { src: "/images/laurels/07-kendal-best-environment-2024.png", alt: "Kendal Mountain Festival 2024, Winner Best Environment Film", width: 309, height: 192 },
   { src: "/images/laurels/08-climate-film-fest-winner-2024.png", alt: "Climate Film Fest 2024 Award Winner", width: 859, height: 192 },
   { src: "/images/laurels/09-5point-hayden-kennedy-2024.png", alt: "5Point Adventure Film Festival 2024, Hayden Kennedy Award", width: 320, height: 192 },
+  { src: "/images/laurels/29-telly-gold-2024.png", alt: "Telly Awards 2024, Gold Winner — Life Afloat", width: 354, height: 192 },
+  { src: "/images/laurels/27-woods-hole-jury-award-2023.png", alt: "Woods Hole Film Festival 2023, Jury Award — Daughter of the Sea", width: 362, height: 192 },
+  { src: "/images/laurels/28-woods-hole-directors-choice-2023.png", alt: "Woods Hole Film Festival 2023, Directors' Choice — Daughter of the Sea", width: 362, height: 192 },
   { src: "/images/laurels/10-mountainfilm-2024.png", alt: "Mountainfilm 2024 Official Selection", width: 254, height: 192 },
   { src: "/images/laurels/11-mountainfilm-2023.png", alt: "Mountainfilm 2023 Official Selection", width: 254, height: 192 },
+  { src: "/images/laurels/36-banff-mountain-2023.png", alt: "Banff Centre Mountain Film and Book Festival 2023 Official Selection — Daughter of the Sea", width: 297, height: 192 },
   { src: "/images/laurels/12-uninterrupted-2024.png", alt: "Uninterrupted Film Festival 2024 Official Selection", width: 430, height: 192 },
   { src: "/images/laurels/13-tribeca-selection-2024.png", alt: "Tribeca Festival 2024 Official Selection — Searching for Amani", width: 338, height: 192 },
   { src: "/images/laurels/14-climate-film-fest-selection-2024.png", alt: "Climate Film Fest 2024 Official Selection", width: 1007, height: 192 },
@@ -27,6 +31,11 @@ const laurels = [
   { src: "/images/laurels/22-pan-african-2026.png", alt: "Pan African Film Festival 2026 Official Selection", width: 296, height: 192 },
   { src: "/images/laurels/23-catalina-2023.png", alt: "Catalina Film Festival 2023 Official Selection", width: 292, height: 192 },
   { src: "/images/laurels/24-portuguese-surf-best-short-2026.png", alt: "Portuguese Surf Film Festival 2026, Best Short — Nio Ko Bokk", width: 188, height: 192 },
+  { src: "/images/laurels/31-nature-without-borders-2021.png", alt: "Nature Without Borders International Film Festival 2021 Official Selection — Sounding the Alarm", width: 297, height: 192 },
+  { src: "/images/laurels/32-sunset-film-festival-la-2021.png", alt: "Sunset Film Festival Los Angeles 2021 Official Selection — Sounding the Alarm", width: 297, height: 192 },
+  { src: "/images/laurels/33-international-activism-2021.png", alt: "International Activism Film Festival 2021 Official Selection — Sounding the Alarm", width: 297, height: 192 },
+  { src: "/images/laurels/34-impact-docs-awards-2021.png", alt: "The Impact DOCS Awards 2021 Official Selection — Sounding the Alarm", width: 297, height: 192 },
+  { src: "/images/laurels/30-woods-hole-selection-2020.png", alt: "Woods Hole Film Festival 2020 Official Selection — Lessons from Jeju", width: 297, height: 192 },
 ];
 
 /* Wide badges (Emmy, Climate Film Fest) read heavier than round laurels at the same

@@ -194,9 +194,23 @@ export const caseStudies: CaseStudyData[] = [
       },
       {
         top: "Official Selection",
+        name: "Banff Centre Mountain Film and Book Festival",
+        detail: "Daughter of the Sea",
+        year: "2023",
+        image: "/images/laurels/36-banff-mountain-2023.png",
+      },
+      {
+        top: "Official Selection",
         name: "International Ocean Film Festival",
         year: "2024",
         image: "/images/laurels/26-international-ocean-film-festival-2024.png",
+      },
+      {
+        top: "Official Selection",
+        name: "All Living Things Environmental Film Festival",
+        detail: "Daughter of the Sea",
+        year: "2025",
+        image: "/images/laurels/35-alt-eff-selection-2025.png",
       },
       {
         top: "Jury Award",
