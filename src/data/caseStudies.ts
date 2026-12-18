@@ -342,8 +342,7 @@ export const caseStudies: CaseStudyData[] = [
       { value: "8", label: "Films", feature: true },
     ],
     // From the "RAL Case Study" doc in the Drive. Telly artwork from Lukas; the
-    // rest have no laurel artwork yet (Drive's Lookout Wild laurel is 2025, not
-    // 2024), so they're drawn
+    // rest are the Rivers Are Life laurels in the Drive "Laurels" folder
     laurels: [
       {
         top: "Gold",
@@ -352,13 +351,13 @@ export const caseStudies: CaseStudyData[] = [
         year: "2024",
         image: "/images/laurels/29-telly-gold-2024.png",
       },
-      { top: "Best Cinematography", name: "Golden State Film Festival", detail: "Life Afloat", year: "2025" },
-      { top: "Winner", name: "Dana Point Film Festival", detail: "Best Environmental Short, Mr. Trash Wheel", year: "2024" },
-      { top: "Honorable Mention", name: "LA Film & Documentary Awards", detail: "Cinematography, Life Afloat", year: "2025" },
-      { top: "Official Selection", name: "Wild & Scenic", detail: "Study Aboard, Chasing the Bono", year: "2024" },
-      { top: "Official Selection", name: "Lookout Wild", detail: "Study Aboard, The Conservation Kid", year: "2024" },
-      { top: "Official Selection", name: "Colorado Environmental Film Festival", detail: "Study Aboard", year: "2024" },
-      { top: "Official Selection", name: "Cambodia International Film Festival", detail: "Life Afloat" },
+      { top: "Best Cinematography", name: "Golden State Film Festival", detail: "Life Afloat", year: "2025", image: "/images/laurels/44-golden-state-best-cinematography-2025.png" },
+      { top: "Winner", name: "Dana Point Film Festival", detail: "Best Environmental Short, Mr. Trash Wheel", year: "2024", image: "/images/laurels/45-dana-point-best-environmental-short-2024.png" },
+      { top: "Honorable Mention", name: "LA Film & Documentary Awards", detail: "Cinematography, Life Afloat", year: "2025", image: "/images/laurels/46-la-film-documentary-hm-cinematography-2025.png" },
+      { top: "Official Selection", name: "Wild & Scenic", detail: "Study Aboard, Chasing the Bono", year: "2024", image: "/images/laurels/47-wild-and-scenic-2024.png" },
+      { top: "Official Selection", name: "Lookout Wild", detail: "Study Aboard, The Conservation Kid", year: "2024", image: "/images/laurels/48-lookout-wild-2024.png" },
+      { top: "Official Selection", name: "Colorado Environmental Film Festival", detail: "Study Aboard", year: "2024", image: "/images/laurels/49-colorado-environmental-2024.png" },
+      { top: "Official Selection", name: "Cambodia International Film Festival", detail: "Life Afloat", image: "/images/laurels/50-cambodia-international.png" },
     ],
     testimonial: {
       quote:
