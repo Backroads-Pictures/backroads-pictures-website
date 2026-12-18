@@ -43,14 +43,19 @@ export default async function DecksHome() {
                   <span className="font-semibold tabular-nums">
                     {s.opened} of {s.links}
                   </span>{" "}
-                  opened
-                  {s.opened > 0 && (
+                  links opened
+                  {(s.opened > 0 || s.openViewers > 0) && (
                     <>
                       {" · "}
                       <span className="font-semibold tabular-nums">{duration(s.avgMs)}</span> avg. time
                     </>
                   )}
                 </p>
+                {s.openViewers > 0 && (
+                  <p className="mt-1 text-[13px] text-brand-text-muted">
+                    +{s.openViewers} {s.openViewers === 1 ? "person" : "people"} without a client link
+                  </p>
+                )}
                 <p className="mt-3 text-[13px] font-medium text-brand-green/70 group-hover:text-brand-green">See where people stop →</p>
               </Link>
             ))}
@@ -85,14 +90,22 @@ export default async function DecksHome() {
                     </td>
                     <td className="px-2 py-3 text-brand-green">{deckTitle(l.deck)}</td>
                     <td className="px-2 py-3">
-                      {l.visits === 0 ? (
-                        <Pill>Not opened</Pill>
-                      ) : (
-                        <Pill tone="good">
-                          Opened{l.visits > 1 ? ` ${l.visits}×` : ""}
-                          {l.viewers > 1 ? ` · ${l.viewers} people` : ""}
-                        </Pill>
-                      )}
+                      <div className="flex flex-wrap gap-1.5">
+                        {l.visits === 0 ? (
+                          <Pill>Not opened</Pill>
+                        ) : (
+                          <Pill tone="good">
+                            Opened{l.visits > 1 ? ` ${l.visits}×` : ""}
+                            {l.viewers > 1 ? ` · ${l.viewers} people` : ""}
+                          </Pill>
+                        )}
+                        {l.filmsOpened > 0 && (
+                          <Pill>
+                            {l.filmsOpened} {l.filmsOpened === 1 ? "film" : "films"} opened
+                          </Pill>
+                        )}
+                        {l.emailed && <Pill tone="new">Clicked email</Pill>}
+                      </div>
                     </td>
                     <td className="px-2 py-3 text-right tabular-nums text-brand-green">{l.visits ? duration(l.totalMs) : "—"}</td>
                     <td className="px-2 py-3 text-right tabular-nums text-brand-green">

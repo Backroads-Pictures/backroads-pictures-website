@@ -264,13 +264,14 @@ function ClientHorizontalZone({
 }: {
   study: CaseStudy;
   category: string;
-  onPlay: (v: { videoId: string; videoHash?: string }) => void;
+  onPlay: (v: { videoId: string; videoHash?: string; title?: string }) => void;
 }) {
   const frames = study.frames ?? [];
   const videos = study.videos ?? [];
 
+  const filmName = (video: ProjectVideo) => `${study.client} · ${video.title}`;
   const handleVideoPlay = (video: ProjectVideo) => {
-    if (video.videoId) onPlay({ videoId: video.videoId, videoHash: video.videoHash });
+    if (video.videoId) onPlay({ videoId: video.videoId, videoHash: video.videoHash, title: filmName(video) });
   };
 
   return (
@@ -314,6 +315,7 @@ function ClientHorizontalZone({
                 <VideoCard
                   key={video.title}
                   video={video}
+                  filmName={filmName(video)}
                   onPlay={handleVideoPlay}
                 />
               ))}
@@ -343,9 +345,12 @@ function ClientHorizontalZone({
 
 function VideoCard({
   video,
+  filmName,
   onPlay,
 }: {
   video: ProjectVideo;
+  /** How the deck tracker names this film (e.g. "Patagonia · Jalpi") */
+  filmName: string;
   onPlay: (v: ProjectVideo) => void;
 }) {
   const [hovered, setHovered] = useState(false);
@@ -395,6 +400,7 @@ function VideoCard({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onClick={() => hasVideo && onPlay(video)}
+      data-track-film={hasVideo ? filmName : undefined}
     >
       {/* Thumbnail */}
       <Image
@@ -945,8 +951,13 @@ export default function CapabilitiesDeck() {
                   }`}
                   onClick={() =>
                     study.videoId &&
-                    setActiveVideo({ videoId: study.videoId, videoHash: study.videoHash })
+                    setActiveVideo({
+                      videoId: study.videoId,
+                      videoHash: study.videoHash,
+                      title: `${study.client} · ${study.title}`,
+                    })
                   }
+                  data-track-film={study.videoId ? `${study.client} · ${study.title}` : undefined}
                 >
                   <Image
                     src={study.thumbnail}
@@ -987,8 +998,15 @@ export default function CapabilitiesDeck() {
                   <VideoCard
                     key={video.title}
                     video={video}
+                    filmName={`${featureDocs[0].title} · ${video.title}`}
                     onPlay={(v) => {
-                      if (v.videoId) setActiveVideo({ videoId: v.videoId, videoHash: v.videoHash, title: v.title, poster: v.thumbnail });
+                      if (v.videoId)
+                        setActiveVideo({
+                          videoId: v.videoId,
+                          videoHash: v.videoHash,
+                          title: `${featureDocs[0].title} · ${v.title}`,
+                          poster: v.thumbnail,
+                        });
                     }}
                   />
                 ))}
@@ -1023,8 +1041,13 @@ export default function CapabilitiesDeck() {
                   }`}
                   onClick={() =>
                     study.videoId &&
-                    setActiveVideo({ videoId: study.videoId, videoHash: study.videoHash })
+                    setActiveVideo({
+                      videoId: study.videoId,
+                      videoHash: study.videoHash,
+                      title: `${study.client} · ${study.title}`,
+                    })
                   }
+                  data-track-film={study.videoId ? `${study.client} · ${study.title}` : undefined}
                 >
                   <Image
                     src={study.thumbnail}

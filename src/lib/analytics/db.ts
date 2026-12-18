@@ -84,7 +84,8 @@ create table if not exists deck_links (
 
 create table if not exists deck_visits (
   id text primary key,
-  link_id text not null references deck_links(id) on delete cascade,
+  link_id text references deck_links(id) on delete cascade,
+  deck text,
   viewer text not null,
   started_at timestamptz not null default now(),
   last_seen_at timestamptz not null default now(),
@@ -98,6 +99,11 @@ create table if not exists deck_visits (
   browser text
 );
 create index if not exists deck_visits_link_idx on deck_visits (link_id, started_at desc);
+-- Visits without a client link (link_id empty) are kept per deck
+alter table deck_visits add column if not exists deck text;
+alter table deck_visits alter column link_id drop not null;
+update deck_visits v set deck = l.deck from deck_links l where v.link_id = l.id and v.deck is null;
+create index if not exists deck_visits_deck_idx on deck_visits (deck, started_at desc);
 
 create table if not exists deck_section_time (
   visit_id text not null references deck_visits(id) on delete cascade,
@@ -114,6 +120,17 @@ create table if not exists deck_film_views (
   watched_s integer not null default 0,
   duration_s integer not null default 0,
   primary key (visit_id, film)
+);
+
+-- What a viewer did: films previewed or opened, the email button, links, copies
+create table if not exists deck_events (
+  visit_id text not null references deck_visits(id) on delete cascade,
+  seq integer not null,
+  offset_ms integer not null default 0,
+  kind text not null,
+  target text not null,
+  section text,
+  primary key (visit_id, seq)
 );
 
 create table if not exists deck_sections (

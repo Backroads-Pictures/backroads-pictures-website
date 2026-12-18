@@ -1,11 +1,13 @@
 import { db } from "@/lib/analytics/db";
-import { CLIENT_ID, LINK_CODE, browserName, clientIp, deviceType, geo, hash, isBot } from "@/lib/analytics/request";
+import { CLIENT_ID, LINK_CODE, browserName, clientIp, deviceType, geo, hash, isBot, todayInNewYork } from "@/lib/analytics/request";
+import { findDeck } from "@/lib/analytics/decks";
 import { isTeamViewer } from "@/auth";
 
 /*
  * POST /api/t/deck — a progress report from DeckTracker for one visit to a
- * client deck link. Reports carry running totals, so the database keeps the
- * larger of what it has and what arrives (a repeated report changes nothing).
+ * deck: from a client link, or anonymous when the plain address was shared.
+ * Reports carry running totals, so the database keeps the larger of what it
+ * has and what arrives (a repeated report changes nothing).
  */
 
 export const dynamic = "force-dynamic";
@@ -17,6 +19,7 @@ const int = (v: unknown, max: number) =>
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+const EVENT_KINDS = new Set(["film_open", "film_preview", "contact", "link", "copy"]);
 
 export async function POST(request: Request) {
   const ua = request.headers.get("user-agent") ?? "";
@@ -29,9 +32,9 @@ export async function POST(request: Request) {
     return new Response(null, { status: 400 });
   }
 
-  const link = text(body.link, 12);
+  const link = text(body.link, 12) || null;
   const visit = text(body.visit, 40);
-  if (!LINK_CODE.test(link) || !CLIENT_ID.test(visit)) return new Response(null, { status: 400 });
+  if ((link && !LINK_CODE.test(link)) || !CLIENT_ID.test(visit)) return new Response(null, { status: 400 });
 
   const sql = await db().catch((err) => {
     console.error("Deck tracking: database unavailable", err);
@@ -42,9 +45,17 @@ export async function POST(request: Request) {
   // The team's own views (signed in to the dashboard) aren't counted
   if (await isTeamViewer()) return noContent();
 
-  const [row] = await sql`select deck from deck_links where id = ${link} and archived_at is null`;
-  if (!row) return new Response(null, { status: 404 });
-  const deck = row.deck as string;
+  let deck: string;
+  if (link) {
+    const [row] = await sql`select deck from deck_links where id = ${link} and archived_at is null`;
+    if (!row) return new Response(null, { status: 404 });
+    deck = row.deck as string;
+  } else {
+    // No client link: count it for the deck, anonymously
+    const found = findDeck(text(body.deck, 80));
+    if (!found) return new Response(null, { status: 400 });
+    deck = found.id;
+  }
 
   const activeMs = int(body.activeMs, DAY_MS);
   const sectionCount = int(body.sectionCount, 200);
@@ -78,7 +89,20 @@ export async function POST(request: Request) {
     }))
     .filter((s) => s.section && s.label);
 
-  const viewer = hash("deck", link, clientIp(request.headers), ua);
+  const events = (Array.isArray(body.events) ? body.events : [])
+    .slice(0, 300)
+    .map((e: Record<string, unknown>) => ({
+      seq: int(e?.seq, 1000),
+      kind: text(e?.kind, 20),
+      target: text(e?.target, 160),
+      section: text(e?.section, 120) || null,
+      offset_ms: int(e?.t, DAY_MS),
+    }))
+    .filter((e) => EVENT_KINDS.has(e.kind) && e.target);
+
+  // A client link's viewer keeps one code; an anonymous one gets a new code each day
+  const ip = clientIp(request.headers);
+  const viewer = link ? hash("deck", link, ip, ua) : hash("deck-open", deck, todayInNewYork(), ip, ua);
   const where = geo(request.headers);
 
   try {
@@ -87,18 +111,19 @@ export async function POST(request: Request) {
       const tx = transaction as unknown as typeof sql;
       const saved = await tx`
         insert into deck_visits
-          (id, link_id, viewer, active_ms, furthest, section_count, city, region, country, device, browser)
+          (id, link_id, deck, viewer, active_ms, furthest, section_count, city, region, country, device, browser)
         values
-          (${visit}, ${link}, ${viewer}, ${activeMs}, ${furthest}, ${sectionCount},
+          (${visit}, ${link}, ${deck}, ${viewer}, ${activeMs}, ${furthest}, ${sectionCount},
            ${where.city}, ${where.region}, ${where.country}, ${deviceType(ua)}, ${browserName(ua)})
         on conflict (id) do update set
           last_seen_at = now(),
           active_ms = greatest(deck_visits.active_ms, excluded.active_ms),
           furthest = greatest(deck_visits.furthest, excluded.furthest),
           section_count = greatest(deck_visits.section_count, excluded.section_count)
-        where deck_visits.link_id = excluded.link_id
+        where deck_visits.link_id is not distinct from excluded.link_id
+          and deck_visits.deck = excluded.deck
         returning id`;
-      if (saved.length === 0) return; // a visit id from another link: ignore
+      if (saved.length === 0) return; // a visit id from another link or deck: ignore
 
       if (sections.length > 0) {
         const rows = sections.map((s) => ({ visit_id: visit, ...s }));
@@ -117,6 +142,13 @@ export async function POST(request: Request) {
           on conflict (visit_id, film) do update set
             watched_s = greatest(deck_film_views.watched_s, excluded.watched_s),
             duration_s = greatest(deck_film_views.duration_s, excluded.duration_s)`;
+      }
+
+      if (events.length > 0) {
+        const rows = events.map((e) => ({ visit_id: visit, ...e }));
+        await tx`
+          insert into deck_events ${tx(rows, "visit_id", "seq", "offset_ms", "kind", "target", "section")}
+          on conflict (visit_id, seq) do nothing`;
       }
 
       // The deck's list of sections, so the dashboard can show ones nobody reached
