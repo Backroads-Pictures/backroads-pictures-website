@@ -128,7 +128,15 @@ export const features: FeatureFilm[] = [
     trailerPoster: "/images/decks/dancing-warrior/hero.jpg",
     trailerLabel: "Official trailer",
     topLaurel: laurel("10-mountainfilm-2024.png", 254, "Mountainfilm 2024 Official Selection"),
-    laurels: [],
+    laurels: [
+      laurel("38-austin-film-festival-2024.png", 297, "Austin Film Festival 2024 Official Selection"),
+      laurel("39-boulder-international-2025.png", 297, "Boulder International Film Festival 2025 Official Selection"),
+      laurel("40-sedona-international-2025.png", 297, "Sedona International Film Festival 2025 Official Selection"),
+      laurel("41-wild-and-scenic-2025.png", 297, "Wild & Scenic Film Festival 2025 Official Selection"),
+      laurel("18-lookout-wild-2025.png", 287, "Lookout Wild Film Festival 2025 Official Selection"),
+      laurel("42-crested-butte-2024.png", 297, "Crested Butte Film Festival 2024 Official Selection"),
+      laurel("43-port-townsend-2024.png", 297, "Port Townsend Film Festival 2024 Official Selection"),
+    ],
     meaning: {
       label: "Pine Ridge Indian Reservation · South Dakota",
       word: "Indian Relay",
