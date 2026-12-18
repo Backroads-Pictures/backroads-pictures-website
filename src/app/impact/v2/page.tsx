@@ -5,7 +5,6 @@ import { pageMetadata } from "@/lib/seo";
 import { commitments } from "@/data/impact";
 import {
   approach,
-  archive,
   archivePlaces,
   capabilities,
   closingImage,
@@ -17,7 +16,6 @@ import {
   signature,
 } from "@/data/impact-v2";
 import ImpactGlobe from "@/components/impact/ImpactGlobe";
-import ImpactIndex from "@/components/impact/ImpactIndex";
 import Opening from "@/components/impact-v2/Opening";
 import Stories from "@/components/impact-v2/Stories";
 import RegionMap from "@/components/impact-v2/RegionMap";
@@ -41,7 +39,7 @@ import UnderlineCenter from "@/components/fancy/UnderlineCenter";
  *  01 Beyond the final frame        06 Where our curiosity takes us
  *  02 Why we make films              07 Working together (+ giving back)
  *  03 The signature statement        08 In good company
- *  04 Stories in motion (+ archive)  09 We go where the story takes us
+ *  04 Stories in motion (+ globe)    09 We go where the story takes us
  *  05 A film is a starting point
  */
 
@@ -88,7 +86,7 @@ export default function ImpactV2Page() {
             <Fade>
               <p className={label}>Our philosophy</p>
               <h2 id="philosophy-heading" className={`mt-5 text-brand-green ${h2}`}>
-                Why we make films.
+                Storytelling can change our world.
               </h2>
             </Fade>
             <div className="mt-10 max-w-[60ch] space-y-6 text-[18px] leading-[1.75] text-brand-text md:text-[19px]">
@@ -132,25 +130,22 @@ export default function ImpactV2Page() {
       {/* 04 — Stories in motion: choose a story, move between them */}
       <Stories features={features} maps={features.map((f) => <RegionMap key={f.id} region={f.region} label={f.title} />)} />
 
-      {/* 04, continued — every campaign, on the globe and in the archive */}
-      <section className="px-6 pb-24 pt-24 md:px-10 md:pb-32 md:pt-36" aria-labelledby="archive-heading">
+      {/* 04, continued — the stories on the globe */}
+      <section className="px-6 pb-24 pt-12 md:px-10 md:pb-32 md:pt-16" aria-labelledby="archive-heading">
         <div className="mx-auto max-w-[1600px]">
           <div className="grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-16">
             <Fade>
-              <p className={label}>The archive</p>
+              <p className={label}>On the map</p>
               <h2 id="archive-heading" className={`mt-5 text-brand-green ${h2}`}>
                 Where the films have gone.
               </h2>
             </Fade>
             <Fade as="p" className="max-w-md text-[18px] leading-relaxed text-brand-text md:pb-3" delay={0.15}>
-              Every film with a campaign behind it. Turn the globe and pick a place, or open a film below.
+              Turn the globe and pick a place to open its story.
             </Fade>
           </div>
           <div className="mt-6 md:-mt-4">
             <ImpactGlobe places={archivePlaces} />
-          </div>
-          <div className="mt-10 md:mt-16">
-            <ImpactIndex campaigns={archive} places={archivePlaces} sans />
           </div>
         </div>
       </section>

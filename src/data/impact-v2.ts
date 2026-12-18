@@ -8,9 +8,9 @@
 /*  are marked TODO.                                                  */
 /* ------------------------------------------------------------------ */
 
-import { campaignId, campaigns as v1Campaigns, places as v1Places, type ImpactCampaign, type ImpactPlace } from "./impact";
+import { places as v1Places, type ImpactPlace } from "./impact";
 
-export type Img = { src: string; alt: string; position?: string };
+export type Img = { src: string; alt: string; position?: string; /** Photographer, shown small under the picture */ credit?: string };
 
 /* 01 — the opening sequence: shots that linger, one after another */
 export const heroSequence: Img[] = [
@@ -90,6 +90,14 @@ export interface Feature {
   accent: { light: string; dark: string };
   /** The zoomed map of where the work is having its effect */
   region: Region;
+  /** For the index: the place as it's named there, the issue in a few words,
+   *  and a strip of frames. The coordinates (or a count of places) come from
+   *  the map's markers. */
+  place: string;
+  issue: string;
+  stills: string[];
+  /** The films themselves, played in the story */
+  films: { title: string; videoId: string; videoHash?: string; poster?: string }[];
 }
 
 export interface Region {
@@ -132,9 +140,10 @@ export const features: Feature[] = [
       { label: "Educational resources", href: "https://www.searchingforamani.com/for-schools" },
     ],
     image: {
-      src: "/images/work/searching-for-amani/machete-portrait.jpg",
-      alt: "Simon Ali stands in the long grass of a Kenyan hillside, looking out across the land",
-      position: "50% 35%",
+      src: "/images/impact/headers/amani-camera.jpg",
+      alt: "A boy in a white school shirt lifts a camera to his eye as wildfire smoke rises behind him",
+      position: "72% 50%",
+      credit: "Nicole Gormley",
     },
     secondary: [
       {
@@ -149,6 +158,17 @@ export const features: Feature[] = [
     tone: "page",
     year: "2024",
     accent: { light: "#bc6c25", dark: "#dda15e" },
+    place: "Laikipia",
+    issue: "Climate & youth voices",
+    stills: [
+      "/images/work/searching-for-amani/machete-portrait.jpg",
+      "/images/work/searching-for-amani/zebra-wildfire.jpg",
+      "/images/work/searching-for-amani/schoolyard.jpg",
+      "/images/work/searching-for-amani/walking-into-smoke.jpg",
+      "/images/work/searching-for-amani/headphones.jpg",
+      "/images/work/searching-for-amani/hillside-crew.jpg",
+    ],
+    films: [{ title: "Searching for Amani", videoId: "1253683473", videoHash: "45a5822c4f" }],
     region: {
       center: [37.2, 0.1],
       span: 13,
@@ -190,8 +210,9 @@ export const features: Feature[] = [
       },
     ],
     image: {
-      src: "/images/capabilities/framegrabs/global-citizen/frame-02.jpg",
-      alt: "From above, trees cast long shadows across a sandbank on an Amazonian river",
+      src: "/images/impact/headers/juma-red-paint.jpg",
+      alt: "Juma Xipaia in the forest, a band of red paint across her eyes, looking out past the camera",
+      position: "55% 45%",
     },
     secondary: [
       { src: "/images/capabilities/work-hd/gc-juma.jpg", alt: "An Indigenous leader in the forest, her face painted red" },
@@ -203,6 +224,25 @@ export const features: Feature[] = [
     tone: "forest",
     year: "2025",
     accent: { light: "#606c38", dark: "#a3b26a" },
+    place: "The Amazon",
+    issue: "Indigenous leadership",
+    stills: [
+      "/images/capabilities/framegrabs/global-citizen/frame-02.jpg",
+      "/images/capabilities/framegrabs/global-citizen/frame-07.jpg",
+      "/images/capabilities/framegrabs/global-citizen/frame-12.jpg",
+      "/images/capabilities/framegrabs/global-citizen/frame-14.jpg",
+      "/images/capabilities/framegrabs/global-citizen/frame-16.jpg",
+      "/images/capabilities/framegrabs/global-citizen/frame-11.jpg",
+    ],
+    films: [
+      { title: "Juma Xipaia", videoId: "1143287153", videoHash: "25c662ea41", poster: "/images/capabilities/work-hd/gc-juma.jpg" },
+      {
+        title: "Luene Karipuna",
+        videoId: "1142262374",
+        videoHash: "bfaa4207c6",
+        poster: "/images/capabilities/framegrabs/global-citizen/frame-07.jpg",
+      },
+    ],
     region: {
       center: [-50.6, -0.6],
       span: 20,
@@ -242,8 +282,10 @@ export const features: Feature[] = [
       },
     ],
     image: {
-      src: "/images/case-studies/frames/patagonia/frame-16.jpg",
-      alt: "A haenyeo glides along the seabed, gloved hands reaching for the rocks",
+      src: "/images/impact/headers/haenyeo-kelp.jpg",
+      alt: "Two haenyeo in black wetsuits work through a bed of golden kelp, fins up, the water blue above them",
+      position: "50% 55%",
+      credit: "Nicole Gormley",
     },
     secondary: [
       {
@@ -255,6 +297,17 @@ export const features: Feature[] = [
     tone: "ocean",
     year: "2023",
     accent: { light: "#427aa1", dark: "#7fb0d4" },
+    place: "Jeju & Mara Island",
+    issue: "Ocean & mental health",
+    stills: [
+      "/images/case-studies/frames/patagonia/frame-16.jpg",
+      "/images/case-studies/frames/patagonia/frame-03.jpg",
+      "/images/case-studies/frames/patagonia/frame-12.jpg",
+      "/images/case-studies/frames/patagonia/frame-15.jpg",
+      "/images/case-studies/frames/patagonia/frame-02.jpg",
+      "/images/case-studies/frames/patagonia/frame-07.jpg",
+    ],
+    films: [{ title: "Daughter of the Sea", videoId: "800663420", videoHash: "e539bdb112" }],
     region: {
       center: [126.55, 33.45],
       span: 3.4,
@@ -290,8 +343,8 @@ export const features: Feature[] = [
     // TODO: the project's page once it's public
     links: [],
     image: {
-      src: "/images/work/light-in-the-lagoon-aerial.jpg",
-      alt: "From above, the Indian River Lagoon winds through mangroves at dawn",
+      src: "/images/impact/headers/lagoon-oyster-reef.jpg",
+      alt: "From above, rows of oyster restoration cages sit in the shallows of the Indian River Lagoon, the Atlantic beyond the barrier island",
     },
     secondary: [
       { src: "/images/work/light-in-the-lagoon-canoe.jpg", alt: "A paddler in a red canoe on misty water" },
@@ -303,6 +356,15 @@ export const features: Feature[] = [
     tone: "dusk",
     year: "Coming soon",
     accent: { light: "#2f5d7e", dark: "#7fb0d4" },
+    place: "Indian River Lagoon",
+    issue: "Water & restoration",
+    stills: [
+      "/images/work/light-in-the-lagoon-aerial.jpg",
+      "/images/work/light-in-the-lagoon-canoe.jpg",
+      "/images/work/light-in-the-lagoon-bioluminescence.jpg",
+    ],
+    // Unpublished: no film to show yet
+    films: [],
     region: {
       center: [-80.75, 28.05],
       span: 3.6,
@@ -485,43 +547,13 @@ export const partnerLogos: { name: string; src: string; w: number; h: number; si
   { name: "Canva", src: "/images/brands/canva.svg", w: 200, h: 60, size: "h-9 md:h-10" },
 ];
 
-/* The archive under the features: every film with a campaign, the Amazon
-   included, and the places on the globe. Clicking a place opens its row, or
-   for the Lagoon its feature. */
-const amazon: ImpactCampaign = {
-  issue: "Indigenous leadership",
-  place: "Belém, Brazil",
-  film: "Protect the Amazon",
-  partner: "Global Citizen",
-  image: "/images/capabilities/framegrabs/global-citizen/frame-07.jpg",
-  imageAlt: "An Indigenous leader in a white feather headdress",
-  story:
-    "Before COP30 we traveled the Brazilian Amazon with Global Citizen to film the Indigenous leaders defending it, Juma Xipaia and Luene Karipuna among them. Their stories played at Global Citizen Festival: Amazônia in Belém.",
-  outcome: "Global Citizen's Protect the Amazon campaign secured more than $1 billion in commitments.",
-  act: {
-    label: "Explore the campaign",
-    href: "https://www.globalcitizen.org/en/content/global-citizen-festival-amazonia-2025-impact/",
-  },
-  watch: "/work/global-citizen-luene",
-  year: "2025",
-  stills: [
-    "/images/capabilities/framegrabs/global-citizen/frame-07.jpg",
-    "/images/capabilities/framegrabs/global-citizen/frame-12.jpg",
-    "/images/capabilities/framegrabs/global-citizen/frame-14.jpg",
-    "/images/capabilities/framegrabs/global-citizen/frame-16.jpg",
-    "/images/capabilities/framegrabs/global-citizen/frame-11.jpg",
-    "/images/capabilities/framegrabs/global-citizen/frame-02.jpg",
-  ],
-};
-
-export const archive: ImpactCampaign[] = [v1Campaigns[0], amazon, ...v1Campaigns.slice(1)];
-
+/* The places on the globe; the four stories' places open their story */
 const amazonPlaces: ImpactPlace[] = [
   { name: "Belém, Brazil", film: "Protect the Amazon", lat: -1.46, lng: -48.49, side: "left" },
   { name: "Oiapoque, Brazil", film: "Protect the Amazon", lat: 3.84, lng: -51.83, side: "right" },
 ];
 
-/* Places from the four stories open their story; the rest open their row */
+/* Only the four stories' places are on the globe; each opens its story */
 const storyHref: Record<string, string> = {
   "Searching for Amani": "#story-searching-for-amani",
   "Protect the Amazon": "#story-protect-the-amazon",
@@ -529,7 +561,6 @@ const storyHref: Record<string, string> = {
   "Light in the Lagoon": "#story-light-in-the-lagoon",
 };
 
-export const archivePlaces: ImpactPlace[] = [...v1Places, ...amazonPlaces].map((p) => ({
-  ...p,
-  href: storyHref[p.film] ?? `#${campaignId(p.film)}`,
-}));
+export const archivePlaces: ImpactPlace[] = [...v1Places, ...amazonPlaces]
+  .filter((p) => storyHref[p.film])
+  .map((p) => ({ ...p, href: storyHref[p.film] }));

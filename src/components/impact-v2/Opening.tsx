@@ -19,11 +19,11 @@ import type { Img } from "@/data/impact-v2";
  * 01 — The opening.
  *
  * A loader first (after Valentin Mor's): a fine vertical line and a small
- * ring that fills as the page gets ready. The ring then opens into a circle
- * of film (after Olivier Larose's SVG mask scroll, a circle in place of the
- * star): the shots of the sequence play inside it, layered shadow circles
- * sit behind it, and scrolling grows the circle until the film fills the
- * screen and swallows the headline. Then the second beat: "Our work
+ * small frame that fills as the page gets ready. The frame then opens into a
+ * small screen of film (after Olivier Larose's SVG mask scroll, a rounded
+ * screen in place of his star): the shots of the sequence play inside it,
+ * layered shadow screens sit behind it, and scrolling grows the screen until
+ * the film fills the window and swallows the headline. Then the second beat: "Our work
  * continues."
  *
  * With reduced motion: no loader, no growth, the film full-bleed and both
@@ -31,9 +31,10 @@ import type { Img } from "@/data/impact-v2";
  */
 
 const HOLD = 7000; // ms each shot lingers
-const CIRCLE = "50vmin"; // the circle at rest
+// The screen at rest: 16:10, as wide as fits under the headline
+// (set as --screen-w on the section: 78vw on phones, min(46vw, 72svh, 760px) wider)
 const MASK =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50'/%3E%3C/svg%3E\")";
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Crect width='160' height='100' rx='5'/%3E%3C/svg%3E\")";
 
 const noop = () => () => {};
 
@@ -121,8 +122,6 @@ function Loader({ onDone }: { onDone: () => void }) {
     };
   }, [onDone]);
 
-  const r = 15;
-  const c = 2 * Math.PI * r;
   return (
     <motion.div
       className="fixed inset-0 z-[70] flex items-center justify-center bg-brand-bg"
@@ -138,25 +137,27 @@ function Loader({ onDone }: { onDone: () => void }) {
         animate={{ scaleY: leaving ? 0 : 1, originY: leaving ? 1 : 0 }}
         transition={{ duration: leaving ? 0.5 : 1.1, ease: [0.65, 0, 0.35, 1] }}
       />
-      {/* The ring, which opens into the circle of film */}
+      {/* A small screen whose edge fills, then opens into the screen of film */}
       <motion.svg
-        width={48}
-        height={48}
-        viewBox="0 0 48 48"
+        width={64}
+        height={40}
+        viewBox="0 0 64 40"
         className="relative bg-brand-bg text-brand-green"
-        animate={leaving ? { scale: 12, opacity: 0 } : { scale: 1, opacity: 1 }}
+        animate={leaving ? { scale: 9, opacity: 0 } : { scale: 1, opacity: 1 }}
         transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
       >
-        <circle cx={24} cy={24} r={r} className="fill-none stroke-current opacity-20" strokeWidth={1} />
-        <circle
-          cx={24}
-          cy={24}
-          r={r}
+        <rect x={0.75} y={0.75} width={62.5} height={38.5} rx={2.5} className="fill-none stroke-current opacity-20" strokeWidth={1} />
+        <rect
+          x={0.75}
+          y={0.75}
+          width={62.5}
+          height={38.5}
+          rx={2.5}
+          pathLength={100}
           className="fill-none stroke-current"
           strokeWidth={1.25}
-          strokeDasharray={c}
-          strokeDashoffset={c * (1 - pct / 100)}
-          transform="rotate(-90 24 24)"
+          strokeDasharray={100}
+          strokeDashoffset={100 - pct}
         />
       </motion.svg>
       <span className="absolute left-1/2 top-[calc(50%+2.25rem)] -translate-x-1/2 text-[11px] uppercase tracking-[0.14em] tabular-nums text-brand-text-muted">
@@ -184,14 +185,15 @@ export default function Opening({ shots }: { shots: Img[] }) {
 
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress, scrollY } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  // The circle grows from its resting size until it covers the whole screen
+  // The screen grows from its resting size until it covers the whole window
   const grow = useTransform(scrollYProgress, [0.04, 0.72], [0, 1], { clamp: true });
-  const size = useTransform(grow, (g) => `calc(${CIRCLE} + ${g} * 175vmax)`);
+  // Width only; the height follows the screen's shape (mask-size: <w> auto)
+  const size = useTransform(grow, (g) => `calc(var(--screen-w) + ${g} * 260vmax) auto`);
   const maskSize = useMotionTemplate`${size}`;
   const headline = useTransform(scrollYProgress, [0.25, 0.5], [1, 0]);
   const second = useTransform(scrollYProgress, [0.7, 0.84], [0, 1]);
   const veil = useTransform(scrollYProgress, [0.6, 0.85], [0, 0.35]);
-  // The layered shadow behind the circle, pushed by how fast the page moves
+  // The layered shadow behind the screen, pushed by how fast the page moves
   const v = useSpring(useVelocity(scrollY), { stiffness: 120, damping: 30 });
   const shift = useTransform(v, [-3000, 0, 3000], [-14, 0, 14], { clamp: true });
   const y1 = useTransform(shift, (s) => s);
@@ -229,9 +231,13 @@ export default function Opening({ shots }: { shots: Img[] }) {
     <>
       <AnimatePresence>{showLoader && <Loader key="loader" onDone={() => setLoading(false)} />}</AnimatePresence>
 
-      <section ref={ref} className="relative -mt-20 h-[280svh]" aria-labelledby="impact-v2-heading">
+      <section
+        ref={ref}
+        className="relative -mt-20 h-[280svh] [--screen-w:78vw] md:[--screen-w:min(46vw,72svh,760px)]"
+        aria-labelledby="impact-v2-heading"
+      >
         <div className="sticky top-0 h-svh overflow-hidden supports-[height:100lvh]:h-lvh">
-          {/* Under the circle: the page, the label and the first line */}
+          {/* Under the screen: the page, the label and the first line */}
           <motion.div style={{ opacity: headline }} className="absolute inset-x-6 top-28 md:inset-x-10 md:top-32">
             <div className="mx-auto max-w-[1600px]">
               <p className="text-[12px] uppercase tracking-[0.14em] text-brand-text-muted">Impact</p>
@@ -252,18 +258,20 @@ export default function Opening({ shots }: { shots: Img[] }) {
             </div>
           </motion.div>
 
-          {/* The shadow: three circles stacked behind, offset as the page moves */}
+          {/* The shadow: three screens stacked behind, offset as the page moves */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center pt-[18svh]" aria-hidden>
             {shadow.map(({ n, y }) => (
               <motion.span
                 key={n}
-                style={{ y, width: CIRCLE, height: CIRCLE, zIndex: 4 - n }}
-                className={`absolute rounded-full ${n === 1 ? "bg-[#dda15e]" : n === 2 ? "bg-[#bc6c25]" : "bg-[#606c38]"}`}
+                style={{ y, zIndex: 4 - n }}
+                className={`absolute aspect-[16/10] w-[var(--screen-w)] rounded-[calc(var(--screen-w)*0.031)] ${
+                  n === 1 ? "bg-[#dda15e]" : n === 2 ? "bg-[#bc6c25]" : "bg-[#606c38]"
+                }`}
               />
             ))}
           </div>
 
-          {/* The circle of film */}
+          {/* The screen of film */}
           <motion.div
             className="absolute inset-0 z-[5]"
             style={{
