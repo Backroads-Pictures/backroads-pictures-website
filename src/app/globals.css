@@ -278,3 +278,20 @@ html.cinematic [data-project-card] {
   font-family: var(--font-mono), ui-monospace, monospace;
   letter-spacing: 0.04em;
 }
+
+/* On Location collage (ZoomParallax): wide screens use the boxes as drawn in
+   vw × vh; tall screens switch to boxes that keep each photo's shape. */
+.zp-pic {
+  --W: var(--w);
+  --H: var(--h);
+  --T: var(--t);
+  --L: var(--l);
+}
+@media (max-aspect-ratio: 4/5) {
+  .zp-pic {
+    --W: var(--mw);
+    --H: var(--mh);
+    --T: var(--mt);
+    --L: var(--ml);
+  }
+}
