@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useSyncExternalStore } from "react";
-import { useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import RevealLines from "@/components/impact/RevealText";
 import type { KeyLinePart } from "@/data/impact";
 
@@ -9,7 +9,9 @@ import type { KeyLinePart } from "@/data/impact";
  * 03 — The heartbeat of the page: the two sentences alone on deep charcoal,
  * held on screen while scrolling fills them in, letter by letter, in reading
  * order (the same fill as the first Impact page's key lines). Nothing else
- * competes. With reduced motion they simply sit there, whole.
+ * competes. Once filled, the words stay filled: scrolling back up doesn't
+ * empty them again, so anyone looking around quickly isn't made to wait. With
+ * reduced motion they simply sit there, whole.
  */
 export default function Signature({ lines }: { lines: { id: string; parts: KeyLinePart[] }[] }) {
   const ref = useRef<HTMLElement>(null);
@@ -22,7 +24,12 @@ export default function Signature({ lines }: { lines: { id: string; parts: KeyLi
   );
   const reduce = hydrated && prefersStill;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const progress = useTransform(scrollYProgress, [0.08, 0.82], [0, 1]);
+  const fill = useTransform(scrollYProgress, [0.08, 0.82], [0, 1]);
+  // The furthest the fill has reached: it only ever goes forward
+  const progress = useMotionValue(0);
+  useMotionValueEvent(fill, "change", (v) => {
+    if (v > progress.get()) progress.set(v);
+  });
 
   return (
     <section

@@ -8,7 +8,8 @@ import NumberTicker from "@/components/fancy/NumberTicker";
 
 /*
  * The case studies as an index, one row each: number, partner (and the work
- * under it), place, years, focus, a strip of stills running right, and the
+ * under it), place, years, focus, its films (up to four, at their own 16:9
+ * shape) running right, and the
  * key numbers beneath. Moving across a row picks out the nearest still and a
  * small tag follows the pointer. Choosing a row opens it in place: the whole
  * case study (videos, numbers, laurels, the story, frames, credits,
@@ -98,7 +99,7 @@ export default function CaseStudyIndex({ rows, panels }: { rows: CaseStudyRow[];
         <span>Place</span>
         <span>Years</span>
         <span>Focus</span>
-        <span className="text-right">Stills</span>
+        <span className="text-right">Films</span>
       </div>
 
       <ol
@@ -172,7 +173,7 @@ export default function CaseStudyIndex({ rows, panels }: { rows: CaseStudyRow[];
                       <span
                         key={src}
                         style={{ "--c": MAX - stills.length + n + 1 } as CSSProperties}
-                        className={`relative aspect-[3/2] overflow-hidden bg-brand-card outline-offset-2 transition-[outline-color,transform] duration-200 lg:[grid-column-start:var(--c)] ${
+                        className={`relative aspect-video overflow-hidden bg-brand-card outline-offset-2 transition-[outline-color,transform] duration-200 lg:[grid-column-start:var(--c)] ${
                           lit ? "z-[1] scale-[1.05] outline outline-1 outline-brand-green" : "outline outline-1 outline-transparent"
                         } ${n === 3 ? "hidden lg:block" : ""}`}
                       >
