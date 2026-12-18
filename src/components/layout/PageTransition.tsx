@@ -278,6 +278,8 @@ export default function PageTransitionProvider({ children }: { children: React.R
       if (!raw || raw.startsWith("#") || a.hasAttribute("download")) return;
       if (a.target && a.target !== "_self") return;
       if (a.hasAttribute("data-no-transition")) return;
+      // The dashboard moves between its pages without the film transition
+      if (window.location.pathname.startsWith("/admin")) return;
       const url = new URL(a.href, window.location.href);
       if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
 

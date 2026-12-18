@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import DeckTracker from "@/components/analytics/DeckTracker";
 
 export default function DeckLayout({
   children,
@@ -14,5 +15,11 @@ export default function DeckLayout({
     };
   }, []);
 
-  return <div className="-mt-20">{children}</div>;
+  return (
+    <div className="-mt-20">
+      {/* Records the visit when the deck was opened from a client link */}
+      <DeckTracker />
+      {children}
+    </div>
+  );
 }

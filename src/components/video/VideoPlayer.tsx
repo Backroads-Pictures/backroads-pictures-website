@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type VimeoPlayer from "@vimeo/player";
+import { emitFilm } from "@/lib/analytics/client";
 
 /*
  * Site video player. Vimeo films play in Vimeo's own player with its
@@ -208,6 +209,9 @@ export default function VideoPlayer({
   const rootRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const playerRef = useRef<VimeoPlayer | null>(null);
+  /* Name the deck tracker and site analytics use for this film */
+  const filmName = useRef(title || videoId);
+  filmName.current = title || videoId;
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [touch, setTouch] = useState<boolean | null>(null);
@@ -305,10 +309,12 @@ export default function VideoPlayer({
       player.on("play", () => {
         setPlaying(true);
         setEnded(false);
+        emitFilm({ film: filmName.current, action: "play" });
       });
       player.on("playing", () => setWaiting(false));
       player.on("pause", () => {
         setPlaying(false);
+        emitFilm({ film: filmName.current, action: "pause" });
         if (!rollingRef.current) {
           wantPlay.current = false;
           setWantsPlay(false);
@@ -317,6 +323,7 @@ export default function VideoPlayer({
       player.on("ended", () => {
         setPlaying(false);
         setEnded(true);
+        emitFilm({ film: filmName.current, action: "ended" });
         wantPlay.current = false;
         setWantsPlay(false);
         rollingRef.current = false;
@@ -324,6 +331,7 @@ export default function VideoPlayer({
       });
       player.on("timeupdate", (d: { seconds: number; duration: number }) => {
         setTime(d.seconds);
+        emitFilm({ film: filmName.current, action: "time", seconds: d.seconds, duration: d.duration });
         if (d.duration) setDuration(d.duration);
         /* First frames on screen: let them settle a beat, then focus */
         if (!rollingRef.current && wantPlay.current && d.seconds > 0.1) {
@@ -360,6 +368,32 @@ export default function VideoPlayer({
       playerRef.current = null;
     };
   }, [custom, load, play]);
+
+  /* Touch: Vimeo's own player runs the film; listen to it only to report
+     plays and how far in they got (never steer it, never destroy it) */
+  useEffect(() => {
+    if (provider !== "vimeo" || touch !== true || !ready || !iframeRef.current) return;
+    let cancelled = false;
+    let player: VimeoPlayer | null = null;
+    const film = () => filmName.current;
+    import("@vimeo/player").then(({ default: Player }) => {
+      if (cancelled || !iframeRef.current) return;
+      player = new Player(iframeRef.current);
+      player.on("play", () => emitFilm({ film: film(), action: "play" }));
+      player.on("pause", () => emitFilm({ film: film(), action: "pause" }));
+      player.on("ended", () => emitFilm({ film: film(), action: "ended" }));
+      player.on("timeupdate", (d: { seconds: number; duration: number }) =>
+        emitFilm({ film: film(), action: "time", seconds: d.seconds, duration: d.duration }),
+      );
+    });
+    return () => {
+      cancelled = true;
+      player?.off("play");
+      player?.off("pause");
+      player?.off("ended");
+      player?.off("timeupdate");
+    };
+  }, [provider, touch, ready]);
 
   /* Paused from outside (e.g. the page scrolled away): stop, and pick up
      where it left off when released. Touch devices drive Vimeo's own

@@ -274,7 +274,7 @@ function ClientHorizontalZone({
   };
 
   return (
-    <HorizontalStrip slideCount={2}>
+    <HorizontalStrip slideCount={2} track={`client-${study.slug}`} label={study.client}>
       {/* Slide 1 — Framegrab contact sheet */}
       <Slide className="flex flex-col items-center justify-center px-6 py-24 md:py-0 md:px-8 lg:px-12">
         <div className="w-full max-w-[1400px]">
@@ -520,7 +520,7 @@ function DeckZoomGallery() {
   const ctaTextOpacity = useTransform(scrollYProgress, [0.75, 0.95], [0, 1]);
   const ctaTextY = useTransform(scrollYProgress, [0.75, 0.95], [40, 0]);
   return (
-    <section ref={container} className="relative h-[400vh]">
+    <section ref={container} data-track-section="gallery" data-track-label="Gallery & Closing" className="relative h-[400vh]">
       <div className="sticky top-0 h-svh overflow-hidden bg-brand-deck-bg flex items-center justify-center">
         {/* Gallery images. Each picture is its own small layer (not a
             full-screen one), zoomed about the centre of the screen, so a phone
@@ -657,7 +657,7 @@ export default function CapabilitiesDeck() {
       {/* ============================================================ */}
       <HorizontalStrip slideCount={6}>
         {/* Slide 1 — Hero */}
-        <Slide>
+        <Slide track="title" label="Title">
           <div className="absolute inset-0">
             <Image
               src="/images/capabilities/hero-hd.jpg"
@@ -705,7 +705,7 @@ export default function CapabilitiesDeck() {
         </Slide>
 
         {/* Slide 2 — Mission + Laurels */}
-        <Slide className="flex flex-col items-center justify-center px-6 py-24 md:py-0 md:px-10 lg:px-16">
+        <Slide track="mission" label="Mission" className="flex flex-col items-center justify-center px-6 py-24 md:py-0 md:px-10 lg:px-16">
           <div className="max-w-4xl text-center mb-12 md:mb-16">
             <p className="text-2xl md:text-3xl lg:text-4xl leading-relaxed text-brand-cream/90">
               We&rsquo;re a leading storytelling studio built on adventure and
@@ -730,7 +730,7 @@ export default function CapabilitiesDeck() {
         </Slide>
 
         {/* Slide 3 — Philosophy + Portfolio */}
-        <Slide className="flex items-center px-6 py-24 md:py-0 md:px-10 lg:px-16">
+        <Slide track="philosophy" label="Backroads Philosophy" className="flex items-center px-6 py-24 md:py-0 md:px-10 lg:px-16">
           <div className="flex flex-col md:flex-row gap-10 md:gap-12 lg:gap-16 w-full max-w-[1400px] mx-auto">
             <div className="flex-1 flex flex-col justify-center">
               <SectionLabel>Backroads Philosophy</SectionLabel>
@@ -774,7 +774,7 @@ export default function CapabilitiesDeck() {
         </Slide>
 
         {/* Slide 4 — Global Reach */}
-        <Slide>
+        <Slide track="reach" label="Global Reach">
           <div className="absolute inset-0">
             <Image
               src="/images/capabilities/global-reach-hd.jpg"
@@ -811,7 +811,7 @@ export default function CapabilitiesDeck() {
         </Slide>
 
         {/* Slide 5 — Team + Clients & Services */}
-        <Slide className="flex flex-col justify-center px-6 py-24 md:py-0 md:px-10 lg:px-16">
+        <Slide track="team" label="Team, Clients & Services" className="flex flex-col justify-center px-6 py-24 md:py-0 md:px-10 lg:px-16">
           <div className="max-w-[1200px] mx-auto w-full">
             <div className="mb-14">
               <SectionLabel>Meet the Creative Team</SectionLabel>
@@ -875,7 +875,7 @@ export default function CapabilitiesDeck() {
         </Slide>
 
         {/* Slide 6 — What We Do */}
-        <Slide>
+        <Slide track="best-at" label="What We're Best At">
           <div className="flex flex-col items-center justify-center min-h-svh md:min-h-0 md:h-full px-6 py-24 md:py-0 md:px-10 lg:px-16">
             <div className="max-w-5xl text-center">
               <SectionLabel>What We&rsquo;re Best At</SectionLabel>
@@ -933,7 +933,7 @@ export default function CapabilitiesDeck() {
       {/* ============================================================ */}
 
       {/* PAKA + BLURB (brand films) */}
-      <section className="min-h-svh md:h-svh flex items-center px-6 py-20 md:py-0 md:px-10 lg:px-16 bg-brand-deck-bg">
+      <section data-track-section="more-brand-films" data-track-label="More Brand Films" className="min-h-svh md:h-svh flex items-center px-6 py-20 md:py-0 md:px-10 lg:px-16 bg-brand-deck-bg">
         <div className="max-w-[1400px] mx-auto w-full">
           <SectionLabel>Featured Work &mdash; Brand Films</SectionLabel>
           <div className="flex flex-col md:flex-row gap-12 md:gap-10">
@@ -975,7 +975,7 @@ export default function CapabilitiesDeck() {
 
       {/* Searching for Amani (feature doc) */}
       {featureDocs[0] && (
-        <section className="min-h-svh flex items-center px-6 py-20 md:py-16 md:px-10 lg:px-16 bg-brand-deck-bg">
+        <section data-track-section="feature-docs" data-track-label="Feature Documentaries" className="min-h-svh flex items-center px-6 py-20 md:py-16 md:px-10 lg:px-16 bg-brand-deck-bg">
           <div className="flex flex-col md:flex-row md:items-center gap-8 md:gap-10 lg:gap-14 w-full max-w-[1400px] mx-auto">
             <div className="w-full md:flex-[1.2]">
               <div
@@ -1011,7 +1011,7 @@ export default function CapabilitiesDeck() {
       )}
 
       {/* CRUSOE AI + CANVA/WATERSHED (corporate) */}
-      <section className="min-h-svh md:h-svh flex items-center px-6 py-20 md:py-0 md:px-10 lg:px-16 bg-brand-deck-bg">
+      <section data-track-section="corporate" data-track-label="Corporate Films" className="min-h-svh md:h-svh flex items-center px-6 py-20 md:py-0 md:px-10 lg:px-16 bg-brand-deck-bg">
         <div className="max-w-[1400px] mx-auto w-full">
           <SectionLabel>Featured Work &mdash; Corporate Films</SectionLabel>
           <div className="flex flex-col md:flex-row gap-12 md:gap-10">
@@ -1052,7 +1052,7 @@ export default function CapabilitiesDeck() {
       </section>
 
       {/* Film & TV */}
-      <section className="min-h-svh md:h-svh flex flex-col justify-center px-6 py-20 md:py-0 md:px-10 lg:px-16 bg-brand-deck-bg">
+      <section data-track-section="film-tv" data-track-label="Film & TV" className="min-h-svh md:h-svh flex flex-col justify-center px-6 py-20 md:py-0 md:px-10 lg:px-16 bg-brand-deck-bg">
         <div className="max-w-[1300px] mx-auto w-full">
           <SectionLabel>Film &amp; TV</SectionLabel>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
@@ -1084,7 +1084,7 @@ export default function CapabilitiesDeck() {
       </section>
 
       {/* Recognitions */}
-      <section className="min-h-svh md:h-svh flex flex-col items-center justify-center px-6 py-20 md:py-0 md:px-10 lg:px-16 bg-brand-deck-bg">
+      <section data-track-section="recognitions" data-track-label="Recognitions" className="min-h-svh md:h-svh flex flex-col items-center justify-center px-6 py-20 md:py-0 md:px-10 lg:px-16 bg-brand-deck-bg">
           <div className="max-w-3xl w-full">
             <SectionLabel>Recognitions</SectionLabel>
             <div className="space-y-8">

@@ -163,7 +163,7 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
       </div>
 
       {/* Hero Section */}
-      <section ref={heroRef} className="relative h-svh flex items-center justify-center overflow-hidden">
+      <section ref={heroRef} data-track-section="title" data-track-label="Title" className="relative h-svh flex items-center justify-center overflow-hidden">
         {/* Background image with parallax */}
         <motion.div
           style={{ scale: heroScale }}
@@ -231,6 +231,8 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
 
       {/* Video Embed */}
       <motion.section
+        data-track-section="film"
+        data-track-label="Film"
         variants={sectionVariants}
         initial="hidden"
         whileInView="visible"
@@ -251,6 +253,8 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
 
       {/* The Story */}
       <motion.section
+        data-track-section="story"
+        data-track-label="The Story"
         variants={sectionVariants}
         initial="hidden"
         whileInView="visible"
@@ -277,6 +281,8 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
       {/* Frame Grabs Gallery */}
       {deck.frameGrabs && deck.frameGrabs.length > 0 && (
         <motion.section
+          data-track-section="frames"
+          data-track-label="Frame Grabs"
           variants={sectionVariants}
           initial="hidden"
           whileInView="visible"
@@ -306,6 +312,8 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
       {/* Why This Story Matters */}
       {deck.whyItMatters && (
         <motion.section
+          data-track-section="why"
+          data-track-label="Why This Story Matters"
           variants={sectionVariants}
           initial="hidden"
           whileInView="visible"
@@ -335,6 +343,8 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
       {/* The Team */}
       {deck.team.length > 0 && (
         <motion.section
+          data-track-section="team"
+          data-track-label="The Team"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -392,6 +402,8 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
       {/* Festival Selections — Laurels */}
       {deck.festivals.length > 0 && (
         <motion.section
+          data-track-section="festivals"
+          data-track-label="Festival Selections"
           variants={sectionVariants}
           initial="hidden"
           whileInView="visible"
@@ -421,6 +433,8 @@ export default function DeckPage({ deck, project }: DeckPageProps) {
 
       {/* CTA */}
       <motion.section
+        data-track-section="contact"
+        data-track-label="Call to Action"
         variants={sectionVariants}
         initial="hidden"
         whileInView="visible"

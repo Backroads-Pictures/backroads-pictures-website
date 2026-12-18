@@ -14,6 +14,8 @@ import PageTransitionProvider from "@/components/layout/PageTransition";
 import BrowserChrome from "@/components/layout/BrowserChrome";
 import DispatchSignup from "@/components/layout/DispatchSignup";
 import MotionProvider from "@/providers/MotionProvider";
+import SiteOnly from "@/components/layout/SiteOnly";
+import SiteAnalytics from "@/components/analytics/SiteAnalytics";
 import { themeScript } from "@/lib/theme";
 
 /* Inter for body text (a sans reading face; the brand's sans, Anzeigen Grotesk,
@@ -117,14 +119,19 @@ export default function RootLayout({
         <MotionProvider>
           <IntroProvider>
             <PageTransitionProvider>
-              <CustomCursor />
-              <IntroAnimation />
-              <Header />
+              <SiteOnly>
+                <CustomCursor />
+                <IntroAnimation />
+                <Header />
+              </SiteOnly>
               <ContentWrapper>{children}</ContentWrapper>
-              <FooterWrapper>
-                <Footer />
-              </FooterWrapper>
-              <DispatchSignup />
+              <SiteOnly>
+                <FooterWrapper>
+                  <Footer />
+                </FooterWrapper>
+                <DispatchSignup />
+              </SiteOnly>
+              <SiteAnalytics />
             </PageTransitionProvider>
           </IntroProvider>
         </MotionProvider>

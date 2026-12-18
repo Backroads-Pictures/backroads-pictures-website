@@ -9,6 +9,8 @@ export default function ContentWrapper({
 }) {
   const pathname = usePathname();
   const isDeck = pathname === "/capabilities";
+  /* The dashboard has no site header to clear */
+  if (pathname?.startsWith("/admin")) return <>{children}</>;
 
   return <div className={isDeck ? "" : "pt-20"}>{children}</div>;
 }

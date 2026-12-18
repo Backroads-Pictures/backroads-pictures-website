@@ -18,7 +18,8 @@ export default function robots(): MetadataRoute.Robots {
   }
 
   return {
-    rules: [{ userAgent: "*", allow: "/" }],
+    // The private dashboard and client deck links stay out of search
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/d/"] }],
     sitemap: absoluteUrl("/sitemap.xml"),
   };
 }
