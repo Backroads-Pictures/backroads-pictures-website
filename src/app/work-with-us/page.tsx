@@ -1,5 +1,5 @@
 import { getAllClients } from "@/lib/clients";
-import { getAllCaseStudies } from "@/lib/caseStudies";
+import { getAllCaseStudies, getCaseStudyRows } from "@/lib/caseStudies";
 import { HowWeWork } from "@/components/work-with-us/StudioIntro";
 import WorkWithUsHero from "@/components/work-with-us/WorkWithUsHero";
 import { CaseStudies, Testimonials } from "@/components/work-with-us/WorkWithUsSections";
@@ -19,16 +19,6 @@ export const metadata = pageMetadata({
 
 export default function WorkWithUsPage() {
   const studies = getAllCaseStudies();
-  const cards = studies.map(({ slug, partner, title, summary, imageSrc, imageAlt, logos, metrics }) => ({
-    slug,
-    partner,
-    title,
-    summary,
-    imageSrc,
-    imageAlt,
-    logos,
-    metrics,
-  }));
   const testimonials = studies
     .filter((s) => s.testimonial)
     .map((s) => ({
@@ -58,7 +48,7 @@ export default function WorkWithUsPage() {
       {/* In the field, in the edit — and the partners */}
       <HowWeWork clients={getAllClients()} />
 
-      <CaseStudies caseStudies={cards} />
+      <CaseStudies rows={getCaseStudyRows()} />
       <Testimonials items={testimonials} />
 
       {/* Press and awards, with sources */}

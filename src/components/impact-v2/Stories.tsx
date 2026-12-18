@@ -7,6 +7,7 @@ import type { Feature } from "@/data/impact-v2";
 import NumberTicker from "@/components/fancy/NumberTicker";
 import LetterSwap from "@/components/fancy/LetterSwap";
 import VideoPlayer from "@/components/video/VideoPlayer";
+import Gallery from "./Gallery";
 import { scrollToElement } from "./scroll";
 
 /*
@@ -177,6 +178,20 @@ function Index({
       </div>
     </div>
   );
+}
+
+/* The gallery: the story's own set if it has one, otherwise its extra
+   pictures and stills (never the header picture) */
+function galleryFor(f: Feature) {
+  if (f.gallery?.length) return f.gallery;
+  const seen = new Set([f.image.src]);
+  const out: { src: string; alt: string; position?: string }[] = [];
+  for (const g of [...f.secondary, ...f.stills.map((src) => ({ src, alt: "" }))]) {
+    if (seen.has(g.src)) continue;
+    seen.add(g.src);
+    out.push(g);
+  }
+  return out;
 }
 
 function Detail({
@@ -511,17 +526,27 @@ function Detail({
                   <p key={i}>{para}</p>
                 ))}
               </div>
-              <div className="mt-12 grid grid-cols-2 gap-2 md:gap-3">
-                {f.secondary.map((s, i) => (
-                  <div key={s.src} className={`relative aspect-[4/5] overflow-hidden ${i === 1 ? "mt-10 md:mt-20" : ""}`}>
-                    <Image src={s.src} alt={s.alt} fill sizes="(max-width: 767px) 50vw, 36vw" className="object-cover" />
-                  </div>
-                ))}
-              </div>
             </div>
           </motion.div>
         </AnimatePresence>
 
+      </div>
+
+      {/* More pictures, drifting past, edge to edge */}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={f.id}
+          className="-mx-6 mt-16 md:-mx-10 md:mt-20"
+          initial={still ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={still ? undefined : { opacity: 0 }}
+          transition={{ duration: 0.8, ease }}
+        >
+          <Gallery images={galleryFor(f)} label={`More from ${f.title}`} />
+        </motion.div>
+      </AnimatePresence>
+
+      <div className="mx-auto max-w-[1600px]">
         {/* On to the next */}
         <div className="mt-16 flex flex-wrap items-end justify-between gap-6 border-t border-brand-green/15 pt-8">
           <button type="button" onClick={onClose} className="tap-target text-[12px] uppercase tracking-[0.14em] text-brand-text-muted hover:text-brand-green">

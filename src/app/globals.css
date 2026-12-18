@@ -366,3 +366,18 @@ html.lenis {
 .lenis.lenis-smooth iframe {
   pointer-events: none;
 }
+
+/* Impact v2: the drifting gallery under each story */
+@keyframes gallery-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.gallery-track {
+  animation: gallery-drift var(--gallery-dur, 80s) linear infinite;
+  will-change: transform;
+}
+.gallery:hover .gallery-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .gallery { overflow-x: auto; }
+  .gallery-track { animation: none; }
+}

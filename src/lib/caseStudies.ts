@@ -49,3 +49,18 @@ export function getResolvedCaseStudy(slug: string): ResolvedCaseStudy | undefine
   const cs = getCaseStudy(slug);
   return cs ? resolve(cs) : undefined;
 }
+
+/* Rows for the case-study index (Work With Us): the hero picture first, then
+   the deck's stills, then the films' own frames */
+export function getCaseStudyRows() {
+  return getAllCaseStudies().map((cs) => ({
+    slug: cs.slug,
+    partner: cs.partner,
+    title: cs.title,
+    place: cs.where.place,
+    detail: cs.where.detail,
+    years: cs.years,
+    focus: cs.focus,
+    stills: [...new Set([cs.imageSrc, ...(cs.frames ?? []), ...cs.films.map((f) => f.thumbnailUrl)].filter(Boolean))],
+  }));
+}

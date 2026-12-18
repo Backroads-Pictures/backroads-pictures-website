@@ -76,6 +76,8 @@ export interface Feature {
   links: { label: string; href: string }[];
   image: Img;
   secondary: Img[];
+  /** The drifting gallery under the story (ar: width ÷ height, 3:2 if left out) */
+  gallery?: (Img & { ar?: number })[];
   /** Background for the feature's text: the page, or a deeper tone */
   tone: "page" | "ocean" | "forest" | "dusk";
   /** Shown in the draft notice */
@@ -292,6 +294,7 @@ export const features: Feature[] = [
       "Ocean stewardship",
     ],
     links: [
+      { label: "Explore the MPA campaign", href: "https://www.patagonia.com/marine-protected-areas.html" },
       {
         label: "Watch the film",
         href: "https://eu.patagonia.com/ee/en/stories/culture/community/daughter-of-the-sea/video-138299.html",
