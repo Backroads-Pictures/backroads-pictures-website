@@ -43,7 +43,7 @@ const recognitions = [
 
 export default function Recognitions() {
   return (
-    <section className="bg-brand-bg px-6 md:px-10 py-24 lg:py-32">
+    <section className="bg-brand-bg px-6 md:px-10 pt-24 pb-12 lg:pt-32 lg:pb-16">
       <div className="mx-auto max-w-[1600px]">
         <Reveal>
           <Eyebrow>Press &amp; awards</Eyebrow>

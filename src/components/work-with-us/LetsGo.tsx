@@ -9,7 +9,7 @@ const EMAIL = "info@backroadspictures.com";
 /* Closing call, centred */
 export function LetsGo() {
   return (
-    <section id="start" className="scroll-mt-20 bg-brand-bg px-6 py-28 md:px-10 md:py-40">
+    <section id="start" className="scroll-mt-20 bg-brand-bg px-6 pt-14 pb-28 md:px-10 md:pt-20 md:pb-40">
       <Reveal className="mx-auto flex max-w-5xl flex-col items-center text-center">
         <Pill tone="green">Let&rsquo;s go</Pill>
         <h2 className="mt-10 text-[clamp(2.75rem,6.4vw,6.5rem)] leading-[1.02] tracking-[-0.01em] text-brand-green [text-wrap:balance] font-[family-name:var(--font-garamond)]">
