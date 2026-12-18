@@ -11,7 +11,6 @@ import {
   features,
   focusAreas,
   heroSequence,
-  partnerLogos,
   philosophyImage,
   signature,
 } from "@/data/impact-v2";
@@ -21,6 +20,7 @@ import Stories from "@/components/impact-v2/Stories";
 import RegionMap from "@/components/impact-v2/RegionMap";
 import SmoothScroll from "@/components/impact-v2/SmoothScroll";
 import Signature from "@/components/impact-v2/Signature";
+import CapabilityList from "@/components/impact-v2/CapabilityList";
 import Approach from "@/components/impact-v2/Approach";
 import FocusTiles from "@/components/impact-v2/FocusTiles";
 import Fade from "@/components/impact-v2/Fade";
@@ -38,8 +38,8 @@ import UnderlineCenter from "@/components/fancy/UnderlineCenter";
  *
  *  01 Beyond the final frame        06 Where our curiosity takes us
  *  02 Why we make films              07 Working together (+ giving back)
- *  03 The signature statement        08 In good company
- *  04 Stories in motion (+ globe)    09 We go where the story takes us
+ *  03 The signature statement        08 We go where the story takes us
+ *  04 Stories in motion (+ globe)
  *  05 A film is a starting point
  */
 
@@ -230,27 +230,8 @@ export default function ImpactV2Page() {
             <Fade>
               <p className="text-[clamp(1.4rem,2.2vw,1.85rem)] font-medium tracking-[-0.03em] text-brand-green">What we do.</p>
             </Fade>
-            <div className="mt-6 border-t border-brand-green/15">
-              {capabilities.map((c) => (
-                <details key={c.title} className="group border-b border-brand-green/15">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-[19px] text-brand-green marker:hidden [&::-webkit-details-marker]:hidden">
-                    {c.title}
-                    <span
-                      aria-hidden
-                      className="text-[22px] leading-none text-brand-text-muted transition-transform duration-500 group-open:rotate-45"
-                    >
-                      +
-                    </span>
-                  </summary>
-                  <ul className="pb-6 text-[16px] leading-relaxed text-brand-text">
-                    {c.items.map((it) => (
-                      <li key={it} className="py-1">
-                        {it}
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              ))}
+            <div className="mt-6">
+              <CapabilityList items={capabilities} />
             </div>
             <Fade className="mt-10">
               <Link
@@ -301,38 +282,7 @@ export default function ImpactV2Page() {
         </div>
       </section>
 
-      {/* 08 — In good company */}
-      <section className="px-6 py-24 md:px-10 md:py-36" aria-labelledby="company-heading">
-        <div className="mx-auto max-w-[1600px]">
-          <div className="grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-16">
-            <Fade>
-              <p className={label}>Our partners</p>
-              <h2 id="company-heading" className={`mt-5 text-brand-green ${h2}`}>
-                In good company.
-              </h2>
-            </Fade>
-            <Fade as="p" className="max-w-md text-[18px] leading-relaxed text-brand-text md:pb-3" delay={0.15}>
-              We&rsquo;re proud to have worked alongside organizations dedicated to understanding, protecting and
-              improving the world we share.
-            </Fade>
-          </div>
-          <ul className="mt-16 grid grid-cols-2 items-center gap-x-10 gap-y-14 sm:grid-cols-3 md:mt-24 md:grid-cols-4 md:gap-x-16 md:gap-y-20">
-            {partnerLogos.map((l) => (
-              <li key={l.name} className="flex h-14 items-center justify-center md:h-16">
-                <Image
-                  src={l.src}
-                  alt={l.name}
-                  width={l.w}
-                  height={l.h}
-                  className={`w-auto max-w-[150px] object-contain opacity-70 grayscale brightness-0 transition-opacity duration-500 hover:opacity-100 dark:invert md:max-w-[180px] ${l.size}`}
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 09 — We go where the story takes us. We stay for what comes next. */}
+      {/* 08 — We go where the story takes us. We stay for what comes next. */}
       <section className="relative h-svh min-h-[620px] overflow-hidden supports-[height:100lvh]:h-lvh" aria-labelledby="closing-heading">
         <Image src={closingImage.src} alt={closingImage.alt} fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/25" aria-hidden />
