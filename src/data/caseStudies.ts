@@ -86,6 +86,11 @@ export interface CaseStudyData {
   title: string;
   /** One line for the cards */
   summary: string;
+  /** The index on /case-studies: where (a place, then its coordinates or a
+   *  count), when, and the issue in a few words */
+  where: { place: string; detail: string };
+  years: string;
+  focus: string;
   /** What the partner asked for */
   brief: string;
   /** How we made it */
@@ -135,6 +140,9 @@ export const caseStudies: CaseStudyData[] = [
       { src: "/images/case-studies/logos/patagonia.png", width: 1216, height: 240, displayHeight: 64 },
     ],
     title: "Daughter of the Sea",
+    where: { place: "Jeju & Mara Island", detail: "33°23′N 126°32′E" },
+    years: "2020–24",
+    focus: "Ocean protection",
     summary:
       "A film series for Patagonia's Marine Protected Areas campaign, led by the story of a woman who returns to Mara Island to dive with the haenyeo.",
     brief:
@@ -201,6 +209,9 @@ export const caseStudies: CaseStudyData[] = [
       { src: "/images/case-studies/logos/delta.png", width: 1552, height: 240, displayHeight: 40 },
     ],
     title: "The Passport Sessions",
+    where: { place: "Medellín & Los Angeles", detail: "2 cities" },
+    years: "2023–24",
+    focus: "Music & travel",
     summary: "A Webby Award-winning music and travel series made with Spotify and Delta.",
     brief:
       "Spotify was building a songwriter series to carry music across borders, and Delta wanted it on board. Together they asked us to develop, write and produce a social-first series for their in-flight partnership, one that would work as well on a seatback screen as in a social feed.",
@@ -258,6 +269,9 @@ export const caseStudies: CaseStudyData[] = [
     partner: "Rivers Are Life",
     logos: [{ src: "/images/case-studies/logos/rivers-are-life.png", width: 378, height: 160, displayHeight: 64 }],
     title: "Rivers Are Life",
+    where: { place: "The Nile to the Amazon", detail: "Rivers worldwide" },
+    years: "2023–24",
+    focus: "Rivers & livelihoods",
     summary:
       "Eight short documentaries about the people whose lives are bound to rivers, from the Nile to Baltimore.",
     brief:
@@ -324,6 +338,9 @@ export const caseStudies: CaseStudyData[] = [
       { src: "/images/case-studies/logos/conservation-international.png", width: 749, height: 240, displayHeight: 58 },
     ],
     title: "Children of Papua & Priceless Planet",
+    where: { place: "South Sorong & beyond", detail: "6 countries" },
+    years: "2023–26",
+    focus: "Forests & Indigenous guardianship",
     summary:
       "Children of Papua, a portrait of Indigenous forest guardians in South Sorong, and restoration stories from Colombia to Cambodia.",
     brief:
@@ -371,6 +388,9 @@ export const caseStudies: CaseStudyData[] = [
     partner: "Verra",
     logos: [{ src: "/images/case-studies/logos/verra.png", width: 652, height: 240, displayHeight: 50 }],
     title: "Impact Campaign Films",
+    where: { place: "Ten countries", detail: "9 projects" },
+    years: "2024–25",
+    focus: "Climate & community",
     summary:
       "Films for Verra's impact campaigns, meeting the people behind certified climate and community projects.",
     brief:

@@ -15,29 +15,24 @@ export type Img = { src: string; alt: string; position?: string; /** Photographe
 /* 01 — the opening sequence: shots that linger, one after another */
 export const heroSequence: Img[] = [
   {
-    src: "/images/work/searching-for-amani/walking-into-smoke.jpg",
-    alt: "Two figures walk across a dry Kenyan plain toward a rising column of smoke",
-    position: "50% 60%",
+    src: "/images/impact/headers/amani-camera.jpg",
+    alt: "A boy in a white school shirt lifts a camera to his eye as wildfire smoke rises behind him",
+    position: "62% 50%",
   },
   {
-    src: "/images/impact/banner-haenyeo.jpg",
-    alt: "Two haenyeo divers among the kelp off Jeju",
-    position: "50% 40%",
+    src: "/images/impact/headers/juma-red-paint.jpg",
+    alt: "Juma Xipaia in the forest, a band of red paint across her eyes",
+    position: "58% 45%",
   },
   {
-    src: "/images/capabilities/framegrabs/global-citizen/frame-16.jpg",
-    alt: "A woman stands in an Amazonian river at sunset, water running from her hands",
-    position: "50% 50%",
-  },
-  {
-    src: "/images/work/light-in-the-lagoon-canoe.jpg",
-    alt: "A lone paddler in a red canoe on misty water at first light",
+    src: "/images/impact/headers/haenyeo-kelp.jpg",
+    alt: "Two haenyeo in black wetsuits work through a bed of golden kelp",
     position: "50% 55%",
   },
   {
-    src: "/images/work/searching-for-amani/safari-truck.jpg",
-    alt: "A filmmaker and a young man clasp hands across the seats of a safari truck",
-    position: "50% 45%",
+    src: "/images/impact/headers/lagoon-oyster-reef.jpg",
+    alt: "From above, rows of oyster restoration cages in the shallows of the Indian River Lagoon",
+    position: "50% 50%",
   },
 ];
 
@@ -96,6 +91,10 @@ export interface Feature {
   place: string;
   issue: string;
   stills: string[];
+  /** The partner's logo, shown beside "With" (h: a height class set by eye) */
+  partnerLogo?: { src: string; w: number; h: number; size: string };
+  /** Where the films were shown, with pictures from the night */
+  screened?: { label: string; images: Img[] };
   /** The films themselves, played in the story */
   films: { title: string; videoId: string; videoHash?: string; poster?: string }[];
 }
@@ -184,11 +183,13 @@ export const features: Feature[] = [
     focus: ["Indigenous leadership", "Forest conservation", "Climate action"],
     title: "Protect the Amazon",
     partner: "Global Citizen",
+    partnerLogo: { src: "/images/brands/global-citizen.svg", w: 120, h: 46, size: "h-8" },
     kicker: "The people protecting the Amazon.",
     body: [
       "Across the Brazilian Amazon, Indigenous leaders are confronting some of the most powerful economic and political forces shaping the future of the rainforest.",
       "In the lead-up to COP30, we traveled across the region with Global Citizen to document the lives and work of the people leading that fight, including Juma Xipaia and Luene Karipuna.",
       "Their stories became part of Global Citizen Festival: Amazônia in Belém, bringing the experiences of frontline communities to an international audience at a critical moment for the future of the Amazon.",
+      "The films also played at Global Citizen Live: Rio de Janeiro, carrying their voices to a festival crowd beneath Sugarloaf Mountain.",
     ],
     highlightsLabel: "Global Citizen campaign outcomes",
     figures: [
@@ -234,6 +235,20 @@ export const features: Feature[] = [
       "/images/capabilities/framegrabs/global-citizen/frame-16.jpg",
       "/images/capabilities/framegrabs/global-citizen/frame-11.jpg",
     ],
+    screened: {
+      label: "Played at Global Citizen Live: Rio de Janeiro",
+      images: [
+        {
+          src: "/images/impact/headers/gc-live-rio-day.jpg",
+          alt: "The Global Citizen Live stage in Rio de Janeiro at golden hour, the crowd in front and Sugarloaf Mountain behind",
+          position: "40% 50%",
+        },
+        {
+          src: "/images/impact/headers/gc-live-rio-night.jpg",
+          alt: "Flames rise either side of the Global Citizen Live stage at night as the crowd films on their phones",
+        },
+      ],
+    },
     films: [
       { title: "Juma Xipaia", videoId: "1143287153", videoHash: "25c662ea41", poster: "/images/capabilities/work-hd/gc-juma.jpg" },
       {
@@ -262,6 +277,7 @@ export const features: Feature[] = [
     focus: ["Mental health", "Cultural heritage", "Ocean connection"],
     title: "Daughter of the Sea",
     partner: "Patagonia",
+    partnerLogo: { src: "/images/impact/logos/patagonia.png", w: 2330, h: 460, size: "h-[1.15rem]" },
     kicker: "Finding her way home.",
     body: [
       "When Jaeyoun Kim returns to Jeju Island after struggling with depression in Seoul, she follows her mother and grandmother into the cold waters of the Korean Strait.",
@@ -301,7 +317,6 @@ export const features: Feature[] = [
     issue: "Ocean & mental health",
     stills: [
       "/images/case-studies/frames/patagonia/frame-16.jpg",
-      "/images/case-studies/frames/patagonia/frame-03.jpg",
       "/images/case-studies/frames/patagonia/frame-12.jpg",
       "/images/case-studies/frames/patagonia/frame-15.jpg",
       "/images/case-studies/frames/patagonia/frame-02.jpg",
@@ -551,6 +566,7 @@ export const partnerLogos: { name: string; src: string; w: number; h: number; si
 const amazonPlaces: ImpactPlace[] = [
   { name: "Belém, Brazil", film: "Protect the Amazon", lat: -1.46, lng: -48.49, side: "left" },
   { name: "Oiapoque, Brazil", film: "Protect the Amazon", lat: 3.84, lng: -51.83, side: "right" },
+  { name: "Rio de Janeiro, Brazil", film: "Protect the Amazon", lat: -22.91, lng: -43.17, side: "right" },
 ];
 
 /* Only the four stories' places are on the globe; each opens its story */
