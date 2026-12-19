@@ -17,9 +17,12 @@ interface ProjectCardProps {
   hasDeck?: boolean;
   /** Small tile: no title overlay, smaller play button, no rounded corners */
   compact?: boolean;
+  /** First cards on screen when the page opens: "priority" for the very first
+      (usually the biggest thing on a phone screen), "eager" for the rest of the top row */
+  load?: "priority" | "eager";
 }
 
-export default function ProjectCard({ project, hasDeck, compact = false }: ProjectCardProps) {
+export default function ProjectCard({ project, hasDeck, compact = false, load }: ProjectCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
   /* Phones can't hover, so the title and shade stay on */
@@ -169,6 +172,8 @@ export default function ProjectCard({ project, hasDeck, compact = false }: Proje
         className={`object-cover transition-opacity duration-250 ease-out ${showVideo ? "opacity-0" : "opacity-100"}`}
         style={{ transform: thumbTransform }}
         sizes="(max-width: 768px) 100vw, 33vw"
+        priority={load === "priority"}
+        {...(load === "eager" ? { loading: "eager" as const } : {})}
         /* Vimeo stills come straight from Vimeo at the width needed; our own
            covers go through image optimisation (sized, modern formats) */
         {...(isVimeoThumb(project.thumbnailUrl) ? { loader: vimeoThumbLoader } : {})}

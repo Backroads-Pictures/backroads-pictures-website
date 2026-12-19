@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type VimeoPlayer from "@vimeo/player";
-import { vimeoThumbLoader } from "@/lib/imageLoaders";
+import { isVimeoThumb, vimeoThumbLoader } from "@/lib/imageLoaders";
 
 /* The 2024 site reel, behind the home hero */
 const DEFAULT_VIDEO_ID = "985870393";
@@ -46,15 +46,37 @@ export default function HeroVideo({
   const visibleRef = useRef(true);
   const pausedRef = useRef(paused);
 
-  /* Quality is decided on the device (after mount) */
+  /* Quality is decided on the device (after mount). The player is a whole
+     second web page with its own scripts, so it starts only once this page has
+     loaded and the browser is idle: on a phone it would otherwise compete with
+     the still, the fonts and the page's own scripts. The still covers the wait. */
   useEffect(() => {
     const narrow = window.matchMedia("(max-width: 767px)").matches;
-    setSrc(
-      `https://player.vimeo.com/video/${videoId}?${hash ? `h=${hash}&` : ""}background=1&autoplay=1&loop=1&muted=1&dnt=1&quality=${
-        narrow ? "720p" : "auto"
-      }`
-    );
-  }, [videoId, hash]);
+    const url = `https://player.vimeo.com/video/${videoId}?${hash ? `h=${hash}&` : ""}background=1&autoplay=1&loop=1&muted=1&dnt=1&quality=${
+      narrow ? "720p" : "auto"
+    }`;
+    let cancelled = false;
+    let idle: number | undefined;
+    let timer: number | undefined;
+    const start = () => {
+      if (!cancelled) setSrc(url);
+    };
+    const whenIdle = () => {
+      // Safari has no requestIdleCallback: a short wait after load does the same job
+      if (typeof window.requestIdleCallback === "function") idle = window.requestIdleCallback(start, { timeout: 1500 });
+      else timer = window.setTimeout(start, 300);
+    };
+    /* Without a still there's nothing to wait behind, so start straight away */
+    if (!poster) start();
+    else if (document.readyState === "complete") whenIdle();
+    else window.addEventListener("load", whenIdle, { once: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", whenIdle);
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
+  }, [videoId, hash, poster]);
 
   /* Play only while the hero is on screen (and not held) */
   const sync = useCallback(() => {
@@ -99,7 +121,8 @@ export default function HeroVideo({
       {poster && (
         <Image
           src={poster}
-          loader={vimeoThumbLoader}
+          /* Vimeo stills come from Vimeo at the width needed; our own go through image optimisation */
+          {...(isVimeoThumb(poster) ? { loader: vimeoThumbLoader } : {})}
           alt=""
           fill
           priority

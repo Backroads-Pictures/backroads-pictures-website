@@ -79,7 +79,8 @@ export default function WorkWithUsHero() {
     >
       {/* The 2026 reel is 2.39:1 inside a 16:9 file; sized as a touch wider
           so the soft edges of its bars never peek in */}
-      <HeroVideo videoId={VIMEO_ID} hash={VIMEO_HASH} pictureRatio={2.5} paused={open} />
+      {/* The reel's cover still shows at once, so the hero isn't black while the reel loads */}
+      <HeroVideo videoId={VIMEO_ID} hash={VIMEO_HASH} poster="/images/reel-cover.jpg" pictureRatio={2.5} paused={open} />
       <div
         className={`absolute inset-0 z-[1] bg-gradient-to-t from-black/75 via-black/30 to-black/40 transition-opacity duration-700 ease-out ${
           open ? "opacity-0" : "opacity-100"
@@ -97,9 +98,9 @@ export default function WorkWithUsHero() {
             Work with us
           </h1>
         </div>
-        <div
-          className="[--rise:30px] animate-[rise_1s_cubic-bezier(0.16,1,0.3,1)_0.35s_both] motion-reduce:animate-none mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
-        >
+        <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          {/* The line is there from the first paint (the title and button rise in): it's
+              the page's first content, which browsers and Google time the page by */}
           <p className="max-w-xl text-lg md:text-[20px] font-light leading-[1.6] text-brand-cream/85">
             A creative studio for branded documentary and impact storytelling.
           </p>
@@ -109,7 +110,7 @@ export default function WorkWithUsHero() {
             tabIndex={open ? -1 : 0}
             aria-controls="wwu-reel"
             aria-expanded={open}
-            className="tap-target group inline-flex items-center gap-3 self-start md:self-auto text-[12px] uppercase tracking-[0.14em] font-medium text-brand-cream"
+            className="[--rise:30px] animate-[rise_1s_cubic-bezier(0.16,1,0.3,1)_0.35s_both] motion-reduce:animate-none tap-target group inline-flex items-center gap-3 self-start md:self-auto text-[12px] uppercase tracking-[0.14em] font-medium text-brand-cream"
           >
             <UnderlineCenter>Watch the reel</UnderlineCenter>
             <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>

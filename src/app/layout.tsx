@@ -15,6 +15,7 @@ import BrowserChrome from "@/components/layout/BrowserChrome";
 import DispatchSignup from "@/components/layout/DispatchSignup";
 import MotionProvider from "@/providers/MotionProvider";
 import { themeScript } from "@/lib/theme";
+import { introScript } from "@/lib/intro";
 
 /* Inter for body text (a sans reading face; the brand's sans, Anzeigen Grotesk,
    is a headline cut). ITC Garamond for serif accents, Anzeigen Grotesk for
@@ -103,6 +104,7 @@ export default function RootLayout({
         {/* Phone browser-bar tint; the script below and BrowserChrome keep it matching the page */}
         <meta name="theme-color" content="#ede5d5" suppressHydrationWarning />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
         {/* Films play from Vimeo: open those connections before the first hover or click */}
         <link rel="preconnect" href="https://player.vimeo.com" />
         <link rel="preconnect" href="https://i.vimeocdn.com" />

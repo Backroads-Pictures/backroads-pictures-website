@@ -7,6 +7,7 @@ import {
   useEffect,
   useCallback,
 } from "react";
+import { INTRO_KEY } from "@/lib/intro";
 
 interface IntroContextType {
   hasPlayed: boolean;
@@ -36,10 +37,21 @@ export default function IntroProvider({
   const [isAnimating, setIsAnimating] = useState(false);
   const [introResolved, setIntroResolved] = useState(false);
 
-  // After mount, check sessionStorage and trigger intro if needed
+  // After mount, check sessionStorage and trigger intro if needed.
+  // It plays only when a visit starts on the home page: someone opening a deck,
+  // a case study or a film from a link goes straight to it, and the intro
+  // doesn't come back later in that visit.
   useEffect(() => {
-    const played =
-      sessionStorage.getItem("backroads-intro-played") === "true";
+    let played = true;
+    try {
+      played = sessionStorage.getItem(INTRO_KEY) === "true";
+      if (!played && window.location.pathname !== "/") {
+        sessionStorage.setItem(INTRO_KEY, "true");
+        played = true;
+      }
+    } catch {}
+    // No intro: lift the early cover the head script may have set
+    if (played) document.documentElement.removeAttribute("data-intro");
     const frame = requestAnimationFrame(() => {
       if (!played) {
         setHasPlayed(false);
@@ -53,7 +65,9 @@ export default function IntroProvider({
   const completeIntro = useCallback(() => {
     setIsAnimating(false);
     setHasPlayed(true);
-    sessionStorage.setItem("backroads-intro-played", "true");
+    try {
+      sessionStorage.setItem(INTRO_KEY, "true");
+    } catch {}
   }, []);
 
   return (

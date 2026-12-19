@@ -75,9 +75,14 @@ export default function WorkPage({ projectsBySection, deckSlugs = [] }: WorkPage
             animate="show"
             exit="exit"
           >
-            {projects.map((project) => (
+            {projects.map((project, i) => (
               <motion.div key={project.id} variants={cardVariants}>
-                <ProjectCard project={project} hasDeck={deckSlugs.includes(project.slug)} />
+                <ProjectCard
+                  project={project}
+                  hasDeck={deckSlugs.includes(project.slug)}
+                  // The top row is on screen as the page opens, so it shouldn't wait to be lazy-loaded
+                  load={i === 0 ? "priority" : i < 3 ? "eager" : undefined}
+                />
               </motion.div>
             ))}
           </motion.div>

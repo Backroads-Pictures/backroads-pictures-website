@@ -319,7 +319,8 @@ export default function PeopleSlider() {
                   : "(min-width: 1024px) 60vw, (min-width: 640px) 70vw, 92vw"
               }
               className="object-cover pointer-events-none"
-              priority={i < 2}
+              // Near the bottom of About: the first two load early but behind the hero
+              {...(i < 2 ? { loading: "eager" as const, fetchPriority: "low" as const } : {})}
             />
           </div>
         ))}

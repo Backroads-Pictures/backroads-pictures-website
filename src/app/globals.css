@@ -381,3 +381,26 @@ html.lenis {
   .gallery { overflow-x: auto; }
   .gallery-track { animation: none; }
 }
+
+/* The logo intro's opening frame from the very first paint (a visit starting on
+   the home page; html[data-intro] is set by introScript in <head>). The intro
+   itself takes over once scripts run; if they never do, it steps aside after 5s. */
+html[data-intro="pending"] .intro-precover {
+  display: flex;
+  animation: intro-cover-fallback 0s linear 5s forwards;
+}
+@keyframes intro-cover-fallback {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes intro-logo {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

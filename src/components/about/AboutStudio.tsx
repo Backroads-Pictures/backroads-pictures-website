@@ -75,7 +75,9 @@ function GlacierScene({ alaska, animate }: { alaska: React.ReactNode; animate: b
             src="/images/about/glacier-landing-peter-goetz-square.jpg"
             alt="A ski plane landed on a glacier in Alaska, with three people standing beside it"
             fill
-            priority
+            // Far down the page: fetched early so it's ready on arrival, but after the hero
+            loading="eager"
+            fetchPriority="low"
             quality={80}
             sizes="(min-width: 768px) 1px, 140vw"
             className="object-cover object-[70%_50%] md:hidden"
@@ -84,7 +86,8 @@ function GlacierScene({ alaska, animate }: { alaska: React.ReactNode; animate: b
             src="/images/about/glacier-landing-peter-goetz-hd.jpg"
             alt="A ski plane landed on a glacier in Alaska, with three people standing beside it"
             fill
-            priority
+            loading="eager"
+            fetchPriority="low"
             quality={80}
             sizes="(min-width: 768px) 100vw, 1px"
             className="hidden object-cover object-[50%_72%] md:block"
