@@ -1,64 +1,95 @@
 import { getFounders, getTeamMembers } from "@/lib/team";
 import AboutHero from "@/components/about/AboutHero";
 import AboutIntro from "@/components/about/AboutIntro";
-import Laurels from "@/components/home/Laurels";
-import ScrollLaurels from "@/components/about/ScrollLaurels";
+import Recognition from "@/components/about/Recognition";
+import AboutApproach from "@/components/about/AboutApproach";
+import GlobalProduction from "@/components/about/GlobalProduction";
 import GlobeWrapper from "@/components/about/GlobeWrapper";
 import Philosophy from "@/components/about/Philosophy";
 import PeopleSlider from "@/components/about/PeopleSlider";
+import AboutTeam from "@/components/about/AboutTeam";
 import AboutStudio from "@/components/about/AboutStudio";
-import TeamGrid from "@/components/about/TeamGrid";
+import FounderStory from "@/components/about/FounderStory";
 import AboutClosing from "@/components/about/AboutClosing";
-import { pageMetadata } from "@/lib/seo";
+import { absoluteUrl, orgRef, pageMetadata } from "@/lib/seo";
+
+/*
+ * /about, in the order of Peter's About Page Copy brief (Dec 2026):
+ *  01 Stay curious                 06 Our philosophy
+ *  02 Who we are                   07 Faces from the Backroads
+ *  03 Awards & festival recognition 08 The company we keep (+ Friends in the field)
+ *  04 Documentary at heart         09 Born in Alaska (the founder's story, in brief)
+ *  05 At home in unfamiliar places 10 Let's see where this takes us
+ */
 
 export const metadata = pageMetadata({
-  title: "About Backroads Pictures | Independent Documentary Studio",
+  title: "About Backroads Pictures | Documentary Film Studio",
   absoluteTitle: true,
   description:
-    "Founded in 2016 by Peter Goetz and Kevin Hoban, Backroads Pictures makes character-driven documentary and branded films with filmmakers worldwide.",
+    "Backroads Pictures is an independent creative documentary studio and global production company creating award-winning films, original series and branded entertainment.",
   path: "/about",
+  shareTitle: "Backroads Pictures | Stay Curious",
+  shareDescription:
+    "Meet the filmmakers behind Backroads Pictures and discover the people, places and experiences that shape our work around the world.",
 });
 
 export default function AboutPage() {
-  const founders = getFounders();
-  const team = getTeamMembers();
-  const allMembers = [...founders, ...team];
+  // Current leadership and team as the company's people; Kevin Hoban stays a
+  // founder (in the site-wide Organization data), and independent
+  // collaborators aren't listed as staff
+  const staff = [...getFounders(), ...getTeamMembers()];
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    url: absoluteUrl("/about"),
+    name: "About Backroads Pictures",
+    about: orgRef,
+    mainEntity: {
+      ...orgRef,
+      employee: staff.map((m) => ({
+        "@type": "Person",
+        name: m.name,
+        jobTitle: m.role,
+        url: m.bio ? absoluteUrl(`/${m.id}`) : undefined,
+        sameAs: m.linkedin ? [m.linkedin] : undefined,
+      })),
+    },
+  };
 
   return (
     <main className="min-h-svh">
-      {/* Hero — tagline + mission */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      {/* 01 Stay curious. */}
       <AboutHero />
 
-      {/* Who we are — studio introduction */}
+      {/* 02 Who we are */}
       <AboutIntro />
 
-      {/* Award Laurels — slide up on scroll */}
-      <ScrollLaurels>
-        <Laurels />
-      </ScrollLaurels>
+      {/* 03 Awards & festival recognition */}
+      <Recognition />
 
-      {/* Our Story — every country we've worked in, ending on Alaska */}
-      <AboutStudio />
+      {/* 04 Our approach */}
+      <AboutApproach />
 
-      {/* Globe — scroll-driven 3D animation */}
+      {/* 05 Global production: the copy, then the globe */}
+      <GlobalProduction />
       <GlobeWrapper />
 
-      {/* Our Philosophy — scroll gradient text */}
+      {/* 06 Our philosophy */}
       <Philosophy />
 
-      {/* The people — portraits in a looping scale slider */}
+      {/* 07 Faces from the Backroads */}
       <PeopleSlider />
 
-      {/* Team — the About page ends on the faces of Backroads.
-          (Behind the scenes, capabilities and press live on Work With Us.) */}
-      <section className="px-6 pt-16 pb-24 md:px-10 lg:pt-24 lg:pb-32 bg-brand-bg">
-        <div className="mx-auto max-w-[1600px]">
-          <h2 className="text-center text-[12px] uppercase tracking-[0.14em] text-brand-text-muted mb-10">Our team</h2>
-          <TeamGrid members={allMembers} variant="row" />
-        </div>
-      </section>
+      {/* 08 The company we keep, and friends in the field */}
+      <AboutTeam />
 
-      {/* Closing line + Work with us */}
+      {/* 09 The founder's story: the glacier, then the story in brief */}
+      <AboutStudio />
+      <FounderStory />
+
+      {/* 10 Let's see where this takes us. */}
       <AboutClosing />
     </main>
   );

@@ -103,7 +103,7 @@ function GlacierScene({ alaska, animate }: { alaska: React.ReactNode; animate: b
           animate={{ color: FLOUR }}
           transition={{ duration: 0.5, delay: 0.25 }}
         >
-          Our story
+          The founder&rsquo;s story
         </motion.p>
         <div className="absolute top-[8.5rem] md:top-[10.5rem]">
           <Heading tone="cream">
@@ -280,7 +280,7 @@ export default function AboutStudio() {
 
   if (reduce) {
     return (
-      <section className="relative h-[100svh] min-h-[640px] overflow-hidden" aria-label="Our story">
+      <section className="relative h-[100svh] min-h-[640px] overflow-hidden" aria-label="The founder's story">
         <h2 className="sr-only">Born in Alaska</h2>
         <GlacierScene animate={false} alaska={<span style={{ color: FLOUR }}>Alaska</span>} />
       </section>
@@ -292,13 +292,13 @@ export default function AboutStudio() {
       ref={sectionRef}
       className="relative bg-brand-bg"
       style={{ height: `${100 + PINNED_VH}vh` }}
-      aria-label="Our story"
+      aria-label="The founder's story"
     >
       <div className="sticky top-0 h-svh overflow-hidden">
         <div className="mx-auto h-full max-w-[1600px] px-6 md:px-10">
           {!titled ? (
             <>
-              <Eyebrow className="absolute top-24 md:top-28">Our story</Eyebrow>
+              <Eyebrow className="absolute top-24 md:top-28">The founder&rsquo;s story</Eyebrow>
               <h2 className="sr-only">Born in Alaska</h2>
               {/* The stream */}
               <div

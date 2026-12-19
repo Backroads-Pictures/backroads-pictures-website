@@ -3,6 +3,7 @@ import { getAllProjects } from "@/lib/projects";
 import { getAllCaseStudies } from "@/lib/caseStudies";
 import { getDeckSlugs } from "@/lib/decks";
 import { absoluteUrl } from "@/lib/seo";
+import { getFounders, getTeamMembers } from "@/lib/team";
 
 /* /sitemap.xml — every public page, for Search Console and Bing (guide item 14). */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -19,6 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/work", 0.9, "weekly"),
     page("/work-with-us", 0.9),
     page("/about", 0.8),
+    page("/our-story", 0.6, "yearly"),
+    ...[...getFounders(), ...getTeamMembers()].filter((m) => m.bio).map((m) => page(`/${m.id}`, 0.5, "yearly")),
     page("/directors", 0.7),
     page("/clients", 0.5),
     page("/case-studies", 0.8),

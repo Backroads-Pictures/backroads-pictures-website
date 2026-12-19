@@ -1,11 +1,10 @@
 "use client";
 
-import { useCallback, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import type { TeamMember } from "@/types";
 import { LinkedInIcon } from "@/components/ui/SocialIcons";
-import TeamBio from "./TeamBio";
 
 interface TeamGridProps {
   members: TeamMember[];
@@ -38,9 +37,19 @@ const initials = (name: string) =>
     .slice(0, 2)
     .toUpperCase();
 
+/* The portrait, linked to the bio page when there is one */
+function PhotoLink({ href, label, children }: { href?: string; label: string; children: React.ReactNode }) {
+  const cls = "relative mb-3 block aspect-[3/4] overflow-hidden bg-brand-card";
+  return href ? (
+    <Link href={href} aria-label={label} className={cls}>
+      {children}
+    </Link>
+  ) : (
+    <div className={cls}>{children}</div>
+  );
+}
+
 export default function TeamGrid({ members, variant }: TeamGridProps) {
-  const [open, setOpen] = useState<TeamMember | null>(null);
-  const close = useCallback(() => setOpen(null), []);
   // The row is centred: fixed-width cards (a fifth of the row on desktop) that wrap
   const layout =
     variant === "row"
@@ -71,17 +80,14 @@ export default function TeamGrid({ members, variant }: TeamGridProps) {
             variants={itemVariants}
             className={`group ${itemWidth}`}
           >
-            {/* Photo (opens the bio, if there is one) */}
-            <div
-              className={`relative overflow-hidden bg-brand-card mb-3 aspect-[3/4] ${hasBio ? "cursor-pointer" : ""}`}
-              onClick={hasBio ? () => setOpen(member) : undefined}
-            >
+            {/* Photo: black and white, colour on hover; it opens the bio page, if there is one */}
+            <PhotoLink href={hasBio ? `/${member.id}` : undefined} label={`${member.name}, biography`}>
               {member.photoUrl ? (
                 <Image
                   src={member.photoUrl}
                   alt={member.name}
                   fill
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="object-cover grayscale transition-[transform,filter] duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0"
                   sizes={
                     variant === "row"
                       ? "(max-width: 640px) 100vw, (max-width: 768px) 66vw, 40vw"
@@ -103,7 +109,7 @@ export default function TeamGrid({ members, variant }: TeamGridProps) {
                   </span>
                 </div>
               )}
-            </div>
+            </PhotoLink>
 
             {/* Info: the LinkedIn icon sits beside the name, so the role has the card's full width */}
             <div className="flex items-start justify-between gap-3">
@@ -126,20 +132,18 @@ export default function TeamGrid({ members, variant }: TeamGridProps) {
               {member.role}
             </p>
             {hasBio && (
-              <button
-                type="button"
-                onClick={() => setOpen(member)}
-                aria-haspopup="dialog"
-                className="tap-target mt-2 text-[11px] uppercase tracking-[0.12em] text-brand-green/70 underline decoration-brand-green/30 underline-offset-4 transition-colors duration-300 hover:text-brand-green hover:decoration-brand-green"
+              <Link
+                href={`/${member.id}`}
+                aria-label={`Read ${member.name}'s bio`}
+                className="tap-target mt-2 inline-block text-[11px] uppercase tracking-[0.12em] text-brand-green/70 underline decoration-brand-green/30 underline-offset-4 transition-colors duration-300 hover:text-brand-green hover:decoration-brand-green"
               >
                 Read bio
-              </button>
+              </Link>
             )}
           </motion.div>
         );
       })}
     </motion.div>
-    <TeamBio member={open} onClose={close} />
     </>
   );
 }

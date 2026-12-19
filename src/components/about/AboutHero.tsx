@@ -42,11 +42,11 @@ export default function AboutHero() {
       <h1
         className="animate-[rise_1.1s_cubic-bezier(0.16,1,0.3,1)_0.3s_both] motion-reduce:animate-none absolute left-6 bottom-8 md:bottom-auto md:left-10 md:top-[3.5vw] text-[clamp(3rem,14vw,5rem)] md:text-[4.6vw] leading-[0.84] uppercase text-brand-cream md:text-brand-green font-[family-name:var(--font-anzeigen)]"
       >
-        Explore,{" "}
+        {/* The page's main heading for search and screen readers; the photo carries the rest */}
+        <span className="sr-only">About Backroads Pictures: </span>
+        Stay
         <br />
-        connect,{" "}
-        <br />
-        protect
+        curious.
       </h1>
     </section>
   );

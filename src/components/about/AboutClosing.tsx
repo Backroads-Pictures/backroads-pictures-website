@@ -7,10 +7,14 @@ export default function AboutClosing() {
       <div className="mx-auto max-w-[1600px] border-t border-brand-green/15 pt-14 md:pt-20">
         <Reveal className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-8">
-            <Heading>We believe storytelling has the power to change the world</Heading>
+            <Heading>
+              Let&rsquo;s see where
+              <br />
+              this takes us.
+            </Heading>
           </div>
           <div className="md:col-span-4 md:col-start-9 flex flex-col items-start justify-end gap-5">
-            <CtaLink href="/work-with-us">Work with us</CtaLink>
+            <CtaLink href="/work-with-us#start">Start a conversation</CtaLink>
           </div>
         </Reveal>
         <Reveal delay={0.1}>

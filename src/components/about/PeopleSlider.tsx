@@ -17,7 +17,14 @@ import { Eyebrow, Heading, Lede, Reveal } from "@/components/work-with-us/parts"
  * Arrows, arrow keys, a click on a smaller portrait, or a swipe also move it.
  */
 
-type Person = { src: string; alt: string; ratio: number };
+/* A living archive: add each portrait's caption (name, place, film) as we
+   have it; a portrait without one simply shows none */
+type Person = {
+  src: string;
+  alt: string;
+  ratio: number;
+  caption?: { name?: string; location?: string; film?: string };
+};
 
 const PEOPLE: Person[] = [
   { src: "/images/about/people/person-01.jpg", ratio: 0.667, alt: "An elder in a red headscarf and neckerchief" },
@@ -260,12 +267,12 @@ export default function PeopleSlider() {
           <div className="grid gap-5 lg:grid-cols-12 lg:gap-8 lg:items-center">
             <div className="lg:col-span-7">
               <Heading size="md">
-                <span id="people-heading">Faces from the backroads</span>
+                <span id="people-heading">Faces from the Backroads.</span>
               </Heading>
             </div>
             <Lede className="lg:col-span-5">
-              Weavers, fishers, farmers and elders. The people who let us into their lives, and
-              whose stories we were trusted to carry.
+              We&rsquo;ve traveled a long way to discover that the best part of going anywhere is getting to know
+              the people who live there.
             </Lede>
           </div>
         </Reveal>
@@ -299,7 +306,7 @@ export default function PeopleSlider() {
             ref={(el) => {
               cardRefs.current[i] = el;
             }}
-            className="absolute left-0 bottom-0 overflow-hidden bg-brand-card cursor-pointer opacity-0"
+            className="group absolute left-0 bottom-0 overflow-hidden bg-brand-card cursor-pointer opacity-0"
             onClick={() => {
               if (dragged.current) return;
               const s = mod(i - Math.round(target.current) + 1, COUNT) - 1;
@@ -322,19 +329,37 @@ export default function PeopleSlider() {
               // Near the bottom of About: the first two load early but behind the hero
               {...(i < 2 ? { loading: "eager" as const, fetchPriority: "low" as const } : {})}
             />
+            {person.caption && (
+              <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent px-4 pb-3.5 pt-10 text-[#ebe4d9] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                {person.caption.name && (
+                  <span className="block text-[12px] font-medium uppercase tracking-[0.12em]">{person.caption.name}</span>
+                )}
+                {person.caption.location && <span className="block text-[13px]">{person.caption.location}</span>}
+                {person.caption.film && <span className="block text-[13px] italic opacity-85">{person.caption.film}</span>}
+              </span>
+            )}
           </div>
         ))}
       </div>
 
       <div className="px-6 md:px-10 mt-6 md:mt-8">
         <div className="mx-auto max-w-[1600px] flex items-center justify-between">
-          <p className="text-[12px] uppercase tracking-[0.14em] text-brand-text-muted tabular-nums" aria-live="polite">
-            <span className="sr-only">Portrait </span>
-            {String(current + 1).padStart(2, "0")}
-            <span aria-hidden> / </span>
-            <span className="sr-only"> of </span>
-            {String(COUNT).padStart(2, "0")}
-          </p>
+          <div className="flex min-w-0 items-baseline gap-5" aria-live="polite">
+            <p className="text-[12px] uppercase tracking-[0.14em] text-brand-text-muted tabular-nums">
+              <span className="sr-only">Portrait </span>
+              {String(current + 1).padStart(2, "0")}
+              <span aria-hidden> / </span>
+              <span className="sr-only"> of </span>
+              {String(COUNT).padStart(2, "0")}
+            </p>
+            {PEOPLE[current]?.caption && (
+              <p className="min-w-0 truncate text-[13px] text-brand-text">
+                {[PEOPLE[current].caption?.name, PEOPLE[current].caption?.location, PEOPLE[current].caption?.film]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            )}
+          </div>
           <div className="flex items-center gap-2">
             <button
               type="button"

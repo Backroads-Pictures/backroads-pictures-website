@@ -18,7 +18,8 @@ type Mode = "default" | "link" | "text";
 
 const FLOUR = "#ebe4d9";
 const GREEN = "#2b3a1e";
-const SIZES: Record<Mode, number> = { default: 18, link: 40, text: 200 };
+// The text disc is kept small enough not to hide a headline
+const SIZES: Record<Mode, number> = { default: 18, link: 40, text: 110 };
 
 const INTERACTIVE = 'a, button, [role="button"], input, textarea, select, label, [data-cursor-hover]';
 const MEDIA = new Set(["IMG", "VIDEO", "IFRAME", "PICTURE", "CANVAS"]);

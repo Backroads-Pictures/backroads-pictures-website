@@ -1,109 +1,50 @@
-"use client";
-
-import { useRef } from "react";
 import Image from "next/image";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  type MotionValue,
-} from "framer-motion";
+import { CtaLink, Eyebrow } from "@/components/work-with-us/parts";
 
-const paragraphs = [
-  "Every film begins with one question: how do we tell this story truthfully?",
-  "We arrive with humility and curiosity, and we stay until strangers become friends. We look for culture, complexity and the quiet poetry between a place and its people, and we never lose sight of what we take, what we leave and how we give back.",
-  "Collaboration keeps us human. It feeds our craft and gives us purpose.",
-];
-
-function Word({
-  children,
-  progress,
-  range,
-}: {
-  children: string;
-  progress: MotionValue<number>;
-  range: [number, number];
-}) {
-  const opacity = useTransform(progress, range, [0, 1]);
-  return (
-    <span className="relative inline-block mr-[0.25em]">
-      <span className="opacity-[0.15]">{children}</span>
-      <motion.span className="absolute inset-0" style={{ opacity }}>
-        {children}
-      </motion.span>
-    </span>
-  );
-}
-
+/*
+ * 06 — Our philosophy, the emotional centre of the About page. The two
+ * opening sentences carry the weight (about a third larger and heavier than
+ * what follows) and the rest is left room to breathe. Deliberately still: no
+ * scroll effects here. The behind-the-scenes photo from Kenya sits beside it.
+ */
 export default function Philosophy() {
-  const container = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: container,
-    offset: ["start 0.75", "end 0.75"],
-  });
-
-  /* Flatten all words across all paragraphs into one sequence */
-  const allWords: { word: string; paragraphIndex: number }[] = [];
-  for (let p = 0; p < paragraphs.length; p++) {
-    const words = paragraphs[p].split(" ");
-    for (const word of words) {
-      allWords.push({ word, paragraphIndex: p });
-    }
-  }
-  const totalWords = allWords.length;
-
-  /* Group words back into paragraphs for rendering */
-  const paragraphGroups: { word: string; globalIndex: number }[][] = [];
-  let gi = 0;
-  for (const text of paragraphs) {
-    const words = text.split(" ");
-    const group: { word: string; globalIndex: number }[] = [];
-    for (const w of words) {
-      group.push({ word: w, globalIndex: gi });
-      gi++;
-    }
-    paragraphGroups.push(group);
-  }
-
   return (
-    <section className="bg-brand-bg px-6 md:px-10 py-24 lg:py-32">
+    <section className="bg-brand-bg px-6 md:px-10 py-24 lg:py-36" aria-labelledby="philosophy-heading">
       <div className="mx-auto max-w-[1600px]">
-        <h2 className="text-[12px] uppercase tracking-[0.14em] text-brand-text-muted mb-14">
-          Our Philosophy
-        </h2>
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 lg:items-center">
-          <div ref={container} className="max-w-4xl lg:col-span-7">
-            {paragraphGroups.map((group, pIdx) => (
-              <p
-                key={pIdx}
-                className="text-xl sm:text-2xl md:text-3xl lg:text-[2.1rem] leading-[1.4] text-brand-green mb-8 md:mb-12 last:mb-0 flex flex-wrap"
-              >
-                {group.map(({ word, globalIndex }) => {
-                  const start = globalIndex / totalWords;
-                  const end = start + 1 / totalWords;
-                  return (
-                    <Word
-                      key={globalIndex}
-                      progress={scrollYProgress}
-                      range={[start, end]}
-                    >
-                      {word}
-                    </Word>
-                  );
-                })}
+        <Eyebrow>
+          <span id="philosophy-heading">Our philosophy</span>
+        </Eyebrow>
+        <div className="mt-8 grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <p className="max-w-[30ch] text-[clamp(1.9rem,2.9vw,2.75rem)] font-medium leading-[1.18] tracking-[-0.02em] text-brand-green">
+              We make films because we&rsquo;re curious about the world. We stay involved because we&rsquo;ve come
+              to care deeply about the people we&rsquo;ve met along the way.
+            </p>
+            <div className="mt-12 max-w-[40ch] space-y-7 text-[clamp(1.3rem,2vw,1.95rem)] font-light leading-[1.45] text-brand-text">
+              <p>
+                We&rsquo;ve been welcomed into homes, onto fishing boats, into laboratories, backstage at concerts
+                and around countless kitchen tables.
               </p>
-            ))}
+              <p>Each invitation comes with a degree of trust. We take that seriously.</p>
+              <p>
+                We believe the time we spend listening is as important as the time we spend filming. And that one
+                of the greatest privileges of our profession is the opportunity to sit shoulder to shoulder with
+                the people in our films, knowing we&rsquo;ve honored their stories.
+              </p>
+            </div>
+            <p className="mt-14 text-[clamp(1.6rem,2.4vw,2.25rem)] leading-[1.02] uppercase text-brand-green font-[family-name:var(--font-anzeigen)]">
+              Beyond the final frame.
+              <br />
+              Our work continues.
+            </p>
+            <div className="mt-7">
+              <CtaLink href="/impact">Explore our impact</CtaLink>
+            </div>
           </div>
 
           {/* On location in Kenya */}
-          <motion.figure
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5"
-          >
-            <div className="relative aspect-[3/2] overflow-hidden bg-brand-card">
+          <figure className="lg:col-span-5 lg:pt-3">
+            <div className="relative aspect-[4/5] overflow-hidden bg-brand-card lg:sticky lg:top-28">
               <Image
                 src="/images/bts-hd/bts-17.jpg"
                 alt="A Backroads filmmaker shows camera footage to a group of schoolchildren in Kenya"
@@ -112,7 +53,7 @@ export default function Philosophy() {
                 sizes="(max-width: 1024px) 100vw, 40vw"
               />
             </div>
-          </motion.figure>
+          </figure>
         </div>
       </div>
     </section>

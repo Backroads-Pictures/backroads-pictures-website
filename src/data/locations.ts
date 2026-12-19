@@ -90,3 +90,34 @@ export const COUNTRIES_WORKED: string[] = Array.from(
     SHOOTING_LOCATIONS.filter((l) => l.country !== "United States").map((l) => l.country ?? l.name),
   ),
 );
+
+/*
+ * Places on the About globe that open a film: choose one and its title,
+ * a picture and the place appear. Only released work (Light in the Lagoon
+ * waits until it's announced).
+ */
+export interface GlobeStory {
+  place: string;
+  lat: number;
+  lng: number;
+  title: string;
+  href: string;
+  image: string;
+}
+
+export const GLOBE_STORIES: GlobeStory[] = [
+  { place: "Laikipia, Kenya", lat: 0.3, lng: 36.9, title: "Searching for Amani", href: "/work/searching-for-amani", image: "/images/impact/headers/amani-camera.jpg" },
+  { place: "Jeju, South Korea", lat: 33.4, lng: 126.5, title: "Daughter of the Sea", href: "/work/daughter-of-the-sea", image: "/images/impact/headers/haenyeo-kelp.jpg" },
+  { place: "The Brazilian Amazon", lat: -3.2, lng: -52.2, title: "Juma", href: "/work/global-citizen-juma", image: "/images/impact/headers/juma-red-paint.jpg" },
+  { place: "Medellín, Colombia", lat: 6.24, lng: -75.58, title: "The Passport Sessions: Colombia", href: "/work/passport-sessions-colombia", image: "/images/work/passport-sessions-colombia.jpg" },
+  { place: "Los Angeles, California", lat: 34.05, lng: -118.24, title: "The Passport Sessions: LA", href: "/work/passport-sessions-la", image: "/images/case-studies/frames/spotify/frame-04.jpg" },
+  { place: "Kauaʻi, Hawaiʻi", lat: 22.1, lng: -159.5, title: "Moving Mountains", href: "/work/moving-mountains", image: "/images/work/moving-mountains-cover.jpg" },
+  { place: "Pine Ridge, South Dakota", lat: 43.03, lng: -102.55, title: "Dancing Warrior", href: "/work/dancing-warrior", image: "/images/decks/dancing-warrior/hero.jpg" },
+  { place: "South Sorong, Papua", lat: -1.6, lng: 131.8, title: "Children of Papua", href: "/work/children-of-papua", image: "/images/capabilities/work-hd/ci-west-papua.jpg" },
+  { place: "Oaxaca, Mexico", lat: 17.06, lng: -96.73, title: "Priceless Planet: Mexico", href: "/work/priceless-planet-mexico", image: "/images/capabilities/work-hd/ci-oaxaca.jpg" },
+  { place: "The Philippines", lat: 12.9, lng: 121.8, title: "Priceless Planet: Philippines", href: "/work/priceless-planet-philippines", image: "/images/capabilities/work-hd/ci-philippines.jpg" },
+  { place: "Baltimore, Maryland", lat: 39.29, lng: -76.61, title: "Mr. Trash Wheel", href: "/work/mr-trash-wheel", image: "https://i.vimeocdn.com/video/1877296188-fefe269be4477d78c9c7d6746780ad70d16222fac6e8e0a1cea7559ec86a2758-d_1280?region=us" },
+  { place: "The Nile, Egypt", lat: 25.7, lng: 32.6, title: "Gifts of the Nile", href: "/work/gifts-of-the-nile", image: "https://i.vimeocdn.com/video/1877247062-4b45a046b4a84a9e9ab846feba00e275db4d72f34b19f847861d287c158e2065-d_1280?region=us" },
+  { place: "Tonlé Sap, Cambodia", lat: 12.9, lng: 104.0, title: "Life Afloat", href: "/work/life-afloat", image: "https://i.vimeocdn.com/video/1865352528-c49ba242edd2edce0a437e6781621cfb7aaa0fbd7e5a88e2141d0d8cef275e39-d_1280?region=us" },
+  { place: "Sumatra, Indonesia", lat: 0.3, lng: 102.9, title: "Chasing the Bono", href: "/work/chasing-the-bono", image: "https://i.vimeocdn.com/video/1877246746-096b43cd031e5c43c0c90f4a36d4c10227958d29a288450a3382fd328db326ce-d_1280?region=us" },
+];

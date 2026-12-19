@@ -93,6 +93,8 @@ export function pageMetadata({
   path,
   type = "website",
   noindex = false,
+  shareTitle,
+  shareDescription,
 }: {
   title: string;
   absoluteTitle?: boolean;
@@ -100,9 +102,14 @@ export function pageMetadata({
   path: string;
   type?: "website" | "article" | "video.other";
   noindex?: boolean;
+  /** A different title and description for link previews (social, messages) */
+  shareTitle?: string;
+  shareDescription?: string;
 }): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
   const desc = metaDescription(description);
+  const ogTitle = shareTitle ?? fullTitle;
+  const ogDesc = shareDescription ? metaDescription(shareDescription, 200) : desc;
   const img = { ...SHARE_IMAGE, url: assetUrl(SHARE_IMAGE.url) };
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -113,11 +120,11 @@ export function pageMetadata({
       locale: "en_US",
       type,
       url: path,
-      title: fullTitle,
-      description: desc,
+      title: ogTitle,
+      description: ogDesc,
       images: [img],
     },
-    twitter: { card: "summary_large_image", title: fullTitle, description: desc, images: [img.url] },
+    twitter: { card: "summary_large_image", title: ogTitle, description: ogDesc, images: [img.url] },
     ...(noindex ? { robots: { index: false, follow: false } } : {}),
   };
 }

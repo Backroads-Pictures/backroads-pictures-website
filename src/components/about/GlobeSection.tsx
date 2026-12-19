@@ -1,10 +1,12 @@
 "use client";
 
 import { useRef, useEffect, useState, useCallback } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { useTheme } from "@/lib/theme";
 import * as THREE from "three";
 import coastlines from "@/data/coastlines.json";
-import { SHOOTING_LOCATIONS } from "@/data/locations";
+import { GLOBE_STORIES, SHOOTING_LOCATIONS } from "@/data/locations";
 import NumberTicker from "@/components/fancy/NumberTicker";
 
 // ─── Shooting locations (shared with the "Born in Alaska" word stream) ───
@@ -295,8 +297,14 @@ function createGlobeScene(canvas: HTMLCanvasElement, outline: number[] = COLOR_O
   group.add(markers);
 
   let rotation = 0; // Americas face the viewer first
+  let paused = false; // held still while a place's film is open
+  let viewW = 1;
+  let viewH = 1;
+  const v = new THREE.Vector3();
 
   function resize(w: number, h: number) {
+    viewW = w;
+    viewH = h;
     renderer.setSize(w, h, false);
     const aspect = w / h;
     // On narrow (phone) screens, zoom out so the whole globe fits the width
@@ -330,7 +338,7 @@ function createGlobeScene(canvas: HTMLCanvasElement, outline: number[] = COLOR_O
     group.rotation.z = -0.08 * t;
 
     // Spin on its own axis once the globe is mostly formed
-    if (t > 0.4) {
+    if (t > 0.4 && !paused) {
       const speed = 0.12 * Math.min(1, (t - 0.4) * 2.5);
       rotation = (rotation + delta * speed) % (Math.PI * 2);
     }
@@ -339,6 +347,25 @@ function createGlobeScene(canvas: HTMLCanvasElement, outline: number[] = COLOR_O
     markerMat.uniforms.uRotY.value = rotation;
 
     renderer.render(scene, camera);
+  }
+
+  /* Where a place on the formed globe sits on screen (CSS px within the
+     canvas), and how squarely it faces the viewer (1 = dead centre, ≤ 0 =
+     round the back). Follows the same spin as the shader. */
+  function project(lat: number, lng: number) {
+    const [x, y, z] = latLngToXYZ(lat, lng, GLOBE_RADIUS * 1.002);
+    const c = Math.cos(rotation);
+    const s = Math.sin(rotation);
+    v.set(c * x + s * z, y, -s * x + c * z);
+    group.updateMatrixWorld();
+    v.applyMatrix4(group.matrixWorld);
+    const facing = v.z / GLOBE_RADIUS;
+    v.project(camera);
+    return { x: ((v.x + 1) / 2) * viewW, y: ((1 - v.y) / 2) * viewH, facing };
+  }
+
+  function setPaused(p: boolean) {
+    paused = p;
   }
 
   function dispose() {
@@ -353,7 +380,7 @@ function createGlobeScene(canvas: HTMLCanvasElement, outline: number[] = COLOR_O
     renderer.dispose();
   }
 
-  return { resize, update, dispose };
+  return { resize, update, dispose, project, setPaused };
 }
 
 // ─── React component ───
@@ -370,6 +397,52 @@ export default function GlobeSection() {
   const kickRef = useRef<() => void>(() => {});
   const dark = useTheme() === "dark";
 
+  // The places that open a film: their dots follow the spinning globe
+  const dotRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const [openStory, setOpenStory] = useState<number | null>(null);
+  const [cardAt, setCardAt] = useState<{ x: number; y: number; left: boolean } | null>(null);
+  const placeStories = useCallback(() => {
+    const globe = sceneRef.current;
+    if (!globe) return;
+    const formed = progressRef.current > 0.72;
+    GLOBE_STORIES.forEach((st, i) => {
+      const el = dotRefs.current[i];
+      if (!el) return;
+      const { x, y, facing } = globe.project(st.lat, st.lng);
+      const o = formed ? Math.max(0, Math.min(1, (facing - 0.3) / 0.2)) : 0;
+      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      el.style.opacity = String(o);
+      el.style.pointerEvents = o > 0.5 ? "auto" : "none";
+      el.tabIndex = o > 0.5 ? 0 : -1;
+    });
+  }, []);
+
+  const openAt = useCallback((i: number) => {
+    const globe = sceneRef.current;
+    const box = overlayRef.current;
+    if (!globe || !box) return;
+    const { x, y } = globe.project(GLOBE_STORIES[i].lat, GLOBE_STORIES[i].lng);
+    setCardAt({ x, y, left: x > box.clientWidth - 300 });
+    setOpenStory(i);
+  }, []);
+
+  // Hold the globe still while a film is open; close on Escape or a tap elsewhere
+  useEffect(() => {
+    sceneRef.current?.setPaused(openStory !== null);
+    if (openStory === null) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenStory(null);
+    const away = (e: PointerEvent) => {
+      if (!(e.target as Element).closest?.("[data-globe-story]")) setOpenStory(null);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", away);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", away);
+    };
+  }, [openStory]);
+
   const handleScroll = useCallback(() => {
     if (!sectionRef.current || !inViewRef.current) return;
     const rect = sectionRef.current.getBoundingClientRect();
@@ -380,6 +453,7 @@ export default function GlobeSection() {
     if (p === progressRef.current) return;
     progressRef.current = p;
     setLabelsVisible(p > 0.7);
+    if (p <= 0.7) setOpenStory(null); // scrolled back off the globe: close any open film
     kickRef.current();
   }, []);
 
@@ -409,6 +483,7 @@ export default function GlobeSection() {
       canvas.height = h * Math.min(window.devicePixelRatio, 2);
       globe.resize(w, h);
       globe.update(progressRef.current, 0);
+      placeStories();
     };
     window.addEventListener("resize", onResize);
 
@@ -426,6 +501,7 @@ export default function GlobeSection() {
       if (spinning || p !== lastDrawn) {
         globe.update(p, reduced ? 0 : delta);
         lastDrawn = p;
+        placeStories();
       }
       if (spinning) rafRef.current = requestAnimationFrame(loop);
     };
@@ -485,7 +561,7 @@ export default function GlobeSection() {
       globe?.dispose();
       sceneRef.current = null;
     };
-  }, [handleScroll, dark]);
+  }, [handleScroll, dark, placeStories]);
 
   return (
     <section
@@ -500,7 +576,7 @@ export default function GlobeSection() {
           style={{ opacity: labelsVisible ? 1 : 0 }}
         >
           <p className="text-[12px] uppercase tracking-[0.14em] text-brand-text-muted">
-            Where We&rsquo;ve Been
+            Explore our filming locations
           </p>
         </div>
 
@@ -511,7 +587,88 @@ export default function GlobeSection() {
             className="w-full h-full block"
             style={{ background: "transparent" }}
           />
+
+          {/* The places that open a film, riding on the globe */}
+          <div ref={overlayRef} className="pointer-events-none absolute inset-0 z-10" aria-hidden={!labelsVisible}>
+            {GLOBE_STORIES.map((st, i) => (
+              <button
+                key={st.title}
+                ref={(el) => {
+                  dotRefs.current[i] = el;
+                }}
+                type="button"
+                data-globe-story
+                aria-label={`${st.title}, ${st.place}`}
+                aria-expanded={openStory === i}
+                tabIndex={-1}
+                onPointerEnter={(e) => e.pointerType === "mouse" && openAt(i)}
+                onClick={() => (openStory === i ? setOpenStory(null) : openAt(i))}
+                onFocus={() => openAt(i)}
+                className="group absolute left-0 top-0 -ml-4 -mt-4 grid h-8 w-8 place-items-center opacity-0"
+                style={{ pointerEvents: "none" }}
+              >
+                <span
+                  aria-hidden
+                  className={`absolute h-7 w-7 rounded-full border border-[#bc6c25]/60 transition-transform duration-300 ${
+                    openStory === i ? "scale-100" : "scale-50 group-hover:scale-100"
+                  }`}
+                />
+                {/* A slow ping marks the places that open a film */}
+                <span aria-hidden className="absolute h-3 w-3 rounded-full bg-[#bc6c25]/50 motion-safe:animate-[ping_2.4s_cubic-bezier(0,0,0.2,1)_infinite]" />
+                <span aria-hidden className="relative h-2.5 w-2.5 rounded-full bg-[#bc6c25] ring-2 ring-brand-bg" />
+              </button>
+            ))}
+
+            {/* The film for the chosen place: beside its dot, or across the top on phones */}
+            {openStory !== null && cardAt && (
+              <div
+                data-globe-story
+                role="dialog"
+                aria-label={GLOBE_STORIES[openStory].title}
+                className={`pointer-events-auto absolute left-1/2 top-24 w-[min(20rem,calc(100vw-3rem))] -translate-x-1/2 bg-brand-bg shadow-[0_18px_50px_-20px_rgba(0,0,0,0.45)] ring-1 ring-brand-green/10 sm:w-64 sm:translate-x-0 sm:[left:var(--x)] sm:[top:var(--y)] ${
+                  cardAt.left ? "sm:-ml-[17rem]" : "sm:ml-5"
+                } sm:-mt-24`}
+                style={{ ["--x" as string]: `${cardAt.x}px`, ["--y" as string]: `${cardAt.y}px` }}
+                onPointerLeave={(e) => e.pointerType === "mouse" && setOpenStory(null)}
+              >
+                <div className="relative aspect-video overflow-hidden bg-brand-card">
+                  <Image
+                    src={GLOBE_STORIES[openStory].image}
+                    alt=""
+                    fill
+                    sizes="320px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="px-4 pb-4 pt-3">
+                  <p className="text-[10px] uppercase tracking-[0.14em] text-brand-text-muted">
+                    {GLOBE_STORIES[openStory].place}
+                  </p>
+                  <p className="mt-1 text-[17px] font-medium leading-snug tracking-[-0.01em] text-brand-green">
+                    {GLOBE_STORIES[openStory].title}
+                  </p>
+                  <Link
+                    href={GLOBE_STORIES[openStory].href}
+                    className="mt-3 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-brand-green"
+                  >
+                    Watch the film <span aria-hidden>&rarr;</span>
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
+
+        {/* The same films as a plain list, for keyboards and screen readers */}
+        <ul className="sr-only">
+          {GLOBE_STORIES.map((st) => (
+            <li key={st.title}>
+              <Link href={st.href}>
+                {st.title}, {st.place}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
         {/* Stats */}
         <div
@@ -524,8 +681,8 @@ export default function GlobeSection() {
           <div className="max-w-3xl mx-auto flex justify-center gap-x-10 md:gap-x-16">
             {[
               { value: "7", label: "Continents" },
-              { value: "+150", label: "Countries" },
-              { value: "+75", label: "Languages" },
+              { value: "150+", label: "Countries" },
+              { value: "75+", label: "Languages" },
             ].map((stat) => (
               <div key={stat.label} className="text-center">
                 <p className="text-3xl md:text-4xl font-bold text-brand-green font-[family-name:var(--font-anzeigen)]">
