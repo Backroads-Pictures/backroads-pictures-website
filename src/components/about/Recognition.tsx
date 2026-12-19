@@ -93,7 +93,8 @@ function Laurel({
               {r.distinction}
             </span>
             <span className="mt-1.5 block text-[10px] uppercase tracking-[0.14em] opacity-70">
-              {r.festival} · {r.year}
+              {r.festival}
+              {r.year ? ` · ${r.year}` : ""}
             </span>
           </motion.span>
         )}
