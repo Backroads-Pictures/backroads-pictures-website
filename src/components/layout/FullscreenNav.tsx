@@ -10,6 +10,7 @@ const navItems = [
   { label: "Clients", href: "/clients" },
   { label: "Directors", href: "/directors" },
   { label: "About", href: "/about" },
+  { label: "Impact", href: "/impact" },
   { label: "Work With Us", href: "/work-with-us" },
 ];
 

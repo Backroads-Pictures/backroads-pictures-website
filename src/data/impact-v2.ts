@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------ */
-/*  Impact v2 — a draft at /impact/v2 that blends the first Impact page */
+/*  Impact v2 — the Impact page at /impact; blends the first Impact page */
 /*  (/impact, left as it is) with Peter's creative and copy brief,     */
 /*  "Impact Section and Brand Identity Reframing" (Dec 2026).          */
 /*                                                                    */

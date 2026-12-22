@@ -14,7 +14,11 @@ const nextConfig: NextConfig = {
   },
   // Contact became Work With Us — keep old links and search results working
   async redirects() {
-    return [{ source: "/contact", destination: "/work-with-us", permanent: true }];
+    return [
+      { source: "/contact", destination: "/work-with-us", permanent: true },
+      // The second take on Impact became /impact (Dec 2026); earlier review links used /impact/v2
+      { source: "/impact/v2", destination: "/impact", permanent: false },
+    ];
   },
 };
 

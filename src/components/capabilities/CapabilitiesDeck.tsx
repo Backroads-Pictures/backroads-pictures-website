@@ -34,6 +34,7 @@ const NAV_LINKS = [
   { label: "About", href: "/about" },
   { label: "Clients", href: "/clients" },
   { label: "Directors", href: "/directors" },
+  { label: "Impact", href: "/impact" },
   { label: "Work With Us", href: "/work-with-us" },
 ];
 

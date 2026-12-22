@@ -1,223 +1,279 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { campaigns, commitments, keyLines, places, upcoming } from "@/data/impact";
+import { commitments } from "@/data/impact";
+import {
+  approach,
+  archivePlaces,
+  capabilities,
+  closingImage,
+  features,
+  focusAreas,
+  heroSequence,
+  philosophyImage,
+  signature,
+} from "@/data/impact-v2";
 import ImpactGlobe from "@/components/impact/ImpactGlobe";
-import RevealLines from "@/components/impact/RevealText";
-import ImpactIndex from "@/components/impact/ImpactIndex";
+import Opening from "@/components/impact-v2/Opening";
+import Stories from "@/components/impact-v2/Stories";
+import RegionMap from "@/components/impact-v2/RegionMap";
+import SmoothScroll from "@/components/impact-v2/SmoothScroll";
+import Signature from "@/components/impact-v2/Signature";
+import CapabilityList from "@/components/impact-v2/CapabilityList";
+import Approach from "@/components/impact-v2/Approach";
+import FocusTiles from "@/components/impact-v2/FocusTiles";
+import Fade from "@/components/impact-v2/Fade";
+import LetterSwap from "@/components/fancy/LetterSwap";
 import UnderlineCenter from "@/components/fancy/UnderlineCenter";
 
 /*
- * /impact — DRAFT, hidden while we build it out: kept out of search (noindex),
- * the sitemap and the menu. Reach it by its address only.
+ * /impact — the Impact page (the second take, in the main menu since Dec
+ * 2026; the first version is kept at /impact/v1). It blends what we built
+ * first with Peter's brief, "Impact Section and
+ * Brand Identity Reframing": his architecture and copy, carried by v1's
+ * pieces (the line sinking into the page, the letter-by-letter fill, the
+ * turning globe and the archive index, the counters, the giving section).
  *
- * Films and the campaigns they joined, each with the partner's own call to
- * action; then how we give back and what we'll measure; then how we work.
+ * Kept out of search (noindex) until the site is published: at publish,
+ * drop noindex here and add /impact to the sitemap.
+ *
+ *  01 Beyond the final frame        06 Where our curiosity takes us
+ *  02 Why we make films              07 Working together (+ giving back)
+ *  03 The signature statement        08 We go where the story takes us
+ *  04 Stories in motion (+ globe)
+ *  05 A film is a starting point
  */
 
-export const metadata = pageMetadata({
-  title: "Impact",
+const base = pageMetadata({
+  title: "Impact | Documentary Filmmaking & Impact Campaigns | Backroads Pictures",
+  absoluteTitle: true,
   description:
-    "How storytelling changes our world: the campaigns our films have joined, the partners we give to, and how you can act with us.",
+    "Backroads Pictures creates character-driven documentaries and impact campaigns exploring climate, conservation, culture, science and social change worldwide.",
   path: "/impact",
   noindex: true,
 });
+export const metadata: Metadata = {
+  ...base,
+  openGraph: {
+    ...base.openGraph,
+    title: "Beyond the final frame. Our work continues.",
+    description:
+      "Explore how Backroads Pictures brings filmmakers, communities and organizations together to extend the life and influence of documentary film.",
+  },
+};
 
 const label = "text-[12px] uppercase tracking-[0.14em] text-brand-text-muted";
-const anzeigen = "font-[family-name:var(--font-anzeigen)]";
-const garamond = "font-[family-name:var(--font-garamond)]";
+const h2 = "text-[clamp(2.4rem,5.4vw,5rem)] font-medium leading-[1.02] tracking-[-0.04em]";
 
 export default function ImpactPage() {
   return (
     <main className="bg-brand-bg">
-      {/* Draft notice, for the team only while the page is hidden */}
-      <p className="relative z-10 bg-[#dda15e] px-6 py-2 text-center text-[11px] uppercase tracking-[0.14em] text-[#283618]">
-        Draft · hidden from search and the menu
+      <SmoothScroll />
+      {/* Draft notice, for the team only */}
+      <p className="fixed right-4 top-[5.75rem] z-[60] max-w-[calc(100vw-2rem)] rounded-full bg-[#dda15e] px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] text-[#283618] shadow-sm md:text-[11px]">
+        Draft
+        <span className="hidden md:inline"> · Light in the Lagoon unpublished until cleared with Common Pictures</span>
       </p>
 
-      {/* Banner: haenyeo among the kelp off Jeju. The line sits on the photo's
-          bottom edge in the page's flour, its feet on the page below, so it reads
-          as part of the page itself */}
-      <section className="relative" aria-labelledby="impact-heading">
-        <div className="relative aspect-[4/5] overflow-hidden bg-brand-dark md:aspect-[2/1]">
-          <Image
-            src="/images/impact/banner-haenyeo.jpg"
-            alt="Two haenyeo divers among the kelp off Jeju"
-            fill
-            priority
-            sizes="(max-width: 767px) 170vw, 100vw"
-            className="object-cover object-[52%_50%] md:object-[50%_38%]"
-          />
-          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/40 to-transparent" aria-hidden />
-        </div>
-        <div className="absolute inset-x-0 bottom-0 px-6 md:px-10">
-          <div className="mx-auto max-w-[1600px]">
-            <p className="text-[12px] uppercase tracking-[0.14em] text-brand-bg/85 dark:text-[#ebe4d9]/85">Impact</p>
-            <h1
-              id="impact-heading"
-              className={`mt-3 translate-y-[var(--sink)] [--sink:0.2em] text-[clamp(2.75rem,11vw,4.5rem)] leading-[0.9] uppercase text-brand-bg dark:text-[#ebe4d9] md:whitespace-nowrap md:text-[min(calc((100vw-5rem)/13.9),7.2rem)] ${anzeigen} animate-[rise_1.1s_cubic-bezier(0.16,1,0.3,1)_both] motion-reduce:animate-none`}
-            >
-              How storytelling changes our world
-            </h1>
-          </div>
-        </div>
-      </section>
+      {/* 01 — Beyond the final frame. Our work continues. */}
+      <div className="relative">
+        <Opening shots={heroSequence} />
+      </div>
 
-      {/* Key numbers, lighting up letter by letter as they scroll into view */}
-      <section className="px-6 pt-24 md:px-10 md:pt-40" aria-labelledby="numbers-heading">
-        <div className="mx-auto grid max-w-[1600px] gap-8 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] md:gap-10">
-          <h2 id="numbers-heading" className={`${label} md:sticky md:top-28 md:self-start md:pt-3`}>
-            Our impact so far
-          </h2>
-          <RevealLines
-            lines={keyLines}
-            className="space-y-12 md:space-y-20"
-            lineClassName="max-w-[24ch] text-[clamp(1.9rem,4vw,3.75rem)] leading-[1.08] font-medium tracking-[-0.025em] text-brand-green"
-            emClassName={`${anzeigen} uppercase tracking-normal text-[#bc6c25] text-[1.1em] leading-none`}
-          />
-        </div>
-      </section>
-
-      {/* The places our films have worked, turning slowly */}
-      <section className="px-6 pt-20 md:px-10 md:pt-32">
-        <div className="mx-auto max-w-[1600px]">
-          <div className="mt-6 md:-mt-2">
-            <ImpactGlobe places={places} />
-          </div>
-          <p className={`${label} -mt-2 pb-4 text-center`}>
-            {places.length} places our films have worked, and counting
-          </p>
-        </div>
-        {/* The page colour runs down into the night of the next film's images */}
-        <div className="-mx-6 mt-10 h-32 bg-gradient-to-b from-brand-bg to-[#070e16] md:-mx-10 md:mt-14 md:h-48" aria-hidden />
-      </section>
-
-      {/* Next: Light in the Lagoon, announced in January */}
-      <section id="upcoming" className="relative scroll-mt-20 bg-[#070e16] text-brand-cream" aria-labelledby="upcoming-heading">
-        <div className="relative aspect-[4/5] overflow-hidden md:aspect-[21/9]">
-          <Image
-            src={upcoming.image}
-            alt={upcoming.imageAlt}
-            fill
-            sizes="(max-width: 767px) 230vw, 100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-          {/* No hard top edge: the image rises out of the dark above it */}
-          <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-[#070e16] to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 px-6 pb-10 md:px-10 md:pb-14">
-            <div className="mx-auto max-w-[1600px]">
-              <span className="inline-flex rounded-full bg-[#dda15e] px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-[#283618]">
-                {upcoming.label}
-              </span>
-              <h2
-                id="upcoming-heading"
-                className={`mt-5 text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.88] uppercase ${anzeigen}`}
-              >
-                {upcoming.film}
-              </h2>
-              <p className="mt-2 text-[14px] text-brand-cream/70">{upcoming.place}</p>
-              <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-brand-cream/90">{upcoming.story}</p>
-              <p className={`mt-4 text-[18px] italic text-brand-cream/80 ${garamond}`}>{upcoming.impact}</p>
-            </div>
-          </div>
-        </div>
-        <div className="grid grid-cols-2 gap-1 bg-[#070e16] p-1">
-          {upcoming.stills.map((s) => (
-            <div key={s.src} className="relative aspect-video overflow-hidden">
-              <Image src={s.src} alt={s.alt} fill sizes="50vw" className="object-cover" />
-            </div>
-          ))}
-        </div>
-        {/* The campaign taking shape around the film */}
-        <div className="px-6 pb-16 pt-12 md:px-10 md:pb-24 md:pt-16">
-          <div className="mx-auto grid max-w-[1600px] gap-8 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] md:gap-10">
-            <p className="text-[12px] uppercase tracking-[0.14em] text-brand-cream/70">The campaign, taking shape</p>
-            <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-              {upcoming.campaign.map((item) => (
-                <li key={item.title} className="border-t border-brand-cream/20 pt-4">
-                  <p className={`text-[1.75rem] leading-none uppercase text-[#dda15e] ${anzeigen}`}>{item.title}</p>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-brand-cream/85">{item.text}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-
-      {/* Intro */}
-      <section className="px-6 py-16 md:px-10 md:py-24">
-        <div className="mx-auto grid max-w-[1600px] gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
-          <p className={label}>Explore · Connect · Protect</p>
+      {/* 02 — Our philosophy: the opening of a personal essay */}
+      <section id="philosophy" className="scroll-mt-20 px-6 pb-24 pt-28 md:px-10 md:pb-36 md:pt-44" aria-labelledby="philosophy-heading">
+        <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] md:gap-20">
           <div>
-            <p className={`text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.25] italic text-brand-green ${garamond}`}>
-              Every film we make begins with a place and the people who love it. With every one, we ask the same
-              question: what can this story change? Whenever we can, we act.
-            </p>
-            <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-brand-text">
-              These are the campaigns our films have joined, alongside the organizations doing the work on the ground.
-              A film opens the door. What happens next is up to all of us.
-            </p>
+            <Fade>
+              <p className={label}>Our philosophy</p>
+              <h2 id="philosophy-heading" className={`mt-5 text-brand-green ${h2}`}>
+                Storytelling can change our world.
+              </h2>
+            </Fade>
+            <div className="mt-10 max-w-[60ch] space-y-6 text-[18px] leading-[1.75] text-brand-text md:text-[19px]">
+              <Fade as="p">
+                We&rsquo;ve spent the better part of two decades traveling the world, following our curiosity down
+                unfamiliar roads, into people&rsquo;s homes and across landscapes undergoing profound change.
+              </Fade>
+              <Fade as="p">
+                Along the way, we&rsquo;ve come to understand that some of the most consequential stories of our time
+                are deeply personal.
+              </Fade>
+              <Fade as="p" className="text-[clamp(1.35rem,2.1vw,1.75rem)] font-medium leading-[1.35] tracking-[-0.02em] text-brand-green">
+                The future of a forest is bound to the people who call it home. The health of an ocean is inseparable
+                from the livelihoods it sustains. A changing climate can be understood through the eyes of a single
+                child.
+              </Fade>
+              <Fade as="p">These are the stories that keep us in the field.</Fade>
+              <Fade as="p">
+                At Backroads Pictures, we believe the privilege of telling someone&rsquo;s story comes with a
+                responsibility to see it through. That responsibility informs how we research, how we listen, how we
+                make our films and what we do with them once the cameras stop rolling.
+              </Fade>
+            </div>
+          </div>
+          <Fade className="relative aspect-[3/4] overflow-hidden md:sticky md:top-28 md:mt-24 md:aspect-[2/3] md:self-start">
+            <Image
+              src={philosophyImage.src}
+              alt={philosophyImage.alt}
+              fill
+              sizes="(max-width: 767px) 100vw, 34vw"
+              className="object-cover"
+              style={philosophyImage.position ? { objectPosition: philosophyImage.position } : undefined}
+            />
+          </Fade>
+        </div>
+      </section>
+
+      {/* 03 — The signature statement */}
+      <Signature lines={signature} />
+
+      {/* 04 — Stories in motion: choose a story, move between them */}
+      <Stories features={features} maps={features.map((f) => <RegionMap key={f.id} region={f.region} label={f.title} />)} />
+
+      {/* 04, continued — the stories on the globe */}
+      <section className="px-6 pb-24 pt-12 md:px-10 md:pb-32 md:pt-16" aria-labelledby="archive-heading">
+        <div className="mx-auto max-w-[1600px]">
+          <div className="grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-16">
+            <Fade>
+              <p className={label}>On the map</p>
+              <h2 id="archive-heading" className={`mt-5 text-brand-green ${h2}`}>
+                Where the films have gone.
+              </h2>
+            </Fade>
+            <Fade as="p" className="max-w-md text-[18px] leading-relaxed text-brand-text md:pb-3" delay={0.15}>
+              Turn the globe and pick a place to open its story.
+            </Fade>
+          </div>
+          <div className="mt-6 md:-mt-4">
+            <ImpactGlobe places={archivePlaces} />
           </div>
         </div>
       </section>
 
-      {/* Act with us: an index of the films, each opening onto its campaign */}
-      <section className="px-6 pb-20 md:px-10 md:pb-28" aria-labelledby="act-heading">
+      {/* 05 — Our approach */}
+      <section className="bg-brand-card px-6 py-24 md:px-10 md:py-36" aria-labelledby="approach-heading">
         <div className="mx-auto max-w-[1600px]">
-          <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] md:items-end md:gap-10">
-            <h2
-              id="act-heading"
-              className={`text-[clamp(2.75rem,8vw,7.5rem)] leading-[0.88] uppercase text-brand-green ${anzeigen}`}
-            >
-              Act with us
-            </h2>
-            <p className="pb-2 text-[12px] uppercase leading-relaxed tracking-[0.12em] text-brand-text">
-              <span className="bg-brand-green px-1 text-brand-bg">{campaigns.length} films</span>, each with a campaign
-              behind it, from Laikipia to Lakota lands. Open one to see how to act with the people on the ground.
-            </p>
+          <div className="grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-16">
+            <Fade>
+              <p className={label}>Our approach</p>
+              <h2 id="approach-heading" className={`mt-5 text-brand-green ${h2}`}>
+                A film is a starting point.
+              </h2>
+            </Fade>
+            <div className="space-y-5 text-[18px] leading-relaxed text-brand-text md:pt-14">
+              <Fade as="p">
+                A great documentary can change the way we see the world. With the right partners, it can also
+                influence what we choose to do about it.
+              </Fade>
+              <Fade as="p" delay={0.1}>
+                We develop our impact strategies alongside our films, bringing together the people, organizations and
+                audiences best positioned to advance the work.
+              </Fade>
+            </div>
+          </div>
+          <div className="mt-14 md:mt-20">
+            <Approach steps={approach} />
+          </div>
+        </div>
+      </section>
+
+      {/* 06 — Areas of focus */}
+      <section className="px-6 py-24 md:px-10 md:py-36" aria-labelledby="focus-heading">
+        <div className="mx-auto max-w-[1600px]">
+          <div className="grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-16">
+            <Fade>
+              <p className={label}>Areas of focus</p>
+              <h2 id="focus-heading" className={`mt-5 text-brand-green ${h2}`}>
+                Where our curiosity takes us.
+              </h2>
+            </Fade>
+            <Fade as="p" className="max-w-md text-[18px] leading-relaxed text-brand-text md:pb-3" delay={0.15}>
+              Our work explores the relationships between people, culture and the natural systems that sustain us.
+            </Fade>
           </div>
           <div className="mt-12 md:mt-16">
-            <ImpactIndex campaigns={campaigns} places={places} />
+            <FocusTiles areas={focusAreas} />
           </div>
         </div>
       </section>
 
-      {/* Giving back: partners, not percentages */}
+      {/* 07 — Partnerships: what we bring, side by side with how we work */}
+      <section className="border-t border-brand-green/15 px-6 py-24 md:px-10 md:py-36" aria-labelledby="partners-heading">
+        <div className="mx-auto grid max-w-[1600px] gap-14 md:grid-cols-2 md:gap-20">
+          <div>
+            <Fade>
+              <p className={label}>Partnerships</p>
+              <h2 id="partners-heading" className={`mt-5 text-brand-green ${h2}`}>
+                Working together.
+              </h2>
+            </Fade>
+            <div className="mt-10 max-w-[56ch] space-y-5 text-[18px] leading-relaxed text-brand-text">
+              <Fade as="p">
+                Some of our most rewarding collaborations have begun with a shared concern for a place, a community or
+                an idea worth pursuing.
+              </Fade>
+              <Fade as="p">
+                We partner with foundations, nonprofits, research institutions, philanthropists and brands to develop
+                original films and long-term storytelling initiatives.
+              </Fade>
+              <Fade as="p">
+                Together, we identify the audiences that matter, the stories that will resonate and the opportunities
+                to turn public interest into meaningful participation.
+              </Fade>
+              <Fade as="p">
+                Our team brings creative development, research, global production, distribution and audience strategy
+                to the same table.
+              </Fade>
+            </div>
+          </div>
+          <div className="md:pt-16">
+            <Fade>
+              <p className="text-[clamp(1.4rem,2.2vw,1.85rem)] font-medium tracking-[-0.03em] text-brand-green">What we do.</p>
+            </Fade>
+            <div className="mt-6">
+              <CapabilityList items={capabilities} />
+            </div>
+            <Fade className="mt-10">
+              <Link
+                href="/capabilities"
+                className="tap-target group inline-flex items-center gap-3 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-green"
+              >
+                <UnderlineCenter>Explore our capabilities</UnderlineCenter>
+                <span aria-hidden>&#8599;</span>
+              </Link>
+            </Fade>
+          </div>
+        </div>
+      </section>
+
+      {/* 07, continued — giving back, from the first Impact page */}
       <section className="bg-brand-green px-6 py-20 text-brand-cream md:px-10 md:py-28" aria-labelledby="give-heading">
         <div className="mx-auto max-w-[1600px]">
           <div className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
-            <div>
+            <Fade>
               <p className="text-[12px] uppercase tracking-[0.14em] text-brand-cream/60">Giving back</p>
-              <h2
-                id="give-heading"
-                className={`mt-4 text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.9] uppercase ${anzeigen}`}
-              >
-                We give where we film
+              <h2 id="give-heading" className={`mt-5 ${h2}`}>
+                We give where we film.
               </h2>
-            </div>
-            <div className="md:pt-10">
-              <p className={`text-[clamp(1.35rem,2.2vw,1.9rem)] leading-[1.3] italic ${garamond}`}>
-                For years we gave through 1% for the Planet. Now we give straight to the people we&rsquo;ve stood beside:
-                the guardians, divers, scientists and communities in our films.
-              </p>
-              <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-brand-cream/80">
-                A share of every production goes to an organization we&rsquo;ve filmed with and seen at work. We measure
-                what our own shoots cost the planet, cut what we can, and report what we give, once a year, in plain
-                numbers.
-              </p>
+            </Fade>
+            <div className="md:pt-12">
+              <Fade as="p" className="text-[clamp(1.3rem,2.1vw,1.75rem)] font-medium leading-[1.3] tracking-[-0.02em]">
+                For years we gave through 1% for the Planet. Now we give straight to the people we&rsquo;ve stood
+                beside: the guardians, divers, scientists and communities in our films.
+              </Fade>
+              <Fade as="p" className="mt-6 max-w-2xl text-[17px] leading-relaxed text-brand-cream/80" delay={0.1}>
+                A share of every production goes to an organization we&rsquo;ve filmed with and seen at work. We
+                measure what our own shoots cost the planet, cut what we can, and report what we give, once a year, in
+                plain numbers.
+              </Fade>
             </div>
           </div>
-
           <ul className="mt-14 grid gap-4 md:mt-20 md:grid-cols-3 md:gap-6">
             {commitments.map((c) => (
               <li key={c.label} className="flex flex-col rounded-sm bg-brand-cream/[0.06] p-6 md:p-8">
-                <p
-                  className={`text-[clamp(2.5rem,4vw,3.5rem)] leading-none ${
-                    c.value ? "text-brand-cream" : "text-brand-cream/40"
-                  } ${anzeigen} uppercase`}
-                >
+                <p className={`text-[clamp(1.5rem,2.2vw,1.9rem)] font-medium leading-none tracking-[-0.03em] ${c.value ? "" : "text-brand-cream/45"}`}>
                   {c.value ?? "In progress"}
                 </p>
                 <p className="mt-4 text-[15px] font-medium">{c.label}</p>
@@ -228,47 +284,36 @@ export default function ImpactPage() {
         </div>
       </section>
 
-      {/* How we work */}
-      <section className="px-6 py-20 md:px-10 md:py-28" aria-labelledby="ethos-heading">
-        <div className="mx-auto max-w-[1600px]">
-          <p className={label}>How we work</p>
-          <h2
-            id="ethos-heading"
-            className={`mt-4 text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.9] uppercase text-brand-green ${anzeigen}`}
-          >
-            Never extract
-          </h2>
-          <dl className="mt-12 grid gap-10 md:grid-cols-4 md:gap-8">
-            {[
-              ["Empathy", "We start by listening. The people in our films are experts in their own lives and lands."],
-              ["Collaboration", "We show subjects the footage, take their lead and build the story with them."],
-              ["Respect", "Nature and culture don't thrive in sameness. We frame people with dignity, never as props."],
-              ["Trust", "We go back. The partnerships behind these films run for years, not a single shoot."],
-            ].map(([t, d]) => (
-              <div key={t} className="border-t border-brand-green/20 pt-5">
-                <dt className={`text-2xl uppercase text-brand-green ${anzeigen}`}>{t}</dt>
-                <dd className="mt-3 text-[16px] leading-relaxed text-brand-text">{d}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* Close */}
-      <section className="border-t border-brand-green/15 px-6 py-20 md:px-10 md:py-28">
-        <div className="mx-auto flex max-w-[1600px] flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <p className={`max-w-4xl text-[clamp(2rem,4.5vw,4rem)] leading-[0.95] uppercase text-brand-green ${anzeigen}`}>
-            Have a story that could change something? Let&rsquo;s tell it together.
-          </p>
-          <Link
-            href="/work-with-us"
-            className="tap-target group inline-flex shrink-0 items-center gap-3 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-green hover:text-[#606c38] transition-colors duration-300"
-          >
-            <UnderlineCenter>Work with us</UnderlineCenter>
-            <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
-              &rarr;
-            </span>
-          </Link>
+      {/* 08 — We go where the story takes us. We stay for what comes next. */}
+      <section className="relative h-svh min-h-[620px] overflow-hidden supports-[height:100lvh]:h-lvh" aria-labelledby="closing-heading">
+        <Image src={closingImage.src} alt={closingImage.alt} fill sizes="100vw" className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/25" aria-hidden />
+        <div className="absolute inset-0 flex items-end px-6 pb-16 md:px-10 md:pb-24">
+          <div className="mx-auto w-full max-w-[1600px] text-[#ebe4d9]">
+            <Fade>
+              <h2 id="closing-heading" className="text-[clamp(2.4rem,5.6vw,6rem)] font-medium leading-[0.98] tracking-[-0.045em]">
+                We go where the story takes us.
+                <br />
+                We stay for what comes next.
+              </h2>
+            </Fade>
+            <div className="mt-10 grid gap-8 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:items-end">
+              <Fade as="p" className="max-w-[54ch] text-[17px] leading-relaxed text-[#ebe4d9]/85 md:text-[18px]" delay={0.2}>
+                Whether you&rsquo;re protecting a landscape, advancing a scientific breakthrough, supporting a community
+                or rethinking an industry, we&rsquo;d love to hear about the work you&rsquo;re doing. Let&rsquo;s
+                explore what a film could accomplish together.
+              </Fade>
+              <Fade className="md:justify-self-end" delay={0.35}>
+                <Link
+                  href="/work-with-us#start"
+                  className="tap-target group inline-flex items-center gap-3 rounded-full bg-[#ebe4d9] px-6 py-3 text-[12px] uppercase tracking-[0.14em] font-medium text-[#283618] transition-colors duration-300 hover:bg-[#dda15e]"
+                >
+                  <LetterSwap label="Start a conversation" />
+                  <span aria-hidden>&#8599;</span>
+                </Link>
+              </Fade>
+            </div>
+          </div>
         </div>
       </section>
     </main>
