@@ -8,8 +8,8 @@ import { CtaLink } from "@/components/work-with-us/parts";
 
 /*
  * /our-story — "Take the long way", Peter's founder's story, laid out like a
- * magazine feature (after Atmos): a centred lead picture with its credit up
- * the edge, the title in huge capitals, a small byline row, then the text in
+ * magazine feature (after Atmos): the lead picture on the left with its credit
+ * up the edge, the title in huge capitals beside it, a small byline, then the text in
  * the site's sans with pictures and quotes in the side columns. Pictures
  * beside a chapter stay with you as you read it. Everything fades in.
  */
@@ -115,27 +115,31 @@ export default function OurStoryPage() {
     <main className="bg-brand-bg">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* Opening */}
+      {/* Opening: the lead picture on the left, the title beside it */}
       <header className="px-6 pt-6 md:px-10">
-        <Fade className="mx-auto w-full max-w-[min(26rem,52svh)] md:max-w-[min(34rem,56svh)]">
-          <Photo photo={storyLead} sizes="(max-width: 767px) 88vw, 544px" priority />
-        </Fade>
-        <Fade delay={0.15}>
-          <h1 className={`mt-8 text-center text-[clamp(3.75rem,13.5vw,14rem)] leading-[0.82] ${display}`}>
-            Take the
-            <br />
-            long way.
-          </h1>
-        </Fade>
-        <Fade delay={0.3} className={`mt-8 flex flex-wrap justify-center gap-x-10 gap-y-2 ${label}`}>
-          <span>The founder&rsquo;s story</span>
-          <span>
-            Words by{" "}
-            <Link href="/peter-goetz" className="text-brand-green underline decoration-brand-green/30 underline-offset-4 hover:decoration-brand-green">
-              Peter Goetz
-            </Link>
-          </span>
-        </Fade>
+        <div className="mx-auto grid max-w-[1600px] gap-y-8 md:grid-cols-12 md:gap-x-10 lg:gap-x-16">
+          <Fade className="md:col-span-7">
+            <Photo photo={storyLead} sizes="(max-width: 767px) 88vw, 58vw" priority edge="left" />
+          </Fade>
+          <div className="flex flex-col justify-between gap-y-8 md:col-span-5">
+            <Fade delay={0.15}>
+              <h1 className={`text-[25vw] leading-[0.82] md:-mt-[0.06em] md:text-[clamp(4rem,10.2vw,11.5rem)] ${display}`}>
+                Take the
+                <br />
+                long way.
+              </h1>
+            </Fade>
+            <Fade delay={0.3} className={`flex flex-wrap gap-x-10 gap-y-2 ${label}`}>
+              <span>The founder&rsquo;s story</span>
+              <span>
+                Words by{" "}
+                <Link href="/peter-goetz" className="text-brand-green underline decoration-brand-green/30 underline-offset-4 hover:decoration-brand-green">
+                  Peter Goetz
+                </Link>
+              </span>
+            </Fade>
+          </div>
+        </div>
       </header>
 
       <article className="sec-t">

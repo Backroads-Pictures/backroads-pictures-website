@@ -35,11 +35,10 @@ export interface StoryChapter {
 }
 
 export const storyLead: StoryPhoto = {
-  src: "/images/our-story/peter-indonesia.jpg",
-  alt: "Peter Goetz bends to look through a film camera at a roadside stall in Indonesia, a palm tree behind him",
-  ratio: 4 / 5,
-  position: "50% 78%",
-  credit: "Peter Goetz, Indonesia",
+  src: "/images/our-story/sea-window-lead.jpg",
+  alt: "A man in sunglasses by an open window, a crowded terrace and the sea beyond, in black and white",
+  ratio: 3 / 2,
+  credit: "Photo by Mike Bec",
 };
 
 export const ourStory: StoryChapter[] = [
@@ -73,6 +72,13 @@ export const ourStory: StoryChapter[] = [
   {
     heading: "Students of the streets.",
     side: "left",
+    photo: {
+      src: "/images/our-story/peter-indonesia.jpg",
+      alt: "Peter Goetz bends to look through a film camera at a roadside stall in Indonesia, a palm tree behind him",
+      ratio: 4 / 5,
+      position: "50% 78%",
+      credit: "Peter Goetz, Indonesia",
+    },
     paragraphs: [
       "I was taking a sociology course on social deviance when I invited all seven of them to join us for a panel discussion in one of Berkeley’s lecture halls.",
       "They came.",
@@ -90,13 +96,6 @@ export const ourStory: StoryChapter[] = [
   },
   {
     heading: "A semester in Spain.",
-    side: "right",
-    photo: {
-      src: "/images/our-story/sea-window.jpg",
-      alt: "A man in sunglasses by an open window, a crowded terrace and the sea beyond, in black and white",
-      ratio: 3 / 2,
-      credit: "Photo by Mike Bec",
-    },
     paragraphs: [
       "By then, I’d developed a fairly serious appetite for getting lost.",
       "A semester abroad in Spain had introduced me to another language, the pleasures of long lunches and the occasional consequences of questionable judgment, including running with the bulls in Pamplona.",
