@@ -1,22 +1,46 @@
 /*
  * "Take the long way" — Peter's expanded founder's story for /our-story, as
  * sent in his About Page Copy email (Dec 2026). Inline marks: *title* sets
- * italics, [text](url) a link. Pull quotes sit after the chapter they come
- * from.
+ * italics, [text](url) a link. Pull quotes sit beside the chapter they
+ * come from.
  *
  * Before the archival photography goes in: review permissions and privacy
  * around the Telegraph Avenue photographs and personal histories, and confirm
  * the production credits.
  */
 
+export interface StoryPhoto {
+  src: string;
+  alt: string;
+  /** width / height of the frame it's shown in */
+  ratio: number;
+  position?: string;
+  /** Runs up the edge of the picture */
+  credit?: string;
+}
+
+/*
+ * Each chapter is laid out one of two ways: with a picture and/or a quote
+ * beside it (`side`, on the left or right), or, with nothing beside it, as a
+ * heading and two columns of text. `wide` runs a picture across the page
+ * above the chapter.
+ */
 export interface StoryChapter {
   heading: string;
   paragraphs: string[];
-  /** A full-width quote after the chapter */
+  side?: "left" | "right";
+  photo?: StoryPhoto;
   pullQuote?: string[];
-  /** A full-bleed photograph after the chapter */
-  photo?: { src: string; alt: string; caption?: string; position?: string };
+  wide?: StoryPhoto;
 }
+
+export const storyLead: StoryPhoto = {
+  src: "/images/our-story/peter-indonesia.jpg",
+  alt: "Peter Goetz bends to look through a film camera at a roadside stall in Indonesia, a palm tree behind him",
+  ratio: 4 / 5,
+  position: "50% 78%",
+  credit: "Peter Goetz, Indonesia",
+};
 
 export const ourStory: StoryChapter[] = [
   {
@@ -31,6 +55,13 @@ export const ourStory: StoryChapter[] = [
   },
   {
     heading: "Telegraph Avenue.",
+    side: "right",
+    photo: {
+      src: "/images/our-story/wing-mirror.jpg",
+      alt: "A photographer caught in the wing mirror of a moving vehicle, camera in hand",
+      ratio: 3 / 2,
+      credit: "Photo by Mike Bec",
+    },
     paragraphs: [
       "One of my earliest photo essays followed seven young people living on the streets around Telegraph Avenue, just a few blocks from where I attended classes.",
       "One of them went by Turtle. He’d grown up among members of the Hells Angels after being abandoned by his birth family. Others were graffiti artists who traveled the freight train routes up and down the Pacific Coast, carrying their belongings on their backs and leaving traces of themselves on the sides of boxcars.",
@@ -41,6 +72,7 @@ export const ourStory: StoryChapter[] = [
   },
   {
     heading: "Students of the streets.",
+    side: "left",
     paragraphs: [
       "I was taking a sociology course on social deviance when I invited all seven of them to join us for a panel discussion in one of Berkeley’s lecture halls.",
       "They came.",
@@ -58,6 +90,13 @@ export const ourStory: StoryChapter[] = [
   },
   {
     heading: "A semester in Spain.",
+    side: "right",
+    photo: {
+      src: "/images/our-story/sea-window.jpg",
+      alt: "A man in sunglasses by an open window, a crowded terrace and the sea beyond, in black and white",
+      ratio: 3 / 2,
+      credit: "Photo by Mike Bec",
+    },
     paragraphs: [
       "By then, I’d developed a fairly serious appetite for getting lost.",
       "A semester abroad in Spain had introduced me to another language, the pleasures of long lunches and the occasional consequences of questionable judgment, including running with the bulls in Pamplona.",
@@ -85,6 +124,12 @@ export const ourStory: StoryChapter[] = [
   },
   {
     heading: "An unconventional education.",
+    side: "left",
+    photo: {
+      src: "/images/our-story/boat-dusk.jpg",
+      alt: "Figures in silhouette on a small covered boat at dusk, the sky burning orange behind them",
+      ratio: 16 / 9,
+    },
     paragraphs: [
       "The summer between my junior and senior years at Berkeley, I found myself on Ko Tarutao, a remote island off the coast of Thailand, a former penal colony that a fair number of our crew were convinced was haunted.",
       "I was twenty-one years old, working as a camera assistant on one of the biggest television shows in the world.",
@@ -124,6 +169,20 @@ export const ourStory: StoryChapter[] = [
   },
   {
     heading: "North to Alaska.",
+    side: "right",
+    photo: {
+      src: "/images/about/glacier-landing-peter-goetz-hd.jpg",
+      alt: "A ski plane landed on a glacier in Alaska, with three people standing beside it",
+      ratio: 4 / 5,
+      position: "50% 72%",
+      credit: "Glacier landing, Alaska / Photo by Peter Goetz",
+    },
+    wide: {
+      src: "/images/our-story/campfire.jpg",
+      alt: "A crew gathers around a campfire at dusk, an orange dome tent and snow-covered mountains behind them",
+      ratio: 16 / 9,
+      position: "50% 45%",
+    },
     paragraphs: [
       "Television kept calling.",
       "Over the following years, I worked my way through the ranks of adventure television, eventually becoming a showrunner and executive producer on increasingly ambitious productions around the world.",
@@ -133,10 +192,17 @@ export const ourStory: StoryChapter[] = [
       "It was physically demanding, occasionally ridiculous and enormously rewarding work.",
       "But there was another expedition, much farther north, that would change the direction of my career.",
     ],
-    photo: {"src": "/images/about/glacier-landing-peter-goetz-hd.jpg", "alt": "A ski plane landed on a glacier in Alaska, with three people standing beside it", "caption": "Glacier landing, Alaska · Photo by Peter Goetz", "position": "50% 72%"},
   },
   {
     heading: "A bear at the edge of the world.",
+    side: "left",
+    photo: {
+      src: "/images/our-story/alaska-snow.jpg",
+      alt: "A filmmaker in a red plaid coat and mittens cradles a cinema camera in a snowy field, frost in his beard",
+      ratio: 4 / 5,
+      position: "50% 70%",
+      credit: "Alaska / Photo by Leco Moura",
+    },
     paragraphs: [
       "We were in Kaktovik, a small Iñupiat community on Alaska’s Arctic coast, filming an episode of National Geographic’s *Die Trying*.",
       "I was showrunning the series, and among our crew was a young filmmaker named [Nicole Gormley](https://www.nicolegormley.com/).",
@@ -151,6 +217,14 @@ export const ourStory: StoryChapter[] = [
   },
   {
     heading: "Finding our own way.",
+    side: "right",
+    photo: {
+      src: "/images/our-story/river-crew.jpg",
+      alt: "Two filmmakers stand thigh-deep in a river beside a jet ski, one lining up a camera wrapped against the water",
+      ratio: 4 / 5,
+      position: "50% 62%",
+      credit: "Photo by Mike Bec",
+    },
     paragraphs: [
       "By then, I’d spent more than a decade learning how to make television under pressure. I’d worked alongside incredibly talented people, traveled to places I’d only dreamed of visiting and been given opportunities for which I remain deeply grateful.",
       "I’d also grown increasingly restless with the demands of a medium that often rewarded spectacle, conflict and certainty at the expense of complexity.",
@@ -167,6 +241,14 @@ export const ourStory: StoryChapter[] = [
   },
   {
     heading: "Coming full circle.",
+    side: "left",
+    photo: {
+      src: "/images/impact/headers/amani-camera.jpg",
+      alt: "A boy in a white school shirt lifts a camera to his eye as wildfire smoke rises behind him in Laikipia, Kenya",
+      ratio: 1,
+      position: "68% 50%",
+      credit: "Searching for Amani / Laikipia, Kenya",
+    },
     paragraphs: [
       "In the years since, I’ve had the good fortune to build a company around people whose talent, curiosity and friendship continue to inspire me.",
       "We’ve made films about musicians and mountain guides, Indigenous leaders and inventors, ocean conservationists, engineers and young people determined to understand the world they’re inheriting.",
@@ -184,6 +266,5 @@ export const ourStory: StoryChapter[] = [
       "That afternoon in Berkeley, a camera had been my excuse to start a conversation.",
       "In many ways, it still is.",
     ],
-    photo: {"src": "/images/impact/headers/amani-camera.jpg", "alt": "A boy in a white school shirt lifts a camera to his eye as wildfire smoke rises behind him in Laikipia, Kenya", "caption": "Searching for Amani · Laikipia, Kenya", "position": "66% 50%"},
   },
 ];

@@ -1,19 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment, type ReactNode } from "react";
-import { ourStory } from "@/data/our-story";
+import type { ReactNode } from "react";
+import { ourStory, storyLead, type StoryPhoto } from "@/data/our-story";
 import { absoluteUrl, orgRef, pageMetadata } from "@/lib/seo";
+import Fade from "@/components/impact-v2/Fade";
 import { CtaLink } from "@/components/work-with-us/parts";
 
 /*
- * /our-story — "Take the long way", Peter's founder's story as a personal
- * essay: a narrow reading column in Garamond, chapter heads, a few
- * full-width pull quotes and full-bleed photographs breaking into the text.
- * No logo walls or sales copy here. Archival pictures (contact sheets, the
- * Daily Cal, Survivor, Sofia, Kaktovik…) go in as Peter gathers them.
+ * /our-story — "Take the long way", Peter's founder's story, laid out like a
+ * magazine feature (after Atmos): a centred lead picture with its credit up
+ * the edge, the title in huge capitals, a small byline row, then the text in
+ * the site's sans with pictures and quotes in the side columns. Pictures
+ * beside a chapter stay with you as you read it. Everything fades in.
  */
-
-const title = "Take the long way.";
 
 export const metadata = pageMetadata({
   title: "The Story Behind Backroads Pictures | Peter Goetz",
@@ -60,6 +59,37 @@ function inline(text: string): ReactNode[] {
 
 const serif = "font-[family-name:var(--font-garamond)]";
 
+const label = "text-[11px] uppercase tracking-[0.14em] text-brand-text-muted";
+const display = "uppercase text-brand-green [word-spacing:-0.06em] font-[family-name:var(--font-anzeigen)]";
+
+/* A picture with its credit running up the outside edge (beneath it on phones) */
+function Photo({ photo, sizes, priority = false, edge = "right" }: { photo: StoryPhoto; sizes: string; priority?: boolean; edge?: "left" | "right" }) {
+  return (
+    <figure className="relative">
+      <div className="relative w-full overflow-hidden bg-brand-card" style={{ aspectRatio: photo.ratio }}>
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          priority={priority}
+          sizes={sizes}
+          className="object-cover"
+          style={photo.position ? { objectPosition: photo.position } : undefined}
+        />
+      </div>
+      {photo.credit && (
+        <figcaption
+          className={`${label} mt-2.5 md:absolute md:bottom-0 md:mt-0 md:rotate-180 md:whitespace-nowrap md:text-[10px] md:[writing-mode:vertical-rl] ${
+            edge === "right" ? "md:left-full md:ml-2" : "md:right-full md:mr-2"
+          }`}
+        >
+          {photo.credit}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
 export default function OurStoryPage() {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -86,76 +116,102 @@ export default function OurStoryPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Opening */}
-      <header className="px-6 sec-y md:px-10">
-        <div className="mx-auto max-w-[1400px]">
-          <p className="text-[12px] uppercase tracking-[0.14em] text-brand-text-muted">The founder&rsquo;s story</p>
-          <h1 className="mt-6 text-[clamp(3.5rem,11vw,11rem)] leading-[0.84] uppercase text-brand-green font-[family-name:var(--font-anzeigen)]">
-            {title}
+      <header className="px-6 pt-6 md:px-10">
+        <Fade className="mx-auto w-full max-w-[min(26rem,52svh)] md:max-w-[min(34rem,56svh)]">
+          <Photo photo={storyLead} sizes="(max-width: 767px) 88vw, 544px" priority />
+        </Fade>
+        <Fade delay={0.15}>
+          <h1 className={`mt-8 text-center text-[clamp(3.75rem,13.5vw,14rem)] leading-[0.82] ${display}`}>
+            Take the
+            <br />
+            long way.
           </h1>
-          <p className={`mt-10 text-[clamp(1.2rem,1.6vw,1.5rem)] italic text-brand-text ${serif}`}>
-            By Peter Goetz, Founder of Backroads Pictures
-          </p>
-        </div>
+        </Fade>
+        <Fade delay={0.3} className={`mt-8 flex flex-wrap justify-center gap-x-10 gap-y-2 ${label}`}>
+          <span>The founder&rsquo;s story</span>
+          <span>
+            Words by{" "}
+            <Link href="/peter-goetz" className="text-brand-green underline decoration-brand-green/30 underline-offset-4 hover:decoration-brand-green">
+              Peter Goetz
+            </Link>
+          </span>
+        </Fade>
       </header>
 
-      <article>
-        {ourStory.map((c, ci) => (
-          <Fragment key={c.heading}>
-            <section className="px-6 md:px-10" aria-labelledby={`chapter-${ci}`}>
-              <div className="mx-auto max-w-[38rem] border-t border-brand-green/15 sec-y">
-                <h2
-                  id={`chapter-${ci}`}
-                  className={`text-[clamp(1.6rem,2.4vw,2.15rem)] italic leading-[1.15] text-brand-green ${serif}`}
-                >
-                  {c.heading}
-                </h2>
-                <div className={`mt-8 space-y-6 text-[19px] leading-[1.65] text-brand-text md:text-[21px] ${serif}`}>
-                  {c.paragraphs.map((p, i) => (
-                    <p key={i}>{inline(p)}</p>
-                  ))}
-                </div>
+      <article className="sec-t">
+        {ourStory.map((c, ci) => {
+          const heading = (
+            <Fade>
+              <h2 id={`chapter-${ci}`} className={`text-[clamp(2.25rem,3.8vw,3.9rem)] leading-[0.9] [text-wrap:balance] ${display}`}>
+                {c.heading}
+              </h2>
+            </Fade>
+          );
+          const text = "text-[18px] leading-[1.55] text-brand-text md:text-[19px]";
+          return (
+            <section key={c.heading} className="px-6 sec-y md:px-10" aria-labelledby={`chapter-${ci}`}>
+              <div className="mx-auto max-w-[1600px]">
+                {c.wide && (
+                  <Fade className="stack-b -mx-6 md:mx-0">
+                    <Photo photo={c.wide} sizes="(max-width: 1600px) 100vw, 1600px" />
+                  </Fade>
+                )}
+                {c.side ? (
+                  <div className="grid gap-y-8 md:grid-cols-12 md:gap-x-10 lg:gap-x-16">
+                    <div className={`md:row-start-1 ${c.side === "left" ? "md:col-span-6 md:col-start-7" : "md:col-span-6 md:col-start-1"}`}>
+                      {heading}
+                      <div className={`mt-7 space-y-5 ${text}`}>
+                        {c.paragraphs.map((p, i) => (
+                          <Fade as="p" key={i}>
+                            {inline(p)}
+                          </Fade>
+                        ))}
+                      </div>
+                    </div>
+                    <div className={`md:row-start-1 ${c.side === "left" ? "md:col-span-6 md:col-start-1" : "md:col-span-6 md:col-start-7"}`}>
+                      <div className="space-y-8 md:sticky md:top-28">
+                        {c.photo && (
+                          <Fade>
+                            <Photo photo={c.photo} sizes="(max-width: 767px) 100vw, 48vw" edge={c.side} />
+                          </Fade>
+                        )}
+                        {c.pullQuote && (
+                          <Fade>
+                            <blockquote
+                              aria-hidden
+                              className={`text-[clamp(1.75rem,3vw,2.9rem)] italic leading-[1.12] text-brand-green ${serif}`}
+                            >
+                              {c.pullQuote.map((line) => (
+                                <span key={line} className="block">
+                                  {line}
+                                </span>
+                              ))}
+                            </blockquote>
+                          </Fade>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="grid gap-y-7 md:grid-cols-12 md:gap-x-10 lg:gap-x-16">
+                    <div className="md:col-span-4">{heading}</div>
+                    <div className={`md:col-span-8 lg:columns-2 lg:gap-x-10 [&>p]:mb-5 [&>p]:break-inside-avoid ${text}`}>
+                      {c.paragraphs.map((p, i) => (
+                        <Fade as="p" key={i}>
+                          {inline(p)}
+                        </Fade>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </section>
-
-            {c.pullQuote && (
-              <aside aria-hidden className="stack-y px-6 md:px-10">
-                <blockquote
-                  className={`mx-auto max-w-[1100px] text-center text-[clamp(1.9rem,4vw,3.6rem)] italic leading-[1.12] text-brand-green ${serif}`}
-                >
-                  {c.pullQuote.map((line, i) => (
-                    <span key={i} className="block">
-                      {line}
-                    </span>
-                  ))}
-                </blockquote>
-              </aside>
-            )}
-
-            {c.photo && (
-              <figure className="stack-y">
-                <div className="relative h-[70svh] min-h-[420px] w-full overflow-hidden bg-brand-card">
-                  <Image
-                    src={c.photo.src}
-                    alt={c.photo.alt}
-                    fill
-                    sizes="100vw"
-                    className="object-cover"
-                    style={c.photo.position ? { objectPosition: c.photo.position } : undefined}
-                  />
-                </div>
-                {c.photo.caption && (
-                  <figcaption className="mx-auto mt-3 max-w-[1400px] px-6 text-right text-[11px] uppercase tracking-[0.14em] text-brand-text-muted md:px-10">
-                    {c.photo.caption}
-                  </figcaption>
-                )}
-              </figure>
-            )}
-          </Fragment>
-        ))}
+          );
+        })}
 
         {/* Coda */}
-        <section className="px-6 sec-b md:px-10">
-          <div className="mx-auto max-w-[1100px] border-t border-brand-green/15 sec-t text-center">
+        <section className="px-6 sec-y md:px-10">
+          <Fade className="mx-auto max-w-[1100px] text-center">
             <p className={`text-[clamp(1.9rem,4vw,3.6rem)] leading-[1.12] text-brand-green ${serif}`}>
               We make films because we&rsquo;re curious about the world. We stay involved because we&rsquo;ve come to
               care deeply about the people we&rsquo;ve met along the way.
@@ -169,7 +225,7 @@ export default function OurStoryPage() {
             <div className="stack-t flex justify-center">
               <CtaLink href="/work">Explore our films</CtaLink>
             </div>
-          </div>
+          </Fade>
         </section>
       </article>
     </main>
