@@ -230,9 +230,9 @@ export default function CaseStudyIndex({ rows, panels }: { rows: CaseStudyRow[];
                     exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
                     transition={{ height: { duration: 0.6, ease }, opacity: { duration: 0.4 } }}
                   >
-                    <div className="border-t border-brand-green/15 pb-14 pt-8">
+                    <div className="border-t border-brand-green/15 stack-pb pt-8">
                       {panels[k]}
-                      <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-brand-green/15 pt-6">
+                      <div className="stack-t flex flex-wrap items-center justify-between gap-4 border-t border-brand-green/15 pt-6">
                         <button
                           type="button"
                           onClick={() => toggle(k)}

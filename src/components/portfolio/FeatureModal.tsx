@@ -71,7 +71,7 @@ export default function FeatureModal({
               animate={{ transform: "scale(1)", opacity: 1 }}
               exit={{ transform: "scale(0.96)", opacity: 0 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="relative origin-top pb-24 pt-20 text-brand-cream md:pb-32 md:pt-24"
+              className="relative origin-top sec-b pt-20 text-brand-cream md:pt-24"
             >
               <FeatureFilm project={project} feature={feature} autoPlay titleAs="h2" width="max-w-6xl" />
             </motion.div>

@@ -12,9 +12,9 @@ import UnderlineCenter from "@/components/fancy/UnderlineCenter";
 /* The case studies as an index (number, partner, place, years, focus, stills) */
 export function CaseStudies({ rows, panels }: { rows: CaseStudyRow[]; panels?: ReactNode[] }) {
   return (
-    <section className="bg-brand-bg px-6 md:px-10 py-20 md:py-28">
+    <section className="bg-brand-bg px-6 md:px-10 sec-y">
       <div className="mx-auto max-w-[1600px]">
-        <Reveal className="mb-10 flex items-end justify-between gap-6 md:mb-14">
+        <Reveal className="stack-b flex items-end justify-between gap-6">
           <div>
             <Eyebrow>Selected work</Eyebrow>
             <Heading size="md">Case studies</Heading>
@@ -41,12 +41,12 @@ export interface TestimonialCardData {
 
 export function Testimonials({ items }: { items: TestimonialCardData[] }) {
   return (
-    <section className="bg-brand-bg px-6 md:px-10 py-20 md:py-28">
+    <section className="bg-brand-bg px-6 md:px-10 sec-y">
       <div className="mx-auto max-w-[1600px]">
         <Reveal>
           <Eyebrow>What partners say</Eyebrow>
         </Reveal>
-        <div className="mt-6 grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20">
+        <div className="mt-6 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
           {items.map((t, i) => (
             <Reveal key={t.slug} delay={i * 0.1}>
               <figure className="flex h-full flex-col border-t border-brand-green/15 pt-8">

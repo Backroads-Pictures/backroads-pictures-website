@@ -86,7 +86,7 @@ export default function OurStoryPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Opening */}
-      <header className="px-6 pb-16 pt-32 md:px-10 md:pb-24 md:pt-44">
+      <header className="px-6 sec-y md:px-10">
         <div className="mx-auto max-w-[1400px]">
           <p className="text-[12px] uppercase tracking-[0.14em] text-brand-text-muted">The founder&rsquo;s story</p>
           <h1 className="mt-6 text-[clamp(3.5rem,11vw,11rem)] leading-[0.84] uppercase text-brand-green font-[family-name:var(--font-anzeigen)]">
@@ -102,7 +102,7 @@ export default function OurStoryPage() {
         {ourStory.map((c, ci) => (
           <Fragment key={c.heading}>
             <section className="px-6 md:px-10" aria-labelledby={`chapter-${ci}`}>
-              <div className="mx-auto max-w-[38rem] border-t border-brand-green/15 pb-14 pt-12 md:pb-20 md:pt-16">
+              <div className="mx-auto max-w-[38rem] border-t border-brand-green/15 sec-y">
                 <h2
                   id={`chapter-${ci}`}
                   className={`text-[clamp(1.6rem,2.4vw,2.15rem)] italic leading-[1.15] text-brand-green ${serif}`}
@@ -118,7 +118,7 @@ export default function OurStoryPage() {
             </section>
 
             {c.pullQuote && (
-              <aside aria-hidden className="px-6 py-10 md:px-10 md:py-16">
+              <aside aria-hidden className="stack-y px-6 md:px-10">
                 <blockquote
                   className={`mx-auto max-w-[1100px] text-center text-[clamp(1.9rem,4vw,3.6rem)] italic leading-[1.12] text-brand-green ${serif}`}
                 >
@@ -132,7 +132,7 @@ export default function OurStoryPage() {
             )}
 
             {c.photo && (
-              <figure className="my-6 md:my-12">
+              <figure className="stack-y">
                 <div className="relative h-[70svh] min-h-[420px] w-full overflow-hidden bg-brand-card">
                   <Image
                     src={c.photo.src}
@@ -154,19 +154,19 @@ export default function OurStoryPage() {
         ))}
 
         {/* Coda */}
-        <section className="px-6 pb-28 pt-10 md:px-10 md:pb-40 md:pt-16">
-          <div className="mx-auto max-w-[1100px] border-t border-brand-green/15 pt-16 text-center md:pt-24">
+        <section className="px-6 sec-b md:px-10">
+          <div className="mx-auto max-w-[1100px] border-t border-brand-green/15 sec-t text-center">
             <p className={`text-[clamp(1.9rem,4vw,3.6rem)] leading-[1.12] text-brand-green ${serif}`}>
               We make films because we&rsquo;re curious about the world. We stay involved because we&rsquo;ve come to
               care deeply about the people we&rsquo;ve met along the way.
             </p>
-            <div className="mt-14">
+            <div className="stack-t">
               <p className={`text-[clamp(1.5rem,2vw,1.9rem)] italic text-brand-green ${serif}`}>Peter Goetz</p>
               <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-brand-text-muted">
                 Founder, Director &amp; Executive Producer · Backroads Pictures
               </p>
             </div>
-            <div className="mt-12 flex justify-center">
+            <div className="stack-t flex justify-center">
               <CtaLink href="/work">Explore our films</CtaLink>
             </div>
           </div>

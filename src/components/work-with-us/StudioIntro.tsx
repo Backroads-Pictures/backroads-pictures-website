@@ -39,9 +39,9 @@ const ways = [
 export function HowWeWork({ clients }: { clients: Client[] }) {
   const row = [...clients, ...clients]; // doubled for a seamless loop
   return (
-    <section className="overflow-hidden bg-brand-bg pb-24 md:pb-36">
+    <section className="overflow-hidden bg-brand-bg sec-b">
       <div className="mx-auto max-w-[1600px] px-6 md:px-10">
-        <div className="grid grid-cols-1 gap-10 border-t border-brand-green/15 pt-14 md:grid-cols-12 md:pt-24">
+        <div className="grid grid-cols-1 gap-10 border-t border-brand-green/15 sec-t md:grid-cols-12">
           <Reveal className="md:col-span-4">
             <Pill as="h2" tone="green">How we work</Pill>
           </Reveal>
@@ -52,7 +52,7 @@ export function HowWeWork({ clients }: { clients: Client[] }) {
                 preparation, and we earn your trust in the field and in the edit.
               </p>
             </Reveal>
-            <div className="mt-12 grid grid-cols-1 gap-10 md:mt-16 md:grid-cols-2 md:gap-12">
+            <div className="stack-t grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-12">
               {ways.map((w, i) => (
                 <Reveal key={w.label} delay={0.15 + i * 0.08} className="border-t border-brand-green/15 pt-6">
                   <h3 className={labelClass}>{w.label}</h3>
@@ -61,7 +61,7 @@ export function HowWeWork({ clients }: { clients: Client[] }) {
               ))}
             </div>
             <Reveal delay={0.3}>
-              <p className="mt-12 text-[17px] md:text-[18px] font-light text-brand-green/80">
+              <p className="stack-t text-[17px] md:text-[18px] font-light text-brand-green/80">
                 Born in <strong className="font-semibold text-brand-green">Alaska</strong>. Working wherever the road
                 runs out.
               </p>
@@ -70,7 +70,7 @@ export function HowWeWork({ clients }: { clients: Client[] }) {
         </div>
       </div>
 
-      <div className="relative mt-24 md:mt-32" aria-label="Some of the partners we've worked with">
+      <div className="relative sec-gap" aria-label="Some of the partners we've worked with">
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-brand-bg to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-brand-bg to-transparent" />
         <ul className="flex w-max items-center gap-14 md:gap-20 animate-[logo-marquee_60s_linear_infinite] motion-reduce:animate-none">

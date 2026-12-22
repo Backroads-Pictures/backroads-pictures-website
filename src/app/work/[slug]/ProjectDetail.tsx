@@ -10,7 +10,7 @@ interface ProjectDetailProps {
 
 export default function ProjectDetail({ project }: ProjectDetailProps) {
   return (
-    <main className="min-h-svh px-6 py-12 md:px-10">
+    <main className="min-h-svh px-6 sec-y md:px-10">
       <div className="mx-auto max-w-[1200px]">
         {/* Back link */}
         <Link
@@ -75,7 +75,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
 
         {/* Credits */}
         {project.credits && project.credits.length > 0 && (
-          <div className="mt-10 pt-8 border-t border-brand-cream/10">
+          <div className="stack-t stack-pt border-t border-brand-cream/10">
             <h3 className="text-sm uppercase tracking-[0.15em] text-brand-sand mb-4">
               Credits
             </h3>

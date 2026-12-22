@@ -8,7 +8,7 @@ const link =
 
 export default function AboutIntro() {
   return (
-    <section className="bg-brand-bg px-6 md:px-10 py-24 lg:py-32">
+    <section className="bg-brand-bg px-6 md:px-10 sec-y">
       <div className="mx-auto max-w-[1600px] grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-16">
         <Reveal className="md:col-span-5">
           <Eyebrow>Who we are</Eyebrow>

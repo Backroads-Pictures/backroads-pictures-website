@@ -40,8 +40,8 @@ const frames = [
 
 export default function AboutApproach() {
   return (
-    <section className="bg-brand-bg px-6 md:px-10 py-24 lg:py-32" aria-labelledby="approach-heading">
-      <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
+    <section className="bg-brand-bg px-6 md:px-10 sec-y" aria-labelledby="approach-heading">
+      <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-5">
           <Eyebrow>Our approach</Eyebrow>
           <Heading size="md">
@@ -68,7 +68,7 @@ export default function AboutApproach() {
               tell together.
             </p>
           </div>
-          <div className="mt-10">
+          <div className="stack-t">
             <CtaLink href="/capabilities">Explore our capabilities</CtaLink>
           </div>
         </Reveal>

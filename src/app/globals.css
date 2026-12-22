@@ -23,7 +23,7 @@
   --color-brand-accent: #c8ff00;
   --color-brand-deck-bg: #1a2410;
 
-  /* Body text is Inter. The font variables live on <body>, so body sets the
+  /* The sans is Hanken Grotesk. The font variables live on <body>, so body sets the
      real value (below). */
   --font-sans: "Helvetica Neue", Arial, sans-serif;
   --font-serif: var(--font-garamond);
@@ -32,6 +32,30 @@
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/*
+ * One spacing scale for the whole site.
+ *   --space-section  the padding above and below every section, so two
+ *                    sections in a row always sit twice this apart
+ *                    (88px on a phone, 144px on a laptop and up)
+ *   --space-stack    inside a section: heading to content, and between its
+ *                    blocks (32px on a phone, 48px on a laptop and up)
+ * Use the utilities below rather than one-off py-/mt- values.
+ */
+:root {
+  --space-section: clamp(2.75rem, 5vw, 4.5rem);
+  --space-stack: clamp(2rem, 3.4vw, 3rem);
+}
+@utility sec-y { padding-block: var(--space-section); }
+@utility sec-t { padding-top: var(--space-section); }
+@utility sec-b { padding-bottom: var(--space-section); }
+/* a full section gap as a margin, for blocks that aren't padded sections */
+@utility sec-gap { margin-top: calc(var(--space-section) * 2); }
+@utility stack-t { margin-top: var(--space-stack); }
+@utility stack-b { margin-bottom: var(--space-stack); }
+@utility stack-y { margin-block: var(--space-stack); }
+@utility stack-pt { padding-top: var(--space-stack); }
+@utility stack-pb { padding-bottom: var(--space-stack); }
 
 @layer base {
   * {
@@ -60,7 +84,7 @@
   }
 
   body {
-    --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+    --font-sans: var(--font-hanken), "Helvetica Neue", Arial, sans-serif;
     background: var(--color-brand-bg);
     color: var(--color-brand-text);
     font-family: var(--font-sans);

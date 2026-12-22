@@ -39,7 +39,7 @@ export default function Signature({ lines }: { lines: { id: string; parts: KeyLi
     >
       <div
         className={`flex items-center px-6 md:px-10 ${
-          reduce ? "py-32" : "sticky top-0 h-svh supports-[height:100lvh]:h-lvh"
+          reduce ? "sec-y" : "sticky top-0 h-svh supports-[height:100lvh]:h-lvh"
         }`}
       >
         <RevealLines

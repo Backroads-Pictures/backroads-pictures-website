@@ -24,7 +24,7 @@ export default function CaseStudiesPage() {
   const studies = getAllCaseStudies();
 
   return (
-    <main className="min-h-svh bg-brand-bg px-6 md:px-10 pt-10 md:pt-14 pb-20">
+    <main className="min-h-svh bg-brand-bg px-6 md:px-10 sec-y">
       <div className="mx-auto max-w-[1600px]">
         <header className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <h1 className="text-[clamp(3rem,8vw,7rem)] font-bold uppercase leading-[0.95] tracking-tight text-brand-green font-[family-name:var(--font-anzeigen)]">
@@ -36,7 +36,7 @@ export default function CaseStudiesPage() {
           </p>
         </header>
 
-        <ol className="mt-10 md:mt-14 border-t border-brand-green/15">
+        <ol className="stack-t border-t border-brand-green/15">
           {studies.map((cs, i) => {
             // The headline numbers; the case-study page has the rest
             const shown = cs.metrics.filter((m) => m.feature);

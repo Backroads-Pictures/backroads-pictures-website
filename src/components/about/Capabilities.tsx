@@ -19,14 +19,14 @@ const capabilities = [
 /* `deckHref` adds a link to the full capabilities deck under the list. */
 export default function Capabilities({ deckHref }: { deckHref?: string } = {}) {
   return (
-    <section className="bg-brand-bg px-6 md:px-10 py-24 lg:py-32">
+    <section className="bg-brand-bg px-6 md:px-10 sec-y">
       <div className="mx-auto max-w-[1600px]">
         <Reveal>
           <Eyebrow>Capabilities</Eyebrow>
           <Heading size="md">Everything a story needs</Heading>
         </Reveal>
 
-        <ol className="mt-12 md:mt-16 border-t border-brand-green/15">
+        <ol className="stack-t border-t border-brand-green/15">
           {capabilities.map((c, i) => {
             const row = (
               <>
@@ -64,7 +64,7 @@ export default function Capabilities({ deckHref }: { deckHref?: string } = {}) {
         </ol>
 
         {deckHref && (
-          <Reveal className="mt-10 md:mt-12 flex justify-end">
+          <Reveal className="stack-t flex justify-end">
             <Link
               href={deckHref}
               className="group inline-flex items-center gap-3 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-green hover:text-[#606c38] transition-colors duration-300"

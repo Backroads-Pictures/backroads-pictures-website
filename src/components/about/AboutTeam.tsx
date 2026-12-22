@@ -18,7 +18,7 @@ export default function AboutTeam() {
   const members = [...getFounders(), ...getTeamMembers()];
   return (
     <>
-      <section id="team" className="scroll-mt-20 bg-brand-bg px-6 md:px-10 pt-24 pb-20 lg:pt-32 lg:pb-24" aria-labelledby="team-heading">
+      <section id="team" className="scroll-mt-20 bg-brand-bg px-6 md:px-10 sec-y" aria-labelledby="team-heading">
         <div className="mx-auto max-w-[1600px]">
           <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-16">
             <Reveal className="md:col-span-5">
@@ -40,11 +40,11 @@ export default function AboutTeam() {
             </Reveal>
           </div>
 
-          <div className="mt-16 md:mt-20">
+          <div className="stack-t">
             <TeamGrid members={members} variant="row" />
           </div>
 
-          <Reveal className="mt-16 grid grid-cols-1 md:mt-20 md:grid-cols-12">
+          <Reveal className="stack-t grid grid-cols-1 md:grid-cols-12">
             <div className={`space-y-6 md:col-span-6 md:col-start-7 ${body}`}>
               <p>
                 Beyond our core team is an international community of directors, cinematographers, producers,
@@ -60,7 +60,7 @@ export default function AboutTeam() {
       </section>
 
       {/* Friends in the field: independent collaborators, set apart from the team */}
-      <section className="bg-brand-bg-alt px-6 md:px-10 py-20 lg:py-28" aria-labelledby="collaborators-heading">
+      <section className="bg-brand-bg-alt px-6 md:px-10 sec-y" aria-labelledby="collaborators-heading">
         <div className="mx-auto max-w-[1600px]">
           <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-16">
             <Reveal className="md:col-span-5">

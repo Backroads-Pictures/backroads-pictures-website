@@ -129,7 +129,7 @@ export default function Recognition() {
   );
 
   return (
-    <section ref={ref} className="bg-brand-bg px-6 md:px-10 py-14 md:py-20" aria-labelledby="awards-heading" data-laurels>
+    <section ref={ref} className="bg-brand-bg px-6 md:px-10 sec-y" aria-labelledby="awards-heading" data-laurels>
       <motion.div
         className="mx-auto max-w-[1400px]"
         initial={reduce ? false : { y: 60, opacity: 0 }}
@@ -137,7 +137,7 @@ export default function Recognition() {
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.8, ease }}
       >
-        <h2 id="awards-heading" className={`${labelClass} mb-12 text-center md:mb-14`}>
+        <h2 id="awards-heading" className={`${labelClass} stack-b text-center`}>
           Awards &amp; festival recognition
         </h2>
 
@@ -164,7 +164,7 @@ export default function Recognition() {
           )}
         </AnimatePresence>
 
-        <div className="mt-12 text-center md:mt-14">
+        <div className="stack-t text-center">
           <button
             type="button"
             onClick={() => setAll((v) => !v)}

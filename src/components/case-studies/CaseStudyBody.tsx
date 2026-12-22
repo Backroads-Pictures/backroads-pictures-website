@@ -57,7 +57,7 @@ export default function CaseStudyBody({ cs, inline = false }: { cs: ResolvedCase
           )}
 
           {/* Brand */}
-          <div className="mt-10 border-t border-brand-green/15 pt-6">
+          <div className="stack-t border-t border-brand-green/15 pt-8">
             {cs.logos && cs.logos.length > 0 ? (
               <H1 className="flex items-center gap-x-4 md:gap-x-8">
                 <span className="sr-only">{cs.partner}</span>
@@ -126,7 +126,7 @@ export default function CaseStudyBody({ cs, inline = false }: { cs: ResolvedCase
       </div>
 
       {/* The story in three parts: what they asked for, how we made it, what it did */}
-      <section className="mt-10 border-t border-brand-green/15 pt-6 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 text-brand-text">
+      <section className="stack-t border-t border-brand-green/15 pt-8 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 text-brand-text">
         {(
           [
             ["The brief", cs.brief],
@@ -143,7 +143,7 @@ export default function CaseStudyBody({ cs, inline = false }: { cs: ResolvedCase
 
       {/* Frames: the contact sheet from the capabilities deck */}
       {cs.frames && cs.frames.length > 0 && (
-        <section className="mt-12 border-t border-brand-green/15 pt-6">
+        <section className="stack-t border-t border-brand-green/15 pt-8">
           <H2 className={label}>Frames</H2>
           <ul className="mt-4 grid grid-cols-3 gap-1 md:grid-cols-5 md:gap-1.5">
             {cs.frames.map((src) => (
@@ -163,7 +163,7 @@ export default function CaseStudyBody({ cs, inline = false }: { cs: ResolvedCase
 
       {/* What we made and who made it, beside the rest of the series */}
       <section
-        className={`mt-12 border-t border-brand-green/15 pt-6 grid grid-cols-1 gap-10 lg:gap-12 text-brand-text ${
+        className={`stack-t border-t border-brand-green/15 pt-8 grid grid-cols-1 gap-10 lg:gap-12 text-brand-text ${
           detailCols === 3
             ? "md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_22rem]"
             : detailCols === 2
@@ -221,7 +221,7 @@ export default function CaseStudyBody({ cs, inline = false }: { cs: ResolvedCase
 
       {/* Bottom: testimonial */}
       {cs.testimonial && (
-        <section className="mt-16 border-t border-brand-green/15 pt-10">
+        <section className="stack-t border-t border-brand-green/15 pt-8">
           <figure className="grid grid-cols-1 lg:grid-cols-[12rem_minmax(0,1fr)] gap-6 lg:gap-12">
             <p className={label}>Testimonial</p>
             <div>

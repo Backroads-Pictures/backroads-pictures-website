@@ -22,7 +22,7 @@ function withTitles(text: string) {
 
 export default function FounderStory() {
   return (
-    <section className="bg-brand-bg px-6 md:px-10 pt-20 pb-24 lg:pt-28 lg:pb-32" aria-label="The founder's story, in brief">
+    <section className="bg-brand-bg px-6 md:px-10 sec-y" aria-label="The founder's story, in brief">
       <div className="mx-auto max-w-[44rem]">
         <Reveal>
           <p className="text-[clamp(1.5rem,2.4vw,2.1rem)] leading-[1.35] text-brand-green">
@@ -44,7 +44,7 @@ export default function FounderStory() {
             </p>
           </Reveal>
         </div>
-        <Reveal className="mt-12 flex flex-wrap items-end justify-between gap-6 border-t border-brand-green/15 pt-8">
+        <Reveal className="stack-t flex flex-wrap items-end justify-between gap-6 border-t border-brand-green/15 pt-8">
           <div>
             <p className="text-[13px] uppercase tracking-[0.08em] font-medium text-brand-green">Peter Goetz</p>
             <p className="mt-1 text-[11px] uppercase tracking-[0.08em] font-light text-brand-text-muted">

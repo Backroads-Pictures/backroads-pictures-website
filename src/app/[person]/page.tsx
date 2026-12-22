@@ -53,7 +53,7 @@ export default async function PersonPage({ params }: { params: Promise<{ person:
   };
 
   return (
-    <main className="bg-brand-bg px-6 pb-28 pt-28 md:px-10 md:pt-36 lg:pb-40">
+    <main className="bg-brand-bg px-6 sec-y md:px-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 md:grid-cols-12 md:gap-16">
         <div className="md:col-span-5">
@@ -86,7 +86,7 @@ export default async function PersonPage({ params }: { params: Promise<{ person:
               <p key={i}>{p}</p>
             ))}
           </div>
-          <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-brand-green/15 pt-8">
+          <div className="stack-t flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-brand-green/15 pt-8">
             {m.linkedin && (
               <a
                 href={m.linkedin}

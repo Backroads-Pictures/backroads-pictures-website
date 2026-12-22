@@ -52,12 +52,12 @@ export default async function CaseStudyPage({ params }: Props) {
   const next = all[(at + 1) % all.length];
 
   return (
-    <main className="min-h-svh bg-brand-bg px-6 md:px-10 pt-6 pb-16">
+    <main className="min-h-svh bg-brand-bg px-6 md:px-10 sec-y">
       <div className="mx-auto max-w-[1600px]">
         <CaseStudyBody cs={cs} />
 
         {/* Move between case studies */}
-        <nav aria-label="More case studies" className="mt-16 border-t border-brand-green/15 pt-8">
+        <nav aria-label="More case studies" className="stack-t border-t border-brand-green/15 pt-8">
           <div className="grid grid-cols-2 gap-6 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-center">
             <NeighbourLink study={prev} direction="previous" />
             <Link

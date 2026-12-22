@@ -50,7 +50,7 @@ export default function FeatureFilm({
       </section>
 
       {/* Title, with the Emmy nomination beside it */}
-      <div className={`${wrap} mt-16 md:mt-24`}>
+      <div className={`${wrap} stack-t`}>
         <header className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0">
             <p className={label}>{feature.eyebrow}</p>
@@ -91,12 +91,12 @@ export default function FeatureFilm({
           )}
         </header>
 
-        <p className={`mt-10 max-w-3xl ${serif}`}>{feature.logline}</p>
+        <p className={`stack-t max-w-3xl ${serif}`}>{feature.logline}</p>
       </div>
 
       {/* Festival run */}
       {feature.laurels.length > 0 && !inlineLaurels && (
-      <section className={`${wrap} mt-20 md:mt-24`} aria-label="Awards and festivals">
+      <section className={`${wrap} sec-gap`} aria-label="Awards and festivals">
         {/* One row: on phones it slides sideways; from tablet up every laurel shrinks
             together to fit, each taking room in proportion to its width */}
         <ul className="-mx-6 flex items-center gap-x-6 overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:gap-x-[2.5%] md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
@@ -121,7 +121,7 @@ export default function FeatureFilm({
       )}
 
       {/* The word or phrase at the heart of the film */}
-      <section className={`${wrap} mt-28 md:mt-44`}>
+      <section className={`${wrap} sec-gap`}>
         <Reveal>
           <p className={label}>{feature.meaning.label}</p>
           <p
@@ -133,12 +133,12 @@ export default function FeatureFilm({
           </p>
         </Reveal>
         <Reveal delay={0.1}>
-          <p className={`mt-10 max-w-2xl md:ml-auto md:mt-14 ${serif}`}>{feature.meaning.text}</p>
+          <p className={`stack-t max-w-2xl md:ml-auto ${serif}`}>{feature.meaning.text}</p>
         </Reveal>
       </section>
 
       {/* Synopsis */}
-      <section className={`${wrap} mt-20 grid gap-6 md:mt-28 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-16`}>
+      <section className={`${wrap} sec-gap grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-16`}>
         <p className={label}>{feature.synopsisLabel}</p>
         <Reveal>
           <p className="whitespace-pre-line text-lg font-light leading-[1.7] text-brand-cream/80 md:text-[21px]">{feature.synopsis}</p>
@@ -147,7 +147,7 @@ export default function FeatureFilm({
 
       {/* Photos: rows at matched heights (each image's share of the row is its aspect ratio) */}
       {feature.stills.length > 0 && (
-        <section className="mx-auto mt-28 max-w-[1600px] px-6 md:mt-40 md:px-10" aria-label={feature.stillsLabel}>
+        <section className="mx-auto sec-gap max-w-[1600px] px-6 md:px-10" aria-label={feature.stillsLabel}>
           <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <p className={label}>{feature.stillsLabel}</p>
             {feature.stillsCredit && <p className="text-sm text-brand-cream/55">{feature.stillsCredit}</p>}
@@ -179,8 +179,8 @@ export default function FeatureFilm({
       )}
 
       {/* Credits */}
-      <section className={`${wrap} mt-28 md:mt-40`}>
-        <div className="border-t border-brand-cream/15 pt-10">
+      <section className={`${wrap} mt-[var(--space-section)]`}>
+        <div className="border-t border-brand-cream/15 sec-t">
           <dl className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {feature.credits.map((c) => (
               <div key={c.role}>

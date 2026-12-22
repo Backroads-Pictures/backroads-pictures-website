@@ -17,15 +17,15 @@ import MotionProvider from "@/providers/MotionProvider";
 import { themeScript } from "@/lib/theme";
 import { introScript } from "@/lib/intro";
 
-/* Inter for body text (a sans reading face; the brand's sans, Anzeigen Grotesk,
+/* Hanken Grotesk for body text (a sans reading face; the brand's sans, Anzeigen Grotesk,
    is a headline cut). ITC Garamond for serif accents, Anzeigen Grotesk for
    display headlines, Basis Grotesque Mono for small capitals labels. */
-const inter = localFont({
+const hanken = localFont({
   src: [
-    { path: "../../public/fonts/Inter-latin-wght.woff2", weight: "100 900", style: "normal" },
-    { path: "../../public/fonts/Inter-latin-wght-italic.woff2", weight: "100 900", style: "italic" },
+    { path: "../../public/fonts/HankenGrotesk-latin-wght.woff2", weight: "100 900", style: "normal" },
+    { path: "../../public/fonts/HankenGrotesk-latin-wght-italic.woff2", weight: "100 900", style: "italic" },
   ],
-  variable: "--font-inter",
+  variable: "--font-hanken",
   display: "swap",
   fallback: ["Helvetica Neue", "Arial", "sans-serif"],
 });
@@ -112,7 +112,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://vod-adaptive-ak.vimeocdn.com" />
       </head>
       <body
-        className={`${inter.variable} ${garamond.variable} ${anzeigen.variable} ${basisMono.variable} antialiased`}
+        className={`${hanken.variable} ${garamond.variable} ${anzeigen.variable} ${basisMono.variable} antialiased`}
       >
         <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
         <BrowserChrome />

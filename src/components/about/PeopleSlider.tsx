@@ -260,8 +260,8 @@ export default function PeopleSlider() {
   };
 
   return (
-    <section aria-labelledby="people-heading" className="bg-brand-bg py-24 lg:py-32 overflow-hidden">
-      <div className="px-6 md:px-10 mb-10 md:mb-14">
+    <section aria-labelledby="people-heading" className="bg-brand-bg sec-y overflow-hidden">
+      <div className="px-6 md:px-10 stack-b">
         <Reveal className="mx-auto max-w-[1600px]">
           <Eyebrow>The people</Eyebrow>
           <div className="grid gap-5 lg:grid-cols-12 lg:gap-8 lg:items-center">

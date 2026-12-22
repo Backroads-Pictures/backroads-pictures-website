@@ -43,9 +43,9 @@ export default function Home() {
       <HomeLaurels />
 
       {/* Featured Work */}
-      <section className="min-h-svh px-6 pt-8 pb-20 md:px-10">
+      <section className="px-6 sec-y md:px-10">
         <div className="mx-auto max-w-[1600px]">
-          <div className="flex items-end justify-between mb-12">
+          <div className="flex items-end justify-between stack-b">
             <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-brand-green">
               Featured Work
             </h2>

@@ -82,8 +82,8 @@ export default function ImpactPage() {
       </div>
 
       {/* 02 — Our philosophy: the opening of a personal essay */}
-      <section id="philosophy" className="scroll-mt-20 px-6 pb-24 pt-28 md:px-10 md:pb-36 md:pt-44" aria-labelledby="philosophy-heading">
-        <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] md:gap-20">
+      <section id="philosophy" className="scroll-mt-20 px-6 sec-y md:px-10" aria-labelledby="philosophy-heading">
+        <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] md:gap-16">
           <div>
             <Fade>
               <p className={label}>Our philosophy</p>
@@ -133,7 +133,7 @@ export default function ImpactPage() {
       <Stories features={features} maps={features.map((f) => <RegionMap key={f.id} region={f.region} label={f.title} />)} />
 
       {/* 04, continued — the stories on the globe */}
-      <section className="px-6 pb-24 pt-12 md:px-10 md:pb-32 md:pt-16" aria-labelledby="archive-heading">
+      <section className="px-6 sec-y md:px-10" aria-labelledby="archive-heading">
         <div className="mx-auto max-w-[1600px]">
           <div className="grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-16">
             <Fade>
@@ -153,7 +153,7 @@ export default function ImpactPage() {
       </section>
 
       {/* 05 — Our approach */}
-      <section className="bg-brand-card px-6 py-24 md:px-10 md:py-36" aria-labelledby="approach-heading">
+      <section className="bg-brand-card px-6 sec-y md:px-10" aria-labelledby="approach-heading">
         <div className="mx-auto max-w-[1600px]">
           <div className="grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-16">
             <Fade>
@@ -173,14 +173,14 @@ export default function ImpactPage() {
               </Fade>
             </div>
           </div>
-          <div className="mt-14 md:mt-20">
+          <div className="stack-t">
             <Approach steps={approach} />
           </div>
         </div>
       </section>
 
       {/* 06 — Areas of focus */}
-      <section className="px-6 py-24 md:px-10 md:py-36" aria-labelledby="focus-heading">
+      <section className="px-6 sec-y md:px-10" aria-labelledby="focus-heading">
         <div className="mx-auto max-w-[1600px]">
           <div className="grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-end md:gap-16">
             <Fade>
@@ -193,15 +193,15 @@ export default function ImpactPage() {
               Our work explores the relationships between people, culture and the natural systems that sustain us.
             </Fade>
           </div>
-          <div className="mt-12 md:mt-16">
+          <div className="stack-t">
             <FocusTiles areas={focusAreas} />
           </div>
         </div>
       </section>
 
       {/* 07 — Partnerships: what we bring, side by side with how we work */}
-      <section className="border-t border-brand-green/15 px-6 py-24 md:px-10 md:py-36" aria-labelledby="partners-heading">
-        <div className="mx-auto grid max-w-[1600px] gap-14 md:grid-cols-2 md:gap-20">
+      <section className="border-t border-brand-green/15 px-6 sec-y md:px-10" aria-labelledby="partners-heading">
+        <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-2 md:gap-16">
           <div>
             <Fade>
               <p className={label}>Partnerships</p>
@@ -235,7 +235,7 @@ export default function ImpactPage() {
             <div className="mt-6">
               <CapabilityList items={capabilities} />
             </div>
-            <Fade className="mt-10">
+            <Fade className="stack-t">
               <Link
                 href="/capabilities"
                 className="tap-target group inline-flex items-center gap-3 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-green"
@@ -249,9 +249,9 @@ export default function ImpactPage() {
       </section>
 
       {/* 07, continued — giving back, from the first Impact page */}
-      <section className="bg-brand-green px-6 py-20 text-brand-cream md:px-10 md:py-28" aria-labelledby="give-heading">
+      <section className="bg-brand-green px-6 sec-y text-brand-cream md:px-10" aria-labelledby="give-heading">
         <div className="mx-auto max-w-[1600px]">
-          <div className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
+          <div className="grid gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
             <Fade>
               <p className="text-[12px] uppercase tracking-[0.14em] text-brand-cream/60">Giving back</p>
               <h2 id="give-heading" className={`mt-5 ${h2}`}>
@@ -270,7 +270,7 @@ export default function ImpactPage() {
               </Fade>
             </div>
           </div>
-          <ul className="mt-14 grid gap-4 md:mt-20 md:grid-cols-3 md:gap-6">
+          <ul className="stack-t grid gap-4 md:grid-cols-3 md:gap-6">
             {commitments.map((c) => (
               <li key={c.label} className="flex flex-col rounded-sm bg-brand-cream/[0.06] p-6 md:p-8">
                 <p className={`text-[clamp(1.5rem,2.2vw,1.9rem)] font-medium leading-none tracking-[-0.03em] ${c.value ? "" : "text-brand-cream/45"}`}>
@@ -288,7 +288,7 @@ export default function ImpactPage() {
       <section className="relative h-svh min-h-[620px] overflow-hidden supports-[height:100lvh]:h-lvh" aria-labelledby="closing-heading">
         <Image src={closingImage.src} alt={closingImage.alt} fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/25" aria-hidden />
-        <div className="absolute inset-0 flex items-end px-6 pb-16 md:px-10 md:pb-24">
+        <div className="absolute inset-0 flex items-end px-6 sec-b md:px-10">
           <div className="mx-auto w-full max-w-[1600px] text-[#ebe4d9]">
             <Fade>
               <h2 id="closing-heading" className="text-[clamp(2.4rem,5.6vw,6rem)] font-medium leading-[0.98] tracking-[-0.045em]">

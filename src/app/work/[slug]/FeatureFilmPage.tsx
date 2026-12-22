@@ -9,8 +9,8 @@ import FeatureFilm from "@/components/portfolio/FeatureFilm";
    story in a pop-up instead. */
 export default function FeatureFilmPage({ project, feature }: { project: Project; feature: Feature }) {
   return (
-    <main className="pb-24 md:pb-32">
-      <div className="mx-auto max-w-[1400px] px-6 pb-8 pt-12 md:px-10">
+    <main className="sec-b">
+      <div className="mx-auto max-w-[1400px] px-6 pb-8 sec-t md:px-10">
         <Link
           href="/work"
           className="tap-target inline-flex items-center gap-2 text-sm uppercase tracking-[0.15em] text-brand-cream/50 transition-colors duration-300 hover:text-brand-cream"

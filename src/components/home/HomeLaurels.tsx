@@ -39,7 +39,7 @@ export default function HomeLaurels() {
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="py-6 md:py-8"
+        className="sec-y"
       >
         <ul className="mx-auto max-w-[1400px] px-6 md:px-10 flex flex-nowrap items-center justify-center gap-3 md:gap-5">
           {laurels.map((l, i) => (

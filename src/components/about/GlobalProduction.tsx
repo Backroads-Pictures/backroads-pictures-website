@@ -3,7 +3,7 @@ import { Eyebrow, Heading, Reveal } from "@/components/work-with-us/parts";
 /* 05 — Global production: the copy that leads into the globe (Peter's final copy) */
 export default function GlobalProduction() {
   return (
-    <section className="bg-brand-bg px-6 md:px-10 pt-24 lg:pt-32" aria-labelledby="global-heading">
+    <section className="bg-brand-bg px-6 md:px-10 sec-t" aria-labelledby="global-heading">
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-12 md:grid-cols-12 md:gap-16">
         <Reveal className="md:col-span-5">
           <Eyebrow>Global production</Eyebrow>

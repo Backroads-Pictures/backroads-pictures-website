@@ -155,7 +155,7 @@ function Index({
   const fadeOut = leaving !== null ? { opacity: 0, y: -12 } : { opacity: 1, y: 0 };
 
   return (
-    <div ref={ref} className="grid min-h-svh gap-10 px-6 py-24 md:grid-cols-[minmax(0,4fr)_minmax(0,6fr)_minmax(0,2.5fr)] md:gap-10 md:px-10 md:py-28">
+    <div ref={ref} className="grid min-h-svh gap-10 px-6 sec-y md:grid-cols-[minmax(0,4fr)_minmax(0,6fr)_minmax(0,2.5fr)] md:gap-10 md:px-10">
       {/* The list */}
       <motion.div className="flex flex-col" animate={fadeOut} transition={{ duration: 0.35, ease }}>
         <p className="text-[12px] uppercase tracking-[0.14em] text-brand-text-muted">Selected work</p>
@@ -308,7 +308,7 @@ function Detail({
   const at = (n: number) => (fresh && !still ? n : 0);
 
   return (
-    <div className="px-6 pb-24 pt-24 md:px-10 md:pb-32 md:pt-28">
+    <div className="px-6 sec-y md:px-10">
       <div className="mx-auto max-w-[1600px]">
         {/* Back, and where we are */}
         <motion.div initial={still ? false : { opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: at(0.2), ease }} className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-brand-text-muted">
@@ -354,7 +354,7 @@ function Detail({
         </div>
 
         {/* The stage: facts and map | the picture, with its neighbours | outcomes and links */}
-        <div className="mt-10 grid gap-10 md:mt-12 md:grid-cols-[minmax(0,3fr)_minmax(0,6fr)_minmax(0,3fr)] md:gap-10">
+        <div className="stack-t grid gap-10 md:grid-cols-[minmax(0,3fr)_minmax(0,6fr)_minmax(0,3fr)] md:gap-10">
           {/* The column of pictures */}
           <div className="flex flex-col items-center gap-3 md:order-2">
             {prev !== null ? (
@@ -542,7 +542,7 @@ function Detail({
             animate={{ opacity: 1, y: 0 }}
             exit={still ? undefined : { opacity: 0 }}
             transition={{ duration: 0.8, delay: still ? 0 : 0.1 + at(0.6), ease }}
-            className="mt-20 grid gap-8 border-t border-brand-green/15 pt-12 md:mt-28 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] md:gap-10 md:pt-16"
+            className="stack-t grid gap-8 border-t border-brand-green/15 stack-pt md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] md:gap-10"
           >
             <p className="text-[11px] uppercase tracking-[0.14em] text-brand-text-muted">
               {f.films.length > 1 ? "The films" : "The film"}
@@ -580,7 +580,7 @@ function Detail({
               animate={{ opacity: 1, y: 0 }}
               exit={still ? undefined : { opacity: 0 }}
               transition={{ duration: 0.8, delay: still ? 0 : 0.12 + at(0.6), ease }}
-              className="mt-16 grid gap-8 border-t border-brand-green/15 pt-12 md:mt-20 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] md:gap-10 md:pt-16"
+              className="stack-t grid gap-8 border-t border-brand-green/15 stack-pt md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] md:gap-10"
             >
               <p className="text-[11px] uppercase tracking-[0.14em] text-brand-text-muted">On the big screen</p>
               <div>
@@ -614,7 +614,7 @@ function Detail({
             animate={{ opacity: 1, y: 0 }}
             exit={still ? undefined : { opacity: 0 }}
             transition={{ duration: 0.8, delay: still ? 0 : 0.15 + at(0.6), ease }}
-            className="mt-16 grid gap-12 border-t border-brand-green/15 pt-12 md:mt-20 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] md:gap-10 md:pt-16"
+            className="stack-t grid gap-8 border-t border-brand-green/15 stack-pt md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] md:gap-10"
           >
             <p className="text-[11px] uppercase tracking-[0.14em] text-brand-text-muted">The story</p>
             <div>
@@ -633,7 +633,7 @@ function Detail({
       <AnimatePresence mode="wait">
         <motion.div
           key={f.id}
-          className="-mx-6 mt-16 md:-mx-10 md:mt-20"
+          className="-mx-6 stack-t md:-mx-10"
           initial={still ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={still ? undefined : { opacity: 0 }}
@@ -645,7 +645,7 @@ function Detail({
 
       <div className="mx-auto max-w-[1600px]">
         {/* On to the next */}
-        <div className="mt-16 flex flex-wrap items-end justify-between gap-6 border-t border-brand-green/15 pt-8">
+        <div className="stack-t flex flex-wrap items-end justify-between gap-6 border-t border-brand-green/15 pt-8">
           <button type="button" onClick={onClose} className="tap-target text-[12px] uppercase tracking-[0.14em] text-brand-text-muted hover:text-brand-green">
             &larr; All stories
           </button>

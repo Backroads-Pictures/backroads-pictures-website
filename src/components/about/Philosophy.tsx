@@ -9,18 +9,18 @@ import { CtaLink, Eyebrow } from "@/components/work-with-us/parts";
  */
 export default function Philosophy() {
   return (
-    <section className="bg-brand-bg px-6 md:px-10 py-24 lg:py-36" aria-labelledby="philosophy-heading">
+    <section className="bg-brand-bg px-6 md:px-10 sec-y" aria-labelledby="philosophy-heading">
       <div className="mx-auto max-w-[1600px]">
         <Eyebrow>
           <span id="philosophy-heading">Our philosophy</span>
         </Eyebrow>
-        <div className="mt-8 grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="mt-8 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <p className="max-w-[30ch] text-[clamp(1.9rem,2.9vw,2.75rem)] font-medium leading-[1.18] tracking-[-0.02em] text-brand-green">
               We make films because we&rsquo;re curious about the world. We stay involved because we&rsquo;ve come
               to care deeply about the people we&rsquo;ve met along the way.
             </p>
-            <div className="mt-12 max-w-[40ch] space-y-7 text-[clamp(1.3rem,2vw,1.95rem)] font-light leading-[1.45] text-brand-text">
+            <div className="stack-t max-w-[40ch] space-y-7 text-[clamp(1.3rem,2vw,1.95rem)] font-light leading-[1.45] text-brand-text">
               <p>
                 We&rsquo;ve been welcomed into homes, onto fishing boats, into laboratories, backstage at concerts
                 and around countless kitchen tables.
@@ -32,7 +32,7 @@ export default function Philosophy() {
                 the people in our films, knowing we&rsquo;ve honored their stories.
               </p>
             </div>
-            <p className="mt-14 text-[clamp(1.6rem,2.4vw,2.25rem)] leading-[1.02] uppercase text-brand-green font-[family-name:var(--font-anzeigen)]">
+            <p className="stack-t text-[clamp(1.6rem,2.4vw,2.25rem)] leading-[1.02] uppercase text-brand-green font-[family-name:var(--font-anzeigen)]">
               Beyond the final frame.
               <br />
               Our work continues.

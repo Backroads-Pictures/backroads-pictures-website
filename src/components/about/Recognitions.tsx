@@ -43,14 +43,14 @@ const recognitions = [
 
 export default function Recognitions() {
   return (
-    <section className="bg-brand-bg px-6 md:px-10 pt-24 pb-12 lg:pt-32 lg:pb-16">
+    <section className="bg-brand-bg px-6 md:px-10 sec-y">
       <div className="mx-auto max-w-[1600px]">
         <Reveal>
           <Eyebrow>Press &amp; awards</Eyebrow>
           <Heading size="md">In the news</Heading>
         </Reveal>
 
-        <Reveal className="mt-12 md:mt-16">
+        <Reveal className="stack-t">
           <ol className="border-t border-brand-green/15">
             {recognitions.map((r) => (
               <li key={r.href} className="border-b border-brand-green/15">
