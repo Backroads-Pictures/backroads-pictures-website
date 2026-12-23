@@ -2,37 +2,32 @@
 
 import Image from "next/image";
 import type { Client } from "@/types";
-import { Reveal } from "./parts";
+import { CtaLink, Eyebrow, Heading, Reveal } from "./parts";
 import { labelClass } from "./styles";
 
-export function Pill({ children, as: Tag = "p", tone = "cream" }: {
-  children: React.ReactNode;
-  as?: "p" | "h1" | "h2";
-  tone?: "cream" | "green";
-}) {
-  return (
-    <Tag
-      className={`inline-flex items-center rounded-full border px-3.5 py-1.5 text-[11px] uppercase leading-none tracking-[0.16em] font-[family-name:var(--font-mono)] ${
-        tone === "cream" ? "border-brand-cream/35 text-brand-cream" : "border-brand-green/30 text-brand-green"
-      }`}
-    >
-      {children}
-    </Tag>
-  );
-}
-
 /* ── How we work ────────────────────────────────────────
-   The client side of the capabilities deck's philosophy: how a
-   production runs in the field and in the edit, then the partners. */
+   The five stages of a project, then the partners. */
 
-const ways = [
+const stages = [
   {
-    label: "In the field",
-    text: "We arrive prepared, so the day can stay open to what's real. We work alongside the people in front of the camera, show them the footage and follow their lead, from a one-day shoot to a feature filmed across continents.",
+    title: "The conversation",
+    text: "We start by understanding your organization, your audience and what you’d like the project to accomplish. Bring us a detailed brief, a challenge you’re trying to solve or an idea you’ve been carrying around for a while.",
   },
   {
-    label: "In the edit",
-    text: "Development, production and post live under one roof, so the story we found on the ground carries all the way to the cut. Careful preparation keeps post creative rather than chaotic, and the work arrives ready for your organization to put its name on.",
+    title: "The creative",
+    text: "We research the subject, identify compelling characters and develop a creative approach. Together, we establish the scope, budget, timeline and deliverables before production begins.",
+  },
+  {
+    title: "The field",
+    text: "We assemble the right director, crew and local collaborators for each assignment. Careful preparation gives us the freedom to respond to the unexpected and capture the moments that bring a film to life.",
+  },
+  {
+    title: "The edit",
+    text: "We shape the story through picture, music and sound, with clear opportunities for feedback and collaboration. Our team manages finishing and delivery across the formats your project requires.",
+  },
+  {
+    title: "The release",
+    text: "We help your film find its audience through a tailored combination of digital platforms, distribution partnerships, paid media, screenings and campaign opportunities.",
   },
 ];
 
@@ -43,34 +38,44 @@ export function HowWeWork({ clients }: { clients: Client[] }) {
       <div className="mx-auto max-w-[1600px] px-6 md:px-10">
         <div className="grid grid-cols-1 gap-10 border-t border-brand-green/15 sec-t md:grid-cols-12">
           <Reveal className="md:col-span-4">
-            <Pill as="h2" tone="green">How we work</Pill>
+            <Eyebrow>How we work</Eyebrow>
+            <Heading size="md">Good company goes a long way.</Heading>
           </Reveal>
           <div className="md:col-span-8">
-            <Reveal delay={0.1}>
-              <p className="text-[clamp(1.35rem,2.2vw,2.1rem)] font-light leading-[1.3] text-brand-green">
-                How we work is inseparable from what we make. We lead with calm, clear communication and meticulous
-                preparation, and we earn your trust in the field and in the edit.
+            <Reveal delay={0.1} className="space-y-5 text-[17px] md:text-[19px] font-light leading-[1.6] text-brand-green">
+              <p>The best collaborations begin with a shared curiosity and the freedom to explore an idea together.</p>
+              <p>
+                You&rsquo;ll work directly with the creative and production team shaping your project, from our first
+                conversation through the final delivery.
+              </p>
+              <p>
+                We bring experience, flexibility and a healthy appreciation for everything that can happen between the
+                first draft and the final cut.
               </p>
             </Reveal>
-            <div className="stack-t grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-12">
-              {ways.map((w, i) => (
-                <Reveal key={w.label} delay={0.15 + i * 0.08} className="border-t border-brand-green/15 pt-6">
-                  <h3 className={labelClass}>{w.label}</h3>
-                  <p className="mt-4 text-[17px] md:text-[18px] font-light leading-[1.6] text-brand-green/80">{w.text}</p>
-                </Reveal>
+            <ol className="stack-t grid grid-cols-1 gap-x-12 gap-y-9 md:grid-cols-2">
+              {stages.map((s, i) => (
+                <li key={s.title}>
+                  <Reveal delay={0.1 + (i % 2) * 0.08} className="border-t border-brand-green/15 pt-6">
+                    <h3 className={labelClass}>
+                      <span className="mr-3 text-[#606c38]">{String(i + 1).padStart(2, "0")}</span>
+                      {s.title}
+                    </h3>
+                    <p className="mt-4 text-[17px] font-light leading-[1.6] text-brand-green/80">{s.text}</p>
+                  </Reveal>
+                </li>
               ))}
-            </div>
-            <Reveal delay={0.3}>
-              <p className="stack-t text-[17px] md:text-[18px] font-light text-brand-green/80">
-                Born in <strong className="font-semibold text-brand-green">Alaska</strong>. Working wherever the road
-                runs out.
-              </p>
-            </Reveal>
+              {/* The way in takes the sixth place */}
+              <li className="border-t border-brand-green/15 pt-6">
+                <CtaLink href="#start">Tell us about your project</CtaLink>
+              </li>
+            </ol>
           </div>
         </div>
       </div>
 
-      <div className="relative sec-gap" aria-label="Some of the partners we've worked with">
+      <p className={`${labelClass} sec-gap px-6 text-center`}>Selected partners</p>
+      <div className="relative stack-t" aria-label="Selected partners">
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-brand-bg to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-brand-bg to-transparent" />
         <ul className="flex w-max items-center gap-14 md:gap-20 animate-[logo-marquee_60s_linear_infinite] motion-reduce:animate-none">

@@ -8,8 +8,8 @@ import TextLaurel from "@/components/case-studies/TextLaurel";
 import NumberTicker from "@/components/fancy/NumberTicker";
 
 /*
- * Everything a case study holds, as one block: the videos and the brand, the
- * numbers, partners and laurels, the brief / approach / results, the frames,
+ * Everything a case study holds, as one block: the videos, the brand and a
+ * short introduction, the numbers, partners and laurels, the brief / approach / results, the frames,
  * deliverables and credits, and the testimonial. Its own page shows it; so
  * does the dropdown under each row on Work With Us (inline, where the
  * headings step down a level).
@@ -80,6 +80,19 @@ export default function CaseStudyBody({ cs, inline = false }: { cs: ResolvedCase
               <H1 className="text-[clamp(2.25rem,4.5vw,4rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-brand-green">
                 {cs.partner}
               </H1>
+            )}
+            <p className={`mt-6 ${label}`}>
+              {[...(cs.tags ?? [cs.focus]), cs.years].join(" · ")}
+            </p>
+            {cs.intro && (
+              <div className="mt-5 max-w-3xl space-y-4 text-[17px] md:text-[18px] leading-relaxed text-brand-text">
+                {cs.intro.map((p, i) => (
+                  <p key={i} className={i === 0 ? "text-[21px] md:text-[25px] font-medium leading-snug tracking-[-0.015em] text-brand-green" : undefined}>
+                    {/* *Film titles* in italics */}
+                    {p.split("*").map((part, k) => (k % 2 ? <em key={k}>{part}</em> : part))}
+                  </p>
+                ))}
+              </div>
             )}
           </div>
         </div>

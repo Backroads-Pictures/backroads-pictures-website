@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import HeroVideo from "@/components/hero/HeroVideo";
 import VideoPlayer from "@/components/video/VideoPlayer";
 import { FULLSCREEN_REEL_EVENT } from "@/components/layout/DispatchSignup";
+import LetterSwap from "@/components/fancy/LetterSwap";
 import UnderlineCenter from "@/components/fancy/UnderlineCenter";
 
 const VIMEO_ID = "1168603518";
@@ -14,7 +15,7 @@ const SCROLL_SLACK = 48;
 /*
  * The 2026 reel, muted and full-bleed behind the page title.
  *
- * "Watch the reel" turns the hero itself into the player: the title fades
+ * "Watch our reel" turns the hero itself into the player: the title fades
  * away and the reel plays with sound, filling the screen. Scrolling (or
  * Escape, or Close) pauses it and fades the hero back as it was. The player
  * stays mounted once opened, so watching again picks up where it paused.
@@ -75,7 +76,7 @@ export default function WorkWithUsHero() {
   return (
     <section
       data-hero
-      className="relative -mt-20 flex h-[100svh] min-h-[min(560px,100svh)] items-end overflow-clip bg-brand-dark-deep"
+      className="relative -mt-20 flex h-[100svh] min-h-[610px] md:min-h-[min(560px,100svh)] items-end overflow-clip bg-brand-dark-deep"
     >
       {/* The 2026 reel is 2.39:1 inside a 16:9 file; sized as a touch wider
           so the soft edges of its bars never peek in */}
@@ -94,27 +95,48 @@ export default function WorkWithUsHero() {
         }`}
       >
         <div className="[--rise:60px] animate-[rise_1.1s_cubic-bezier(0.16,1,0.3,1)_both] motion-reduce:animate-none">
-          <h1 className="text-[clamp(3.75rem,11vw,11.5rem)] leading-[0.84] [word-spacing:-0.06em] uppercase text-brand-cream font-[family-name:var(--font-anzeigen)]">
+          <h1 className="text-[12px] md:text-[13px] uppercase tracking-[0.14em] font-medium text-brand-cream">
             Work with us
           </h1>
-        </div>
-        <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          {/* The line is there from the first paint (the title and button rise in): it's
-              the page's first content, which browsers and Google time the page by */}
-          <p className="max-w-xl text-lg md:text-[20px] font-light leading-[1.6] text-brand-cream/85">
-            A creative studio for branded documentary and impact storytelling.
+          <p className="mt-4 max-w-[13ch] text-[clamp(2.75rem,min(13.5vw,13svh),9.5rem)] md:text-[clamp(3.25rem,min(8.6vw,13.5svh),9.5rem)] leading-[0.86] [word-spacing:-0.06em] uppercase text-brand-cream font-[family-name:var(--font-anzeigen)]">
+            Let&rsquo;s make something worth watching.
           </p>
-          <button
-            type="button"
-            onClick={start}
-            tabIndex={open ? -1 : 0}
-            aria-controls="wwu-reel"
-            aria-expanded={open}
-            className="[--rise:30px] animate-[rise_1s_cubic-bezier(0.16,1,0.3,1)_0.35s_both] motion-reduce:animate-none tap-target group inline-flex items-center gap-3 self-start md:self-auto text-[12px] uppercase tracking-[0.14em] font-medium text-brand-cream"
-          >
-            <UnderlineCenter>Watch the reel</UnderlineCenter>
-            <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
-          </button>
+        </div>
+        <div className="mt-6 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+          {/* The words are there from the first paint (the title and buttons rise in): they're
+              the page's first content, which browsers and Google time the page by.
+              Phones get a shorter version. */}
+          <p className="max-w-xl text-[17px] font-light leading-[1.55] text-brand-cream/85 md:hidden">
+            Award-winning documentary filmmaking, original series and branded entertainment for brands, agencies and
+            organizations around the world.
+          </p>
+          <p className="hidden max-w-2xl text-[19px] font-light leading-[1.55] text-brand-cream/85 md:block">
+            Backroads Pictures is an independent creative studio and global production company making documentary films,
+            original series and branded entertainment for some of the world&rsquo;s most ambitious organizations.
+          </p>
+          <div className="[--rise:30px] animate-[rise_1s_cubic-bezier(0.16,1,0.3,1)_0.35s_both] motion-reduce:animate-none flex shrink-0 flex-wrap items-center gap-x-8 gap-y-4 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-cream">
+            <a
+              href="#start"
+              tabIndex={open ? -1 : 0}
+              className="group inline-flex items-center gap-3 rounded-full bg-brand-cream px-7 py-4 text-[#283618] transition-colors duration-300 hover:bg-white"
+            >
+              <LetterSwap label="Start a conversation" />
+              <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+            </a>
+            <button
+              type="button"
+              onClick={start}
+              tabIndex={open ? -1 : 0}
+              aria-controls="wwu-reel"
+              aria-expanded={open}
+              className="tap-target group inline-flex items-center gap-3 uppercase tracking-[0.14em]"
+            >
+              <UnderlineCenter>Watch our reel</UnderlineCenter>
+              <svg aria-hidden viewBox="0 0 10 12" className="h-3 w-2.5 fill-current transition-transform duration-300 group-hover:translate-x-1">
+                <path d="M0 0l10 6-10 6z" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
 

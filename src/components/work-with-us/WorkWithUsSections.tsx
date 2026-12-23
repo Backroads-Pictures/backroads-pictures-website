@@ -1,71 +1,62 @@
 "use client";
 
-import Link from "next/link";
 import type { ReactNode } from "react";
 import CaseStudyIndex, { type CaseStudyRow } from "@/components/case-studies/CaseStudyIndex";
-import { CtaLink, Eyebrow, Heading, Reveal } from "./parts";
-import { ctaClass, labelClass } from "./styles";
-import UnderlineCenter from "@/components/fancy/UnderlineCenter";
+import { CtaLink, Eyebrow, Heading, Lede, Reveal } from "./parts";
 
-/* ── Case studies ──────────────────────────────────────── */
+/* ── On location ───────────────────────────────────────── */
 
-/* The case studies as an index (number, partner, place, years, focus, stills) */
-export function CaseStudies({ rows, panels }: { rows: CaseStudyRow[]; panels?: ReactNode[] }) {
+/* The words that go with the behind-the-scenes collage, just under it */
+export function OnLocation() {
   return (
     <section className="bg-brand-bg px-6 md:px-10 sec-y">
-      <div className="mx-auto max-w-[1600px]">
-        <Reveal className="stack-b flex items-end justify-between gap-6">
-          <div>
-            <Eyebrow>Selected work</Eyebrow>
-            <Heading size="md">Case studies</Heading>
+      <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
+        <Reveal className="md:col-span-5">
+          <Heading size="md">Built for the field.</Heading>
+        </Reveal>
+        <Reveal delay={0.1} className="md:col-span-7">
+          <div className="max-w-3xl space-y-5 text-[17px] md:text-[19px] font-light leading-[1.6] text-brand-green">
+            <p>We&rsquo;ve spent the better part of two decades learning how to make films in unpredictable places.</p>
+            <p>
+              From Arctic expeditions and underwater cinematography to recording studios, factory floors and the crowded
+              streets of unfamiliar cities, our work is supported by an international network of filmmakers and local
+              production partners.
+            </p>
+            <p>
+              We travel when the story calls for it and work with talented people already on the ground whenever we can.
+            </p>
           </div>
-          <div className="flex flex-wrap items-center justify-end gap-x-8 gap-y-2">
-            <CtaLink href="/case-studies">All case studies</CtaLink>
-            <CtaLink href="/work">All work</CtaLink>
+          <div className="mt-8">
+            <CtaLink href="/about#team">Meet the team</CtaLink>
           </div>
         </Reveal>
-        <CaseStudyIndex rows={rows} panels={panels} />
       </div>
     </section>
   );
 }
 
-/* ── Testimonials ──────────────────────────────────────── */
+/* ── Case studies ──────────────────────────────────────── */
 
-export interface TestimonialCardData {
-  slug: string;
-  excerpt: string;
-  name?: string;
-  role: string;
-}
-
-export function Testimonials({ items }: { items: TestimonialCardData[] }) {
+/* The case studies as an index (number, partner, place, focus, stills) */
+export function CaseStudies({ rows, panels }: { rows: CaseStudyRow[]; panels?: ReactNode[] }) {
   return (
     <section className="bg-brand-bg px-6 md:px-10 sec-y">
       <div className="mx-auto max-w-[1600px]">
-        <Reveal>
-          <Eyebrow>What partners say</Eyebrow>
+        <Reveal className="stack-b flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <Eyebrow>Selected case studies</Eyebrow>
+            <Heading size="md">The work in action.</Heading>
+            <Lede className="mt-6 max-w-2xl">
+              From a global music series to a campaign protecting the ocean, here&rsquo;s a closer look at what
+              we&rsquo;ve created with our partners and where the work has traveled.
+            </Lede>
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-x-8 gap-y-2">
+            <CtaLink href="/case-studies">View all case studies</CtaLink>
+            <CtaLink href="/work">All work</CtaLink>
+          </div>
         </Reveal>
-        <div className="mt-6 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
-          {items.map((t, i) => (
-            <Reveal key={t.slug} delay={i * 0.1}>
-              <figure className="flex h-full flex-col border-t border-brand-green/15 pt-8">
-                <blockquote className="text-[24px] md:text-[30px] leading-snug italic text-brand-green font-[family-name:var(--font-garamond)]">
-                  &ldquo;{t.excerpt}&rdquo;
-                </blockquote>
-                <figcaption className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
-                  <span className={labelClass}>
-                    {t.name ? `${t.name} — ` : ""}
-                    {t.role}
-                  </span>
-                  <Link href={`/case-studies/${t.slug}`} className={ctaClass}>
-                    <UnderlineCenter>Read the case study</UnderlineCenter> <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
-                  </Link>
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
-        </div>
+        <CaseStudyIndex rows={rows} panels={panels} />
       </div>
     </section>
   );

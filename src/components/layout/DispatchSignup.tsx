@@ -210,8 +210,10 @@ export default function DispatchSignup() {
               The Backroads Dispatch
             </h2>
             <p id="dispatch-blurb" className="mx-auto mt-3 max-w-[22rem] text-[15px] leading-relaxed opacity-80">
-              Letters from the road: new films, field notes and the people we meet along the way. We only write when
-              there&rsquo;s something worth sending.
+              Occasional letters from the road. New films, field notes and introductions to the people we meet along the
+              way.
+              <br />
+              We only write when we have something worth sharing.
             </p>
 
             <form onSubmit={submit} noValidate className="relative mx-auto mt-6 flex max-w-[22rem] items-end gap-3">
@@ -224,7 +226,7 @@ export default function DispatchSignup() {
                 inputMode="email"
                 autoComplete="email"
                 required
-                placeholder="Your email"
+                placeholder="Email address"
                 value={email}
                 onChange={(e) => {
                   setEmail(e.target.value);
@@ -253,7 +255,7 @@ export default function DispatchSignup() {
                 className="shrink-0 rounded-full border px-5 py-2 text-[11px] uppercase tracking-[0.16em] font-medium transition-colors duration-300 hover:bg-[#e3d9c8] hover:text-[#2b3a1e] disabled:opacity-60"
                 style={{ borderColor: `${CREAM}80` }}
               >
-                {status === "sending" ? "Joining…" : <LetterSwap label="Join" />}
+                {status === "sending" ? "Subscribing…" : <LetterSwap label="Subscribe" />}
               </button>
             </form>
 

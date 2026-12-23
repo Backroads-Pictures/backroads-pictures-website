@@ -12,6 +12,7 @@ import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransf
  */
 
 function parse(value: string) {
+  if (/^(19|20)\d\d$/.test(value)) return null; // a year, not a count
   const m = value.match(/^([^\d]*)(\d[\d,]*(?:\.\d+)?)(.*)$/);
   if (!m) return null;
   const digits = m[2].replace(/,/g, "");

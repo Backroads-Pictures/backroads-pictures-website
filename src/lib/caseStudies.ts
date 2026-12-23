@@ -58,7 +58,6 @@ export function getCaseStudyRows() {
     title: cs.title,
     place: cs.where.place,
     detail: cs.where.detail,
-    years: cs.years,
     focus: cs.focus,
     // The featured numbers, films last
     metrics: [

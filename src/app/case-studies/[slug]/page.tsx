@@ -29,8 +29,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cs = getResolvedCaseStudy(slug);
   if (!cs) return { title: "Not Found" };
   const showPartner = cs.partner && cs.partner !== cs.title;
+  const title = cs.title.replace(/\.$/, "");
   return pageMetadata({
-    title: showPartner ? `${cs.title} | ${cs.partner} | Backroads Pictures` : `${cs.title} | Backroads Pictures`,
+    title: showPartner ? `${title} | ${cs.partner} | Backroads Pictures` : `${title} | Backroads Pictures`,
     absoluteTitle: true,
     description: cs.summary,
     path: `/case-studies/${cs.slug}`,

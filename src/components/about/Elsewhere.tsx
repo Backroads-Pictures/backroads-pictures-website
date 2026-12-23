@@ -1,8 +1,7 @@
 import { InstagramIcon, LinkedInIcon, MailIcon } from "@/components/ui/SocialIcons";
 import { labelClass } from "@/components/work-with-us/styles";
 import LetterSwap from "@/components/fancy/LetterSwap";
-
-export const CONTACT_EMAIL = "contact@backroadspictures.com";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 const links = [
   { label: "Instagram", href: "https://www.instagram.com/backroadspictures", Icon: InstagramIcon, external: true },

@@ -8,7 +8,7 @@ import NumberTicker from "@/components/fancy/NumberTicker";
 
 /*
  * The case studies as an index, one row each: number, partner (and the work
- * under it), place, years, focus, its films (up to four, at their own 16:9
+ * under it), place, focus, its films (up to four, at their own 16:9
  * shape) running right, and the
  * key numbers beneath. Moving across a row picks out the nearest still and a
  * small tag follows the pointer. Choosing a row opens it in place: the whole
@@ -22,7 +22,6 @@ export interface CaseStudyRow {
   title: string;
   place: string;
   detail: string;
-  years: string;
   focus: string;
   metrics: { value: string; label: string }[];
   stills: string[];
@@ -33,7 +32,7 @@ const MAX = 4;
 
 // From lg the table's columns; below that each row stacks
 const cols =
-  "lg:grid-cols-[2.5rem_minmax(0,17rem)_minmax(0,11rem)_4.5rem_minmax(0,9.5rem)_minmax(0,1fr)] xl:grid-cols-[3rem_minmax(0,20rem)_minmax(0,12rem)_5rem_minmax(0,11rem)_minmax(0,1fr)]";
+  "lg:grid-cols-[2.5rem_minmax(0,17rem)_minmax(0,11rem)_minmax(0,9.5rem)_minmax(0,1fr)] xl:grid-cols-[3rem_minmax(0,20rem)_minmax(0,12rem)_minmax(0,11rem)_minmax(0,1fr)]";
 
 export default function CaseStudyIndex({ rows, panels }: { rows: CaseStudyRow[]; panels?: ReactNode[] }) {
   const reduce = useReducedMotion();
@@ -97,7 +96,6 @@ export default function CaseStudyIndex({ rows, panels }: { rows: CaseStudyRow[];
         <span>Nº</span>
         <span>Partner</span>
         <span>Place</span>
-        <span>Years</span>
         <span>Focus</span>
         <span className="text-right">Films</span>
       </div>
@@ -138,17 +136,12 @@ export default function CaseStudyIndex({ rows, panels }: { rows: CaseStudyRow[];
                 </span>
 
                 <span className="block">
-                  <span className="flex items-baseline justify-between gap-4 lg:block">
-                    <span
-                      className={`block text-[clamp(1.85rem,2.7vw,2.75rem)] font-medium leading-[1.02] tracking-[-0.035em] transition-colors duration-300 ${
-                        on || open === k ? "text-[#606c38]" : "text-brand-green"
-                      }`}
-                    >
-                      {r.partner}
-                    </span>
-                    <span className="shrink-0 text-[11px] uppercase tracking-[0.14em] text-brand-text-muted lg:hidden">
-                      {r.years}
-                    </span>
+                  <span
+                    className={`block text-[clamp(1.85rem,2.7vw,2.75rem)] font-medium leading-[1.02] tracking-[-0.035em] transition-colors duration-300 ${
+                      on || open === k ? "text-[#606c38]" : "text-brand-green"
+                    }`}
+                  >
+                    {r.partner}
                   </span>
                   {r.title !== r.partner && <span className="mt-2 block text-[15px] text-brand-text">{r.title}</span>}
                 </span>
@@ -157,7 +150,6 @@ export default function CaseStudyIndex({ rows, panels }: { rows: CaseStudyRow[];
                   <span className="block text-[12px] uppercase tracking-[0.12em] text-brand-green">{r.place}</span>
                   <span className="mt-1.5 block text-[11px] uppercase tracking-[0.12em] text-brand-text-muted">{r.detail}</span>
                 </span>
-                <span className="hidden text-[12px] uppercase tracking-[0.12em] text-brand-green lg:block">{r.years}</span>
                 <span className="hidden text-[12px] uppercase tracking-[0.12em] text-brand-text-muted lg:block">{r.focus}</span>
 
                 {/* Four equal cells; a row with fewer stills keeps their size and sits right */}
@@ -191,7 +183,7 @@ export default function CaseStudyIndex({ rows, panels }: { rows: CaseStudyRow[];
                 </span>
 
                 {/* The key numbers, under the row, and the way in */}
-                <span className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 lg:col-span-5 lg:col-start-2">
+                <span className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 lg:col-span-4 lg:col-start-2">
                   <span className="flex flex-wrap gap-x-9 gap-y-4">
                     {r.metrics.map((m) => (
                       <span key={m.label} className="flex flex-col">
@@ -203,7 +195,7 @@ export default function CaseStudyIndex({ rows, panels }: { rows: CaseStudyRow[];
                     ))}
                   </span>
                   <span className="inline-flex items-center gap-2.5 text-[12px] font-medium uppercase tracking-[0.14em] text-brand-green">
-                    {open === k ? "Close" : "Open the case study"}
+                    {open === k ? "Close" : "Explore the case study"}
                     <span
                       aria-hidden
                       className={`flex h-7 w-7 items-center justify-center rounded-full border border-brand-green/30 text-[15px] leading-none transition-transform duration-500 group-hover:border-brand-green ${

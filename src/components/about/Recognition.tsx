@@ -129,7 +129,7 @@ export default function Recognition() {
   );
 
   return (
-    <section ref={ref} className="bg-brand-bg px-6 md:px-10 sec-y" aria-labelledby="awards-heading" data-laurels>
+    <section ref={ref} id="recognition" className="scroll-mt-20 bg-brand-bg px-6 md:px-10 sec-y" aria-labelledby="awards-heading" data-laurels>
       <motion.div
         className="mx-auto max-w-[1400px]"
         initial={reduce ? false : { y: 60, opacity: 0 }}

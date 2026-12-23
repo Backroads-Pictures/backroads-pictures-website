@@ -2,18 +2,35 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Eyebrow, Heading, Reveal } from "@/components/work-with-us/parts";
-import { labelClass } from "@/components/work-with-us/styles";
-import UnderlineCenter from "@/components/fancy/UnderlineCenter";
+import { CtaLink, Eyebrow, Heading, Lede, Reveal } from "@/components/work-with-us/parts";
 
 /* Everything we do end to end, as a numbered list. */
 const capabilities = [
-  { title: "Development", body: "Story research, character scouting, treatments, pitch decks" },
-  { title: "Directors", body: "Documentary and branded directors", href: "/directors" },
-  { title: "Production", body: "Documentary, branded, TV & film — crews on seven continents" },
-  { title: "Post", body: "Editing, color, sound, delivery" },
-  { title: "Distribution & Impact", body: "Festivals, broadcast & streaming, impact campaigns" },
-  { title: "Originals", body: "Our own slate, from first idea to premiere" },
+  {
+    title: "Creative strategy & development",
+    body: "Audience research, creative strategy, concept development, story research, character discovery, treatments, scripts and pitch materials.",
+  },
+  {
+    title: "Direction & international production",
+    body: "Documentary and commercial directors, global production crews, location management, cinematography, photography and specialist field production.",
+    href: "/directors",
+  },
+  {
+    title: "Post-production",
+    body: "Editorial, motion graphics, animation, color grading, original music, sound design, finishing and delivery across formats and platforms.",
+  },
+  {
+    title: "Digital & social campaigns",
+    body: "Social-first creative, episodic content, vertical video, campaign cutdowns, platform-specific editing and content planning.",
+  },
+  {
+    title: "Distribution & paid media",
+    body: "Festival strategy, broadcast and streaming opportunities, digital distribution, paid social, connected television and audience targeting.",
+  },
+  {
+    title: "Impact & audience insights",
+    body: "Impact strategy, educational initiatives, community screenings, strategic partnerships, social listening and campaign performance analysis.",
+  },
 ];
 
 /* `deckHref` adds a link to the full capabilities deck under the list. */
@@ -22,8 +39,12 @@ export default function Capabilities({ deckHref }: { deckHref?: string } = {}) {
     <section className="bg-brand-bg px-6 md:px-10 sec-y">
       <div className="mx-auto max-w-[1600px]">
         <Reveal>
-          <Eyebrow>Capabilities</Eyebrow>
-          <Heading size="md">Everything a story needs</Heading>
+          <Eyebrow>Our capabilities</Eyebrow>
+          <Heading size="md">Everything a story needs.</Heading>
+          <Lede className="mt-6 max-w-2xl">
+            We can join a project at any stage or guide it from the earliest conversation through creative development,
+            production, distribution and audience engagement.
+          </Lede>
         </Reveal>
 
         <ol className="stack-t border-t border-brand-green/15">
@@ -31,10 +52,10 @@ export default function Capabilities({ deckHref }: { deckHref?: string } = {}) {
             const row = (
               <>
                 <span className="text-[12px] tracking-[0.14em] text-[#606c38]">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-[clamp(2rem,3.8vw,3.75rem)] leading-[0.95] [word-spacing:-0.06em] uppercase text-brand-green font-[family-name:var(--font-anzeigen)]">
+                <span className="text-[clamp(1.75rem,2.9vw,2.9rem)] leading-[0.95] [text-wrap:balance] [word-spacing:-0.06em] uppercase text-brand-green font-[family-name:var(--font-anzeigen)]">
                   {c.title}
                 </span>
-                <span className={`${labelClass} col-start-2 md:col-start-auto`}>{c.body}</span>
+                <span className="col-start-2 text-[15px] md:text-[16px] leading-[1.55] text-brand-text-muted md:col-start-auto">{c.body}</span>
                 <span aria-hidden className="hidden md:block text-right text-brand-green">
                   {c.href ? <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">&rarr;</span> : null}
                 </span>
@@ -64,14 +85,9 @@ export default function Capabilities({ deckHref }: { deckHref?: string } = {}) {
         </ol>
 
         {deckHref && (
-          <Reveal className="stack-t flex justify-end">
-            <Link
-              href={deckHref}
-              className="group inline-flex items-center gap-3 text-[12px] uppercase tracking-[0.14em] font-medium text-brand-green hover:text-[#606c38] transition-colors duration-300"
-            >
-              <UnderlineCenter>See the capabilities deck</UnderlineCenter>
-              <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
-            </Link>
+          <Reveal className="stack-t flex flex-wrap gap-x-10 gap-y-3 md:justify-end">
+            <CtaLink href={deckHref}>View our capabilities deck</CtaLink>
+            <CtaLink href="#start">Discuss a project</CtaLink>
           </Reveal>
         )}
       </div>

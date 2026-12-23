@@ -2,6 +2,8 @@
  * Case studies for Work With Us, /case-studies and /case-studies/[slug].
  *
  * Sources (team Drive), so the facts stay checkable:
+ *   - Titles, tags, introductions and featured results (Patagonia, Spotify ×
+ *     Delta, Rivers Are Life): Peter's "Website - Work w/ Us" email (Dec 21, 2026).
  *   - Metrics, partners and deliverables: Alison's "BRP updated website case
  *     study pages" email (Dec 16, 2026), which supersedes the "Backroads
  *     Pictures Case Studies" sheet. Rivers Are Life is still from the sheet.
@@ -35,8 +37,6 @@ export interface Metric {
 export interface Testimonial {
   /** Full quote, shown on the case-study page (paragraphs separated by blank lines) */
   quote: string;
-  /** Short pull quote for cards and the Work With Us testimonials */
-  excerpt: string;
   name?: string;
   role: string;
 }
@@ -91,6 +91,10 @@ export interface CaseStudyData {
   where: { place: string; detail: string };
   years: string;
   focus: string;
+  /** The kinds of work it was, under the partner's name in the case study */
+  tags?: string[];
+  /** A short introduction to the work, one item per paragraph */
+  intro?: string[];
   /** What the partner asked for */
   brief: string;
   /** How we made it */
@@ -139,10 +143,18 @@ export const caseStudies: CaseStudyData[] = [
     logos: [
       { src: "/images/case-studies/logos/patagonia.png", width: 1216, height: 240, displayHeight: 64 },
     ],
-    title: "Daughter of the Sea",
+    title: "Stories from the ocean.",
     where: { place: "Jeju & Mara Island", detail: "33°23′N 126°32′E" },
     years: "2020–24",
     focus: "Ocean protection",
+    tags: ["Documentary film", "Conservation", "Impact campaigns"],
+    // Peter's draft also places a film on the Brazilian coast; all four were
+    // made in South Korea as far as our records show, so that line waits on him
+    intro: [
+      "On Jeju Island, generations of women have made their living diving into the cold waters of the Korea Strait.",
+      "Across a collection of films with Patagonia, we’ve explored the deeply personal relationships between people and the ocean, bringing stories of cultural heritage, mental health and marine conservation to international audiences.",
+      "The collaboration includes *Lessons from Jeju*, *Daughter of the Sea* and *Hot Pink Dolphins*.",
+    ],
     summary:
       "A film series for Patagonia's Marine Protected Areas campaign, led by the story of a woman who returns to Mara Island to dive with the haenyeo.",
     brief:
@@ -150,7 +162,7 @@ export const caseStudies: CaseStudyData[] = [
     approach:
       "We told it through one woman's homecoming. In Daughter of the Sea, directed by Nicole Gormley, she leaves corporate Seoul and returns to Mara Island to dive with the haenyeo, as her mother and grandmother did. Around it sit three more films: Lessons from Jeju, Hot Pink Dolphins and Jalpi.",
     results:
-      "The campaign and Daughter of the Sea helped gather hundreds of thousands of petition signatures and directly contributed to five marine protected areas passed in South Korea. The four films have drawn more than 5 million views: 3.1 million on Instagram and more than 1.9 million on YouTube, across Patagonia's global and Korean channels. Along the way they earned six festival wins and honors and more than five official selections, among them the Jackson Wild Media Award for Daughter of the Sea, a Mountainfilm Official Selection, two awards at the Woods Hole Film Festival and the No Man's Land Award.",
+      "The campaign and Daughter of the Sea helped gather hundreds of thousands of petition signatures, supporting the wider work of local advocates and conservation partners behind five marine protected areas passed in South Korea. The four films have drawn more than 5 million views: 3.1 million on Instagram and more than 1.9 million on YouTube, across Patagonia's global and Korean channels. Along the way they earned six festival wins and honors and more than five official selections, among them the Jackson Wild Media Award for Daughter of the Sea, a Mountainfilm Official Selection, two awards at the Woods Hole Film Festival and the No Man's Land Award.",
     deliverables: [
       "Daughter of the Sea, an 18-minute documentary",
       "Lessons from Jeju, a 13-minute documentary",
@@ -169,9 +181,9 @@ export const caseStudies: CaseStudyData[] = [
       { value: "5M+", label: "Combined views", note: "Instagram and YouTube", feature: true },
       { value: "3.1M", label: "Instagram views", note: "@patagonia, @patagoniafilms, @patagoniakorea and @backroadspictures" },
       { value: "1.9M+", label: "YouTube views", note: "@patagonia and @patagoniakorea" },
-      { value: "5", label: "Marine Protected Areas passed", short: "Marine Protected Areas", note: "In South Korea, with the campaign's help", feature: true },
+      { value: "5", label: "Marine Protected Areas passed", short: "Marine protected areas supported through advocacy", note: "In South Korea, with the campaign's help", feature: true },
       { value: "6", label: "Festival wins and honors", note: "Plus 5+ official selections" },
-      { value: "4", label: "Films", feature: true },
+      { value: "4", label: "Films", short: "Documentary films", feature: true },
     ],
     // Official laurels from the team Drive: the "Laurels" folder, and the
     // International Ocean Film Festival laurel lifted from the Daughter of the
@@ -245,7 +257,7 @@ export const caseStudies: CaseStudyData[] = [
   },
   {
     slug: "spotify-delta",
-    partner: "Spotify & Delta",
+    partner: "Spotify × Delta Air Lines",
     logos: [
       { src: "/images/case-studies/logos/spotify.png", width: 797, height: 240, displayHeight: 54 },
       { src: "/images/case-studies/logos/delta.png", width: 1552, height: 240, displayHeight: 40 },
@@ -254,6 +266,13 @@ export const caseStudies: CaseStudyData[] = [
     where: { place: "Medellín & Los Angeles", detail: "2 cities" },
     years: "2023–24",
     focus: "Music & travel",
+    tags: ["Branded entertainment", "Music", "Travel", "International production"],
+    intro: [
+      "Two cities. Four musicians. One original song.",
+      "Created for Spotify and Delta Air Lines, *The Passport Sessions* brings artists from different corners of the world together to explore a new city, discover its musical culture and create something entirely their own.",
+      "We followed the creative process from the streets to the recording studio, producing a series designed for social audiences and in-flight entertainment.",
+      "The series received a 2025 Webby Award.",
+    ],
     summary: "A Webby Award-winning music and travel series made with Spotify and Delta.",
     brief:
       "Spotify was building a songwriter series to carry music across borders, and Delta wanted it on board. Together they asked us to develop, write and produce a social-first series for their in-flight partnership, one that would work as well on a seatback screen as in a social feed.",
@@ -289,10 +308,10 @@ export const caseStudies: CaseStudyData[] = [
     frames: framegrabs("spotify", first15),
     imageAlt: "The Passport Sessions — an artist recording in the studio",
     metrics: [
-      { value: "165K+", label: "Seatback screens", note: "In-flight across Delta's global fleet", feature: true },
       { value: "1.1M", label: "Instagram views", feature: true },
-      { value: "Webby", label: "2025 Award Winner", award: true, feature: true },
-      { value: "2", label: "Films", note: "Medellín, Colombia and Los Angeles", feature: true },
+      { value: "165K+", label: "Seatback screens", note: "In-flight across Delta's global fleet", feature: true },
+      { value: "2025", label: "Webby Award winner", award: true, feature: true },
+      { value: "2", label: "Films", note: "Medellín, Colombia and Los Angeles" },
     ],
     partners: ["Spotify", "Delta Air Lines"],
     laurels: [
@@ -310,10 +329,16 @@ export const caseStudies: CaseStudyData[] = [
     slug: "rivers-are-life",
     partner: "Rivers Are Life",
     logos: [{ src: "/images/case-studies/logos/rivers-are-life.png", width: 378, height: 160, displayHeight: 64 }],
-    title: "Rivers Are Life",
+    title: "Life along the world’s rivers.",
     where: { place: "The Nile to the Amazon", detail: "Rivers worldwide" },
     years: "2023–24",
     focus: "Rivers & livelihoods",
+    tags: ["Original series", "Environmental storytelling", "Global production"],
+    intro: [
+      "Rivers shape the way we live, work, travel and feed our families.",
+      "Across eight short documentaries, we followed the people whose lives and livelihoods are inseparable from these waterways, exploring the cultures, environmental pressures and local initiatives shaping their future.",
+      "The series brought together international crews, local collaborators and a shared interest in telling environmental stories through the people closest to them.",
+    ],
     summary:
       "Eight short documentaries about the people whose lives are bound to rivers, from the Nile to Baltimore.",
     brief:
@@ -338,7 +363,7 @@ export const caseStudies: CaseStudyData[] = [
     imageAlt: "Gifts of the Nile — a Rivers Are Life film",
     metrics: [
       { value: "2.2M", label: "YouTube views", feature: true },
-      { value: "Gold", label: "Telly Award 2024", award: true, feature: true },
+      { value: "2024", label: "Gold Telly Award", award: true, feature: true },
       { value: "8", label: "Films", feature: true },
     ],
     // From the "RAL Case Study" doc in the Drive. Telly artwork from Lukas; the
@@ -362,8 +387,6 @@ export const caseStudies: CaseStudyData[] = [
     testimonial: {
       quote:
         "I have had the good fortune to collaborate with Backroads Pictures on several projects and they are a dream team from start to finish. Peter Goetz has an exceptional eye, and his skilled field direction coupled with talented crews always yields stunning footage deep with storytelling layers. Kevin Hoban is a detailed and dedicated producer with a strong story sense and excellent communication every step of the way. In Post, the stories truly come to life thanks to top-notch talent and a consistent creative vision in the edit bay.\n\nWhen we hire Backroads—whether it be for a domestic short doc, an international multi-part series or anything in-between—I trust that our project is in great hands. They are the full package and consistently go above and beyond. I would never hesitate to work with Backroads Pictures!",
-      excerpt:
-        "…they are a dream team from start to finish. … When we hire Backroads—whether it be for a domestic short doc, an international multi-part series or anything in-between—I trust that our project is in great hands.",
       name: "Clif Briley",
       role: "Executive Producer, Rivers Are Life",
     },
@@ -477,8 +500,6 @@ export const caseStudies: CaseStudyData[] = [
     testimonial: {
       quote:
         "Working with Backroads is one of the highlights of my job. Collaborating with their team on our impact campaign videos is energizing and creatively fulfilling. Their partnership helps us bring meaningful stories to life with clarity and heart.\n\nThey help us stay focused on the story we're trying to tell. They're also nimble and collaborative when we need quick solutions or creative workarounds.\n\nThey balance artistry and logistics. They help us stay within budget and on schedule without compromising the integrity or beauty of the work. They are expert story-shapers, brilliant at helping to identify the most compelling characters and moments to bring each narrative to life.\n\nEvery member of their team brings respect and emotional intelligence to the process. We consistently hear from partners and participants about how thoughtfully Backroads handles interviews and sensitive situations. It matters deeply to us that people feel seen, and honored in the process and Backroads delivers on that.\n\nOrganized, communicative, thoughtful, and always up for the next challenge. I feel lucky to have Backroads as a creative partner.",
-      excerpt:
-        "Working with Backroads is one of the highlights of my job. … They are expert story-shapers, brilliant at helping to identify the most compelling characters and moments to bring each narrative to life.",
       role: "Verra",
     },
     projectSlugs: [],

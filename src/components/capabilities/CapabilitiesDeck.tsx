@@ -1,5 +1,6 @@
 "use client";
 
+import { CONTACT_EMAIL } from "@/lib/contact";
 import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -580,7 +581,7 @@ function DeckZoomGallery() {
             We tell the stories for tomorrow. Let&rsquo;s tell yours.
           </h2>
           <a
-            href="mailto:info@backroadspictures.com"
+            href={`mailto:${CONTACT_EMAIL}`}
             className="inline-flex items-center gap-2 mt-6 rounded-full bg-brand-sand px-8 py-3.5 text-sm font-semibold uppercase tracking-[0.15em] text-brand-green transition-all duration-300 hover:bg-brand-cream hover:scale-105 font-[family-name:var(--font-anzeigen)]"
           >
             <LetterSwap label="Get in Touch" />
