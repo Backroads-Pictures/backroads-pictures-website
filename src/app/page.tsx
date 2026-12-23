@@ -19,18 +19,18 @@ export default function Home() {
   return (
     <main className="relative">
       {/* Hero Section */}
-      <section data-hero className="relative flex min-h-svh items-center justify-center overflow-hidden -mt-20">
+      <section data-hero className="relative flex min-h-svh items-center justify-center overflow-hidden bg-brand-dark -mt-20">
         {/* Background video */}
-        <HeroVideo />
+        <HeroVideo opening />
 
         {/* Dark overlay for text readability */}
-        <div className="absolute inset-0 bg-black/40 z-[1]" />
+        <div data-intro-veil className="absolute inset-0 bg-black/40 z-[1]" />
 
         <div className="relative z-10 text-center max-w-5xl mx-auto px-6">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold tracking-[-0.035em] text-brand-cream leading-[1.1] whitespace-nowrap">
+          <h1 data-intro-text className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold tracking-[-0.035em] text-brand-cream leading-[1.1] whitespace-nowrap">
             Stories that move the world.
           </h1>
-          <p className="mt-6 max-w-3xl text-lg md:text-xl text-brand-cream/80 mx-auto leading-relaxed text-center text-balance">
+          <p data-intro-text data-intro-last className="mt-6 max-w-3xl text-lg md:text-xl text-brand-cream/80 mx-auto leading-relaxed text-center text-balance">
             An Emmy-nominated and Webby Award-winning creative studio bringing
             the craft of independent cinema to global brands, entertainment
             platforms and mission-driven organizations.

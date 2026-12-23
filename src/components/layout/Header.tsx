@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { useIntro } from "@/providers/IntroProvider";
+import { introEnd } from "@/lib/intro";
 import FullscreenNav from "./FullscreenNav";
 import ThemeToggle from "./ThemeToggle";
 import { useTheme } from "@/lib/theme";
@@ -15,7 +15,6 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   /* Set when the menu should vanish without its exit animation (see below) */
   const [exitInstantly, setExitInstantly] = useState(false);
-  const { hasPlayed, introResolved } = useIntro();
   const pathname = usePathname();
   const isDeck = pathname === "/capabilities";
   /* Work section is black, so the header always uses its dark (cream) style there */
@@ -56,6 +55,11 @@ export default function Header() {
       cancelAnimationFrame(raf);
     };
   }, [isDeck, pathname]);
+
+  /* The home opening belongs to the page the visit started on */
+  useEffect(() => {
+    if (pathname !== "/") introEnd();
+  }, [pathname]);
 
   /* ── menu → another page ──
      Tapping a menu link starts the page transition, which covers the screen
@@ -98,10 +102,8 @@ export default function Header() {
 
   return (
     <>
-      <motion.header
-        initial={{ opacity: 0 }}
-        animate={{ opacity: introResolved && hasPlayed ? 1 : 0 }}
-        transition={{ duration: 0.5 }}
+      <header
+        data-intro-nav
         className={`fixed top-0 left-0 right-0 z-40 transition-[background-color,border-color,box-shadow] duration-500 ${
           isMenuOpen
             ? "bg-transparent"
@@ -185,7 +187,7 @@ export default function Header() {
             <ThemeToggle tone={showDark ? "green" : "cream"} />
           </div>
         </div>
-      </motion.header>
+      </header>
 
       {/* Fullscreen Nav Overlay */}
       <AnimatePresence mode="wait" custom={exitInstantly || undefined}>

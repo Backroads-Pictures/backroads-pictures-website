@@ -10,14 +10,34 @@ const SLOT_TIMEOUT_MS = 8000; // a player that never answers gives its slot back
 type Job = { start: () => void };
 
 let active = 0;
+let holds = 0;
 const waiting: Job[] = [];
 
 function runNext() {
-  while (active < MAX_AT_ONCE && waiting.length) {
+  while (!holds && active < MAX_AT_ONCE && waiting.length) {
     const job = waiting.shift()!;
     active++;
     job.start();
   }
+}
+
+/**
+ * Keep the previews waiting while something more important loads (the reel a
+ * page opens on). Returns the function that lets them go. A hovered card still
+ * loads at once.
+ */
+export function holdPreviews(maxMs = 6000) {
+  let held = true;
+  holds++;
+  const letGo = () => {
+    if (!held) return;
+    held = false;
+    clearTimeout(timer);
+    holds--;
+    runNext();
+  };
+  const timer = setTimeout(letGo, maxMs);
+  return letGo;
 }
 
 /**

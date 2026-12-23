@@ -406,25 +406,31 @@ html.lenis {
   .gallery-track { animation: none; }
 }
 
-/* The logo intro's opening frame from the very first paint (a visit starting on
-   the home page; html[data-intro] is set by introScript in <head>). The intro
-   itself takes over once scripts run; if they never do, it steps aside after 5s. */
-html[data-intro="pending"] .intro-precover {
-  display: flex;
-  animation: intro-cover-fallback 0s linear 5s forwards;
+/* ── Home opening ──
+   The reel comes up first, then the navigation, then the words over it (see
+   src/lib/intro.ts). The second set of keyframes is the same movement under
+   another name, so switching to it when the reel starts playing restarts the
+   clock without a jump. Opacity and transform only, so it runs on the GPU. */
+html[data-intro] {
+  --intro-wait: 1s;
+  --intro-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-@keyframes intro-cover-fallback {
-  to {
-    visibility: hidden;
-  }
-}
-@keyframes intro-logo {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+html[data-intro] [data-intro-film] { animation: intro-film 0.6s var(--intro-ease) both; }
+html[data-intro="wait"] [data-intro-nav],
+html[data-intro="wait"] [data-intro-veil] { animation: intro-fade 0.5s var(--intro-ease) var(--intro-wait) both; }
+html[data-intro="wait"] [data-intro-text] { animation: intro-rise 0.65s var(--intro-ease) calc(var(--intro-wait) + 0.25s) both; }
+html[data-intro="wait"] [data-intro-last] { animation-delay: calc(var(--intro-wait) + 0.35s); }
+html[data-intro="go"] [data-intro-nav],
+html[data-intro="go"] [data-intro-veil] { animation: intro-fade-go 0.5s var(--intro-ease) both; }
+html[data-intro="go"] [data-intro-text] { animation: intro-rise-go 0.65s var(--intro-ease) 0.25s both; }
+html[data-intro="go"] [data-intro-last] { animation-delay: 0.35s; }
+@keyframes intro-film { from { opacity: 0; } }
+@keyframes intro-fade { from { opacity: 0; } }
+@keyframes intro-fade-go { from { opacity: 0; } }
+@keyframes intro-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes intro-rise-go { from { opacity: 0; transform: translateY(14px); } }
+/* Reduced motion: the same fades, without the rise */
+@media (prefers-reduced-motion: reduce) {
+  html[data-intro="wait"] [data-intro-text] { animation-name: intro-fade; }
+  html[data-intro="go"] [data-intro-text] { animation-name: intro-fade-go; }
 }

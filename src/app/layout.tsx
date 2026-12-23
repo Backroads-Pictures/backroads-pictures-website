@@ -3,8 +3,6 @@ import localFont from "next/font/local";
 import JsonLd from "@/components/seo/JsonLd";
 import { ASSET_URL, SHARE_IMAGE, SITE_NAME, SITE_URL, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
-import IntroProvider from "@/providers/IntroProvider";
-import IntroAnimation from "@/components/intro/IntroAnimation";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ContentWrapper from "@/components/layout/ContentWrapper";
@@ -117,18 +115,15 @@ export default function RootLayout({
         <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
         <BrowserChrome />
         <MotionProvider>
-          <IntroProvider>
-            <PageTransitionProvider>
-              <CustomCursor />
-              <IntroAnimation />
-              <Header />
-              <ContentWrapper>{children}</ContentWrapper>
-              <FooterWrapper>
-                <Footer />
-              </FooterWrapper>
-              <DispatchSignup />
-            </PageTransitionProvider>
-          </IntroProvider>
+          <PageTransitionProvider>
+            <CustomCursor />
+            <Header />
+            <ContentWrapper>{children}</ContentWrapper>
+            <FooterWrapper>
+              <Footer />
+            </FooterWrapper>
+            <DispatchSignup />
+          </PageTransitionProvider>
         </MotionProvider>
       </body>
     </html>

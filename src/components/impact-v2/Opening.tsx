@@ -12,7 +12,6 @@ import {
   useTransform,
   useVelocity,
 } from "framer-motion";
-import { useIntro } from "@/providers/IntroProvider";
 import type { Img } from "@/data/impact-v2";
 
 /*
@@ -27,7 +26,7 @@ import type { Img } from "@/data/impact-v2";
  * continues."
  *
  * With reduced motion: no loader, no growth, the film full-bleed and both
- * lines over it. The site's own first-visit intro replaces the loader.
+ * lines over it.
  */
 
 const HOLD = 7000; // ms each shot lingers
@@ -171,17 +170,14 @@ export default function Opening({ shots }: { shots: Img[] }) {
   const prefersStill = useReducedMotion();
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const still = hydrated && !!prefersStill;
-  const { introResolved, isAnimating, hasPlayed } = useIntro();
   const [loading, setLoading] = useState(true);
-  // The site's first-visit intro stands in for the loader
-  const showLoader = hydrated && !still && introResolved && hasPlayed && !isAnimating && loading;
-  const skipLoader = hydrated && (still || (introResolved && !hasPlayed));
+  const showLoader = hydrated && !still && loading;
   useEffect(() => {
-    if (skipLoader) {
+    if (still) {
       const t = window.setTimeout(() => setLoading(false), 0);
       return () => window.clearTimeout(t);
     }
-  }, [skipLoader]);
+  }, [still]);
 
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress, scrollY } = useScroll({ target: ref, offset: ["start start", "end end"] });

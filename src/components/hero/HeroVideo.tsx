@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type VimeoPlayer from "@vimeo/player";
 import { isVimeoThumb, vimeoThumbLoader } from "@/lib/imageLoaders";
+import { introFilmPlaying } from "@/lib/intro";
+import { holdPreviews } from "@/lib/previewQueue";
 
 /* The 2024 site reel, behind the home hero */
 const DEFAULT_VIDEO_ID = "985870393";
@@ -11,12 +13,21 @@ const DEFAULT_VIDEO_ID = "985870393";
 const DEFAULT_POSTER =
   "https://i.vimeocdn.com/video/1901415370-f4350821acbbe451c33aa472b94b567a1774a4c967e7db35452437ab835885f6-d_1280?region=us";
 
+const playerUrl = (videoId: string, hash: string | undefined, narrow: boolean) =>
+  `https://player.vimeo.com/video/${videoId}?${hash ? `h=${hash}&` : ""}background=1&autoplay=1&loop=1&muted=1&dnt=1&quality=${
+    narrow ? "720p" : "auto"
+  }`;
+
 /*
  * A muted showreel playing behind a hero (the home page by default).
  *
  * On a phone the player is far wider than the screen (it's cropped to cover a
  * tall screen), so Vimeo's automatic quality would pick a stream sized for
  * that whole width, far more than a phone needs. Narrow screens get 720p.
+ * Normally the player waits for the page to finish loading. With `opening`
+ * (the home page, where the reel is the first thing you see) it starts from
+ * the page's own HTML instead, before any scripts have loaded.
+ *
  * The reel also pauses once the hero has scrolled away, so the phone isn't
  * decoding video nobody can see while the rest of the page scrolls.
  */
@@ -26,6 +37,7 @@ export default function HeroVideo({
   hash,
   paused = false,
   pictureRatio = 16 / 9,
+  opening = false,
 }: {
   videoId?: string;
   /** A still shown straight away, until the reel is actually playing */
@@ -37,8 +49,10 @@ export default function HeroVideo({
   /** Shape of the picture inside the 16:9 file. A reel with bars baked in
       (e.g. 2.39:1) is enlarged until the picture itself covers the hero. */
   pictureRatio?: number;
+  /** The page opens on this reel: start it as early as the browser allows */
+  opening?: boolean;
 } = {}) {
-  const [src, setSrc] = useState<string | null>(null);
+  const [started, setStarted] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -46,20 +60,16 @@ export default function HeroVideo({
   const visibleRef = useRef(true);
   const pausedRef = useRef(paused);
 
-  /* Quality is decided on the device (after mount). The player is a whole
-     second web page with its own scripts, so it starts only once this page has
-     loaded and the browser is idle: on a phone it would otherwise compete with
-     the still, the fonts and the page's own scripts. The still covers the wait. */
+  /* The player is a whole second web page with its own scripts, so it starts
+     only once this page has loaded and the browser is idle: on a phone it would
+     otherwise compete with the still, the fonts and the page's own scripts. The
+     still covers the wait. An opening reel skips the wait. */
   useEffect(() => {
-    const narrow = window.matchMedia("(max-width: 767px)").matches;
-    const url = `https://player.vimeo.com/video/${videoId}?${hash ? `h=${hash}&` : ""}background=1&autoplay=1&loop=1&muted=1&dnt=1&quality=${
-      narrow ? "720p" : "auto"
-    }`;
     let cancelled = false;
     let idle: number | undefined;
     let timer: number | undefined;
     const start = () => {
-      if (!cancelled) setSrc(url);
+      if (!cancelled) setStarted(true);
     };
     const whenIdle = () => {
       // Safari has no requestIdleCallback: a short wait after load does the same job
@@ -67,7 +77,7 @@ export default function HeroVideo({
       else timer = window.setTimeout(start, 300);
     };
     /* Without a still there's nothing to wait behind, so start straight away */
-    if (!poster) start();
+    if (opening || !poster) start();
     else if (document.readyState === "complete") whenIdle();
     else window.addEventListener("load", whenIdle, { once: true });
     return () => {
@@ -76,7 +86,12 @@ export default function HeroVideo({
       if (idle !== undefined) window.cancelIdleCallback(idle);
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [videoId, hash, poster]);
+  }, [opening, poster]);
+
+  /* Hover previews further down the page wait until an opening reel is moving */
+  useEffect(() => {
+    if (opening && !isLoaded) return holdPreviews();
+  }, [opening, isLoaded]);
 
   /* Play only while the hero is on screen (and not held) */
   const sync = useCallback(() => {
@@ -85,7 +100,14 @@ export default function HeroVideo({
     (visibleRef.current && !pausedRef.current ? player.play() : player.pause()).catch(() => {});
   }, []);
   useEffect(() => {
-    if (!src || !iframeRef.current || !wrapRef.current) return;
+    const iframe = iframeRef.current;
+    if (!started || !iframe || !wrapRef.current) return;
+    /* Quality is decided on the device. The address is set here, not in the
+       markup: an opening reel may already be playing (see the script below),
+       and setting it again would start it over. */
+    if (!iframe.getAttribute("src")) {
+      iframe.src = playerUrl(videoId, hash, window.matchMedia("(max-width: 767px)").matches);
+    }
     let cancelled = false;
     const io = new IntersectionObserver(([e]) => {
       visibleRef.current = e.isIntersecting;
@@ -93,11 +115,20 @@ export default function HeroVideo({
     });
     io.observe(wrapRef.current);
     import("@vimeo/player").then(({ default: Player }) => {
-      if (cancelled || !iframeRef.current) return;
-      const player = new Player(iframeRef.current);
+      if (cancelled) return;
+      const player = new Player(iframe);
       playerRef.current = player;
-      // Fade the reel in once frames are moving, so it never flashes black over the still
-      player.on("playing", () => setIsLoaded(true));
+      // Fade the reel in once frames are moving, so it never flashes black over
+      // the still. ("timeupdate" too: a reel that started before this script
+      // was listening has already said it's playing.)
+      const moving = () => {
+        player.off("playing", moving);
+        player.off("timeupdate", moving);
+        setIsLoaded(true);
+        if (opening) introFilmPlaying();
+      };
+      player.on("playing", moving);
+      player.on("timeupdate", moving);
       sync();
     });
     return () => {
@@ -106,17 +137,14 @@ export default function HeroVideo({
       playerRef.current?.destroy().catch(() => {});
       playerRef.current = null;
     };
-  }, [src, sync]);
+  }, [started, videoId, hash, opening, sync]);
   useEffect(() => {
     pausedRef.current = paused;
     sync();
   }, [paused, sync]);
 
   return (
-    <div ref={wrapRef} className="absolute inset-0 z-0">
-      {/* Fallback background color while video loads */}
-      <div className="absolute inset-0 bg-brand-dark" />
-
+    <div ref={wrapRef} data-intro-film={opening || undefined} className="absolute inset-0 z-0 bg-brand-dark">
       {/* The reel's still, so the hero has its picture at once */}
       {poster && (
         <Image
@@ -132,11 +160,11 @@ export default function HeroVideo({
       )}
 
       {/* Vimeo background video – object-fit:cover for iframes */}
-      {src && (
+      {(opening || started) && (
         <iframe
           ref={iframeRef}
-          src={src}
-          className={`absolute top-1/2 left-1/2 transition-opacity duration-1000 ${
+          suppressHydrationWarning
+          className={`absolute top-1/2 left-1/2 transition-opacity ${opening ? "duration-500" : "duration-1000"} ${
             isLoaded ? "opacity-100" : "opacity-0"
           }`}
           style={{
@@ -153,7 +181,18 @@ export default function HeroVideo({
           tabIndex={-1}
           aria-hidden
           // Without the player script, fall back to a short wait after the frame loads
-          onLoad={() => window.setTimeout(() => setIsLoaded(true), 2500)}
+          onLoad={() => window.setTimeout(() => setIsLoaded(true), 4000)}
+        />
+      )}
+      {/* Starts the reel while the page is still arriving. On a first load only:
+          coming here from another page, the effect above does it. */}
+      {opening && (
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.currentScript.previousElementSibling.src=matchMedia("(max-width: 767px)").matches?${JSON.stringify(
+              playerUrl(videoId, hash, true)
+            )}:${JSON.stringify(playerUrl(videoId, hash, false))}`,
+          }}
         />
       )}
     </div>
